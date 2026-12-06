@@ -2046,9 +2046,9 @@ const fr: Dictionary = {
         {
           what: "La proposition de visite, une fois traitée",
           key: "4tun.tour",
-          why: "Retient votre réponse à la question proposant une visite vidéo sur la page d'accueil, pour ne pas vous la reposer.",
+          why: "Compte le nombre de fois où vous avez refusé la visite vidéo proposée sur la page d'accueil, pour ne plus poser la question après le cinquième refus.",
           kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
-          refuse: "Il n'existe qu'à partir du moment où vous répondez à la question. Effacer les données de votre navigateur le supprime.",
+          refuse: "Il n'existe qu'à partir de votre premier refus. Effacer les données de votre navigateur le supprime.",
         },
         {
           what: "Comptage anonyme des visites",

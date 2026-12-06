@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useConsent } from "./consent-store";
 import { Button } from "./ui/Button";
 import type { Dictionary } from "@/lib/i18n/dictionaries/en";
@@ -8,74 +8,54 @@ import type { Locale } from "@/lib/i18n/config";
 
 /**
  * The narrated tour, offered as a question in the page's language: a small
- * card that slides into a corner a few seconds after the visitor starts
- * scrolling and asks whether they want a free walkthrough.
+ * card that slides into a corner a few seconds after the home page opens and
+ * asks whether the visitor wants a free walkthrough. It asks on every visit
+ * to the home page until the visitor has said no MAX_NOS times.
  *
  * It asks and never plays by itself. The video (several megabytes, on what
  * may be a phone plan) is requested only when the card is pressed, and then
  * plays with its sound. It waits for the privacy bar to be answered, so the
- * two never sit on top of each other. Closing it, or watching, is remembered
- * on this device only, under TOUR_KEY (listed in the privacy note's storage
+ * two never sit on top of each other. Only the number of noes is remembered,
+ * on this device, under TOUR_KEY (listed in the privacy note's storage
  * table; keep the two in step).
  */
 
 const TOUR_KEY = "4tun.tour";
-const EVENT = "4tun:tour";
-const DELAY_MS = 4000;
+const DELAY_MS = 3000;
+const MAX_NOS = 5;
 
-/** Where the answer lives when storage refuses it (private windows). */
-let inMemory = false;
+/** Where the count lives when storage refuses it (private windows). */
+let inMemory = 0;
 
-function readSeen(): boolean {
+function readNos(): number {
   try {
-    return inMemory || localStorage.getItem(TOUR_KEY) !== null;
+    // Anything that is not a number (the older "seen" mark) counts as none.
+    return Math.max(inMemory, Number(localStorage.getItem(TOUR_KEY)) || 0);
   } catch {
     return inMemory;
   }
 }
 
-function markSeen() {
-  inMemory = true;
+function countNo() {
+  inMemory = readNos() + 1;
   try {
-    localStorage.setItem(TOUR_KEY, "seen");
+    localStorage.setItem(TOUR_KEY, String(inMemory));
   } catch {
     // Kept for this visit only.
   }
-  window.dispatchEvent(new Event(EVENT));
-}
-
-function subscribe(onChange: () => void) {
-  window.addEventListener(EVENT, onChange);
-  window.addEventListener("storage", onChange);
-  return () => {
-    window.removeEventListener(EVENT, onChange);
-    window.removeEventListener("storage", onChange);
-  };
 }
 
 export function TourCard({ locale, t }: { locale: Locale; t: Dictionary["tour"] }) {
-  // The server renders as if already seen: nothing appears until we know.
-  const seen = useSyncExternalStore(subscribe, readSeen, () => true);
   const { answered } = useConsent();
   const [due, setDue] = useState(false);
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const poster = `/images/previews/tour-${locale}.webp`;
 
-  // The clock starts at the first scroll, not at page load.
   useEffect(() => {
-    if (seen) return;
-    let timer: number | undefined;
-    const start = () => {
-      window.removeEventListener("scroll", start);
-      timer = window.setTimeout(() => setDue(true), DELAY_MS);
-    };
-    window.addEventListener("scroll", start, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", start);
-      window.clearTimeout(timer);
-    };
-  }, [seen]);
+    const timer = window.setTimeout(() => setDue(readNos() < MAX_NOS), DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // The page behind must not scroll while the pop-up is open.
   useEffect(() => {
@@ -89,7 +69,7 @@ export function TourCard({ locale, t }: { locale: Locale; t: Dictionary["tour"] 
 
   return (
     <>
-      {due && answered && !seen && (
+      {due && answered && (
         <aside
           aria-label={t.label}
           className="fixed inset-x-3 bottom-3 z-30 animate-fade-up rounded-2xl border border-border bg-surface-2 p-5 shadow-e2 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-96"
@@ -101,14 +81,20 @@ export function TourCard({ locale, t }: { locale: Locale; t: Dictionary["tour"] 
           <div className="mt-4 flex flex-wrap gap-3">
             <Button
               onClick={() => {
+                setDue(false);
                 setOpen(true);
                 dialogRef.current?.showModal();
-                markSeen();
               }}
             >
               {t.yes}
             </Button>
-            <Button variant="secondary" onClick={markSeen}>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                countNo();
+                setDue(false);
+              }}
+            >
               {t.no}
             </Button>
           </div>
