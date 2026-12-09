@@ -23,17 +23,50 @@ import { getStore, type Store } from "@netlify/blobs";
 // memory window takes over: weaker, but never no limit at all.
 const RATE_WINDOW_MS = 10 * 60_000; // 10 minutes
 const RATE_MAX = 5; // submissions per window per IP, across all forms
+// Every email the site sends, per UTC day, whoever asked for it. Resend's free
+// plan stops at 100 a day; staying under it keeps a spam wave from spending
+// the quota the Lab's sign-in emails share.
+const MAIL_DAY_MS = 24 * 60 * 60_000;
+const MAIL_DAY_MAX = 60;
 const STORE_NAME = "form-rate-limit";
 const WRITE_ATTEMPTS = 4;
 const SWEEP_CHANCE = 0.05;
 
-export async function rateLimited(ip: string): Promise<boolean> {
+type Limit = { max: number; windowMs: number };
+
+/** True when this visitor has sent too many forms. */
+export const rateLimited = (ip: string): Promise<boolean> =>
+  limited(networkOf(ip), { max: RATE_MAX, windowMs: RATE_WINDOW_MS });
+
+/** Counts one email; true when the day's allowance is already spent. */
+export const mailCapReached = (): Promise<boolean> =>
+  limited("all-mail", { max: MAIL_DAY_MAX, windowMs: MAIL_DAY_MS });
+
+/**
+ * What one visitor controls: an IPv4 address, or a whole IPv6 /64. A home or
+ * phone connection owns 2^64 IPv6 addresses, so a limit per address is none.
+ */
+export function networkOf(ip: string): string {
+  if (!ip.includes(":")) return ip;
+  const mapped = ip.match(/(?:\d{1,3}\.){3}\d{1,3}$/);
+  if (mapped) return mapped[0];
+  const [head, tail] = ip.split("%")[0].split("::");
+  const groups = head ? head.split(":") : [];
+  if (tail !== undefined) {
+    const end = tail ? tail.split(":") : [];
+    while (groups.length + end.length < 8) groups.push("0");
+    groups.push(...end);
+  }
+  return groups.slice(0, 4).map((g) => parseInt(g, 16).toString(16)).join(":") + "::/64";
+}
+
+async function limited(id: string, limit: Limit): Promise<boolean> {
   const now = Date.now();
   let store: Store;
   try {
     store = getStore({ name: STORE_NAME, consistency: "strong", fetch: storeFetch });
   } catch {
-    return memoryLimited(ip, now); // no Blobs context: local dev, other host
+    return memoryLimited(id, now, limit); // no Blobs context: local dev, other host
   }
   const step = { name: "start" };
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -43,11 +76,11 @@ export async function rateLimited(ip: string): Promise<boolean> {
   try {
     // A form must never hang on its rate limiter: past the deadline the
     // memory window decides and the store call is abandoned.
-    return await Promise.race([sharedLimited(store, ip, now, step), timeout]);
+    return await Promise.race([sharedLimited(store, id, now, limit, step), timeout]);
   } catch (err) {
     // Name and step only: never the IP, the key or the payload.
     console.error(`[rate-limit] shared store ${err instanceof StoreTimeout ? "timed out" : `failed (${err instanceof Error ? err.name : "unknown"})`} at ${step.name}; using the in-memory window`);
-    return memoryLimited(ip, now);
+    return memoryLimited(id, now, limit);
   } finally {
     clearTimeout(timer);
   }
@@ -69,26 +102,27 @@ class StoreTimeout extends Error {
 
 const utcDay = (now: number) => new Date(now).toISOString().slice(0, 10);
 
-function blobKey(ip: string, now: number): string {
+function blobKey(id: string, now: number): string {
   const day = utcDay(now);
-  return `${day}/${createHash("sha256").update(`${day}|${ip}`).digest("hex")}`;
+  return `${day}/${createHash("sha256").update(`${day}|${id}`).digest("hex")}`;
 }
 
 async function sharedLimited(
   store: Store,
-  ip: string,
+  id: string,
   now: number,
+  { max, windowMs }: Limit,
   step: { name: string },
 ): Promise<boolean> {
-  const key = blobKey(ip, now);
+  const key = blobKey(id, now);
   for (let attempt = 0; attempt < WRITE_ATTEMPTS; attempt++) {
     step.name = `read#${attempt + 1}`;
     const current = await store.getWithMetadata(key, { type: "json" });
     const stored: unknown = current?.data;
     const recent = (Array.isArray(stored) ? stored : []).filter(
-      (t): t is number => typeof t === "number" && now - t < RATE_WINDOW_MS,
+      (t): t is number => typeof t === "number" && now - t < windowMs,
     );
-    if (recent.length >= RATE_MAX) return true;
+    if (recent.length >= max) return true;
     recent.push(now);
     step.name = `write#${attempt + 1}`;
     const result = current
@@ -120,14 +154,14 @@ async function sweep(store: Store, now: number): Promise<void> {
 
 const hits = new Map<string, number[]>();
 
-function memoryLimited(ip: string, now: number): boolean {
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
-  if (recent.length >= RATE_MAX) {
-    hits.set(ip, recent); // keep the window; don't add this attempt
+function memoryLimited(id: string, now: number, { max, windowMs }: Limit): boolean {
+  const recent = (hits.get(id) ?? []).filter((t) => now - t < windowMs);
+  if (recent.length >= max) {
+    hits.set(id, recent); // keep the window; don't add this attempt
     return true;
   }
   recent.push(now);
-  hits.set(ip, recent);
+  hits.set(id, recent);
   // Opportunistic cleanup so the map can't grow unbounded.
   if (hits.size > 5000) {
     for (const [key, times] of hits) {

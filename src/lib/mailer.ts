@@ -1,3 +1,4 @@
+import { mailCapReached } from "./form-guard";
 import { CONTACT_EMAIL } from "./site";
 
 /**
@@ -72,6 +73,12 @@ export async function sendMail({
       return;
     }
     throw new MailNotConfigured();
+  }
+
+  // Past the day's allowance the forms say it failed and offer email instead.
+  if (await mailCapReached()) {
+    console.error("[mail] daily cap reached; not sending");
+    throw new Error("Daily mail cap reached");
   }
 
   const res = await fetch("https://api.resend.com/emails", {

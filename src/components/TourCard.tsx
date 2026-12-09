@@ -21,6 +21,12 @@ import type { Locale } from "@/lib/i18n/config";
  */
 
 const TOUR_KEY = "4tun.tour";
+/**
+ * The tour's YouTube IDs. Empty = the copy in public/videos, which costs
+ * Netlify credits on every view; fill both in, then delete those two files
+ * and the "about 6 MB" note in the dictionaries.
+ */
+const TOUR_YOUTUBE: Record<Locale, string> = { en: "", fr: "" };
 const DELAY_MS = 3000;
 const MAX_NOS = 5;
 
@@ -125,14 +131,25 @@ export function TourCard({ locale, t }: { locale: Locale; t: Dictionary["tour"] 
               </button>
             </div>
             {/* The captions are drawn into the picture itself. */}
-            <video
-              src={`/videos/tour-${locale}.mp4`}
-              poster={poster}
-              controls
-              autoPlay
-              playsInline
-              className="mt-4 aspect-video w-full rounded-2xl bg-foreground"
-            />
+            {TOUR_YOUTUBE[locale] ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${TOUR_YOUTUBE[locale]}?autoplay=1&rel=0`}
+                title={t.label}
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+                className="mt-4 aspect-video w-full rounded-2xl bg-foreground"
+              />
+            ) : (
+              <video
+                src={`/videos/tour-${locale}.mp4`}
+                poster={poster}
+                controls
+                autoPlay
+                playsInline
+                className="mt-4 aspect-video w-full rounded-2xl bg-foreground"
+              />
+            )}
           </div>
         )}
       </dialog>

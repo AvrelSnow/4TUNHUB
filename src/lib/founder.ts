@@ -7,6 +7,7 @@
  * every project on /projects is linked here — no duplication.
  */
 import type { Locale } from "./i18n/config";
+import { CONTACT_EMAIL } from "./site";
 
 export type Loc = { en: string; fr: string };
 export const pick = (l: Loc, locale: Locale): string => l[locale];
@@ -113,6 +114,6 @@ export const founder = {
     { label: "GrabCAD", href: "https://grabcad.com/donfack.fortune-1", icon: "grabcad" as const },
     { label: "Medium", href: "https://donfackfortune.medium.com", icon: "medium" as const },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/donfack-fortune-476904231", icon: "linkedin" as const },
-    { label: "Email", href: "mailto:fortunedonfack05@gmail.com", icon: "email" as const },
+    { label: "Email", href: `mailto:${CONTACT_EMAIL}`, icon: "email" as const },
   ],
 };

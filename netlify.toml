@@ -47,3 +47,17 @@
   for = "/_next/static/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
+
+# Bandwidth costs 20 credits per GB and the plan stops the site when they run
+# out, so the heavy files are limited per visitor. The path is rewritten to
+# itself only because a rate limit has to hang on a rule. A player asks for a
+# video in several ranges, so the limit leaves room for normal seeking.
+[[redirects]]
+  from = "/videos/*"
+  to = "/videos/:splat"
+  status = 200
+  force = true
+  [redirects.rate_limit]
+    window_limit = 20
+    window_size = 180
+    aggregate_by = ["ip", "domain"]
