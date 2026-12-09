@@ -12,21 +12,17 @@ import type { Locale } from "@/lib/i18n/config";
  * asks whether the visitor wants a free walkthrough. It asks on every visit
  * to the home page until the visitor has said no MAX_NOS times.
  *
- * It asks and never plays by itself. The video (several megabytes, on what
- * may be a phone plan) is requested only when the card is pressed, and then
- * plays with its sound. It waits for the privacy bar to be answered, so the
- * two never sit on top of each other. Only the number of noes is remembered,
+ * It asks and never plays by itself. The player loads from YouTube's
+ * no-cookie domain only when the card is pressed, and then plays with sound.
+ * It waits for the privacy bar to be answered, so the two never sit
+ * on top of each other. Only the number of noes is remembered,
  * on this device, under TOUR_KEY (listed in the privacy note's storage
  * table; keep the two in step).
  */
 
 const TOUR_KEY = "4tun.tour";
-/**
- * The tour's YouTube IDs. Empty = the copy in public/videos, which costs
- * Netlify credits on every view; fill both in, then delete those two files
- * and the "about 6 MB" note in the dictionaries.
- */
-const TOUR_YOUTUBE: Record<Locale, string> = { en: "", fr: "" };
+/** The tour on YouTube (unlisted): a copy on Netlify would cost credits per view. */
+const TOUR_YOUTUBE: Record<Locale, string> = { en: "nzFCsygr2Do", fr: "6s9JhQwasJU" };
 const DELAY_MS = 3000;
 const MAX_NOS = 5;
 
@@ -56,7 +52,6 @@ export function TourCard({ locale, t }: { locale: Locale; t: Dictionary["tour"] 
   const [due, setDue] = useState(false);
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const poster = `/images/previews/tour-${locale}.webp`;
 
   useEffect(() => {
     const timer = window.setTimeout(() => setDue(readNos() < MAX_NOS), DELAY_MS);
@@ -131,25 +126,14 @@ export function TourCard({ locale, t }: { locale: Locale; t: Dictionary["tour"] 
               </button>
             </div>
             {/* The captions are drawn into the picture itself. */}
-            {TOUR_YOUTUBE[locale] ? (
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${TOUR_YOUTUBE[locale]}?autoplay=1&rel=0`}
-                title={t.label}
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                allowFullScreen
-                referrerPolicy="strict-origin-when-cross-origin"
-                className="mt-4 aspect-video w-full rounded-2xl bg-foreground"
-              />
-            ) : (
-              <video
-                src={`/videos/tour-${locale}.mp4`}
-                poster={poster}
-                controls
-                autoPlay
-                playsInline
-                className="mt-4 aspect-video w-full rounded-2xl bg-foreground"
-              />
-            )}
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${TOUR_YOUTUBE[locale]}?autoplay=1&rel=0`}
+              title={t.label}
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="mt-4 aspect-video w-full rounded-2xl bg-foreground"
+            />
           </div>
         )}
       </dialog>
