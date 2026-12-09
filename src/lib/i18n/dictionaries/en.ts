@@ -2102,7 +2102,7 @@ const en = {
           },
           embeds: {
             name: "Embedded media",
-            desc: "Video players and booking widgets loaded from other companies. The only one here is the YouTube player on the LS-DYNA tutorial pages, and it stays unloaded until you press play, so there is nothing to switch on or off.",
+            desc: "Video players and booking widgets loaded from other companies. The only one here is the YouTube player, used for our tutorials, recorded sessions and site tour, and it stays unloaded until you press play, so there is nothing to switch on or off.",
           },
         },
         allow: "Allow",
@@ -2186,7 +2186,7 @@ const en = {
     label: "A tour of the site",
     question: "Would you like a free tour?",
     body: "A 90-second walkthrough of what we do and how to use the platform.",
-    note: "With sound · about 6 MB",
+    note: "With sound · plays from YouTube",
     yes: "Yes, show me",
     no: "No, thanks",
     close: "Close",

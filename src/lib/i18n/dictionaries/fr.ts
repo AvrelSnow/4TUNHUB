@@ -2067,7 +2067,7 @@ const fr: Dictionary = {
           },
           embeds: {
             name: "Contenus intégrés",
-            desc: "Lecteurs vidéo et modules de réservation chargés depuis d'autres sociétés. Le seul ici est le lecteur YouTube des pages de tutoriels LS-DYNA : il ne se charge que lorsque vous appuyez sur lecture, il n'y a donc rien à activer ni à désactiver.",
+            desc: "Lecteurs vidéo et modules de réservation chargés depuis d'autres sociétés. Le seul ici est le lecteur YouTube (tutoriels, sessions et visite du site) : il ne se charge que lorsque vous appuyez sur lecture, il n'y a donc rien à activer ni à désactiver.",
           },
         },
         allow: "Autoriser",
@@ -2151,7 +2151,7 @@ const fr: Dictionary = {
     label: "Visite du site",
     question: "Voulez-vous une visite guidée gratuite ?",
     body: "En 90 secondes : ce que nous faisons et comment utiliser la plateforme.",
-    note: "Avec le son · environ 6 Mo",
+    note: "Avec le son · lecture depuis YouTube",
     yes: "Oui, montrez-moi",
     no: "Non, merci",
     close: "Fermer",

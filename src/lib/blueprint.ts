@@ -749,7 +749,7 @@ export const decisions: Decision[] = [
   },
   {
     decision:
-      "The video tour is offered, not pushed (2026-11-26): on each visit to the home page, 3 seconds after it opens and once the privacy bar is answered, a small corner card asks, in the page's language, whether the visitor wants a free walkthrough (yes or no). The file (about 6 MB) loads only when pressed. The question stops after the fifth no, counted on the device (4tun.tour); watching does not stop it (changed 2026-11-27).",
+      "The video tour is offered, not pushed (2026-11-26): on each visit to the home page, 3 seconds after it opens and once the privacy bar is answered, a small corner card asks, in the page's language, whether the visitor wants a free walkthrough (yes or no). The YouTube player loads only when pressed (moved off Netlify 2026-12-09 to save credits). The question stops after the fifth no, counted on the device (4tun.tour); watching does not stop it (changed 2026-11-27).",
     rationale:
       "Fortune wanted a walkthrough offered every time someone comes to the home page; asking once, after a scroll, was missed. A video that starts by itself would be silenced by the browser, cost data nobody asked to spend, and cover the page being read. The videos show the pages of PR #7, so they must be recorded again when those pages change.",
     status: "proposed",
