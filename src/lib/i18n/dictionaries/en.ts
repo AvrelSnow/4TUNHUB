@@ -2081,9 +2081,9 @@ const en = {
         {
           what: "The tour offer, once dealt with",
           key: "4tun.tour",
-          why: "Remembers how you answered the question offering a video tour on the home page, so you are not asked again.",
+          why: "Counts how many times you said no to the video tour offered on the home page, so the question stops after the fifth.",
           kept: "Your browser, on this device. It is never sent anywhere.",
-          refuse: "It only exists once you answer the question. Clearing your browser data removes it.",
+          refuse: "It only exists once you say no. Clearing your browser data removes it.",
         },
         {
           what: "Anonymous visit counting",
