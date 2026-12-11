@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useProgress } from "@/lib/path-progress";
 import { usePractice } from "@/lib/practice/progress";
 import { TRAIL_W, partsDone, route, trailStates, type Layout, type NodeState, type TrailNode } from "@/lib/trail";
@@ -29,12 +29,6 @@ export type TrailUnitView = {
   nodes: (TrailNode & { icon: ReactNode })[];
 };
 
-export type ExtraGroup = {
-  title: string;
-  body: string;
-  items: { id: string; title: string; href: string; steps: number }[];
-};
-
 const fmt = (text: string, vars: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (m, k: string) => (vars[k] != null ? String(vars[k]) : m));
 
@@ -45,7 +39,6 @@ export function Trail({
   units,
   layout,
   full,
-  extras,
   bossBody,
   glyph,
   t,
@@ -54,7 +47,6 @@ export function Trail({
   layout: Layout;
   /** The whole route, as an SVG path. */
   full: string;
-  extras: ExtraGroup[];
   bossBody: string;
   glyph: Record<"check" | "lock" | "wrench" | "bracket", ReactNode>;
   t: Words;
@@ -64,6 +56,24 @@ export function Trail({
   const flat = units.flatMap((u) => u.nodes);
   const { states, current } = trailStates(flat, progress, practice);
   const [open, setOpen] = useState<string | null>(null);
+
+  // The window opens on the node to do next, a third of the way down. It is
+  // placed once for each node to do next (the empty record during hydration,
+  // then the real one) and never after the learner has scrolled it: a
+  // re-render must not pull the window back under their finger.
+  const box = useRef<HTMLDivElement>(null);
+  const moved = useRef(false);
+  const placedFor = useRef<number | null>(null);
+  useEffect(() => {
+    const el = box.current;
+    if (!el || moved.current || placedFor.current === current) return;
+    placedFor.current = current;
+    const y = current < 0 ? layout.height : layout.nodes[current].y;
+    el.scrollTop = Math.max(0, y - el.clientHeight / 3);
+  }, [current, layout]);
+  const hold = () => {
+    moved.current = true;
+  };
 
   // A panel closes on Escape (focus back on its node) or a tap elsewhere.
   useEffect(() => {
@@ -101,8 +111,19 @@ export function Trail({
   const starts = units.map((_, ui) => units.slice(0, ui).reduce((n, u) => n + u.nodes.length, 0));
 
   return (
-    <>
-      <div id="trail" className="trail" style={{ height: layout.height, width: TRAIL_W }}>
+    <div
+      id="trail"
+      ref={box}
+      className="trail-window"
+      role="region"
+      aria-label={t.window}
+      tabIndex={-1}
+      onPointerDown={hold}
+      onWheel={hold}
+      onTouchStart={hold}
+      onKeyDown={hold}
+    >
+      <div className="trail" style={{ height: layout.height, width: TRAIL_W }}>
         <svg className="trail-route" width={TRAIL_W} height={layout.height} aria-hidden="true">
           <path className="base" d={full} />
           {reached && <path key={current} className="reached" pathLength={1} d={reached} />}
@@ -209,38 +230,6 @@ export function Trail({
           );
         })}
       </div>
-
-      <section className="mt-16" aria-labelledby="more-practice">
-        <h2 id="more-practice" className="text-headline text-foreground">
-          {t.more}
-        </h2>
-        <p className="mt-2 text-muted">{t.moreBody}</p>
-        {extras.map((g) => (
-          <div key={g.title} className="mt-8">
-            <h3 className="font-semibold text-foreground">{g.title}</h3>
-            <p className="mt-1 text-sm text-muted">{g.body}</p>
-            <ul className="mt-4 grid gap-3">
-              {g.items.map((c) => {
-                const cleared = practice[c.id]?.cleared === true;
-                return (
-                  <li key={c.id}>
-                    <Link href={c.href} className="trail-extra">
-                      <span className={cleared ? "xn is-done" : "xn"}>{cleared ? glyph.check : glyph.wrench}</span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block font-semibold text-foreground">{c.title}</span>
-                        <span className="readout">{fmt(t.steps, { n: c.steps })}</span>
-                      </span>
-                      <span className="readout whitespace-nowrap">
-                        {cleared ? `✓ ${t.cleared}` : fmt(t.xp, { n: XP.practice })}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
-      </section>
-    </>
+    </div>
   );
 }

@@ -81,3 +81,23 @@ Branch `claude/academy-path-data-model-c33bad`, not pushed.
 
 ### Not built in step 2 (later steps)
 Drawings in lessons, the guidebook, course map, Streak/You tabs, course entrance, sound. Lesson "next" at the end of a card still skips the warm-up (step 3).
+
+## Step 2b: a page that stays short (2026-12-11)
+
+Fortune's request: the path page was far too long. He chose the three proposals below.
+
+### What changed
+- **The trail scrolls inside a window** as tall as the screen under the header (`.trail-window`: `100dvh − 6rem`, between 26 and 60 rem). Lessons scroll in and out of it and the page keeps the same length however long the course gets. Past either end of the window the page scrolls on as usual. Unit banners now stick to the top of the window.
+- **The window opens on the node to do next**, a third of the way down. It is placed once per node to do next and never again after the learner touches, scrolls or types in it.
+- **"More practice" is a button** under the window that opens the old address `/academy/engineering-thinking/practice` (in the sitemap again). The 308 redirect added in step 2 is removed. P001–P006 come back to that page; the bracket still goes back to the path.
+- The "progress lives on this device" note moved above the window, under the language note.
+
+### Bundle
+236.0 / 236 KB (passes, no margin left). The new page needed its own small list: it reads which challenges are cleared directly from the saved record and gets the "+30 XP" label from the server, instead of loading the practice store or the XP module (each of which put it over the limit). **Steps 3–5 will not fit without trimming elsewhere or a justified raise of the budget.**
+
+### Tested
+- 50/50 tests, `tsc`, `eslint`, token check, `next build`, budget.
+- Production build in the browser, 375 px and desktop, French and English: the page content ends at about 2,700 px at 375 px (the trail inside is 3,364 px on its own); the window opens on "Part 4 of 11" in unit 2; it stays put through page scrolling and re-renders; P004 shows "Cleared" on the More practice page; `/en` and `/fr` practice pages answer 200; challenge back links checked.
+
+### Not tested
+Real phones (especially the window inside the page on iOS Safari: how a swipe passes from the window to the page), Firefox, a screen reader. The site footer is 1,743 px tall at 375 px; it is not part of this change.

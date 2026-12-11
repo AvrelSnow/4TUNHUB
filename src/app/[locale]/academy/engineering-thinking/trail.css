@@ -46,6 +46,16 @@
 .course-note p + p { margin-top: 0.25rem; }
 
 /* --------------------------------------------------------------- trail -- */
+/* The path scrolls inside a window as tall as the screen under the site's
+   header, so the page keeps the same length however long the course gets.
+   Past either end of the window, the page scrolls on as usual. */
+.trail-window {
+  position: relative; height: calc(100dvh - 6rem); min-height: 26rem; max-height: 60rem;
+  overflow-y: auto; overflow-x: hidden; scroll-margin-top: 5rem; scrollbar-width: thin;
+  border-radius: 1.5rem; border: 1px solid var(--color-border); background: var(--color-surface-2);
+  box-shadow: inset 0 10px 12px -12px rgb(20 24 29 / 0.25), inset 0 -10px 12px -12px rgb(20 24 29 / 0.25);
+}
+.trail-window:focus { outline: none; }
 .trail {
   position: relative; margin: 0 auto; max-width: 100%;
   background-image: radial-gradient(circle, rgb(20 24 29 / 0.07) 1px, transparent 1.2px);
@@ -60,7 +70,7 @@
 
 /* A unit's banner stays under the site's sticky header while its unit is on screen. */
 .trail-banner {
-  position: sticky; top: 4.75rem; z-index: 5; margin: 0 -0.25rem; padding: 0.7rem 0.9rem 0.8rem;
+  position: sticky; top: 0.5rem; z-index: 5; margin: 0 -0.25rem; padding: 0.7rem 0.9rem 0.8rem;
   border-radius: 1rem; background: var(--color-brand-500); color: var(--color-ink-900);
   box-shadow: 0 5px 0 var(--color-brand-600);
 }
@@ -155,7 +165,7 @@
 
 /* ---------------------------------------------------- more practice -- */
 .trail-extra {
-  display: flex; align-items: center; gap: 0.9rem; padding: 0.85rem 1rem; border-radius: 1rem;
+  display: flex; width: 100%; align-items: center; gap: 0.9rem; padding: 0.85rem 1rem; border-radius: 1rem;
   border: 1px solid var(--color-border); background: var(--color-surface-2); box-shadow: var(--shadow-e1);
   transition: background-color 0.2s;
 }

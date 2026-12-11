@@ -997,6 +997,8 @@ const en = {
       xp: "+{n} XP",
       more: "More practice",
       moreBody: "Challenges beyond the bracket, open any time. Each is worth 30 XP the first time you clear it.",
+      challenges: "{n} challenges · 30 XP each",
+      window: "The path, unit by unit",
       steps: "{n} steps",
       cleared: "Cleared",
       device: "Your progress lives on this device only.",

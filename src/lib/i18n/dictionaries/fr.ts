@@ -982,6 +982,8 @@ const fr: Dictionary = {
       xp: "+{n} XP",
       more: "Plus de pratique",
       moreBody: "Des défis au-delà de la console, ouverts à tout moment. Chacun vaut 30 XP la première fois que vous le réussissez.",
+      challenges: "{n} défis · 30 XP chacun",
+      window: "Le parcours, unité par unité",
       steps: "{n} étapes",
       cleared: "Réussi",
       device: "Votre progression reste uniquement sur cet appareil.",

@@ -86,11 +86,6 @@ const nextConfig: NextConfig = {
       { source: "/academy/ls-dyna/:path*", destination: "/academy/youtube/:path*", permanent: true },
       { source: "/:locale(en|fr)/academy/ls-dyna", destination: "/:locale/academy/youtube", permanent: true },
       { source: "/:locale(en|fr)/academy/ls-dyna/:path*", destination: "/:locale/academy/youtube/:path*", permanent: true },
-      // Practice stopped being a separate place on 2026-12-11: its challenges
-      // are nodes on the path now. The list page goes to the path; each
-      // challenge and warm-up keeps its own address.
-      { source: "/academy/engineering-thinking/practice", destination: "/academy/engineering-thinking", permanent: true },
-      { source: "/:locale(en|fr)/academy/engineering-thinking/practice", destination: "/:locale/academy/engineering-thinking", permanent: true },
     ];
   },
   async headers() {

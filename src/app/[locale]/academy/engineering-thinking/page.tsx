@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
@@ -10,6 +11,7 @@ import { COURSE, GLYPH, TOPIC } from "@/components/trail/icons";
 import {
   BRACKET_ID,
   GROUPS,
+  PRACTICE_ROOT,
   challengeIds,
   challengePath,
   summaries,
@@ -153,17 +155,6 @@ export default async function PathPage({ params }: Params) {
     },
   ];
   const placed = layout(units);
-  const extras = (["calculator", "cad"] as const).map((g) => ({
-    title: dict.practice.groups[g].title,
-    body: dict.practice.groups[g].body,
-    items: GROUPS[g].map((id) => ({
-      id,
-      title: `${id.slice(0, 4).toUpperCase()} · ${names[id].title}`,
-      href: localizeHref(locale, challengePath(id)),
-      steps: names[id].steps.length,
-    })),
-  }));
-
   return (
     <section className="pt-12 pb-24 sm:pt-16">
       <Container className="max-w-3xl">
@@ -209,6 +200,7 @@ export default async function PathPage({ params }: Params) {
         <p className="mt-3 text-lead text-foreground">{t.tagline}</p>
         <p className="mt-4 text-lead text-muted">{t.intro}</p>
         {t.languageNote && <p className="readout mt-3">{t.languageNote}</p>}
+        <p className="readout mt-1">{tt.device}</p>
 
         {english && (
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -228,19 +220,25 @@ export default async function PathPage({ params }: Params) {
           </div>
         )}
 
-        <div className="mt-12">
+        <div className="mt-10">
           <Trail
             units={units}
             layout={placed}
             full={route(placed.nodes)}
-            extras={extras}
             bossBody={t.bossBody}
             glyph={{ check: GLYPH.check, lock: GLYPH.lock, wrench: GLYPH.wrench, bracket: GLYPH.bracket }}
             t={tt}
           />
         </div>
 
-        <p className="readout mt-12">{tt.device}</p>
+        <Link href={localizeHref(locale, PRACTICE_ROOT)} className="trail-extra mt-8">
+          <span className="xn">{GLYPH.wrench}</span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold text-foreground">{tt.more}</span>
+            <span className="readout">{fmt(tt.challenges, { n: GROUPS.calculator.length + GROUPS.cad.length })}</span>
+          </span>
+          <span aria-hidden="true" className="text-xl text-muted">→</span>
+        </Link>
         <ProgressTools t={dict.board.keep} />
       </Container>
     </section>
