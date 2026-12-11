@@ -47,6 +47,37 @@ No component changed. Nothing on screen shows XP or the streak yet (step 2).
 - A device with practice progress but no `4tun.path` record at all (the challenge page always writes one, so this should not exist): its cleared challenges would be dated on the first change instead of carried. Total XP is the same either way.
 
 ### Open for the next steps
-- **Bundle budget: 235.7 of 236 KB** (was 233.0 on `main`; +2.7 KB). The new code is about 0.65 KB gzip but Turbopack copies the progress modules into each of the 4 client chunks that use them. Step 2 cannot fit in 0.3 KB: removing the old Practice pages and `PathSwitch` may free some; otherwise the budget needs a justified raise in `performance-budgets.json`.
-- **Steps 3–4 change part numbering.** Lessons today have 7 to 13 parts; cutting them into 5 to 8 screens means `parts[id]` of a learner halfway through a lesson must be mapped to the new split (use the record's `v` to migrate). XP already earned stays; a finished lesson may keep more part XP than the new split would give. Decide the mapping with the split.
+- **Bundle budget** — decided 2026-12-11: remove the old Practice hub to make room (see step 2).
+- **Steps 3–4 change part numbering** — decided 2026-12-11 (Fortune accepted the recommendation): when lessons are re-cut, map each learner's `parts[id]` onto the new split at step 3, in the record migration, keyed on `v` (bump to 3). XP already earned is kept, even where the new split would give less.
 - **Course namespacing.** Award keys use the lesson ids as they are, like `seen` and `parts`. When GD&T or SolidWorks arrive, ids must not collide across courses.
+
+## Step 2: the winding path (2026-12-11)
+
+Branch `claude/academy-path-data-model-c33bad`, not pushed.
+
+### What was built
+- **The trail** (`components/trail/Trail.tsx`, `lib/trail.ts`, `trail.css`): five units and the final challenge as a winding line of round nodes, unit banners that stay at the top while their unit is on screen (amber and ink in turn, with a progress bar), the route drawn in amber up to the node to do next, a progress ring and a Start/Continue bubble on that node, and a small panel per node (title, kind, minutes, part reached, Start/Continue/Review with the XP still to earn). Positions are computed on the server; the client only reads progress.
+- **Course bar** (`components/trail/CourseBar.tsx`): Engineering Thinking (here), GD&T and SOLIDWORKS marked Soon with a note; the streak and XP counters, each explaining itself on tap.
+- **Icons** (`components/trail/icons.tsx`): one per lesson topic, plus glyphs and course emblems. Server components, so the SVG is HTML, not client JS.
+- **Practice merged into the path.** The four warm-ups sit on the trail as violet nodes; P001–P006 sit under "More practice" after the bracket, grouped calculator / CAD, always open. The old hub page, `PathSwitch`, `PathMap` and `PracticeState` are deleted.
+- **Redirects** (`next.config.ts`): `/practice` in English, French and without a language prefix → the path, 308. Challenge and warm-up URLs keep their addresses; their back links go to the path. The hub is out of the sitemap.
+- **Words** in `en.ts` and `fr.ts` (`path.trail`, `path.courses`); words only the deleted pages used are removed from both.
+- **Tokens**: `--color-practice*` added to `globals.css` (the existing marquee violet plus a deeper edge and pale locked pair).
+
+### Judgement calls for Fortune to check
+1. **Warm-ups go after the card they test, not where the mockup put them.** The load → card 1, the section → card 3 (it asks for Z, taught in card 3), stiffness → card 4, the model → card 5. A warm-up added by the Lab with no place breaks the build on purpose, with a message saying where to add it.
+2. **P001–P006 are not on the winding line** (the mockup has no place for them): they are a list after the bracket, open at any time, 30 XP each.
+3. **Locking follows the design, but nothing a learner has started is ever locked**, and the lesson pages themselves stay public (a locked node only hides its Start button). Someone who arrived from a shared link keeps their place.
+4. **The bracket opens when everything above it is done**, or at once if the learner already started it on the old Practice page.
+5. **The home board stays** above the trail; its "every lesson is read" button now points to the trail.
+
+### Tested
+- `npm test`: 50/50 (10 new trail tests: first visit, opening the next node, started-never-locked, done out of order, bracket cleared, parts counting, layout stays inside 320 px and inside each unit, route, every real warm-up has a place in both languages, warm-up placement).
+- `tsc`, `eslint`, design-token check, `next build`: clean. **Bundle 235.0 / 236 KB** (down from 235.7 after removing the hub).
+- Production build in the browser at 375 px and ~830 px: a fresh visitor (first node current, rest locked); an old-format record with three lessons in progress and a started bracket (two done, "Part 4 of 11" current, bracket "Started", 3-day streak, 320 XP); a node panel opened, then closed by Escape with focus back on the node; Tab order follows the path; French page throughout; redirects 308 by curl; challenge and warm-up pages 200; sitemap without the hub.
+
+### Not tested
+- Real phones, Safari, Firefox, a screen reader read-through (labels checked in the accessibility tree only), reduced motion in a browser (checked by reading the CSS: every animation is inside the `no-preference` block), the panel near the bottom of the page, two tabs open.
+
+### Not built in step 2 (later steps)
+Drawings in lessons, the guidebook, course map, Streak/You tabs, course entrance, sound. Lesson "next" at the end of a card still skips the warm-up (step 3).
