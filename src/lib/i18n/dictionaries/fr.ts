@@ -2032,7 +2032,7 @@ const fr: Dictionary = {
         {
           what: "Votre place dans le parcours guidé",
           key: "4tun.path",
-          why: "Retient les leçons de « Raisonner en ingénieur » terminées, les exercices réussis, la page où vous étiez, vos jours de travail et les tampons déjà montrés, pour reprendre où vous en étiez.",
+          why: "Retient les leçons de « Raisonner en ingénieur » terminées, les exercices réussis, la page où vous étiez, vos jours de travail, les tampons déjà montrés et les points d'expérience (XP) gagnés, avec le jour où vous les avez gagnés, pour reprendre où vous en étiez et compter votre série de jours.",
           kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
           refuse: "N'existe qu'une fois une leçon ou un défi ouvert, ou une question répondue. « Tout recommencer » sur cette page, ou l'effacement des données du navigateur, en vide le contenu.",
         },

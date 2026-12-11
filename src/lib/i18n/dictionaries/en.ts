@@ -2067,7 +2067,7 @@ const en = {
         {
           what: "Your place on the guided path",
           key: "4tun.path",
-          why: "Remembers which lessons of Engineering Thinking you finished, which checks you passed, the page you were on, the days you worked and the stamps you were shown, so it picks up where you stopped.",
+          why: "Remembers which lessons of Engineering Thinking you finished, which checks you passed, the page you were on, the days you worked, the stamps you were shown and the XP you earned, with the day you earned it, so it picks up where you stopped and can count your streak.",
           kept: "Your browser, on this device. It is never sent anywhere.",
           refuse: "It only exists once you open a lesson or a challenge, or answer a question. “Start over” on that page, or clearing your browser data, removes its contents.",
         },

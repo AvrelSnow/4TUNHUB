@@ -1,47 +1,34 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { EMPTY, readRecord, settle, withDay, type Progress } from "@/lib/path-record";
+import { readPractice } from "@/lib/practice/progress";
+import { localDate } from "@/lib/xp-streak";
 
 /**
  * Where a learner is on the path, kept on this device only: lessons
  * finished, checks passed, how far into each lesson they got, the page they
- * were on last, the days they finished something and the stamps already
- * announced to them. No account,
+ * were on last, the days they finished something, the stamps already
+ * announced to them and the XP they earned. No account,
  * nothing sent anywhere. Listed in the privacy note's storage table under
  * this key; keep the two in step.
  *
  * The same external-store shape as the consent and theme controls, with
  * every storage call wrapped: private windows throw, and a lesson must
  * never break because it could not remember a tick.
+ *
+ * The record's shape, and how a record saved before XP is carried over,
+ * live in path-record.ts; the XP and streak rules in xp-streak.ts.
  */
+
+export type { Place, Progress } from "@/lib/path-record";
 
 export const PROGRESS_KEY = "4tun.path";
 const EVENT = "4tun:path";
 
-export type Progress = {
-  /** Lessons read to the end. */
-  seen: Record<string, true>;
-  /** Checks passed without showing the working. */
-  passed: Record<string, true>;
-  /** How many parts of each lesson are open. */
-  parts: Record<string, number>;
-  /** The page to continue from. */
-  last?: Place;
-  /** Local dates (YYYY-MM-DD) on which something was finished. */
-  days: string[];
-  /** Stamps the home board has already announced. */
-  noted: string[];
-};
-
-export type Place = { kind: "lesson" | "warmup" | "challenge"; id: string };
-
-const EMPTY: Progress = { seen: {}, passed: {}, parts: {}, days: [], noted: [] };
-
 /** `p` with today counted. A day is only ever added: nothing can be broken. */
 export function withToday(p: Progress): Progress {
-  // en-CA writes a date as YYYY-MM-DD, in the learner's own time zone.
-  const today = new Date().toLocaleDateString("en-CA");
-  return p.days.includes(today) ? p : { ...p, days: [...p.days, today] };
+  return withDay(p, localDate());
 }
 
 let inMemory: Progress = EMPTY;
@@ -62,23 +49,20 @@ export function readProgress(): Progress {
   if (raw === cachedRaw) return cached;
   cachedRaw = raw;
   try {
-    const parsed = JSON.parse(raw) as Partial<Progress>;
-    cached = {
-      seen: parsed.seen ?? {},
-      passed: parsed.passed ?? {},
-      parts: parsed.parts ?? {},
-      last: parsed.last,
-      days: Array.isArray(parsed.days) ? parsed.days : [],
-      noted: Array.isArray(parsed.noted) ? parsed.noted : [],
-    };
+    cached = readRecord(JSON.parse(raw), readPractice());
   } catch {
     cached = EMPTY;
   }
   return cached;
 }
 
+/**
+ * Every change goes through here. Whatever it finished earns its XP, once,
+ * dated today, and counts the day; a record from before XP is saved in the
+ * new shape the first time it changes.
+ */
 export function updateProgress(change: (p: Progress) => Progress) {
-  const next = change(readProgress());
+  const next = settle(change(readProgress()), readPractice(), localDate());
   inMemory = next;
   try {
     localStorage.setItem(PROGRESS_KEY, JSON.stringify(next));
