@@ -13,8 +13,8 @@ Read this first in a new session, then `docs/academy-path-build-log.md`
 
 1. **`/blueprint` and `docs/PROJECT-STATE.md`** do not mention this release
    yet. `/blueprint` needs a deploy: add it to the next batch.
-2. **The old tour videos** on YouTube (`nzFCsygr2Do`, `6s9JhQwasJU`): no
-   longer used. Fortune may delete them.
+2. **The old tour videos** on YouTube (`nzFCsygr2Do`, `6s9JhQwasJU`):
+   deleted on 2026-12-12 at Fortune's request.
 3. **Never tested:** Safari, Firefox, a real screen reader.
 
 ---
