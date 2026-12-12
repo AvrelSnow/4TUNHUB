@@ -27,8 +27,8 @@ import { cn } from "@/lib/cn";
  * The home page is one continuous experience (docs/visual-experience.md):
  *
  *   workshop light → the claim → the evidence fanned out → the disciplines
- *   ticking past → the four pillars → a beam you can
- *   load yourself → the machines that shipped → what people say → the
+ *   ticking past → the four pillars → the machines that shipped → a beam
+ *   you can load yourself → what people say → the
  *   person behind it all, with his record → the closing band and footer
  *   where every page ends.
  *
@@ -254,25 +254,9 @@ export default async function Home({
         </Container>
       </section>
 
-      {/* 5 · TRY IT — the page's one interactive engineering graphic. A
-          visitor does what a student does on day one, and sees the numbers
-          answer. */}
+      {/* 5 · PROOF — a rail of real projects, before the beam: the work comes
+          first, the exercise after. */}
       <section className="py-24 sm:py-32">
-        <Container>
-          <Reveal>
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <SectionHeader eyebrow={t.beam.eyebrow} title={t.beam.title} intro={t.beam.intro} />
-              <ArrowLink href={href("academy")}>{t.beam.cta}</ArrowLink>
-            </div>
-          </Reveal>
-          <div className="mt-12">
-            <BeamLab t={t.beam} locale={locale} />
-          </div>
-        </Container>
-      </section>
-
-      {/* 6 · PROOF — a rail of real projects. */}
-      <section className="pb-24 sm:pb-32">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeader eyebrow={t.proof.eyebrow} title={t.proof.title} intro={t.proof.intro} />
@@ -308,6 +292,23 @@ export default async function Home({
             );
           })}
         </Rail>
+      </section>
+
+      {/* 6 · TRY IT — the page's one interactive engineering graphic. A
+          visitor does what a student does on day one, and sees the numbers
+          answer. */}
+      <section className="pb-24 sm:pb-32">
+        <Container>
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <SectionHeader eyebrow={t.beam.eyebrow} title={t.beam.title} intro={t.beam.intro} />
+              <ArrowLink href={href("academy")}>{t.beam.cta}</ArrowLink>
+            </div>
+          </Reveal>
+          <div className="mt-12">
+            <BeamLab t={t.beam} locale={locale} />
+          </div>
+        </Container>
       </section>
 
       {/* 7 · WHAT PEOPLE SAY — renders nothing until there are real,

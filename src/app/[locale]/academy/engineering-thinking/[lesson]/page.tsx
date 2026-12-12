@@ -91,6 +91,7 @@ export default async function LessonPage({ params }: Params) {
             ends={ends}
             nextHref={nextHref}
             nextLabel={warmup ? t.player.toWarmup : t.lesson.next}
+            teaser={warmup ? undefined : t.player.teasers[nextInCard ?? next ?? ""]}
             pathHref={localizeHref(locale, `${PATH_ROOT}#trail`)}
             lang={locale}
             glyph={{ bolt: GLYPH.bolt, flame: GLYPH.flame }}

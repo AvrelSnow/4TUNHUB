@@ -945,7 +945,7 @@ const en = {
       } as Record<string, string>,
       gateTitle: "Leave an email to download.",
       gateBody:
-        "The files are free. Your address is how you hear when the next episode and its files are up: one email per episode, one click to stop.",
+        "The files are free. Your address is how you hear when the next episode and its files are up: one email per episode. Reply “stop” to any of them and it ends.",
       submit: "Get the files",
       submitting: "Opening…",
       download: "Download",
@@ -1042,6 +1042,20 @@ const en = {
       streakMany: "day streak!",
       streakBody: "Today counts. Come back tomorrow to make it {n}.",
       toWarmup: "Next: the warm-up",
+      // One question the next lesson answers, keyed by that lesson. A lesson
+      // reached through a warm-up has none: the warm-up comes first.
+      teaserLabel: "A question for the next lesson",
+      teasers: {
+        units: "Why can engineers divide newtons by square millimetres and never convert the answer?",
+        "turning-force": "Why does a door open with one finger at the handle, and barely move when you push beside the hinge?",
+        cantilever: "A diving board is held at one end only. What does the wall have to do to keep it there?",
+        allowable: "Bend a paper clip a little and it springs back. Bend it a lot and it stays bent. What changed?",
+        bending: "When a plate bends, one edge is stretched and the other is squeezed. What happens in the middle?",
+        section: "A ruler lying flat bends easily. Stand it on its edge and it hardly moves. Why?",
+        thickness: "Your calculation gives a thickness that no shop sells. Which plate do you buy?",
+        limit: "Your bracket is strong, but it sags. How far is too far?",
+        export: "Your model is right. What can still go wrong in the file you send?",
+      } as Record<string, string>,
     },
     lesson: {
       back: "The path",
@@ -1961,9 +1975,9 @@ const en = {
       tracksHint: "Pick as many as you like. We only email about what you tick here.",
       tracks: {
         lab: {
-          title: "4TUNHub Lab",
-          desc: "An engineering gym: a real design problem with your own numbers, worked by hand, modelled in CAD, then graded on the geometry of the file you upload.",
-          when: "Beta December 2026",
+          title: "Engineering Thinking: new lessons",
+          desc: "The next free lessons on the guided path, GD&T and SOLIDWORKS. No account: they run in your browser.",
+          when: "No date yet",
         },
         academy: {
           title: "Academy courses",
@@ -1996,7 +2010,7 @@ const en = {
       submitting: "Adding you…",
       emailInstead: "Send it by email instead",
       promise:
-        "One address, nothing else. No newsletter you didn't choose, no sharing with anyone, and every email has an unsubscribe link.",
+        "One address, nothing else. No newsletter you didn't choose, no sharing with anyone. To leave the list, reply “stop” to any email we send you.",
       privacy: "Read the privacy note",
       errors: {
         required: "This field is required.",
@@ -2020,7 +2034,7 @@ const en = {
       submit: "Keep me posted",
       submitting: "Adding you…",
       done: "You're on the list. We'll write when it opens.",
-      promise: "One address, and one click to leave.",
+      promise: "One address. Reply “stop” to any email to leave.",
       privacy: "Privacy",
       more: "Hear about the rest",
       bands: {
@@ -2060,11 +2074,15 @@ const en = {
       },
       {
         title: "Why",
-        body: "To reply to you. For applications, also to select the cohort and to run it: the weekly exercises happen in a WhatsApp group of accepted participants. For the waitlist, to write to you when the thing you asked about opens — and about nothing else. You can ask to come off the list in one line, at any time, and we act on it the day we read it.",
+        body: "To reply to you. For applications, also to select the cohort and to run it: the weekly exercises happen in a WhatsApp group of accepted participants. For the waitlist, to write to you when the thing you asked about opens — and about nothing else. To leave the list, reply “stop” to any email we send you, or write to the address below: we take you off the day we read it.",
       },
       {
         title: "Where it goes",
-        body: "Four companies handle any of it, and only to do a job we asked them to do: Resend delivers form submissions to our inbox, Netlify hosts the site and keeps ordinary server logs, Fapshi processes payments for paid seats under its own privacy terms, and — only if you allow it — Umami counts anonymous visits. The YouTube library's videos, and the recorded sessions on the Academy page, play from YouTube, which is contacted only when you press play or open a session. A Cohort 0 application is also seen by MKV Academy, which runs the cohort with us; both of us may write to you about later sessions and workshops, and either will stop if you ask. Beyond that we do not sell or share your details, and we never add you to a mailing list without asking.",
+        body: "Five companies handle any of it, and only to do a job we asked them to do: Resend delivers form submissions to our inbox, which is a Gmail account run by Google, Netlify hosts the site and keeps ordinary server logs, Fapshi processes payments for paid seats under its own privacy terms, and — only if you allow it — Umami counts anonymous visits. The YouTube library's videos, and the recorded sessions on the Academy page, play from YouTube, which is contacted only when you press play or open a session. A Cohort 0 application is also seen by MKV Academy, which runs the cohort with us; both of us may write to you about later sessions and workshops, and either will stop if you ask. Beyond that we do not sell or share your details, and we never add you to a mailing list without asking.",
+      },
+      {
+        title: "Outside Cameroon",
+        body: "Fapshi is Cameroonian. Resend, Google, Netlify and Umami are not: what they handle is kept outside Cameroon, in the United States for Resend. So when you send us a form, your details leave the country. In Cameroon, personal data is protected by Law No. 2024/017 of 23 December 2024.",
       },
       {
         title: "How long we keep it",
@@ -2072,7 +2090,7 @@ const en = {
       },
       {
         title: "Cookies",
-        body: "None. Not an advertising cookie, not an analytics cookie, not one of our own. The full list of what is stored in your browser — three items, all of which stay on your device — is at the bottom of this page, with the switch that controls the one optional thing we do.",
+        body: "None. Not an advertising cookie, not an analytics cookie, not one of our own. The full list of what is stored in your browser, all of which stays on your device, is at the bottom of this page, with the switch that controls the one optional thing we do.",
       },
       {
         title: "Your rights",
@@ -2179,7 +2197,7 @@ const en = {
 
   terms: {
     title: "Terms of use",
-    updated: "Last updated 24 November 2026",
+    updated: "Last updated 12 December 2026",
     intro:
       "The rules of this site and of the training we run. Written plainly, because terms nobody reads protect nobody.",
     sections: [
@@ -2201,7 +2219,7 @@ const en = {
       },
       {
         title: "Refunds",
-        body: "Ask within 7 days of paying, and before the second live session, and we refund the full amount. After those 7 days and before the second session, we refund half. From the second session on, there is no refund. If we cancel or postpone a cohort, you choose: the full amount back, or a seat in the next one. Refunds go back by Mobile Money to the number that paid, within 7 days of your request.",
+        body: "You have 15 days from the day you pay to change your mind, without giving a reason, and we refund the full amount. There is one limit: once you have attended two live sessions, the full refund no longer applies, even within the 15 days. After the 15 days, we refund half until the second live session, and nothing from that session on. To ask, write to the address at the foot of this page. If we cancel or postpone a cohort, you choose: the full amount back, or a seat in the next one. Refunds go back by Mobile Money to the number that paid, within 7 days of your request.",
       },
       {
         title: "Pay only through this site",

@@ -761,6 +761,20 @@ export const decisions: Decision[] = [
       "Fortune's direction: a block whose job is done should give its space back. The browser keeps only the fact that someone joined (4tun.joined), never the address, and the privacy note says so. The waitlist page keeps its form so that a person can still add a subject or sign up another address.",
     status: "locked",
   },
+  {
+    decision:
+      "Refund rule (2026-12-12, replaces the 7-day one of 2026-11-11): a full refund within 15 days of paying, unless the buyer has already attended two live sessions; then half until the second session; then nothing.",
+    rationale:
+      "Article 20 of Cameroon's e-commerce law (2010/021) gives a buyer 15 days from the contract to withdraw from a service, so 7 days fell short. Article 22 removes that right once a service asked for early has been provided, which is the basis of the two-session limit. A lawyer still has to confirm it before the first paid seat.",
+    status: "proposed",
+  },
+  {
+    decision:
+      "The home page shows the built machines before the beam exercise (2026-12-12), and the waitlist offers new Engineering Thinking lessons instead of a Lab beta. Leaving the list is a reply of “stop”, because no unsubscribe link exists.",
+    rationale:
+      "Proof comes before play. The Lab was folded into Engineering Thinking on 2026-11-25, so its December date could not be kept, and the site must not promise a link it does not have.",
+    status: "locked",
+  },
 ];
 
 /* ============================================================

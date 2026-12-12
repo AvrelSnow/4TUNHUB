@@ -17,6 +17,9 @@
  * behind it — never a box that goes nowhere. Ticking a track *is* the
  * opt-in: it says which emails this person asked for, and nothing outside
  * their ticked tracks may ever be sent to them.
+ *
+ * "lab" keeps its old key so links already shared (/waitlist?track=lab) still
+ * tick a box; it now stands for new Engineering Thinking lessons.
  */
 export const TRACK_VALUES = ["lab", "academy", "lsdyna", "rem", "products"] as const;
 export type TrackValue = (typeof TRACK_VALUES)[number];

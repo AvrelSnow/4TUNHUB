@@ -924,7 +924,7 @@ const fr: Dictionary = {
       } as Record<string, string>,
       gateTitle: "Laissez un e-mail pour télécharger.",
       gateBody:
-        "Les fichiers sont gratuits. Votre adresse sert à vous prévenir quand le prochain épisode et ses fichiers sont en ligne : un e-mail par épisode, un clic pour arrêter.",
+        "Les fichiers sont gratuits. Votre adresse sert à vous prévenir quand le prochain épisode et ses fichiers sont en ligne : un e-mail par épisode. Répondez « stop » à l'un d'eux et c'est terminé.",
       submit: "Obtenir les fichiers",
       submitting: "Ouverture…",
       download: "Télécharger",
@@ -1019,6 +1019,18 @@ const fr: Dictionary = {
       streakMany: "jours d'affilée !",
       streakBody: "Aujourd'hui compte. Revenez demain pour passer à {n}.",
       toWarmup: "Suite : l'échauffement",
+      teaserLabel: "Une question pour la prochaine leçon",
+      teasers: {
+        units: "Pourquoi peut-on diviser des newtons par des millimètres carrés sans jamais convertir le résultat ?",
+        "turning-force": "Pourquoi une porte s'ouvre-t-elle d'un doigt à la poignée, et bouge-t-elle à peine quand on pousse près de la charnière ?",
+        cantilever: "Un plongeoir n'est tenu que d'un côté. Que doit faire le mur pour le garder en place ?",
+        allowable: "Pliez un peu un trombone, il revient. Pliez-le beaucoup, il reste plié. Qu'est-ce qui a changé ?",
+        bending: "Quand une plaque fléchit, un bord s'étire et l'autre se comprime. Que se passe-t-il au milieu ?",
+        section: "Une règle posée à plat plie facilement. Sur la tranche, elle bouge à peine. Pourquoi ?",
+        thickness: "Votre calcul donne une épaisseur qu'aucun magasin ne vend. Quelle plaque achetez-vous ?",
+        limit: "Votre console est résistante, mais elle fléchit. Jusqu'où est-ce acceptable ?",
+        export: "Votre modèle est juste. Qu'est-ce qui peut encore mal tourner dans le fichier envoyé ?",
+      },
     },
     lesson: {
       back: "Le parcours",
@@ -1922,9 +1934,9 @@ const fr: Dictionary = {
         "Choisissez-en autant que vous voulez. Nous n'écrivons que sur ce que vous cochez ici.",
       tracks: {
         lab: {
-          title: "4TUNHub Lab",
-          desc: "Une salle de sport de l'ingénierie : un vrai problème de conception avec vos propres chiffres, résolu à la main, modélisé en CAO, puis corrigé sur la géométrie du fichier que vous déposez.",
-          when: "Bêta en décembre 2026",
+          title: "Raisonner en ingénieur : nouvelles leçons",
+          desc: "Les prochaines leçons gratuites du parcours guidé, GD&T et SOLIDWORKS. Sans compte : elles se suivent dans votre navigateur.",
+          when: "Pas encore de date",
         },
         academy: {
           title: "Cours de l'Académie",
@@ -1957,7 +1969,7 @@ const fr: Dictionary = {
       submitting: "Inscription…",
       emailInstead: "Envoyer plutôt par e-mail",
       promise:
-        "Une adresse, rien d'autre. Aucune newsletter que vous n'avez pas choisie, aucun partage avec qui que ce soit, et un lien de désabonnement dans chaque message.",
+        "Une adresse, rien d'autre. Aucune newsletter que vous n'avez pas choisie, aucun partage avec qui que ce soit. Pour quitter la liste, répondez « stop » à n'importe lequel de nos e-mails.",
       privacy: "Lire la note de confidentialité",
       errors: {
         required: "Ce champ est obligatoire.",
@@ -1977,7 +1989,7 @@ const fr: Dictionary = {
       submit: "Tenez-moi au courant",
       submitting: "Inscription…",
       done: "Vous êtes sur la liste. Nous écrirons à l'ouverture.",
-      promise: "Une adresse, et un clic pour partir.",
+      promise: "Une adresse. Répondez « stop » à un e-mail pour quitter la liste.",
       privacy: "Confidentialité",
       more: "Être prévenu du reste",
       bands: {
@@ -2013,15 +2025,19 @@ const fr: Dictionary = {
     sections: [
       {
         title: "Ce que nous recueillons",
-        body: "Le formulaire de contact demande votre nom, votre adresse e-mail et votre message. Une candidature à la Cohorte 0 demande en outre votre numéro WhatsApp, votre école ou votre employeur, votre version de SolidWorks et les raisons de votre candidature. La liste d'attente demande une adresse e-mail, un nom si vous souhaitez le donner, et les sujets qui vous intéressent. La bibliothèque LS-DYNA demande une adresse e-mail avant le téléchargement de ses fichiers : elle rejoint la même liste, pour les nouveaux épisodes seulement. Si vous payez une place, Fapshi traite le paiement : nous voyons votre nom, le numéro Mobile Money qui a payé, le montant, la date et la référence du paiement, jamais votre code secret.",
+        body: "Le formulaire de contact demande votre nom, votre adresse e-mail et votre message. Une candidature à la Cohorte 0 demande en outre votre numéro WhatsApp, votre école ou votre employeur, votre version de SolidWorks et les raisons de votre candidature. La liste d'attente demande une adresse e-mail, un nom si vous souhaitez le donner, et les sujets qui vous intéressent. La bibliothèque YouTube demande une adresse e-mail avant le téléchargement de ses fichiers : elle rejoint la même liste, pour les nouveaux épisodes seulement. Si vous payez une place, Fapshi traite le paiement : nous voyons votre nom, le numéro Mobile Money qui a payé, le montant, la date et la référence du paiement, jamais votre code secret.",
       },
       {
         title: "Pourquoi",
-        body: "Pour vous répondre. Pour les candidatures, également pour sélectionner la cohorte et la conduire : les exercices hebdomadaires se déroulent dans un groupe WhatsApp réservé aux personnes retenues. Pour la liste d'attente, pour vous écrire lorsque ce que vous attendez ouvre — et pour rien d'autre. Vous pouvez demander à en sortir en une ligne, à tout moment, et nous le faisons le jour où nous vous lisons.",
+        body: "Pour vous répondre. Pour les candidatures, également pour sélectionner la cohorte et la conduire : les exercices hebdomadaires se déroulent dans un groupe WhatsApp réservé aux personnes retenues. Pour la liste d'attente, pour vous écrire lorsque ce que vous attendez ouvre — et pour rien d'autre. Pour quitter la liste, répondez « stop » à n'importe lequel de nos e-mails, ou écrivez à l'adresse ci-dessous : nous vous retirons le jour où nous vous lisons.",
       },
       {
         title: "Où elles vont",
-        body: "Quatre prestataires y ont accès, et uniquement pour la tâche que nous leur avons confiée : Resend achemine les formulaires vers notre boîte de réception, Netlify héberge le site et conserve des journaux de serveur ordinaires, Fapshi traite les paiements des places payantes selon ses propres conditions de confidentialité, et — seulement si vous l'autorisez — Umami compte les visites anonymes. Les vidéos de la bibliothèque YouTube, et les séances enregistrées de la page Académie, sont lues depuis YouTube, qui n'est contacté que lorsque vous appuyez sur lecture ou ouvrez une séance. Une candidature à la Cohorte 0 est aussi vue par MKV Academy, qui organise la cohorte avec nous ; l'un comme l'autre peut vous écrire au sujet de sessions et d'ateliers ultérieurs, et cesse sur simple demande. Au-delà, nous ne vendons ni ne partageons vos coordonnées, et nous ne vous inscrivons à aucune liste de diffusion sans vous le demander.",
+        body: "Cinq prestataires y ont accès, et uniquement pour la tâche que nous leur avons confiée : Resend achemine les formulaires vers notre boîte de réception, un compte Gmail géré par Google, Netlify héberge le site et conserve des journaux de serveur ordinaires, Fapshi traite les paiements des places payantes selon ses propres conditions de confidentialité, et — seulement si vous l'autorisez — Umami compte les visites anonymes. Les vidéos de la bibliothèque YouTube, et les séances enregistrées de la page Académie, sont lues depuis YouTube, qui n'est contacté que lorsque vous appuyez sur lecture ou ouvrez une séance. Une candidature à la Cohorte 0 est aussi vue par MKV Academy, qui organise la cohorte avec nous ; l'un comme l'autre peut vous écrire au sujet de sessions et d'ateliers ultérieurs, et cesse sur simple demande. Au-delà, nous ne vendons ni ne partageons vos coordonnées, et nous ne vous inscrivons à aucune liste de diffusion sans vous le demander.",
+      },
+      {
+        title: "Hors du Cameroun",
+        body: "Fapshi est camerounais. Resend, Google, Netlify et Umami ne le sont pas : ce qu'ils traitent est conservé hors du Cameroun, aux États-Unis pour Resend. Quand vous nous envoyez un formulaire, vos données quittent donc le pays. Au Cameroun, les données personnelles sont protégées par la loi n° 2024/017 du 23 décembre 2024.",
       },
       {
         title: "Durée de conservation",
@@ -2029,7 +2045,7 @@ const fr: Dictionary = {
       },
       {
         title: "Cookies",
-        body: "Aucun. Ni cookie publicitaire, ni cookie de mesure d'audience, ni cookie de notre fait. La liste complète de ce qui est enregistré dans votre navigateur — trois éléments, qui ne quittent jamais votre appareil — figure au bas de cette page, avec le réglage qui commande la seule chose facultative que nous fassions.",
+        body: "Aucun. Ni cookie publicitaire, ni cookie de mesure d'audience, ni cookie de notre fait. La liste complète de ce qui est enregistré dans votre navigateur, et qui ne quitte jamais votre appareil, figure au bas de cette page, avec le réglage qui commande la seule chose facultative que nous fassions.",
       },
       {
         title: "Vos droits",
@@ -2136,7 +2152,7 @@ const fr: Dictionary = {
 
   terms: {
     title: "Conditions d'utilisation",
-    updated: "Dernière mise à jour : 24 novembre 2026",
+    updated: "Dernière mise à jour : 12 décembre 2026",
     intro:
       "Les r\u00e8gles de ce site et des formations que nous conduisons. \u00c9crites simplement, car des conditions que personne ne lit ne prot\u00e8gent personne.",
     sections: [
@@ -2158,7 +2174,7 @@ const fr: Dictionary = {
       },
       {
         title: "Remboursements",
-        body: "Demandez-le dans les 7 jours suivant votre paiement, et avant la deuxième séance en direct : nous remboursons la totalité. Passé ces 7 jours et avant la deuxième séance, nous remboursons la moitié. À partir de la deuxième séance, il n'y a plus de remboursement. Si nous annulons ou reportons une cohorte, vous choisissez : le remboursement intégral, ou une place dans la suivante. Les remboursements sont versés par Mobile Money au numéro qui a payé, sous 7 jours après votre demande.",
+        body: "Vous avez 15 jours à compter de votre paiement pour changer d'avis, sans donner de raison : nous remboursons la totalité. Une seule limite : dès que vous avez assisté à deux séances en direct, le remboursement intégral ne s'applique plus, même pendant ces 15 jours. Passé les 15 jours, nous remboursons la moitié jusqu'à la deuxième séance en direct, puis plus rien à partir de celle-ci. Pour le demander, écrivez à l'adresse indiquée en bas de page. Si nous annulons ou reportons une cohorte, vous choisissez : le remboursement intégral, ou une place dans la suivante. Les remboursements sont versés par Mobile Money au numéro qui a payé, sous 7 jours après votre demande.",
       },
       {
         title: "Ne payez que par ce site",
