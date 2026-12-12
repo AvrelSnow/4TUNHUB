@@ -1,10 +1,11 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useState } from "react";
 import { InputField, SelectField, TextareaField } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
+import { SubmitButton, Thanks, useFormAnswer } from "@/components/ui/FormParts";
 import { submitContact } from "@/lib/contact-action";
-import { initialContactState, TOPIC_VALUES } from "@/lib/contact";
+import { initialContactState, TOPIC_VALUES, type ContactState } from "@/lib/contact";
 import { ANALYTICS_EVENTS, useTrackOnce } from "@/lib/track";
 import { CONTACT_EMAIL } from "@/lib/site";
 import type { Dictionary } from "@/lib/i18n/dictionaries/en";
@@ -23,25 +24,22 @@ export function ContactForm({ t }: { t: ContactCopy }) {
   );
 }
 
+/** The connection dropped: the message stays in the form, to send again. */
+const lost = (data: FormData): ContactState => ({
+  status: "error",
+  formError: "offline",
+  values: Object.fromEntries(data) as ContactState["values"],
+});
+
 function ContactFormFields({ t, onReset }: { t: ContactCopy; onReset: () => void }) {
-  const [state, formAction, pending] = useActionState(submitContact, initialContactState);
+  const [state, formAction, pending, form] = useFormAnswer(submitContact, initialContactState, lost);
   useTrackOnce(state.status === "success", ANALYTICS_EVENTS.contact);
   const f = t.form;
   const err = (code?: string) => (code ? f.errors[code] : undefined);
 
   if (state.status === "success") {
     return (
-      <div role="status" className="py-10 text-center">
-        <span
-          aria-hidden="true"
-          className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-success text-white"
-        >
-          <svg viewBox="0 0 20 20" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4.5 10.5 8 14l7.5-8" />
-          </svg>
-        </span>
-        <h3 className="mt-6 text-display-sm text-foreground">{t.success.title}</h3>
-        <p className="mx-auto mt-3 max-w-md text-muted">{t.success.body}</p>
+      <Thanks title={t.success.title} body={t.success.body}>
         <button
           type="button"
           onClick={onReset}
@@ -49,12 +47,12 @@ function ContactFormFields({ t, onReset }: { t: ContactCopy; onReset: () => void
         >
           {t.success.again}
         </button>
-      </div>
+      </Thanks>
     );
   }
 
   return (
-    <form action={formAction} noValidate className="flex flex-col gap-6">
+    <form ref={form} action={formAction} noValidate className="flex flex-col gap-6">
       <h2 className="text-headline text-foreground">{f.heading}</h2>
 
       <div className="grid gap-6 sm:grid-cols-2">
@@ -118,7 +116,7 @@ function ContactFormFields({ t, onReset }: { t: ContactCopy; onReset: () => void
       </div>
 
       {state.formError &&
-        (state.formError === "unavailable" || state.formError === "failed" ? (
+        (state.formError !== "rateLimited" ? (
           // Delivery failed: hand the visitor a ready-written email so the
           // message can't be lost.
           <div role="alert" className="rounded-2xl bg-surface-2 p-5 text-sm text-foreground">
@@ -141,9 +139,7 @@ function ContactFormFields({ t, onReset }: { t: ContactCopy; onReset: () => void
         ))}
 
       <div>
-        <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
-          {pending ? f.submitting : f.submit}
-        </Button>
+        <SubmitButton pending={pending} label={f.submit} busy={f.submitting} className="w-full sm:w-auto" />
       </div>
     </form>
   );

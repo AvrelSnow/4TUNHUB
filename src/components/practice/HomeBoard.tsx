@@ -67,12 +67,13 @@ export function HomeBoard(props: BoardProps) {
     Object.values(practice).some((e) => e.cleared || Object.keys(e.run?.results ?? {}).length > 0);
 
   return (
-    <div className="min-h-72 rounded-3xl bg-ink-900 p-6 text-white sm:p-8">
+    <div className="min-h-72 on-dark rounded-3xl bg-ink-900 p-6 text-white sm:p-8">
       {started && !tried ? (
         <Welcome {...props} progress={progress} practice={practice} />
       ) : (
         <Taster
           {...props}
+          progress={progress}
           // False again after starting over.
           done={tried && !!progress.passed[props.taster.id]}
           onRight={() => setTried(true)}
@@ -82,18 +83,43 @@ export function HomeBoard(props: BoardProps) {
   );
 }
 
+const checksOf = (card: MarkCard) => card.lessons.reduce((n, l) => n + l.checks.length, 0);
+
+/**
+ * How far the exercises of one card are. The first-visit question is one of
+ * them, so whoever answers it starts the course with a real step done: the
+ * bar counts passed checks and nothing else.
+ */
+function CardBar({ card, left, t }: { card: MarkCard; left: number; t: BoardProps["t"] }) {
+  const all = checksOf(card);
+  return (
+    <div className="mt-5">
+      <p className="text-sm text-white/70">{fmt(t.cardBar, { c: card.number, n: all - left, t: all })}</p>
+      <div aria-hidden="true" className="mt-2 h-2 overflow-hidden rounded-full bg-white/15">
+        <div className="h-full rounded-full bg-brand-500" style={{ width: `${(100 * (all - left)) / all}%` }} />
+      </div>
+    </div>
+  );
+}
+
 function Taster({
   taster,
+  cards,
+  progress,
   lessons,
   lang,
   t,
   check,
   done,
   onRight,
-}: BoardProps & { done: boolean; onRight: () => void }) {
+}: BoardProps & { progress: Progress; done: boolean; onRight: () => void }) {
   const [text, setText] = useState("");
   const [said, setSaid] = useState<"" | "miss">("");
   const [unread, setUnread] = useState("");
+
+  const mine = marks(cards, progress.seen, progress.passed, {}).find((m) =>
+    m.card.lessons.some((l) => l.checks.includes(taster.id)),
+  );
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -115,6 +141,7 @@ function Taster({
         <div role="status" className="mt-5">
           <p className="font-semibold">✓ {t.right}</p>
           <p className="mt-1 text-sm text-white/70">{t.rightBody}</p>
+          {mine && <CardBar card={mine.card} left={mine.checksLeft} t={t} />}
           <Link href={lessons[0].href} className={`${ACTION} mt-5`}>
             {t.start}
           </Link>
@@ -122,7 +149,7 @@ function Taster({
       ) : (
         <form onSubmit={submit} noValidate className="mt-5">
           <div className="flex flex-wrap gap-3">
-            <label className="flex min-w-48 flex-1 items-center gap-2 rounded-full bg-white px-5 text-ink-900">
+            <label className="on-light flex min-w-48 flex-1 items-center gap-2 rounded-full bg-white px-5 text-ink-900">
               <span className="sr-only">{t.answer}</span>
               <input
                 inputMode="decimal"
@@ -238,6 +265,7 @@ function Welcome(props: BoardProps & { progress: Progress; practice: Practice })
           </span>
         </p>
       )}
+      {next && next.checksLeft < checksOf(next.card) && <CardBar card={next.card} left={next.checksLeft} t={t} />}
       <Link href={to.href} className={`${ACTION} mt-5`}>
         {t.continue}
       </Link>

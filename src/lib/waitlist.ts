@@ -17,6 +17,9 @@
  * behind it — never a box that goes nowhere. Ticking a track *is* the
  * opt-in: it says which emails this person asked for, and nothing outside
  * their ticked tracks may ever be sent to them.
+ *
+ * "lab" keeps its old key so links already shared (/waitlist?track=lab) still
+ * tick a box; it now stands for new Engineering Thinking lessons.
  */
 export const TRACK_VALUES = ["lab", "academy", "lsdyna", "rem", "products"] as const;
 export type TrackValue = (typeof TRACK_VALUES)[number];
@@ -30,6 +33,8 @@ export type WaitlistError =
   | "tracksRequired"
   | "rateLimited"
   | "failed"
+  /** The connection dropped before an answer came back. */
+  | "offline"
   /** No mail provider on this host: the client offers email instead. */
   | "unavailable";
 
@@ -42,6 +47,17 @@ export type WaitlistState = {
 };
 
 export const initialWaitlistState: WaitlistState = { status: "idle" };
+
+/** The connection dropped: what was typed stays in the form, to send again. */
+export const waitlistLost = (data: FormData): WaitlistState => ({
+  status: "error",
+  formError: "offline",
+  values: {
+    email: String(data.get("email") ?? ""),
+    name: String(data.get("name") ?? ""),
+    tracks: data.getAll("tracks") as TrackValue[],
+  },
+});
 
 export const WAITLIST_LIMITS = {
   nameMax: 120,

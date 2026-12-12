@@ -37,6 +37,8 @@ export function MobileNav({
   locale: Locale;
 }) {
   const [open, setOpen] = useState(false);
+  // Opened from the keyboard, the sheet is simply there: no animation.
+  const [instant, setInstant] = useState(false);
   const panelId = useId();
   const pathname = usePathname();
 
@@ -60,7 +62,10 @@ export function MobileNav({
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={open ? nav.closeMenu : nav.openMenu}
-        onClick={() => setOpen((v) => !v)}
+        onClick={(e) => {
+          setInstant(e.detail === 0);
+          setOpen((v) => !v);
+        }}
         className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-foreground"
       >
         <span className="relative block h-3 w-4" aria-hidden="true">
@@ -82,19 +87,18 @@ export function MobileNav({
       {open && createPortal(
         <div
           id={panelId}
-          className="fixed inset-0 z-10 animate-fade-in overflow-y-auto bg-background pt-20"
+          className={cn(
+            "fixed inset-0 z-10 overflow-y-auto bg-background pt-20",
+            !instant && "animate-overlay",
+          )}
         >
           <nav aria-label={nav.mobile} className="mx-auto max-w-6xl px-8 pb-12 pt-6">
             <ul className="flex flex-col">
-              {items.map((item, i) => {
+              {items.map((item) => {
                 const active =
                   pathname === item.href || pathname.startsWith(`${item.href}/`);
                 return (
-                  <li
-                    key={item.key}
-                    className="animate-fade-up"
-                    style={{ animationDelay: `${i * 30}ms` }}
-                  >
+                  <li key={item.key}>
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}

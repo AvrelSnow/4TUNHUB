@@ -754,6 +754,62 @@ export const decisions: Decision[] = [
       "Fortune wanted a walkthrough offered every time someone comes to the home page; asking once, after a scroll, was missed. A video that starts by itself would be silenced by the browser, cost data nobody asked to spend, and cover the page being read. The videos show the pages of PR #7, so they must be recorded again when those pages change.",
     status: "proposed",
   },
+  {
+    decision:
+      "Once a visitor joins the list, the site stops asking (2026-12-12): the thank-you stays six seconds, then every “get notified” block folds away and the page closes up, on that visit and the next ones. The full form on the waitlist page stays.",
+    rationale:
+      "Fortune's direction: a block whose job is done should give its space back. The browser keeps only the fact that someone joined (4tun.joined), never the address, and the privacy note says so. The waitlist page keeps its form so that a person can still add a subject or sign up another address.",
+    status: "locked",
+  },
+  {
+    decision:
+      "Refund rule (2026-12-12, replaces the 7-day one of 2026-11-11): a full refund within 15 days of paying, unless the buyer has already attended two live sessions; then half until the second session; then nothing.",
+    rationale:
+      "Article 20 of Cameroon's e-commerce law (2010/021) gives a buyer 15 days from the contract to withdraw from a service, so 7 days fell short. Article 22 removes that right once a service asked for early has been provided, which is the basis of the two-session limit. A lawyer still has to confirm it before the first paid seat.",
+    status: "proposed",
+  },
+  {
+    decision:
+      "The home page shows the built machines before the beam exercise (2026-12-12), and the waitlist offers new Engineering Thinking lessons instead of a Lab beta. Leaving the list is a reply of “stop”, because no unsubscribe link exists.",
+    rationale:
+      "Proof comes before play. The Lab was folded into Engineering Thinking on 2026-11-25, so its December date could not be kept, and the site must not promise a link it does not have.",
+    status: "locked",
+  },
+  {
+    decision:
+      "The cohort application asks for five answers (2026-12-12): name, email, WhatsApp, SolidWorks version and why. LinkedIn profile and school or employer are gone; the four follow screenshots stay.",
+    rationale:
+      "The profile was asked only to check the follows, which the screenshots already show, and school or employer decides no seat. What is typed is kept on the device (4tun.apply) until it is sent, erased or 14 days old, because a dropped connection used to replace the form with the error page and lose it.",
+    status: "locked",
+  },
+  {
+    decision:
+      "The first-visit question counts as the course's first exercise (2026-12-12): the home board shows how many of the card's exercises are done.",
+    rationale:
+      "A course that shows a real first step done is more likely to be continued (Nunes and Dreze, 2006). The bar counts passed checks and nothing else, so no progress is ever invented.",
+    status: "locked",
+  },
+  {
+    decision:
+      "The Engineer's Shelf is now the Library, at /academy/library (2026-12-13): engineering books only, shown by their real covers with no card around them. A press opens the cover like a book to who it is for, what is inside and the link. The old address redirects.",
+    rationale:
+      "Fortune's direction. A shelf of covers is read at a glance, and the words wait inside the book. Our course and our videos left it, because each has its own place on the Academy page. A book whose cover we could not get is not listed: the Centrale Nantes strength of materials course and the fluid mechanics lab manual, for now. Covers are small copies that only point at the book on its owner's page; permission for each was not asked one by one.",
+    status: "locked",
+  },
+  {
+    decision:
+      "The YouTube videos have their own section on the Academy page (2026-12-13): the six newest by their thumbnails, then a link to all of them. The YouTube library is called YouTube videos from now on; its address, /academy/youtube, does not change.",
+    rationale:
+      "Two things called library would confuse. The thumbnails are our own files, so YouTube learns nothing until someone presses play.",
+    status: "locked",
+  },
+  {
+    decision:
+      "A learner who finishes a unit can make a picture of it to share (2026-12-13). It says finished and says it is not a certificate. The name is optional, typed on the device, never saved and never sent.",
+    rationale:
+      "A finished unit is worth showing, and a picture in a WhatsApp status is how people here share. The picture is drawn when the site is built and turned into a PNG in the browser, so there is nothing to store and nothing to protect.",
+    status: "locked",
+  },
 ];
 
 /* ============================================================

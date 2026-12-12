@@ -98,7 +98,7 @@
   border: 1.5px solid var(--border); border-bottom-width: 3px; border-radius: 12px;
   padding: 0 11px; margin: 0 2px; cursor: pointer; line-height: 1.25;
   transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s; }
-.lab .sym:hover { border-color: var(--hairline); transform: translateY(-1px); }
+@media (hover: hover) { .lab .sym:hover { border-color: var(--hairline); } }
 .lab .sym:active { transform: translateY(1px); }
 .lab .sym.lit { background: var(--brand); border-color: color-mix(in srgb, var(--brand) 70%, #000); color: #1d1d1f; }
 .lab .hint-tap { text-align: center; font-size: 0.8125rem; color: var(--muted); margin: 0 0 12px; }
@@ -152,11 +152,11 @@
   min-height: 44px; padding: 0 22px; border-radius: 999px; border: 0; cursor: pointer;
   font: 600 0.9375rem/1.1 var(--font-sans); letter-spacing: -0.01em;
   background: var(--primary); color: var(--on-primary); transition: background 0.2s, transform 0.15s; }
-.lab .pill:hover { background: var(--primary-hover); }
+@media (hover: hover) { .lab .pill:hover { background: var(--primary-hover); } }
 .lab .pill:active { transform: scale(0.97); }
 .lab .pill:disabled { opacity: 0.6; pointer-events: none; }
 .lab .pill-ghost { background: none; color: var(--accent); padding: 0 12px; }
-.lab .pill-ghost:hover { background: var(--surface); }
+@media (hover: hover) { .lab .pill-ghost:hover { background: var(--surface); } }
 
 .lab .check { position: relative; background: var(--surface-2); border: 1px solid var(--border);
   border-radius: var(--r-card); padding: 16px 18px; transition: border-color 0.3s, box-shadow 0.3s; }
@@ -166,7 +166,7 @@
   font-weight: 700; color: var(--hue-ink); }
 .lab .answer-row { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
 .lab .answer { flex: 1 1 auto; min-width: 0; height: 52px; font: 700 1.2rem var(--font-sans);
-  padding: 0 16px; border-radius: var(--r-field); border: 1.5px solid var(--hairline);
+  padding: 0 16px; border-radius: var(--r-field); border: 1.5px solid var(--color-field);
   background: var(--bg); color: var(--fg); transition: border-color 0.2s, box-shadow 0.2s; }
 .lab .answer:focus { outline: none; border-color: var(--accent);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); }
@@ -176,7 +176,7 @@
 .lab .option { position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: center;
   padding: 11px 12px; border-radius: var(--r-field); border: 1.5px solid var(--border);
   background: var(--bg); cursor: pointer; transition: border-color 0.2s, background 0.2s; }
-.lab .option:hover { border-color: var(--hairline); }
+@media (hover: hover) { .lab .option:hover { border-color: var(--hairline); } }
 .lab .option input { position: absolute; opacity: 0; pointer-events: none; }
 .lab .option:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--bg)); }
 .lab .option:has(input:focus-visible) { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); }
@@ -234,7 +234,7 @@
   margin: 0 -0.5rem; padding: 0.5rem; border-radius: 1rem; background: var(--color-background);
 }
 .pl-x { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; flex: none; border-radius: 0.75rem; color: var(--color-ink-400); }
-.pl-x:hover { background: var(--color-ink-50); color: var(--color-foreground); }
+@media (hover: hover) { .pl-x:hover { background: var(--color-ink-50); color: var(--color-foreground); } }
 .pl-x svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
 .pl-bar { position: relative; flex: 1; height: 1rem; border-radius: 9999px; background: var(--color-ink-100); overflow: hidden; }
 .pl-bar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--color-brand-500); transition: width 0.7s var(--ease-spring); }
@@ -302,8 +302,13 @@
 .pl-tally .tot { padding-top: 0.3rem; border-top: 1px solid var(--color-ink-200); font-weight: 850; color: var(--color-foreground); }
 p.pl-tally { display: block; }
 .pl-closing { margin: 1rem 0 0; text-align: left; }
+.pl-teaser { margin: 1.25rem 0 0; text-align: left; font-size: 1.125rem; line-height: 1.4; font-weight: 700; color: var(--color-foreground); text-wrap: balance; }
+.pl-teaser small { display: block; margin-bottom: 0.25rem; font-size: 0.875rem; font-weight: 500; color: var(--color-muted); }
 .pl-end-go { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
 .pl-link { font-weight: 700; color: var(--color-muted); text-decoration: underline; text-underline-offset: 3px; }
+
+/* The share card waits for the end screen when a finished lesson is reopened. */
+.pl:not(:has(.pl-end, .pl-streak)) + .share-card { display: none; }
 
 /* The day streak. */
 .pl-flame svg { width: 6rem; height: 6rem; margin: 0 auto; }
@@ -331,7 +336,8 @@ p.pl-tally { display: block; }
   .pl-roll > span { animation: pl-roll 0.7s var(--ease-spring) 0.5s both; }
 }
 @keyframes pl-in { from { opacity: 0; transform: translateX(24px); } }
-@keyframes pl-pop { from { transform: scale(0); } }
+/* From nearly full size: nothing real grows out of nothing. */
+@keyframes pl-pop { from { opacity: 0; transform: scale(0.9); } }
 @keyframes pl-glint { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 @keyframes pl-rise { from { opacity: 0; transform: translateY(16px); } }
 @keyframes pl-flicker { 0%, 100% { transform: scale(1) rotate(-2deg); } 50% { transform: scale(1.06, 1.12) rotate(3deg); } }

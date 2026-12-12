@@ -112,7 +112,7 @@ export const siteTree: SiteNode[] = [
       },
       {
         key: "lsdyna",
-        label: "YouTube library",
+        label: "YouTube videos",
         href: "/academy/youtube",
         status: "active",
         desc: "The @4TUNHUB YouTube tutorials, one page each, with the files to follow along.",
@@ -126,10 +126,10 @@ export const siteTree: SiteNode[] = [
       },
       {
         key: "shelf",
-        label: "The Engineer's Shelf",
-        href: "/academy/shelf",
+        label: "Library",
+        href: "/academy/library",
         status: "active",
-        desc: "Engineering books and courses, filtered by subject, language and price.",
+        desc: "Engineering books, free to read, shown by their covers.",
       },
       {
         key: "free-resources",

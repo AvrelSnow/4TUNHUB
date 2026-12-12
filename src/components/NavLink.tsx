@@ -41,7 +41,7 @@ export function NavLink({
         className={cn(
           "absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full transition-[opacity,transform] duration-300",
           "bg-brand-500",
-          active ? "scale-100 opacity-100" : "scale-0 opacity-0 group-hover/nav:scale-100 group-hover/nav:opacity-60",
+          active ? "scale-100 opacity-100" : "scale-90 opacity-0 group-hover/nav:scale-100 group-hover/nav:opacity-60",
         )}
       />
     </Link>

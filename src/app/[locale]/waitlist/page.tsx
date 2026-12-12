@@ -57,7 +57,7 @@ export default async function WaitlistPage({ params, searchParams }: Params) {
             <Reveal>
               {/* Dark in both themes, so it carries its own colours the way
                   the cohort panel does — amber on #1d1d1f, not the accent. */}
-              <div className="flex flex-col gap-5 rounded-3xl bg-ink-900 p-7 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div className="flex flex-col gap-5 on-dark rounded-3xl bg-ink-900 p-7 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8">
                 <div>
                   <p className="inline-flex items-center gap-2 text-2xs font-semibold text-brand-400">
                     <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-500" />

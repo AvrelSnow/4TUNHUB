@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useId } from "react";
+import { useEffect, useId } from "react";
 import { InputField } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
+import { SubmitButton, Thanks, useFormAnswer } from "@/components/ui/FormParts";
+import { markJoined } from "@/components/joined-store";
 import { submitWaitlist } from "@/lib/waitlist-action";
-import { TRACK_VALUES, WAITLIST_LIMITS, initialWaitlistState } from "@/lib/waitlist";
+import { TRACK_VALUES, WAITLIST_LIMITS, initialWaitlistState, waitlistLost } from "@/lib/waitlist";
 import { ANALYTICS_EVENTS, useTrackOnce } from "@/lib/track";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { cn } from "@/lib/cn";
@@ -31,30 +33,20 @@ export function WaitlistForm({
   /** Pre-ticked when the visitor arrived from that pillar's page. */
   defaultTrack?: string;
 }) {
-  const [state, formAction, pending] = useActionState(submitWaitlist, initialWaitlistState);
+  const [state, formAction, pending, form] = useFormAnswer(submitWaitlist, initialWaitlistState, waitlistLost);
   // `form: "page"` separates this from the one-field blocks, so we can
   // see which of the two actually brings addresses in.
   useTrackOnce(state.status === "success", ANALYTICS_EVENTS.waitlist, { form: "page" });
+  useEffect(() => {
+    if (state.status === "success") markJoined();
+  }, [state.status]);
   const f = t.form;
   const err = (code?: string) => (code ? f.errors[code] : undefined);
   const v = state.values ?? {};
   const groupId = useId();
 
   if (state.status === "success") {
-    return (
-      <div role="status" className="py-12 text-center">
-        <span
-          aria-hidden="true"
-          className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-success text-white"
-        >
-          <svg viewBox="0 0 20 20" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4.5 10.5 8 14l7.5-8" />
-          </svg>
-        </span>
-        <h2 className="mt-6 text-display-sm text-foreground">{t.success.title}</h2>
-        <p className="mx-auto mt-3 max-w-md text-muted">{t.success.body}</p>
-      </div>
-    );
+    return <Thanks as="h2" title={t.success.title} body={t.success.body} />;
   }
 
   // Delivery can fail — no key on the host, a provider outage. When it
@@ -73,12 +65,13 @@ export function WaitlistForm({
     state.status === "idle" ? key === defaultTrack : (v.tracks ?? []).includes(key as never);
 
   return (
-    <form action={formAction} noValidate className="flex flex-col gap-8">
+    <form ref={form} action={formAction} noValidate className="flex flex-col gap-8">
       <fieldset className="flex flex-col gap-3">
         <legend className="text-sm font-medium text-foreground">{f.tracksLabel}</legend>
-        <p className="text-2xs text-muted">{f.tracksHint}</p>
+        <p className="text-sm text-muted">{f.tracksHint}</p>
         <div
           className="mt-1 grid gap-3 sm:grid-cols-2"
+          data-invalid={tracksError ? "" : undefined}
           aria-describedby={tracksError ? `${groupId}-error` : undefined}
         >
           {TRACK_VALUES.map((key) => {
@@ -109,7 +102,7 @@ export function WaitlistForm({
           })}
         </div>
         {tracksError && (
-          <p id={`${groupId}-error`} className="text-2xs font-medium text-danger">
+          <p id={`${groupId}-error`} className="text-sm font-medium text-danger">
             {tracksError}
           </p>
         )}
@@ -152,13 +145,11 @@ export function WaitlistForm({
           role="alert"
           className={cn(
             "rounded-2xl p-5 text-sm",
-            state.formError === "unavailable" || state.formError === "failed"
-              ? "bg-surface-2 text-foreground"
-              : "text-danger",
+            state.formError === "rateLimited" ? "text-danger" : "bg-surface-2 text-foreground",
           )}
         >
           <p className="font-medium">{err(state.formError)}</p>
-          {(state.formError === "unavailable" || state.formError === "failed") && (
+          {state.formError !== "rateLimited" && (
             <Button as="a" href={mailto} size="md" className="mt-4">
               {f.emailInstead}
             </Button>
@@ -169,9 +160,7 @@ export function WaitlistForm({
       {/* A block, not a flex column: a stretched flex child would widen the
           pill to the whole form. */}
       <div>
-        <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
-          {pending ? f.submitting : f.submit}
-        </Button>
+        <SubmitButton pending={pending} label={f.submit} busy={f.submitting} className="w-full sm:w-auto" />
         <p className="mt-5 max-w-lg text-2xs leading-5 text-muted">
           {f.promise}{" "}
           <Link href={privacyHref} className="text-accent underline decoration-brand-500 decoration-2 underline-offset-4 transition-colors hover:decoration-foreground">

@@ -34,7 +34,7 @@ const en = {
     careers: "Careers",
     contact: "Contact",
     cohort: "Cohort 0",
-    lsdyna: "YouTube library",
+    lsdyna: "YouTube videos",
     path: "Engineering Thinking",
     waitlist: "Waitlist",
     privacy: "Privacy",
@@ -185,6 +185,7 @@ const en = {
     },
 
     /** The ticker under the hero: the disciplines behind the work. */
+    pauseTicker: "Pause the moving text",
     disciplines: [
       "Mechanical design",
       "FEA simulation",
@@ -584,6 +585,7 @@ const en = {
         messageTooShort: "Please add a little more detail.",
         messageTooLong: "That's a bit too long — please shorten it.",
         rateLimited: "Too many messages from this connection. Please wait a moment and try again.",
+        offline: "The connection dropped, so your message may not have been sent. Your text is still here: check your connection and send it again.",
         failed: "Something went wrong sending your message. Please try again, or email us directly.",
         unavailable:
           "Our message service isn't switched on yet, so this didn't send. Your text is kept: send it by email instead.",
@@ -751,11 +753,11 @@ const en = {
           alt: "The first page of the Engineering Thinking path",
         },
         library: {
-          goal: "I want to learn LS-DYNA",
-          title: "The YouTube library.",
-          body: "Every tutorial from the channel, in order, with the keyword decks and model files used on camera. Build the model alongside the video.",
-          cta: "Open the library",
-          alt: "A thumbnail from the 4TUNHUB channel",
+          goal: "I want a good book",
+          title: "The Library.",
+          body: "Engineering books, free to read, in English and French. Press a cover to open it: who it is for, what is inside and where to read it.",
+          cta: "Open the Library",
+          alt: "Four book covers from the Library",
         },
         free: {
           goal: "I want to go further, for free",
@@ -767,11 +769,13 @@ const en = {
       },
     },
 
-    shelf: {
-      eyebrow: "The Engineer's Shelf",
-      title: "Books and courses, all in one place.",
-      body: "Mechanical, electronics, maths, programming and design, in English and French. Filter until you find yours.",
-      cta: "Browse the shelf",
+    videos: {
+      eyebrow: "On YouTube",
+      title: "Watch how it is done.",
+      intro:
+        "The newest simulation tutorials from the @4TUNHUB channel. Each one plays here, with its chapters and the model files used on camera.",
+      watch: "Watch",
+      all: "See all {n} videos",
     },
 
     cta: {
@@ -783,36 +787,26 @@ const en = {
     },
   },
 
-  /** The Engineer's Shelf: books and courses behind filters. */
+  /** The Library: engineering books, shown by their covers. */
   shelf: {
-    metaTitle: "The Engineer's Shelf: engineering books and courses",
+    metaTitle: "Library: free engineering books",
     metaDescription:
-      "Engineering books and courses in English and French, filtered by subject, language and price: mechanical, electronics, maths, programming and design.",
-    eyebrow: "Academy · The Engineer's Shelf",
-    title: "Find the book that gets you unstuck.",
-    intro:
-      "Engineering books and courses, picked for what you want to do next. Filter by subject, language and price.",
-    rule: "Books by other authors open on their owner's own page. We do not host or sell them.",
-    searchLabel: "Search the shelf",
+      "Engineering books in English and French, free to read on their owners' own pages: mechanical, electronics, maths, programming and design.",
+    eyebrow: "Academy",
+    title: "Library",
+    intro: "Engineering books, free to read. Press a cover to open it.",
+    rule: "Each book opens on its owner's own page. We do not host or sell them.",
+    searchLabel: "Search the Library",
     searchPlaceholder: "Search: statics, Python, circuits…",
     all: "All",
-    results: "shown",
+    results: "books",
     reset: "Clear filters",
-    empty: "Nothing on the shelf matches that yet.",
-    noPaid: "Our paid books and courses are not out yet.",
-    joinList: "Tell me when one opens",
-    start: "Start",
+    empty: "No book matches that yet.",
+    free: "Free",
     readFree: "Read it free",
     buy: "Buy",
-    preview: "Preview",
-    enlarge: "Enlarge the preview",
     close: "Close",
     filters: {
-      kind: {
-        label: "Type",
-        options: { book: "Books", course: "Courses" },
-        one: { book: "Book", course: "Course" },
-      },
       subject: {
         label: "Subject",
         options: {
@@ -823,8 +817,7 @@ const en = {
           design: "Design and drawing",
         },
       },
-      lang: { label: "Language", options: { en: "English", fr: "Français", both: "English · Français" } },
-      price: { label: "Price", options: { free: "Free", paid: "Paid" } },
+      lang: { label: "Language", options: { en: "English", fr: "Français" } },
     },
     ctaTitle: "Not sure where to start?",
     ctaSubtitle: "The Academy has a guided path for beginners and a list of free places to learn.",
@@ -884,7 +877,7 @@ const en = {
     ctaSubtitle:
       "These are free to take alone. For the Academy's own material, start at the Academy.",
     ctaPrimary: "See the Academy",
-    ctaSecondary: "YouTube library",
+    ctaSecondary: "YouTube videos",
   },
 
   /** Session cards: a session we hosted, with its picture, speaker and a pop-up player. */
@@ -899,12 +892,12 @@ const en = {
     roles: { hosted: "Hosted", cohosted: "Co-hosted", spoke: "Speaker" } as Record<string, string>,
   },
 
-  /** The YouTube library: the YouTube tutorials, with their files. */
+  /** The YouTube videos: the YouTube tutorials, with their files. */
   library: {
-    metaTitle: "YouTube library: tutorials and files",
+    metaTitle: "YouTube videos: tutorials and files",
     metaDescription:
       "Every LS-DYNA and LS-PrePost tutorial from the @4TUNHUB channel, in order, with the keyword decks and model files used on camera. Free.",
-    eyebrow: "Academy · YouTube library",
+    eyebrow: "Academy · YouTube videos",
     title: "Every tutorial, with the files used on camera.",
     intro:
       "Every tutorial from the @4TUNHUB YouTube channel, in the order to take them, with the files used on camera so you can build the model alongside. Physics first, software second. Free.",
@@ -945,7 +938,7 @@ const en = {
       } as Record<string, string>,
       gateTitle: "Leave an email to download.",
       gateBody:
-        "The files are free. Your address is how you hear when the next episode and its files are up: one email per episode, one click to stop.",
+        "The files are free. Your address is how you hear when the next episode and its files are up: one email per episode. Reply “stop” to any of them and it ends.",
       submit: "Get the files",
       submitting: "Opening…",
       download: "Download",
@@ -1016,6 +1009,19 @@ const en = {
       xpBody: "A finished part earns 10, a finished lesson 20 more, a warm-up or practice challenge 30, the bracket 100. Only the first time.",
       xpToday: "Today: {n} XP.",
     },
+    // The picture a learner can make at the end of a unit (lib/share-card.ts).
+    share: {
+      title: "You finished this unit. Make a card of it.",
+      body: "A picture for WhatsApp or LinkedIn. It is made on this device: your name is not saved and not sent to us.",
+      name: "Your name (optional)",
+      save: "Save the picture",
+      share: "Share",
+      failed: "The picture could not be made. Try again, or take a screenshot of it.",
+      alt: "Preview of your card",
+      // On the picture itself.
+      headline: "Unit {n} finished",
+      honest: "Finished online, not a certificate.",
+    },
     player: {
       close: "Close the lesson: your place is kept",
       progress: "Lesson progress",
@@ -1042,6 +1048,20 @@ const en = {
       streakMany: "day streak!",
       streakBody: "Today counts. Come back tomorrow to make it {n}.",
       toWarmup: "Next: the warm-up",
+      // One question the next lesson answers, keyed by that lesson. A lesson
+      // reached through a warm-up has none: the warm-up comes first.
+      teaserLabel: "A question for the next lesson",
+      teasers: {
+        units: "Why can engineers divide newtons by square millimetres and never convert the answer?",
+        "turning-force": "Why does a door open with one finger at the handle, and barely move when you push beside the hinge?",
+        cantilever: "A diving board is held at one end only. What does the wall have to do to keep it there?",
+        allowable: "Bend a paper clip a little and it springs back. Bend it a lot and it stays bent. What changed?",
+        bending: "When a plate bends, one edge is stretched and the other is squeezed. What happens in the middle?",
+        section: "A ruler lying flat bends easily. Stand it on its edge and it hardly moves. Why?",
+        thickness: "Your calculation gives a thickness that no shop sells. Which plate do you buy?",
+        limit: "Your bracket is strong, but it sags. How far is too far?",
+        export: "Your model is right. What can still go wrong in the file you send?",
+      } as Record<string, string>,
     },
     lesson: {
       back: "The path",
@@ -1133,6 +1153,7 @@ const en = {
     miss: "Not yet. A mass is not a force: what turns one into the other?",
     right: "In tolerance.",
     rightBody: "That was your first check. The lessons build from it to a real part.",
+    cardBar: "Exercises done on card {c}: {n} of {t}",
     start: "Start the first lesson",
     skip: "Or go straight to the first lesson",
     welcome: "Continue where you stopped",
@@ -1789,15 +1810,6 @@ const en = {
         placeholder: "+237 6XX XX XX XX",
         hint: "With the country code. The cohort's exercises run in a WhatsApp group.",
       },
-      linkedin: {
-        label: "Your LinkedIn profile",
-        placeholder: "linkedin.com/in/your-name",
-        hint: "We check your LinkedIn follows against this profile.",
-      },
-      org: {
-        label: "School or employer",
-        placeholder: "University of Dschang, IUC, your company…",
-      },
       sw: {
         label: "Your SolidWorks version",
         placeholder: "Choose one",
@@ -1824,6 +1836,11 @@ const en = {
         added: "Added",
         guide: "What counts as a screenshot",
       },
+      draft: {
+        kept: "Your answers are kept on this device until you send them. The screenshots are not.",
+        restored: "Your answers from last time are back. Add the screenshots again.",
+        erase: "Erase my answers",
+      },
       consent: "I agree that 4TUNHub and MKV Academy, who run Cohort 0 together, keep these details to review my application and may tell me about their future sessions.",
       privacy: "Read the privacy note",
       submit: "Send my application",
@@ -1833,8 +1850,6 @@ const en = {
         required: "This field is required.",
         emailInvalid: "Enter a valid email address.",
         whatsappInvalid: "Enter a WhatsApp number with its country code, e.g. +237 6XX XX XX XX.",
-
-        linkedinInvalid: "Paste the address of your LinkedIn profile, e.g. linkedin.com/in/jane-doe.",
         choose: "Please choose one.",
         tooShort: "Please add a little more: two or three sentences.",
         tooLong: "That's a bit long. Please shorten it.",
@@ -1845,6 +1860,7 @@ const en = {
         proofUnreadable: "This image could not be read. Try a JPG or PNG screenshot.",
         closed: "Applications for Cohort 0 are closed.",
         rateLimited: "Too many submissions from this connection. Please wait a moment and try again.",
+        offline: "The connection dropped, so your application may not have been sent. Your answers are still here: check your connection and send it again.",
         failed: "Something went wrong sending your application. Please try again, or send it by email.",
         unavailable:
           "Our application service isn't switched on yet, so this didn't send. Your answers are kept: send them by email instead.",
@@ -1961,9 +1977,9 @@ const en = {
       tracksHint: "Pick as many as you like. We only email about what you tick here.",
       tracks: {
         lab: {
-          title: "4TUNHub Lab",
-          desc: "An engineering gym: a real design problem with your own numbers, worked by hand, modelled in CAD, then graded on the geometry of the file you upload.",
-          when: "Beta December 2026",
+          title: "Engineering Thinking: new lessons",
+          desc: "The next free lessons on the guided path, GD&T and SOLIDWORKS. No account: they run in your browser.",
+          when: "No date yet",
         },
         academy: {
           title: "Academy courses",
@@ -1971,7 +1987,7 @@ const en = {
           when: "Dates to come",
         },
         lsdyna: {
-          title: "YouTube library",
+          title: "YouTube videos",
           desc: "Each new LS-DYNA tutorial on the @4TUNHUB channel, with the keyword decks and model files to follow along.",
           when: "Running now",
         },
@@ -1996,13 +2012,14 @@ const en = {
       submitting: "Adding you…",
       emailInstead: "Send it by email instead",
       promise:
-        "One address, nothing else. No newsletter you didn't choose, no sharing with anyone, and every email has an unsubscribe link.",
+        "One address, nothing else. No newsletter you didn't choose, no sharing with anyone. To leave the list, reply “stop” to any email we send you.",
       privacy: "Read the privacy note",
       errors: {
         required: "This field is required.",
         emailInvalid: "Enter a valid email address.",
         tracksRequired: "Choose at least one thing to hear about.",
         rateLimited: "Too many attempts. Please try again in a few minutes.",
+        offline: "The connection dropped, so you may not be on the list yet. Check your connection and try again.",
         failed: "Something went wrong adding you to the list. Please try again, or email us directly.",
         unavailable: "The list isn't reachable right now. Email us and we'll add you by hand.",
       } as Record<string, string>,
@@ -2020,7 +2037,7 @@ const en = {
       submit: "Keep me posted",
       submitting: "Adding you…",
       done: "You're on the list. We'll write when it opens.",
-      promise: "One address, and one click to leave.",
+      promise: "One address. Reply “stop” to any email to leave.",
       privacy: "Privacy",
       more: "Hear about the rest",
       bands: {
@@ -2050,21 +2067,25 @@ const en = {
 
   privacy: {
     title: "Privacy",
-    updated: "Last updated 24 November 2026",
+    updated: "Last updated 12 December 2026",
     intro:
       "This site collects personal details only when you send them through a form, and stores almost nothing in your browser. This note says what we keep, why, for how long, and how to have it removed.",
     sections: [
       {
         title: "What we collect",
-        body: "The contact form asks for your name, your email and your message. A Cohort 0 application also asks for your WhatsApp number, your school or employer, your SolidWorks version, and why you want a seat. The waitlist asks for an email address, a name if you care to give one, and which subjects you want to hear about. The YouTube library asks for an email address before its files download: it joins the same list, for new episodes only. If you pay for a seat, Fapshi handles the payment: we see your name, the Mobile Money number that paid, the amount, the date and the payment reference, never your PIN.",
+        body: "The contact form asks for your name, your email and your message. A cohort application also asks for your WhatsApp number, your SolidWorks version, why you want a seat, and four screenshots of your follows. Cohort 0 applicants also gave us their LinkedIn profile and their school or employer. The waitlist asks for an email address, a name if you care to give one, and which subjects you want to hear about. The YouTube videos asks for an email address before its files download: it joins the same list, for new episodes only. If you pay for a seat, Fapshi handles the payment: we see your name, the Mobile Money number that paid, the amount, the date and the payment reference, never your PIN.",
       },
       {
         title: "Why",
-        body: "To reply to you. For applications, also to select the cohort and to run it: the weekly exercises happen in a WhatsApp group of accepted participants. For the waitlist, to write to you when the thing you asked about opens — and about nothing else. You can ask to come off the list in one line, at any time, and we act on it the day we read it.",
+        body: "To reply to you. For applications, also to select the cohort and to run it: the weekly exercises happen in a WhatsApp group of accepted participants. For the waitlist, to write to you when the thing you asked about opens — and about nothing else. To leave the list, reply “stop” to any email we send you, or write to the address below: we take you off the day we read it.",
       },
       {
         title: "Where it goes",
-        body: "Four companies handle any of it, and only to do a job we asked them to do: Resend delivers form submissions to our inbox, Netlify hosts the site and keeps ordinary server logs, Fapshi processes payments for paid seats under its own privacy terms, and — only if you allow it — Umami counts anonymous visits. The YouTube library's videos, and the recorded sessions on the Academy page, play from YouTube, which is contacted only when you press play or open a session. A Cohort 0 application is also seen by MKV Academy, which runs the cohort with us; both of us may write to you about later sessions and workshops, and either will stop if you ask. Beyond that we do not sell or share your details, and we never add you to a mailing list without asking.",
+        body: "Five companies handle any of it, and only to do a job we asked them to do: Resend delivers form submissions to our inbox, which is a Gmail account run by Google, Netlify hosts the site and keeps ordinary server logs, Fapshi processes payments for paid seats under its own privacy terms, and — only if you allow it — Umami counts anonymous visits. The YouTube videos's videos, and the recorded sessions on the Academy page, play from YouTube, which is contacted only when you press play or open a session. A Cohort 0 application is also seen by MKV Academy, which runs the cohort with us; both of us may write to you about later sessions and workshops, and either will stop if you ask. Beyond that we do not sell or share your details, and we never add you to a mailing list without asking.",
+      },
+      {
+        title: "Outside Cameroon",
+        body: "Fapshi is Cameroonian. Resend, Google, Netlify and Umami are not: what they handle is kept outside Cameroon, in the United States for Resend. So when you send us a form, your details leave the country. In Cameroon, personal data is protected by Law No. 2024/017 of 23 December 2024.",
       },
       {
         title: "How long we keep it",
@@ -2072,7 +2093,7 @@ const en = {
       },
       {
         title: "Cookies",
-        body: "None. Not an advertising cookie, not an analytics cookie, not one of our own. The full list of what is stored in your browser — three items, all of which stay on your device — is at the bottom of this page, with the switch that controls the one optional thing we do.",
+        body: "None. Not an advertising cookie, not an analytics cookie, not one of our own. The full list of what is stored in your browser, all of which stays on your device, is at the bottom of this page, with the switch that controls the one optional thing we do.",
       },
       {
         title: "Your rights",
@@ -2090,7 +2111,7 @@ const en = {
     storage: {
       title: "Cookies and storage",
       intro:
-        "This site sets no cookies — not one, not even our own. Three things are stored in your browser and never leave your device, and one thing is counted, only if you allow it. That is the entire list.",
+        "This site sets no cookies — not one, not even our own. The items below are kept in your browser and never leave your device, and one thing is counted, only if you allow it. That is the entire list.",
       columns: {
         what: "What",
         why: "Why",
@@ -2106,9 +2127,9 @@ const en = {
           refuse: "Without it we would have to ask the same question on every page. Clearing your browser data removes it.",
         },
         {
-          what: "YouTube library",
+          what: "YouTube videos",
           key: "4tun.library",
-          why: "Remembers that you already gave an address for the library's files, so every episode's files stay open without asking again.",
+          why: "Remembers that you already gave an address for the videos' files, so every episode's files stay open without asking again.",
           kept: "Your browser, on this device. It is never sent anywhere.",
           refuse: "It only exists once you ask for the files. Clearing your browser data removes it.",
         },
@@ -2132,6 +2153,27 @@ const en = {
           why: "Counts how many times you said no to the video tour offered on the home page, so the question stops after the fifth.",
           kept: "Your browser, on this device. It is never sent anywhere.",
           refuse: "It only exists once you say no. Clearing your browser data removes it.",
+        },
+        {
+          what: "That you joined the list",
+          key: "4tun.joined",
+          why: "Remembers that you left your address, so the sign-up boxes stop asking for it. It holds a yes, not the address.",
+          kept: "Your browser, on this device. It is never sent anywhere.",
+          refuse: "It only exists once you join. Clearing your browser data removes it.",
+        },
+        {
+          what: "A cohort application you have started",
+          key: "4tun.apply",
+          why: "Keeps your name, email, WhatsApp number, SolidWorks version and reason for applying, so a dropped connection does not cost you your answers. The screenshots are not kept.",
+          kept: "Your browser, on this device, until you send the application. After 14 days it is deleted the next time you open the form.",
+          refuse: "Press “Erase my answers” on the form. Do that on a shared computer.",
+        },
+        {
+          what: "Interface sounds",
+          key: "4tun.sound",
+          why: "Remembers whether you turned the sounds on or off.",
+          kept: "Your browser, on this device. It is never sent anywhere.",
+          refuse: "It only exists once you press the sound button. Clearing your browser data removes it.",
         },
         {
           what: "Anonymous visit counting",
@@ -2165,7 +2207,7 @@ const en = {
 
   terms: {
     title: "Terms of use",
-    updated: "Last updated 24 November 2026",
+    updated: "Last updated 12 December 2026",
     intro:
       "The rules of this site and of the training we run. Written plainly, because terms nobody reads protect nobody.",
     sections: [
@@ -2187,7 +2229,7 @@ const en = {
       },
       {
         title: "Refunds",
-        body: "Ask within 7 days of paying, and before the second live session, and we refund the full amount. After those 7 days and before the second session, we refund half. From the second session on, there is no refund. If we cancel or postpone a cohort, you choose: the full amount back, or a seat in the next one. Refunds go back by Mobile Money to the number that paid, within 7 days of your request.",
+        body: "You have 15 days from the day you pay to change your mind, without giving a reason, and we refund the full amount. There is one limit: once you have attended two live sessions, the full refund no longer applies, even within the 15 days. After the 15 days, we refund half until the second live session, and nothing from that session on. To ask, write to the address at the foot of this page. If we cancel or postpone a cohort, you choose: the full amount back, or a seat in the next one. Refunds go back by Mobile Money to the number that paid, within 7 days of your request.",
       },
       {
         title: "Pay only through this site",
@@ -2273,22 +2315,6 @@ const en = {
     reach: "Reach us",
     whatsapp: "WhatsApp community",
     backToTop: "Back to top",
-  },
-
-  notFound: {
-    eyebrow: "404 · Not found",
-    title: "This drawing isn't in the archive.",
-    body: "The page you're looking for doesn't exist or has moved. The ecosystem map below will get you back on track.",
-    backHome: "Back to home",
-    report: "Report a broken link",
-  },
-
-  error: {
-    eyebrow: "Error · Something failed",
-    title: "A component didn't hold.",
-    body: "Something went wrong on our side — not yours. Try again; if it persists, tell us and we'll fix it.",
-    tryAgain: "Try again",
-    backHome: "Back to home",
   },
 };
 

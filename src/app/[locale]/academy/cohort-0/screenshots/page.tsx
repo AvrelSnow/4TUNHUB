@@ -98,7 +98,7 @@ export default async function ScreenshotsPage({ params }: Params) {
         </ol>
 
         {/* Where they go. One address, pre-addressed, with the subject set. */}
-        <div className="mt-12 rounded-3xl bg-ink-900 p-8 text-white sm:p-10">
+        <div className="mt-12 on-dark rounded-3xl bg-ink-900 p-8 text-white sm:p-10">
           <h2 className="text-display-sm text-white">{t.send.title}</h2>
           <p className="mt-4 max-w-xl text-white/70">{t.send.body}</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">

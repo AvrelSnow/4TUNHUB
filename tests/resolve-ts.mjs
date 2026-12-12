@@ -10,6 +10,9 @@ const SRC = new URL("../src/", import.meta.url);
 
 registerHooks({
   resolve(specifier, context, next) {
+    if (specifier.startsWith("@/") && specifier.endsWith(".json")) {
+      return { url: new URL(specifier.slice(2), SRC).href, format: "json", importAttributes: { type: "json" }, shortCircuit: true };
+    }
     if (specifier.startsWith("@/")) {
       return next(new URL(specifier.slice(2) + ".ts", SRC).href, context);
     }

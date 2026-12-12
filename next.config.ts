@@ -86,6 +86,9 @@ const nextConfig: NextConfig = {
       { source: "/academy/ls-dyna/:path*", destination: "/academy/youtube/:path*", permanent: true },
       { source: "/:locale(en|fr)/academy/ls-dyna", destination: "/:locale/academy/youtube", permanent: true },
       { source: "/:locale(en|fr)/academy/ls-dyna/:path*", destination: "/:locale/academy/youtube/:path*", permanent: true },
+      // The Engineer's Shelf became the Library on 2026-12-13.
+      { source: "/academy/shelf", destination: "/academy/library", permanent: true },
+      { source: "/:locale(en|fr)/academy/shelf", destination: "/:locale/academy/library", permanent: true },
     ];
   },
   async headers() {

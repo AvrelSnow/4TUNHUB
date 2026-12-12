@@ -27,8 +27,8 @@ import { cn } from "@/lib/cn";
  * The home page is one continuous experience (docs/visual-experience.md):
  *
  *   workshop light → the claim → the evidence fanned out → the disciplines
- *   ticking past → the four pillars → a beam you can
- *   load yourself → the machines that shipped → what people say → the
+ *   ticking past → the four pillars → the machines that shipped → a beam
+ *   you can load yourself → what people say → the
  *   person behind it all, with his record → the closing band and footer
  *   where every page ends.
  *
@@ -120,21 +120,32 @@ export default async function Home({
 
         {/* The disciplines behind the work, as a ticker. The second copy
             only makes the loop seamless, so assistive tech skips it. */}
-        <div className="marquee relative mt-14 py-6 sm:mt-20">
-          {[false, true].map((dup) => (
-            <ul
-              key={String(dup)}
-              aria-hidden={dup ? "true" : undefined}
-              className="marquee-track items-center gap-x-10 pr-10 text-lg font-semibold tracking-tight text-muted sm:text-xl"
-            >
-              {t.disciplines.map((d, i) => (
-                <li key={d} className="flex items-center gap-10 whitespace-nowrap">
-                  {d}
-                  <span aria-hidden="true" className={cn("h-1.5 w-1.5 rounded-full", DOTS[i % DOTS.length])} />
-                </li>
-              ))}
-            </ul>
-          ))}
+        <div className="ticker relative mt-14 flex items-center pr-3 sm:mt-20 sm:pr-6">
+          <div className="marquee min-w-0 flex-1 py-6">
+            {[false, true].map((dup) => (
+              <ul
+                key={String(dup)}
+                aria-hidden={dup ? "true" : undefined}
+                className="marquee-track items-center gap-x-10 pr-10 text-lg font-semibold tracking-tight text-muted sm:text-xl"
+              >
+                {t.disciplines.map((d, i) => (
+                  <li key={d} className="flex items-center gap-10 whitespace-nowrap">
+                    {d}
+                    <span aria-hidden="true" className={cn("h-1.5 w-1.5 rounded-full", DOTS[i % DOTS.length])} />
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+          <label className="ticker-pause flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:bg-foreground/5 hover:text-foreground has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent">
+            <input type="checkbox" aria-label={t.pauseTicker} className="peer sr-only" />
+            <svg viewBox="0 0 20 20" aria-hidden="true" className="h-5 w-5 peer-checked:hidden" fill="currentColor">
+              <path d="M6 4.5h2.5v11H6zM11.5 4.5H14v11h-2.5z" />
+            </svg>
+            <svg viewBox="0 0 20 20" aria-hidden="true" className="hidden h-5 w-5 peer-checked:block" fill="currentColor">
+              <path d="M6.5 4.5v11l9-5.5z" />
+            </svg>
+          </label>
         </div>
       </section>
 
@@ -177,7 +188,7 @@ export default async function Home({
           <SectionHeader eyebrow={t.doEyebrow} title={t.doTitle} intro={t.doIntro} />
 
           <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
-            <Reveal className="lg:col-span-2">
+            <Reveal className="lift-zone lg:col-span-2">
               <Link
                 href={href("services")}
                 className="spotlight lift group grid h-full grid-cols-1 overflow-hidden rounded-3xl bg-surface-2 lg:grid-cols-2"
@@ -254,25 +265,9 @@ export default async function Home({
         </Container>
       </section>
 
-      {/* 5 · TRY IT — the page's one interactive engineering graphic. A
-          visitor does what a student does on day one, and sees the numbers
-          answer. */}
+      {/* 5 · PROOF — a rail of real projects, before the beam: the work comes
+          first, the exercise after. */}
       <section className="py-24 sm:py-32">
-        <Container>
-          <Reveal>
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <SectionHeader eyebrow={t.beam.eyebrow} title={t.beam.title} intro={t.beam.intro} />
-              <ArrowLink href={href("academy")}>{t.beam.cta}</ArrowLink>
-            </div>
-          </Reveal>
-          <div className="mt-12">
-            <BeamLab t={t.beam} locale={locale} />
-          </div>
-        </Container>
-      </section>
-
-      {/* 6 · PROOF — a rail of real projects. */}
-      <section className="pb-24 sm:pb-32">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeader eyebrow={t.proof.eyebrow} title={t.proof.title} intro={t.proof.intro} />
@@ -308,6 +303,23 @@ export default async function Home({
             );
           })}
         </Rail>
+      </section>
+
+      {/* 6 · TRY IT — the page's one interactive engineering graphic. A
+          visitor does what a student does on day one, and sees the numbers
+          answer. */}
+      <section className="pb-24 sm:pb-32">
+        <Container>
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <SectionHeader eyebrow={t.beam.eyebrow} title={t.beam.title} intro={t.beam.intro} />
+              <ArrowLink href={href("academy")}>{t.beam.cta}</ArrowLink>
+            </div>
+          </Reveal>
+          <div className="mt-12">
+            <BeamLab t={t.beam} locale={locale} />
+          </div>
+        </Container>
       </section>
 
       {/* 7 · WHAT PEOPLE SAY — renders nothing until there are real,
@@ -392,7 +404,7 @@ function PillarTile({
   alt: string;
 }) {
   return (
-    <Reveal>
+    <Reveal className="lift-zone">
       <Link
         href={href}
         className="spotlight lift group flex h-full flex-col overflow-hidden rounded-3xl bg-surface-2"
@@ -417,13 +429,17 @@ function LogoChip({ name, logo, href, wide = false }: { name: string; logo: stri
   // eslint-disable-next-line @next/next/no-img-element
   const art = <img src={logo} alt={name} loading="lazy" />;
   const cls = cn("chip-logo lift", wide && "chip-logo-wide");
-  return href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" title={name} className={cls}>
-      {art}
-    </a>
-  ) : (
-    <span title={name} className={cls}>
-      {art}
+  return (
+    <span className="lift-zone inline-block">
+      {href ? (
+        <a href={href} target="_blank" rel="noopener noreferrer" title={name} className={cls}>
+          {art}
+        </a>
+      ) : (
+        <span title={name} className={cls}>
+          {art}
+        </span>
+      )}
     </span>
   );
 }

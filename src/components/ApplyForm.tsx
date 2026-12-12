@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useId, useRef } from "react";
+import { useEffect, useId, useState } from "react";
 import { InputField, SelectField, TextareaField } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
+import { SubmitButton, Thanks, useFormAnswer } from "@/components/ui/FormParts";
 import { submitApplication } from "@/lib/apply-action";
+import { DRAFT_FIELDS, clearDraft, readDraft, saveDraft, type Draft } from "@/lib/apply-draft";
 import { ProofUpload } from "@/components/ProofUpload";
 import {
   APPLY_LIMITS,
@@ -13,6 +15,7 @@ import {
   initialApplyState,
   proofField,
   type ApplyError,
+  type ApplyState,
   type ProofSlot,
 } from "@/lib/cohort";
 import type { Locale } from "@/lib/i18n/config";
@@ -23,11 +26,19 @@ import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 
 type CohortCopy = Dictionary["cohort"];
 
+/** The connection dropped: the answers stay in the form, to send again. */
+const lost = (data: FormData): ApplyState => ({
+  status: "error",
+  formError: "offline",
+  values: Object.fromEntries(DRAFT_FIELDS.map((field) => [field, String(data.get(field) ?? "")])),
+});
+
 /**
  * Cohort 0 application. The server action is the gate; this is the
  * presentation. If the host has no mail provider yet, the server says so
  * ("unavailable") and the visitor gets a ready-written email instead, so an
- * application can never vanish silently.
+ * application can never vanish silently. What is typed is also kept on the
+ * device until it is sent (apply-draft.ts).
  */
 export function ApplyForm({
   t,
@@ -42,34 +53,39 @@ export function ApplyForm({
   /** What counts as a screenshot, shown with the four upload slots. */
   screenshotsHref: string;
 }) {
-  const [state, formAction, pending] = useActionState(submitApplication, initialApplyState);
+  const [state, formAction, pending, form] = useFormAnswer(submitApplication, initialApplyState, lost);
   // Counted, never identified: the event carries no field of the form.
   useTrackOnce(state.status === "success", ANALYTICS_EVENTS.application);
   const f = t.form;
   const err = (code?: string) => (code ? f.errors[code] : undefined);
   const v = state.values ?? {};
   const consentId = useId();
-  const swRef = useRef<HTMLSelectElement>(null);
-  const swChoice = useRef("");
-  useEffect(() => {
-    if (swRef.current) swRef.current.value = swChoice.current;
-  }, [state]);
+  const [draft, setDraft] = useState<"none" | "kept" | "restored">("none");
 
+  /** Write answers into the form: the fields are the browser's, not React's. */
+  const fill = (values: Draft) => {
+    for (const field of DRAFT_FIELDS) {
+      const input = form.current?.elements.namedItem(field) as HTMLInputElement | null;
+      if (input) input.value = values[field] ?? "";
+    }
+  };
+  useEffect(() => {
+    const saved = readDraft();
+    if (!saved) return;
+    fill(saved);
+    // The server cannot know what this device kept.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setDraft("restored");
+    // Once, when the form first appears.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (state.status === "success") clearDraft();
+  }, [state.status]);
 
   if (state.status === "success") {
     return (
-      <div role="status" className="py-10 text-center">
-        <span
-          aria-hidden="true"
-          className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-success text-white"
-        >
-          <svg viewBox="0 0 20 20" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4.5 10.5 8 14l7.5-8" />
-          </svg>
-        </span>
-        <h3 className="mt-6 text-display-sm text-foreground">{t.success.title}</h3>
-        <p className="mx-auto mt-3 max-w-md text-muted">{t.success.body}</p>
-
+      <Thanks title={t.success.title} body={t.success.body}>
         {/* The reference is what ties any later email to this application:
             it is in the inbox subject and in the receipt. */}
         {state.reference && (
@@ -81,7 +97,7 @@ export function ApplyForm({
             </p>
           </div>
         )}
-      </div>
+      </Thanks>
     );
   }
 
@@ -92,8 +108,6 @@ export function ApplyForm({
       `${f.name.label}: ${v.name ?? ""}`,
       `${f.email.label}: ${v.email ?? ""}`,
       `${f.whatsapp.label}: ${v.whatsapp ?? ""}`,
-      `${f.linkedin.label}: ${v.linkedin ?? ""}`,
-      `${f.org.label}: ${v.org ?? ""}`,
       `${f.sw.label}: ${v.sw ? f.sw.options[v.sw] ?? v.sw : ""}`,
       "",
       `${f.why.label}`,
@@ -108,10 +122,37 @@ export function ApplyForm({
     PROOF_SLOTS.map((slot) => [slot, state.fieldErrors?.[proofField(slot)]]),
   ) as Partial<Record<ProofSlot, ApplyError>>;
 
+  const canMail = state.formError !== "rateLimited" && state.formError !== "closed";
   const consentError = err(state.fieldErrors?.consent);
 
   return (
-    <form action={formAction} noValidate className="flex flex-col gap-6">
+    <form
+      ref={form}
+      action={formAction}
+      noValidate
+      onInput={(e) => {
+        saveDraft(new FormData(e.currentTarget));
+        if (draft === "none") setDraft("kept");
+      }}
+      className="flex flex-col gap-6"
+    >
+      <p className="text-sm leading-6 text-muted">
+        <span role="status">{draft === "restored" ? f.draft.restored : f.draft.kept}</span>{" "}
+        {draft !== "none" && (
+          <button
+            type="button"
+            onClick={() => {
+              clearDraft();
+              fill({});
+              setDraft("none");
+            }}
+            className="py-1 font-medium text-accent underline decoration-brand-500 decoration-2 underline-offset-4"
+          >
+            {f.draft.erase}
+          </button>
+        )}
+      </p>
+
       <div className="grid gap-6 sm:grid-cols-2">
         <InputField
           label={f.name.label}
@@ -148,44 +189,13 @@ export function ApplyForm({
           error={err(state.fieldErrors?.whatsapp)}
           required
         />
-        <InputField
-          label={f.linkedin.label}
-          name="linkedin"
-          type="url"
-          inputMode="url"
-          autoComplete="url"
-          maxLength={APPLY_LIMITS.linkedinMax}
-          placeholder={f.linkedin.placeholder}
-          hint={f.linkedin.hint}
-          defaultValue={v.linkedin}
-          error={err(state.fieldErrors?.linkedin)}
-          required
-        />
-        <InputField
-          label={f.org.label}
-          name="org"
-          type="text"
-          autoComplete="organization"
-          maxLength={APPLY_LIMITS.orgMax}
-          placeholder={f.org.placeholder}
-          defaultValue={v.org}
-          error={err(state.fieldErrors?.org)}
-          required
-        />
       </div>
 
       <SelectField
         label={f.sw.label}
         name="sw"
         placeholder={f.sw.placeholder}
-        // React resets a form after its action answers, and a <select> falls
-        // back to its placeholder, so an error anywhere else used to cost the
-        // applicant this choice. It is remembered and put back (see above).
-        ref={swRef}
         defaultValue=""
-        onChange={(e) => {
-          swChoice.current = e.currentTarget.value;
-        }}
         error={err(state.fieldErrors?.sw)}
         required
       >
@@ -239,7 +249,7 @@ export function ApplyForm({
           </span>
         </label>
         {consentError && (
-          <p id={`${consentId}-error`} className="text-2xs font-medium text-danger">
+          <p id={`${consentId}-error`} className="text-sm font-medium text-danger">
             {consentError}
           </p>
         )}
@@ -258,13 +268,11 @@ export function ApplyForm({
           role="alert"
           className={cn(
             "rounded-2xl p-5 text-sm",
-            state.formError === "unavailable" || state.formError === "failed"
-              ? "bg-surface-2 text-foreground"
-              : "text-danger",
+            canMail ? "bg-surface-2 text-foreground" : "text-danger",
           )}
         >
           <p className="font-medium">{err(state.formError)}</p>
-          {(state.formError === "unavailable" || state.formError === "failed") && (
+          {canMail && (
             <Button as="a" href={mailto} size="md" className="mt-4">
               {f.emailInstead}
             </Button>
@@ -273,9 +281,7 @@ export function ApplyForm({
       )}
 
       <div>
-        <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
-          {pending ? f.submitting : f.submit}
-        </Button>
+        <SubmitButton pending={pending} label={f.submit} busy={f.submitting} className="w-full sm:w-auto" />
       </div>
     </form>
   );

@@ -92,8 +92,6 @@ export type ApplyField =
   | "name"
   | "email"
   | "whatsapp"
-  | "linkedin"
-  | "org"
   | "sw"
   | "why"
   | "consent"
@@ -104,7 +102,6 @@ export type ApplyError =
   | "required"
   | "emailInvalid"
   | "whatsappInvalid"
-  | "linkedinInvalid"
   | "choose"
   | "tooShort"
   | "tooLong"
@@ -116,6 +113,8 @@ export type ApplyError =
   | "closed"
   | "rateLimited"
   | "failed"
+  /** The connection dropped before an answer came back. */
+  | "offline"
   | "unavailable";
 
 export type ApplyState = {
@@ -135,8 +134,6 @@ export const APPLY_LIMITS = {
   nameMax: 120,
   emailMax: 200,
   whatsappMax: 30,
-  linkedinMax: 200,
-  orgMax: 160,
   whyMin: 30,
   whyMax: 1500,
 } as const;

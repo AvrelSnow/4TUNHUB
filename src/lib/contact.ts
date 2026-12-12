@@ -29,6 +29,8 @@ export type ErrorCode =
   | "messageTooLong"
   | "rateLimited"
   | "failed"
+  /** The connection dropped before an answer came back. */
+  | "offline"
   /** No mail provider on this host: the client offers email instead. */
   | "unavailable";
 

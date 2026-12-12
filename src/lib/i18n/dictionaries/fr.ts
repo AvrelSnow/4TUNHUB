@@ -34,7 +34,7 @@ const fr: Dictionary = {
     careers: "Carrières",
     contact: "Contact",
     cohort: "Cohorte 0",
-    lsdyna: "Bibliothèque YouTube",
+    lsdyna: "Vidéos YouTube",
     path: "Raisonner en ingénieur",
     waitlist: "Liste d'attente",
     privacy: "Confidentialité",
@@ -181,6 +181,7 @@ const fr: Dictionary = {
       partner: "Partenaire de 4TUNHub",
     },
 
+    pauseTicker: "Mettre en pause le texte qui défile",
     disciplines: [
       "Conception mécanique",
       "Simulation par éléments finis",
@@ -566,6 +567,7 @@ const fr: Dictionary = {
         messageTooShort: "Veuillez ajouter un peu plus de détails.",
         messageTooLong: "C'est un peu trop long — veuillez raccourcir.",
         rateLimited: "Trop de messages depuis cette connexion. Patientez un instant et réessayez.",
+        offline: "La connexion a été coupée : votre message n'est peut-être pas parti. Votre texte est toujours là ; vérifiez votre connexion et renvoyez-le.",
         failed: "L'envoi de votre message a échoué. Réessayez, ou écrivez-nous directement.",
         unavailable:
           "Notre service de messagerie n'est pas encore activé : le message n'est pas parti. Votre texte est conservé ; envoyez-le plutôt par e-mail.",
@@ -732,11 +734,11 @@ const fr: Dictionary = {
           alt: "La première page du parcours Engineering Thinking",
         },
         library: {
-          goal: "Je veux apprendre LS-DYNA",
-          title: "La bibliothèque YouTube.",
-          body: "Tous les tutoriels de la chaîne, dans l'ordre, avec les fichiers keyword et les modèles utilisés à l'écran. Construisez le modèle en même temps que la vidéo.",
+          goal: "Je veux un bon livre",
+          title: "La bibliothèque.",
+          body: "Des livres d'ingénierie à lire gratuitement, en français et en anglais. Appuyez sur une couverture pour l'ouvrir : à qui il s'adresse, ce qu'il contient et où le lire.",
           cta: "Ouvrir la bibliothèque",
-          alt: "Une vignette de la chaîne 4TUNHUB",
+          alt: "Quatre couvertures de livres de la bibliothèque",
         },
         free: {
           goal: "Je veux aller plus loin, gratuitement",
@@ -748,11 +750,13 @@ const fr: Dictionary = {
       },
     },
 
-    shelf: {
-      eyebrow: "L'étagère de l'ingénieur",
-      title: "Livres et cours, au même endroit.",
-      body: "Mécanique, électronique, maths, programmation et conception, en français et en anglais. Filtrez jusqu'à trouver le vôtre.",
-      cta: "Parcourir l'étagère",
+    videos: {
+      eyebrow: "Sur YouTube",
+      title: "Regardez comment on fait.",
+      intro:
+        "Les derniers tutoriels de simulation de la chaîne @4TUNHUB, en anglais. Chacun se regarde ici, avec ses chapitres et les fichiers utilisés à l'écran.",
+      watch: "Regarder",
+      all: "Voir les {n} vidéos",
     },
 
     cta: {
@@ -764,36 +768,26 @@ const fr: Dictionary = {
     },
   },
 
-  /** L'étagère de l'ingénieur : livres et cours, avec des filtres. */
+  /** La bibliothèque : des livres d'ingénierie, montrés par leur couverture. */
   shelf: {
-    metaTitle: "L'étagère de l'ingénieur : livres et cours d'ingénierie",
+    metaTitle: "Bibliothèque : livres d'ingénierie gratuits",
     metaDescription:
-      "Livres et cours d'ingénierie en français et en anglais, filtrés par matière, langue et prix : mécanique, électronique, maths, programmation et conception.",
-    eyebrow: "Académie · L'étagère de l'ingénieur",
-    title: "Trouvez le livre qui vous débloque.",
-    intro:
-      "Des livres et des cours d'ingénierie, choisis selon ce que vous voulez faire ensuite. Filtrez par matière, langue et prix.",
-    rule: "Les livres d'autres auteurs s'ouvrent sur la page de leur propriétaire. Nous ne les hébergeons pas et ne les vendons pas.",
-    searchLabel: "Chercher sur l'étagère",
+      "Des livres d'ingénierie en français et en anglais, à lire gratuitement sur la page de leur propriétaire : mécanique, électronique, maths, programmation et conception.",
+    eyebrow: "Académie",
+    title: "Bibliothèque",
+    intro: "Des livres d'ingénierie à lire gratuitement. Appuyez sur une couverture pour l'ouvrir.",
+    rule: "Chaque livre s'ouvre sur la page de son propriétaire. Nous ne les hébergeons pas et ne les vendons pas.",
+    searchLabel: "Chercher dans la bibliothèque",
     searchPlaceholder: "Chercher : statique, Python, circuits…",
     all: "Tout",
-    results: "affichés",
+    results: "livres",
     reset: "Effacer les filtres",
-    empty: "Rien sur l'étagère ne correspond pour l'instant.",
-    noPaid: "Nos livres et cours payants ne sont pas encore sortis.",
-    joinList: "Prévenez-moi à l'ouverture",
-    start: "Commencer",
+    empty: "Aucun livre ne correspond pour l'instant.",
+    free: "Gratuit",
     readFree: "Lire gratuitement",
     buy: "Acheter",
-    preview: "Aperçu",
-    enlarge: "Agrandir l'aperçu",
     close: "Fermer",
     filters: {
-      kind: {
-        label: "Type",
-        options: { book: "Livres", course: "Cours" },
-        one: { book: "Livre", course: "Cours" },
-      },
       subject: {
         label: "Matière",
         options: {
@@ -804,8 +798,7 @@ const fr: Dictionary = {
           design: "Conception et dessin",
         },
       },
-      lang: { label: "Langue", options: { en: "English", fr: "Français", both: "English · Français" } },
-      price: { label: "Prix", options: { free: "Gratuit", paid: "Payant" } },
+      lang: { label: "Langue", options: { en: "English", fr: "Français" } },
     },
     ctaTitle: "Vous ne savez pas par où commencer ?",
     ctaSubtitle: "L'Académie propose un parcours guidé pour débuter et une liste de lieux pour apprendre gratuitement.",
@@ -864,7 +857,7 @@ const fr: Dictionary = {
     ctaSubtitle:
       "Tout cela se suit seul, gratuitement. Pour le contenu de l'Academy, commencez par l'Academy.",
     ctaPrimary: "Voir l'Academy",
-    ctaSecondary: "Bibliothèque YouTube",
+    ctaSecondary: "Vidéos YouTube",
   },
 
   /** Cartes de séance : une séance que nous avons organisée, avec son image, son intervenant et un lecteur en fenêtre. */
@@ -880,10 +873,10 @@ const fr: Dictionary = {
   },
 
   library: {
-    metaTitle: "Bibliothèque YouTube : tutoriels et fichiers",
+    metaTitle: "Vidéos YouTube : tutoriels et fichiers",
     metaDescription:
       "Tous les tutoriels LS-DYNA et LS-PrePost de la chaîne @4TUNHUB, dans l'ordre, avec les fichiers keyword et les modèles utilisés à l'écran. Gratuit.",
-    eyebrow: "Académie · Bibliothèque YouTube",
+    eyebrow: "Académie · Vidéos YouTube",
     title: "Chaque tutoriel, avec les fichiers utilisés à l'écran.",
     intro:
       "Tous les tutoriels de la chaîne YouTube @4TUNHUB, dans l'ordre où les suivre, avec les fichiers utilisés à l'écran pour construire le modèle en même temps. La physique d'abord, le logiciel ensuite. Gratuit.",
@@ -924,7 +917,7 @@ const fr: Dictionary = {
       } as Record<string, string>,
       gateTitle: "Laissez un e-mail pour télécharger.",
       gateBody:
-        "Les fichiers sont gratuits. Votre adresse sert à vous prévenir quand le prochain épisode et ses fichiers sont en ligne : un e-mail par épisode, un clic pour arrêter.",
+        "Les fichiers sont gratuits. Votre adresse sert à vous prévenir quand le prochain épisode et ses fichiers sont en ligne : un e-mail par épisode. Répondez « stop » à l'un d'eux et c'est terminé.",
       submit: "Obtenir les fichiers",
       submitting: "Ouverture…",
       download: "Télécharger",
@@ -994,6 +987,17 @@ const fr: Dictionary = {
       xpBody: "Une étape terminée rapporte 10, une leçon terminée 20 de plus, un échauffement ou un défi pratique 30, la console 100. Seulement la première fois.",
       xpToday: "Aujourd'hui : {n} XP.",
     },
+    share: {
+      title: "Vous avez terminé cette unité. Faites-en une carte.",
+      body: "Une image pour WhatsApp ou LinkedIn. Elle est créée sur cet appareil : votre nom n'est ni enregistré ni envoyé.",
+      name: "Votre nom (facultatif)",
+      save: "Enregistrer l'image",
+      share: "Partager",
+      failed: "L'image n'a pas pu être créée. Réessayez, ou faites une capture d'écran.",
+      alt: "Aperçu de votre carte",
+      headline: "Unité {n} terminée",
+      honest: "Terminé en ligne, pas un certificat.",
+    },
     player: {
       close: "Fermer la leçon : votre place est gardée",
       progress: "Progression de la leçon",
@@ -1019,6 +1023,18 @@ const fr: Dictionary = {
       streakMany: "jours d'affilée !",
       streakBody: "Aujourd'hui compte. Revenez demain pour passer à {n}.",
       toWarmup: "Suite : l'échauffement",
+      teaserLabel: "Une question pour la prochaine leçon",
+      teasers: {
+        units: "Pourquoi peut-on diviser des newtons par des millimètres carrés sans jamais convertir le résultat ?",
+        "turning-force": "Pourquoi une porte s'ouvre-t-elle d'un doigt à la poignée, et bouge-t-elle à peine quand on pousse près de la charnière ?",
+        cantilever: "Un plongeoir n'est tenu que d'un côté. Que doit faire le mur pour le garder en place ?",
+        allowable: "Pliez un peu un trombone, il revient. Pliez-le beaucoup, il reste plié. Qu'est-ce qui a changé ?",
+        bending: "Quand une plaque fléchit, un bord s'étire et l'autre se comprime. Que se passe-t-il au milieu ?",
+        section: "Une règle posée à plat plie facilement. Sur la tranche, elle bouge à peine. Pourquoi ?",
+        thickness: "Votre calcul donne une épaisseur qu'aucun magasin ne vend. Quelle plaque achetez-vous ?",
+        limit: "Votre console est résistante, mais elle fléchit. Jusqu'où est-ce acceptable ?",
+        export: "Votre modèle est juste. Qu'est-ce qui peut encore mal tourner dans le fichier envoyé ?",
+      },
     },
     lesson: {
       back: "Le parcours",
@@ -1110,6 +1126,7 @@ const fr: Dictionary = {
     miss: "Pas encore. Une masse n'est pas une force : qu'est-ce qui transforme l'une en l'autre ?",
     right: "Dans la tolérance.",
     rightBody: "C'était votre premier exercice. Les leçons partent de là et vont jusqu'à une vraie pièce.",
+    cardBar: "Exercices de la carte {c} faits : {n} sur {t}",
     start: "Commencer la première leçon",
     skip: "Ou aller directement à la première leçon",
     welcome: "Reprendre où vous en étiez",
@@ -1756,15 +1773,6 @@ const fr: Dictionary = {
         placeholder: "+237 6XX XX XX XX",
         hint: "Avec l'indicatif du pays. Les exercices de la cohorte se font dans un groupe WhatsApp.",
       },
-      linkedin: {
-        label: "Votre profil LinkedIn",
-        placeholder: "linkedin.com/in/votre-nom",
-        hint: "C'est sur ce profil que nous vérifions vos abonnements LinkedIn.",
-      },
-      org: {
-        label: "École ou employeur",
-        placeholder: "Université de Dschang, IUC, votre entreprise…",
-      },
       sw: {
         label: "Votre version de SolidWorks",
         placeholder: "Choisissez",
@@ -1791,6 +1799,11 @@ const fr: Dictionary = {
         added: "Ajoutée",
         guide: "Ce qui compte comme capture",
       },
+      draft: {
+        kept: "Vos réponses sont gardées sur cet appareil jusqu'à l'envoi. Les captures ne le sont pas.",
+        restored: "Vos réponses de la dernière fois sont revenues. Ajoutez de nouveau les captures.",
+        erase: "Effacer mes réponses",
+      },
       consent: "J'accepte que 4TUNHub et MKV Academy, qui organisent ensemble la Cohorte 0, conservent ces informations pour étudier ma candidature et puissent m'informer de leurs prochaines sessions.",
       privacy: "Lire la note de confidentialité",
       submit: "Envoyer ma candidature",
@@ -1800,7 +1813,6 @@ const fr: Dictionary = {
         required: "Ce champ est obligatoire.",
         emailInvalid: "Saisissez une adresse e-mail valide.",
         whatsappInvalid: "Saisissez un numéro WhatsApp avec l'indicatif, par ex. +237 6XX XX XX XX.",
-        linkedinInvalid: "Collez l'adresse de votre profil LinkedIn, par ex. linkedin.com/in/jeanne-dupont.",
         choose: "Veuillez choisir une option.",
         tooShort: "Ajoutez un peu plus de détails : deux ou trois phrases.",
         tooLong: "C'est un peu long. Merci de raccourcir.",
@@ -1811,6 +1823,7 @@ const fr: Dictionary = {
         proofUnreadable: "Cette image n'a pas pu être lue. Essayez une capture en JPG ou PNG.",
         closed: "Les candidatures pour la Cohorte 0 sont closes.",
         rateLimited: "Trop d'envois depuis cette connexion. Patientez un instant puis réessayez.",
+        offline: "La connexion a été coupée : votre candidature n'est peut-être pas partie. Vos réponses sont toujours là ; vérifiez votre connexion et renvoyez-la.",
         failed: "L'envoi de votre candidature a échoué. Réessayez, ou envoyez-la par e-mail.",
         unavailable:
           "Notre service de candidatures n'est pas encore activé : l'envoi n'a pas eu lieu. Vos réponses sont conservées ; envoyez-les plutôt par e-mail.",
@@ -1922,9 +1935,9 @@ const fr: Dictionary = {
         "Choisissez-en autant que vous voulez. Nous n'écrivons que sur ce que vous cochez ici.",
       tracks: {
         lab: {
-          title: "4TUNHub Lab",
-          desc: "Une salle de sport de l'ingénierie : un vrai problème de conception avec vos propres chiffres, résolu à la main, modélisé en CAO, puis corrigé sur la géométrie du fichier que vous déposez.",
-          when: "Bêta en décembre 2026",
+          title: "Raisonner en ingénieur : nouvelles leçons",
+          desc: "Les prochaines leçons gratuites du parcours guidé, GD&T et SOLIDWORKS. Sans compte : elles se suivent dans votre navigateur.",
+          when: "Pas encore de date",
         },
         academy: {
           title: "Cours de l'Académie",
@@ -1932,7 +1945,7 @@ const fr: Dictionary = {
           when: "Dates à venir",
         },
         lsdyna: {
-          title: "Bibliothèque YouTube",
+          title: "Vidéos YouTube",
           desc: "Chaque nouveau tutoriel LS-DYNA de la chaîne @4TUNHUB, avec les fichiers keyword et les modèles pour suivre pas à pas.",
           when: "En cours",
         },
@@ -1957,13 +1970,14 @@ const fr: Dictionary = {
       submitting: "Inscription…",
       emailInstead: "Envoyer plutôt par e-mail",
       promise:
-        "Une adresse, rien d'autre. Aucune newsletter que vous n'avez pas choisie, aucun partage avec qui que ce soit, et un lien de désabonnement dans chaque message.",
+        "Une adresse, rien d'autre. Aucune newsletter que vous n'avez pas choisie, aucun partage avec qui que ce soit. Pour quitter la liste, répondez « stop » à n'importe lequel de nos e-mails.",
       privacy: "Lire la note de confidentialité",
       errors: {
         required: "Ce champ est obligatoire.",
         emailInvalid: "Saisissez une adresse e-mail valide.",
         tracksRequired: "Choisissez au moins un sujet.",
         rateLimited: "Trop de tentatives. Réessayez dans quelques minutes.",
+        offline: "La connexion a été coupée : vous n'êtes peut-être pas encore inscrit. Vérifiez votre connexion et réessayez.",
         failed:
           "Une erreur est survenue lors de votre inscription. Réessayez, ou écrivez-nous directement.",
         unavailable:
@@ -1977,7 +1991,7 @@ const fr: Dictionary = {
       submit: "Tenez-moi au courant",
       submitting: "Inscription…",
       done: "Vous êtes sur la liste. Nous écrirons à l'ouverture.",
-      promise: "Une adresse, et un clic pour partir.",
+      promise: "Une adresse. Répondez « stop » à un e-mail pour quitter la liste.",
       privacy: "Confidentialité",
       more: "Être prévenu du reste",
       bands: {
@@ -2007,21 +2021,25 @@ const fr: Dictionary = {
 
   privacy: {
     title: "Confidentialité",
-    updated: "Dernière mise à jour : 24 novembre 2026",
+    updated: "Dernière mise à jour : 12 décembre 2026",
     intro:
       "Ce site ne recueille de données personnelles que lorsque vous les transmettez par un formulaire, et n'enregistre presque rien dans votre navigateur. Cette note indique ce que nous conservons, pourquoi, combien de temps, et comment le faire effacer.",
     sections: [
       {
         title: "Ce que nous recueillons",
-        body: "Le formulaire de contact demande votre nom, votre adresse e-mail et votre message. Une candidature à la Cohorte 0 demande en outre votre numéro WhatsApp, votre école ou votre employeur, votre version de SolidWorks et les raisons de votre candidature. La liste d'attente demande une adresse e-mail, un nom si vous souhaitez le donner, et les sujets qui vous intéressent. La bibliothèque LS-DYNA demande une adresse e-mail avant le téléchargement de ses fichiers : elle rejoint la même liste, pour les nouveaux épisodes seulement. Si vous payez une place, Fapshi traite le paiement : nous voyons votre nom, le numéro Mobile Money qui a payé, le montant, la date et la référence du paiement, jamais votre code secret.",
+        body: "Le formulaire de contact demande votre nom, votre adresse e-mail et votre message. Une candidature à une cohorte demande en outre votre numéro WhatsApp, votre version de SolidWorks, les raisons de votre candidature et quatre captures de vos abonnements. Les candidats de la Cohorte 0 nous ont aussi donné leur profil LinkedIn et leur école ou leur employeur. La liste d'attente demande une adresse e-mail, un nom si vous souhaitez le donner, et les sujets qui vous intéressent. La bibliothèque YouTube demande une adresse e-mail avant le téléchargement de ses fichiers : elle rejoint la même liste, pour les nouveaux épisodes seulement. Si vous payez une place, Fapshi traite le paiement : nous voyons votre nom, le numéro Mobile Money qui a payé, le montant, la date et la référence du paiement, jamais votre code secret.",
       },
       {
         title: "Pourquoi",
-        body: "Pour vous répondre. Pour les candidatures, également pour sélectionner la cohorte et la conduire : les exercices hebdomadaires se déroulent dans un groupe WhatsApp réservé aux personnes retenues. Pour la liste d'attente, pour vous écrire lorsque ce que vous attendez ouvre — et pour rien d'autre. Vous pouvez demander à en sortir en une ligne, à tout moment, et nous le faisons le jour où nous vous lisons.",
+        body: "Pour vous répondre. Pour les candidatures, également pour sélectionner la cohorte et la conduire : les exercices hebdomadaires se déroulent dans un groupe WhatsApp réservé aux personnes retenues. Pour la liste d'attente, pour vous écrire lorsque ce que vous attendez ouvre — et pour rien d'autre. Pour quitter la liste, répondez « stop » à n'importe lequel de nos e-mails, ou écrivez à l'adresse ci-dessous : nous vous retirons le jour où nous vous lisons.",
       },
       {
         title: "Où elles vont",
-        body: "Quatre prestataires y ont accès, et uniquement pour la tâche que nous leur avons confiée : Resend achemine les formulaires vers notre boîte de réception, Netlify héberge le site et conserve des journaux de serveur ordinaires, Fapshi traite les paiements des places payantes selon ses propres conditions de confidentialité, et — seulement si vous l'autorisez — Umami compte les visites anonymes. Les vidéos de la bibliothèque YouTube, et les séances enregistrées de la page Académie, sont lues depuis YouTube, qui n'est contacté que lorsque vous appuyez sur lecture ou ouvrez une séance. Une candidature à la Cohorte 0 est aussi vue par MKV Academy, qui organise la cohorte avec nous ; l'un comme l'autre peut vous écrire au sujet de sessions et d'ateliers ultérieurs, et cesse sur simple demande. Au-delà, nous ne vendons ni ne partageons vos coordonnées, et nous ne vous inscrivons à aucune liste de diffusion sans vous le demander.",
+        body: "Cinq prestataires y ont accès, et uniquement pour la tâche que nous leur avons confiée : Resend achemine les formulaires vers notre boîte de réception, un compte Gmail géré par Google, Netlify héberge le site et conserve des journaux de serveur ordinaires, Fapshi traite les paiements des places payantes selon ses propres conditions de confidentialité, et — seulement si vous l'autorisez — Umami compte les visites anonymes. Les vidéos de la bibliothèque YouTube, et les séances enregistrées de la page Académie, sont lues depuis YouTube, qui n'est contacté que lorsque vous appuyez sur lecture ou ouvrez une séance. Une candidature à la Cohorte 0 est aussi vue par MKV Academy, qui organise la cohorte avec nous ; l'un comme l'autre peut vous écrire au sujet de sessions et d'ateliers ultérieurs, et cesse sur simple demande. Au-delà, nous ne vendons ni ne partageons vos coordonnées, et nous ne vous inscrivons à aucune liste de diffusion sans vous le demander.",
+      },
+      {
+        title: "Hors du Cameroun",
+        body: "Fapshi est camerounais. Resend, Google, Netlify et Umami ne le sont pas : ce qu'ils traitent est conservé hors du Cameroun, aux États-Unis pour Resend. Quand vous nous envoyez un formulaire, vos données quittent donc le pays. Au Cameroun, les données personnelles sont protégées par la loi n° 2024/017 du 23 décembre 2024.",
       },
       {
         title: "Durée de conservation",
@@ -2029,7 +2047,7 @@ const fr: Dictionary = {
       },
       {
         title: "Cookies",
-        body: "Aucun. Ni cookie publicitaire, ni cookie de mesure d'audience, ni cookie de notre fait. La liste complète de ce qui est enregistré dans votre navigateur — trois éléments, qui ne quittent jamais votre appareil — figure au bas de cette page, avec le réglage qui commande la seule chose facultative que nous fassions.",
+        body: "Aucun. Ni cookie publicitaire, ni cookie de mesure d'audience, ni cookie de notre fait. La liste complète de ce qui est enregistré dans votre navigateur, et qui ne quitte jamais votre appareil, figure au bas de cette page, avec le réglage qui commande la seule chose facultative que nous fassions.",
       },
       {
         title: "Vos droits",
@@ -2047,7 +2065,7 @@ const fr: Dictionary = {
     storage: {
       title: "Cookies et stockage",
       intro:
-        "Ce site ne dépose aucun cookie — pas un seul, pas même le nôtre. Trois éléments sont enregistrés dans votre navigateur et ne quittent jamais votre appareil ; un seul élément est compté, et seulement si vous l'autorisez. C'est toute la liste.",
+        "Ce site ne dépose aucun cookie — pas un seul, pas même le nôtre. Les éléments ci-dessous sont enregistrés dans votre navigateur et ne quittent jamais votre appareil ; un seul élément est compté, et seulement si vous l'autorisez. C'est toute la liste.",
       columns: {
         what: "Quoi",
         why: "Pourquoi",
@@ -2063,9 +2081,9 @@ const fr: Dictionary = {
           refuse: "Sans lui, il faudrait reposer la même question à chaque page. Effacer les données de votre navigateur le supprime.",
         },
         {
-          what: "Bibliothèque YouTube",
+          what: "Vidéos YouTube",
           key: "4tun.library",
-          why: "Retient que vous avez déjà donné une adresse pour les fichiers de la bibliothèque, pour que les fichiers de chaque épisode restent ouverts sans vous la redemander.",
+          why: "Retient que vous avez déjà donné une adresse pour les fichiers des vidéos, pour que les fichiers de chaque épisode restent ouverts sans vous la redemander.",
           kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
           refuse: "Il n'existe qu'à partir du moment où vous demandez les fichiers. Effacer les données de votre navigateur le supprime.",
         },
@@ -2089,6 +2107,27 @@ const fr: Dictionary = {
           why: "Compte le nombre de fois où vous avez refusé la visite vidéo proposée sur la page d'accueil, pour ne plus poser la question après le cinquième refus.",
           kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
           refuse: "Il n'existe qu'à partir de votre premier refus. Effacer les données de votre navigateur le supprime.",
+        },
+        {
+          what: "Votre inscription à la liste",
+          key: "4tun.joined",
+          why: "Retient que vous avez laissé votre adresse, pour que les encadrés d'inscription ne vous la redemandent plus. Il contient un oui, pas l'adresse.",
+          kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
+          refuse: "Il n'existe qu'une fois inscrit. Effacer les données de votre navigateur le supprime.",
+        },
+        {
+          what: "Une candidature commencée",
+          key: "4tun.apply",
+          why: "Garde votre nom, votre e-mail, votre numéro WhatsApp, votre version de SolidWorks et vos raisons de postuler, pour qu'une connexion coupée ne vous fasse pas perdre vos réponses. Les captures ne sont pas gardées.",
+          kept: "Votre navigateur, sur cet appareil, jusqu'à l'envoi de la candidature. Après 14 jours, elle est supprimée à la prochaine ouverture du formulaire.",
+          refuse: "Appuyez sur « Effacer mes réponses » dans le formulaire. Faites-le sur un ordinateur partagé.",
+        },
+        {
+          what: "Les sons de l'interface",
+          key: "4tun.sound",
+          why: "Retient si vous avez activé ou coupé les sons.",
+          kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
+          refuse: "Il n'existe qu'après un appui sur le bouton du son. Effacer les données de votre navigateur le supprime.",
         },
         {
           what: "Comptage anonyme des visites",
@@ -2122,7 +2161,7 @@ const fr: Dictionary = {
 
   terms: {
     title: "Conditions d'utilisation",
-    updated: "Dernière mise à jour : 24 novembre 2026",
+    updated: "Dernière mise à jour : 12 décembre 2026",
     intro:
       "Les r\u00e8gles de ce site et des formations que nous conduisons. \u00c9crites simplement, car des conditions que personne ne lit ne prot\u00e8gent personne.",
     sections: [
@@ -2144,7 +2183,7 @@ const fr: Dictionary = {
       },
       {
         title: "Remboursements",
-        body: "Demandez-le dans les 7 jours suivant votre paiement, et avant la deuxième séance en direct : nous remboursons la totalité. Passé ces 7 jours et avant la deuxième séance, nous remboursons la moitié. À partir de la deuxième séance, il n'y a plus de remboursement. Si nous annulons ou reportons une cohorte, vous choisissez : le remboursement intégral, ou une place dans la suivante. Les remboursements sont versés par Mobile Money au numéro qui a payé, sous 7 jours après votre demande.",
+        body: "Vous avez 15 jours à compter de votre paiement pour changer d'avis, sans donner de raison : nous remboursons la totalité. Une seule limite : dès que vous avez assisté à deux séances en direct, le remboursement intégral ne s'applique plus, même pendant ces 15 jours. Passé les 15 jours, nous remboursons la moitié jusqu'à la deuxième séance en direct, puis plus rien à partir de celle-ci. Pour le demander, écrivez à l'adresse indiquée en bas de page. Si nous annulons ou reportons une cohorte, vous choisissez : le remboursement intégral, ou une place dans la suivante. Les remboursements sont versés par Mobile Money au numéro qui a payé, sous 7 jours après votre demande.",
       },
       {
         title: "Ne payez que par ce site",
@@ -2229,22 +2268,6 @@ const fr: Dictionary = {
     reach: "Nous joindre",
     whatsapp: "Communauté WhatsApp",
     backToTop: "Haut de page",
-  },
-
-  notFound: {
-    eyebrow: "404 · Introuvable",
-    title: "Ce plan ne figure pas dans les archives.",
-    body: "La page que vous cherchez n'existe pas ou a été déplacée. La carte de l'écosystème ci-dessous vous remettra sur la bonne voie.",
-    backHome: "Retour à l'accueil",
-    report: "Signaler un lien brisé",
-  },
-
-  error: {
-    eyebrow: "Erreur · Une défaillance est survenue",
-    title: "Un composant a cédé.",
-    body: "Quelque chose s'est mal passé de notre côté — pas du vôtre. Réessayez ; si le problème persiste, dites-le-nous et nous le corrigerons.",
-    tryAgain: "Réessayer",
-    backHome: "Retour à l'accueil",
   },
 };
 

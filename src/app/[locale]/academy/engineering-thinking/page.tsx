@@ -197,7 +197,7 @@ export default async function PathPage({ params }: Params) {
         </div>
         <h1 className="mt-3 text-display-sm text-foreground">{t.title}</h1>
         <p className="mt-3 text-lead text-foreground">{t.tagline}</p>
-        <p className="mt-4 text-lead text-muted">{t.intro}</p>
+        <p className="mt-4 max-w-xl text-lead text-muted">{t.intro}</p>
         <p className="readout mt-3">{tt.device}</p>
 
         <div className="mt-8 grid gap-3 sm:grid-cols-2">

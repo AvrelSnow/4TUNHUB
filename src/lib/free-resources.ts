@@ -172,7 +172,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
     key: "simulation",
     items: [
       {
-        name: "The 4TUNHub YouTube library",
+        name: "The 4TUNHub YouTube videos",
         by: "4TUNHub",
         url: "/academy/youtube",
         internal: true,

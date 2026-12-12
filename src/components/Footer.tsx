@@ -3,6 +3,7 @@ import { Container } from "./ui/Container";
 import { Logo } from "./ui/Logo";
 import { CONSENT_ANCHOR } from "@/lib/consent";
 import { EmailCapture } from "./EmailCapture";
+import { UntilJoined } from "./UntilJoined";
 import { flattenTree } from "@/lib/sitemap";
 import {
   CONTACT_EMAIL,
@@ -120,21 +121,24 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       <Container size="wide" className="pt-6 sm:pt-10">
         {/* The list, first, as a card: the one thing we ask for on every
             page. The track is fixed to `academy` because the line above
-            the field promises course dates, nothing else. */}
-        <div className="spotlight flex flex-col gap-6 rounded-3xl bg-surface p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
-          <div className="max-w-md">
-            <p className="text-headline text-foreground">{dict.waitlist.inline.footer.title}</p>
-            <p className="mt-2 text-sm leading-6">{dict.waitlist.inline.footer.body}</p>
+            the field promises course dates, nothing else. Gone once the
+            visitor has joined. */}
+        <UntilJoined>
+          <div className="spotlight flex flex-col gap-6 rounded-3xl bg-surface p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+            <div className="max-w-md">
+              <p className="text-headline text-foreground">{dict.waitlist.inline.footer.title}</p>
+              <p className="mt-2 text-sm leading-6">{dict.waitlist.inline.footer.body}</p>
+            </div>
+            <EmailCapture
+              t={dict.waitlist}
+              track="academy"
+              tone="footer"
+              privacyHref={localizeHref(locale, "/privacy")}
+              moreHref={localizeHref(locale, "/waitlist")}
+              className="lg:w-[28rem] lg:shrink-0"
+            />
           </div>
-          <EmailCapture
-            t={dict.waitlist}
-            track="academy"
-            tone="footer"
-            privacyHref={localizeHref(locale, "/privacy")}
-            moreHref={localizeHref(locale, "/waitlist")}
-            className="lg:w-[28rem] lg:shrink-0"
-          />
-        </div>
+        </UntilJoined>
 
         {/* Who we are, the map, and how to reach us. */}
         <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
@@ -143,13 +147,13 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             <p className="mt-5 max-w-xs text-sm leading-6">{dict.footer.blurb}</p>
             <ul className="mt-6 flex gap-2">
               {socials.map((x) => (
-                <li key={x.name}>
+                <li key={x.name} className="group">
                   <a
                     href={x.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${x.name} (${dict.footer.newTab})`}
-                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-muted transition-[color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-hairline hover:text-foreground"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-muted transition-[color,border-color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:border-hairline group-hover:text-foreground"
                   >
                     <Glyph name={x.icon} className="h-[18px] w-[18px]" />
                   </a>
@@ -162,7 +166,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             {columns.map((col) => (
               <nav key={col.title(dict)} aria-label={col.title(dict)}>
                 <p className="text-sm font-semibold text-foreground">{col.title(dict)}</p>
-                <ul className="mt-4 space-y-3">
+                <ul className="mt-2">
                   {col.links.map((link) => {
                     if ("href" in link) {
                       return (
@@ -171,7 +175,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                             href={link.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-sm transition-colors hover:text-foreground"
+                            className="inline-block py-2 text-sm transition-colors hover:text-foreground"
                           >
                             {link.label(dict)} <span aria-hidden="true">{"\u2197"}</span>
                           </a>
@@ -184,7 +188,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                       <li key={link.key}>
                         <Link
                           href={localizeHref(locale, node.href)}
-                          className="text-sm transition-colors hover:text-foreground"
+                          className="inline-block py-2 text-sm transition-colors hover:text-foreground"
                         >
                           {link.key === "founder" ? dict.nav.menus.founder : (dict.routes[link.key] ?? node.label)}
                         </Link>
@@ -197,9 +201,9 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
             <div>
               <p className="text-sm font-semibold text-foreground">{dict.footer.reach}</p>
-              <ul className="mt-4 space-y-3 text-sm">
+              <ul className="mt-2 text-sm">
                 <li>
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="break-all text-foreground hover:underline hover:underline-offset-4">
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="inline-block py-2 break-all text-foreground hover:underline hover:underline-offset-4">
                     {CONTACT_EMAIL}
                   </a>
                 </li>
@@ -208,12 +212,12 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                     href={WHATSAPP_COMMUNITY_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-colors hover:text-foreground"
+                    className="inline-block py-2 transition-colors hover:text-foreground"
                   >
                     {dict.footer.whatsapp} {"\u2197"}
                   </a>
                 </li>
-                <li>{SITE_LOCATION}</li>
+                <li className="py-2">{SITE_LOCATION}</li>
               </ul>
             </div>
           </div>
@@ -229,7 +233,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             <p className="mt-2 text-sm leading-6">{dict.footer.founderLine}</p>
             <Link
               href={localizeHref(locale, "/about/founder")}
-              className="mt-2 inline-block text-sm text-accent underline decoration-brand-500 decoration-2 underline-offset-4"
+              className="inline-block py-2 text-sm text-accent underline decoration-brand-500 decoration-2 underline-offset-4"
             >
               {dict.footer.meetFounder}
             </Link>
@@ -262,8 +266,8 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             © {new Date().getFullYear()} 4TUNHub. {dict.footer.rights}
             <span className="hidden md:inline"> · {dict.footer.motto}</span>
           </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href={localizeHref(locale, "/privacy")} className="transition-colors hover:text-foreground">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+            <Link href={localizeHref(locale, "/privacy")} className="inline-block py-2 transition-colors hover:text-foreground">
               {dict.routes.privacy}
             </Link>
             {/* Withdrawing permission has to be as easy as giving it, so the
@@ -271,11 +275,11 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 that asked once. */}
             <Link
               href={localizeHref(locale, `/privacy#${CONSENT_ANCHOR}`)}
-              className="transition-colors hover:text-foreground"
+              className="inline-block py-2 transition-colors hover:text-foreground"
             >
               {dict.privacy.storage.title}
             </Link>
-            <Link href={localizeHref(locale, "/terms")} className="transition-colors hover:text-foreground">
+            <Link href={localizeHref(locale, "/terms")} className="inline-block py-2 transition-colors hover:text-foreground">
               {dict.routes.terms}
             </Link>
           </div>

@@ -231,7 +231,7 @@ their pages render in JavaScript).
   the "How you learn" block (online courses, mentoring) and the instructor
   block (the founder page has it). `src/lib/academy.ts` is gone.
 - The library moved from `/academy/ls-dyna` to **`/academy/youtube`**, named
-  "YouTube library". The old address, with or without a language prefix and
+  "YouTube library" (renamed "YouTube videos" on 2026-12-13). The old address, with or without a language prefix and
   for every episode, redirects permanently (`next.config.ts`).
   The file URLs under `/library/ls-dyna/` did not move.
 - **Previews** live in `public/images/previews/` and are always ours: the CSP

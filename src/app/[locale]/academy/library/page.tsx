@@ -12,6 +12,7 @@ import { formatCurrency } from "@/lib/i18n/format";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
 import { ACADEMY_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
+import "./library.css";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -35,12 +36,10 @@ export default async function ShelfPage({ params }: Params) {
   const dict = await getDictionary(locale);
   const t = dict.shelf;
 
-  const cards: ShelfCard[] = shelfItems.map(({ hook, about, internal, product, ...item }) => {
+  const cards: ShelfCard[] = shelfItems.map(({ hook, about, product, ...item }) => {
     const payHref = product && paymentUrl(product);
     return {
       ...item,
-      url: internal ? localizeHref(locale, item.url) : item.url,
-      external: !internal,
       hook: hook[locale],
       about: about[locale],
       sale:
@@ -57,7 +56,7 @@ export default async function ShelfPage({ params }: Params) {
       </PageHero>
 
       <Section rhythm="compressed" className="pt-0 sm:pt-0 lg:pt-0">
-        <ShelfBrowser cards={cards} labels={t} waitlistHref={localizeHref(locale, "/waitlist?track=academy")} />
+        <ShelfBrowser cards={cards} labels={t} />
       </Section>
 
       <CtaPanel

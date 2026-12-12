@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
  */
 
 const controlBase =
-  "w-full rounded-xl border border-hairline bg-surface-2 px-4 py-3.5 text-base text-foreground placeholder:text-muted transition-[border-color,box-shadow] duration-200 hover:border-subtle focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15 aria-[invalid=true]:border-danger";
+  "w-full rounded-xl border border-field bg-surface-2 px-4 py-3.5 text-base text-foreground placeholder:text-muted transition-[border-color,box-shadow] duration-200 hover:border-muted focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15 aria-[invalid=true]:border-danger";
 
 type CommonProps = {
   label: string;
@@ -40,12 +40,12 @@ export function InputField({
         {...props}
       />
       {hint && !error && (
-        <p id={`${id}-hint`} className="text-2xs text-muted">
+        <p id={`${id}-hint`} className="text-sm text-muted">
           {hint}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="text-2xs font-medium text-danger">
+        <p id={`${id}-error`} className="text-sm font-medium text-danger">
           {error}
         </p>
       )}
@@ -84,12 +84,12 @@ export function SelectField({
         {children}
       </select>
       {hint && !error && (
-        <p id={`${id}-hint`} className="text-2xs text-muted">
+        <p id={`${id}-hint`} className="text-sm text-muted">
           {hint}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="text-2xs font-medium text-danger">
+        <p id={`${id}-error`} className="text-sm font-medium text-danger">
           {error}
         </p>
       )}
@@ -120,12 +120,12 @@ export function TextareaField({
         {...props}
       />
       {hint && !error && (
-        <p id={`${id}-hint`} className="text-2xs text-muted">
+        <p id={`${id}-hint`} className="text-sm text-muted">
           {hint}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="text-2xs font-medium text-danger">
+        <p id={`${id}-error`} className="text-sm font-medium text-danger">
           {error}
         </p>
       )}

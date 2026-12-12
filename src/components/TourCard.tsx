@@ -132,7 +132,7 @@ export function TourCard({ locale, t }: { locale: Locale; t: Dictionary["tour"] 
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
               allowFullScreen
               referrerPolicy="strict-origin-when-cross-origin"
-              className="mt-4 aspect-video w-full rounded-2xl bg-foreground"
+              className="mt-4 aspect-video w-full rounded-xl bg-foreground"
             />
           </div>
         )}

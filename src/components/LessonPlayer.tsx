@@ -57,6 +57,7 @@ export function LessonPlayer({
   ends,
   nextHref,
   nextLabel,
+  teaser,
   pathHref,
   lang,
   glyph,
@@ -68,6 +69,8 @@ export function LessonPlayer({
   ends: readonly number[];
   nextHref?: string;
   nextLabel: string;
+  /** A question the next lesson answers; none when a warm-up comes first. */
+  teaser?: string;
   pathHref: string;
   lang: string;
   glyph: Record<"bolt" | "flame", ReactNode>;
@@ -412,6 +415,12 @@ export function LessonPlayer({
             </dl>
           )}
           {closing.__html && <div className="lab pl-closing" dangerouslySetInnerHTML={closing} />}
+          {teaser && (
+            <p className="pl-teaser pl-rise" style={{ "--d": ".85s" } as CSSProperties}>
+              <small>{t.teaserLabel}</small>
+              {teaser}
+            </p>
+          )}
           <div className="pl-end-go">
             {newDay ? (
               <button type="button" className="pl-btn" onClick={() => (setStreakShown(true), setMoved(true))}>

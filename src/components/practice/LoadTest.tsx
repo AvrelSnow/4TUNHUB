@@ -85,7 +85,7 @@ export function LoadTest({
   });
 
   return (
-    <section aria-labelledby="load-test" className="mt-6 rounded-3xl bg-ink-900 p-5 text-white sm:p-7">
+    <section aria-labelledby="load-test" className="mt-6 on-dark rounded-3xl bg-ink-900 p-5 text-white sm:p-7">
       <p className="text-sm font-semibold text-brand-500">{t.eyebrow}</p>
       <h3 id="load-test" className="mt-1 text-headline">
         {fmt(holds ? t.holds : t.fails, { t: number(t_, 1) })}

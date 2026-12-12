@@ -1,0 +1,61 @@
+/* The Library's books: real covers standing on the page, nothing around
+   them. A cover tilts under the pointer; a press opens it as a <dialog>
+   (ShelfBrowser.tsx). Both halves of the open book turn around the same
+   spine: the cover swings away to the left and, from 48rem up, the left
+   page lands in its place. No script moves anything. */
+
+.book { position: relative; display: block; width: 100%; perspective: 900px; }
+.book-pages {
+  position: absolute; inset: 2px 0 2px 4px; border-radius: 0.125rem 0.375rem 0.375rem 0.125rem;
+  background: var(--color-surface-2); box-shadow: inset 0 0 0 1px var(--color-border);
+}
+/* The covers come in their own shapes, so the picture sets the height. */
+.book img {
+  position: relative; display: block; width: 100%; height: auto; border-radius: 0.125rem 0.375rem 0.375rem 0.125rem;
+  box-shadow: 0 0 0 1px rgb(20 24 29 / 0.08), var(--shadow-e2);
+  transform-origin: left center; transition: transform 0.35s var(--ease-out-quart);
+}
+@media (hover: hover) {
+  .book:hover img { transform: rotateY(-20deg); }
+}
+
+html:has(.open-book[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.open-book {
+  width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 1rem;
+  border: 0; background: none; overflow: hidden auto;
+}
+.open-book[open] { display: grid; }
+.open-book::backdrop { background: rgb(20 24 29 / 0.82); }
+
+.spread { position: relative; display: grid; width: 100%; max-width: 26rem; margin: auto; perspective: 2200px; }
+.spread-page { min-width: 0; background: var(--color-surface-2); }
+.spread-left { border-radius: 0.25rem 0.75rem 0 0; }
+.spread-left img { width: auto; max-width: 100%; height: auto; max-height: 13rem; box-shadow: 0 0 0 1px rgb(20 24 29 / 0.08), var(--shadow-e2); }
+.spread-right { border-radius: 0 0 0.75rem 0.25rem; }
+.spread-cover {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: 0.25rem 0.75rem 0.75rem 0.25rem;
+  background: var(--color-secondary); backface-visibility: hidden; transform-origin: left center; transform: rotateY(-180deg);
+  animation: book-cover 0.6s var(--ease-in-out-quart);
+}
+.spread-cover img { width: 100%; height: 100%; object-fit: contain; }
+@media (min-width: 48rem) {
+  .spread { grid-template-columns: 1fr 1fr; max-width: 56rem; min-height: 34rem; animation: book-centre 0.6s var(--ease-in-out-quart); }
+  .spread-left {
+    border-radius: 0.75rem 0 0 0.75rem; box-shadow: inset -24px 0 24px -24px rgb(20 24 29 / 0.35);
+    backface-visibility: hidden; transform-origin: right center; animation: book-page 0.6s var(--ease-in-out-quart);
+  }
+  .spread-left img { max-height: 24rem; }
+  .spread-right { border-radius: 0 0.75rem 0.75rem 0; box-shadow: inset 24px 0 24px -24px rgb(20 24 29 / 0.35); }
+  .spread-cover { left: 50%; }
+}
+@keyframes book-cover { from { transform: rotateY(0); } }
+@keyframes book-page { from { transform: rotateY(180deg); } }
+@keyframes book-centre { from { translate: -25% 0; } }
+
+/* Opened from the keyboard, or with reduced motion: already open. */
+.open-book[data-instant] :is(.spread, .spread-left, .spread-cover) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .spread, .spread-left, .spread-cover { animation: none; }
+  .book img { transition: none; }
+  .book:hover img { transform: none; }
+}
