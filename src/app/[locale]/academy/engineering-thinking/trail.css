@@ -37,7 +37,7 @@
 .course-seg .is-here { background: var(--color-background); color: var(--color-foreground); box-shadow: 0 1px 0 var(--color-ink-200), 0 2px 6px -2px rgb(20 24 29 / 0.18); }
 .course-seg button:hover { color: var(--color-foreground); }
 .course-seg button[aria-expanded="true"] { background: var(--color-background); }
-.course-seg small { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-ink-400); }
+.course-seg small { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-ink-500); }
 @media (max-width: 26rem) {
   .course-seg > * { flex-direction: column; gap: 0.1rem; }
 }

@@ -79,7 +79,8 @@ export function ChallengeRunner({
       (_, src: string) =>
         `<img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(fill(challenge.drawings[src], values, lang))}"`,
     );
-    return { __html: html };
+    // The drawing scrolls sideways on a phone: the keyboard must reach it.
+    return { __html: html.replaceAll('<div class="pan">', '<div class="pan" tabindex="0">') };
   }, [params, challenge, constants, lang]);
 
   if (!run || !params || !sheet) {

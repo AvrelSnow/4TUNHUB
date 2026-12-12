@@ -343,14 +343,16 @@ export function LessonPlayer({
 
       {sheet && (
         <div className={sheet.good ? "pl-sheet is-good" : "pl-sheet is-bad"} role="status">
-          <p className="pl-sheet-t">
+          <p id="pl-sheet-t" className="pl-sheet-t">
             <span aria-hidden="true">{sheet.good ? "✓" : "✕"}</span>
             {sheet.title}
           </p>
-          {sheet.note && <p className="pl-note">{sheet.note}</p>}
+          {sheet.note && <p id="pl-sheet-n" className="pl-note">{sheet.note}</p>}
           <button
             id="pl-sheet-go"
             type="button"
+            // The focus lands here, so the verdict is read with the button.
+            aria-describedby="pl-sheet-t pl-sheet-n"
             className="pl-btn"
             onClick={sheet.good ? () => go(at + 1) : retry}
           >

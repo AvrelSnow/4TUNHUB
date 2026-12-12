@@ -239,7 +239,7 @@
 .pl-bar { position: relative; flex: 1; height: 1rem; border-radius: 9999px; background: var(--color-ink-100); overflow: hidden; }
 .pl-bar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--color-brand-500); transition: width 0.7s var(--ease-spring); }
 .pl-bar i::after { content: ""; position: absolute; left: 0.5rem; right: 0.5rem; top: 0.25rem; height: 0.25rem; border-radius: 2px; background: rgb(255 255 255 / 0.5); }
-.pl-xp { display: inline-flex; align-items: center; gap: 0.2rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--color-brand-700); }
+.pl-xp { display: inline-flex; align-items: center; gap: 0.2rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--color-brand-800); }
 .pl-xp svg { width: 1.25rem; height: 1.25rem; }
 .pl-review {
   margin: 0.5rem 0 0; padding: 0.4rem 0.75rem; border-radius: 0.6rem; background: var(--color-ink-50);
