@@ -68,7 +68,7 @@ export default async function FreeResourcesPage({ params }: Params) {
                       <div className="flex flex-1 flex-col p-6 sm:p-7">
                       <div className="flex flex-wrap items-center gap-2">
                         <Badge variant="amber">{t.costs[r.cost]}</Badge>
-                        {r.lang === "fr" && <Badge variant="outline">{t.langs.fr}</Badge>}
+                        {r.lang !== "en" && <Badge variant="outline">{t.langs[r.lang]}</Badge>}
                         {r.facts?.map((f) => (
                           <Badge key={f} variant="outline">
                             {f}

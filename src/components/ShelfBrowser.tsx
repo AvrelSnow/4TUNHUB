@@ -57,7 +57,7 @@ export function ShelfBrowser({
 
   const words = plain(query).split(/\s+/).filter(Boolean);
   const visible = cards.filter((card) => {
-    if (FILTERS.some(({ key }) => selected[key] && card[key] !== selected[key])) return false;
+    if (FILTERS.some(({ key }) => selected[key] && card[key] !== selected[key] && card[key] !== "both")) return false;
     const text = plain(
       `${card.title} ${card.by} ${card.hook} ${card.about} ${labels.filters.subject.options[card.subject]}`,
     );

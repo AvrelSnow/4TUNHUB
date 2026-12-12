@@ -1,4 +1,5 @@
 import data from "@/content/engineering-thinking.json";
+import type { Locale } from "@/lib/i18n/config";
 
 /**
  * ENGINEERING THINKING — Branch 1 of the 4TUNHUB Lab, as a guided path in
@@ -10,7 +11,10 @@ import data from "@/content/engineering-thinking.json";
  * carries the band of answers the grader would accept. Nothing here holds
  * a formula or an answer. Edit a lesson in the Lab, then re-run the export.
  *
- * The lessons are in English; the page around them is bilingual.
+ * Both languages come from the Lab: the same engine fills the English and the
+ * French with the same numbers, so ids, checks, bands and drawings are equal
+ * and only the words differ (tests/lesson-french.test.mjs). Where no word is
+ * needed, either will do.
  */
 
 export const PATH_ROOT = "/academy/engineering-thinking";
@@ -40,10 +44,7 @@ export type PathLesson = {
   steps: string[];
 };
 
-export const path = data as {
-  /** The bracket drawing, one `data-piece` per card. */
-  assembly: string;
-  source: string;
+type PathWords = {
   title: string;
   tagline: string;
   need: string[];
@@ -52,9 +53,18 @@ export const path = data as {
   lessons: Record<string, PathLesson>;
 };
 
-export const lessonIds = Object.keys(path.lessons);
+/** The bracket drawing, one `data-piece` per card. It carries no word. */
+export const assembly: string = data.assembly;
 
-export function findLesson(id: string) {
+const words = data as unknown as Record<Locale, PathWords>;
+
+/** The path in one language. */
+export const pathIn = (locale: Locale) => words[locale];
+
+export const lessonIds = Object.keys(words.en.lessons);
+
+export function findLesson(id: string, locale: Locale) {
+  const path = words[locale];
   const lesson = path.lessons[id];
   if (!lesson) return undefined;
   const card = path.cards.find((c) => c.id === lesson.card)!;

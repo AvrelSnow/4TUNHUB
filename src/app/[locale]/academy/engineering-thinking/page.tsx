@@ -18,7 +18,7 @@ import {
   warmupPath,
   warmupUnits,
 } from "@/lib/practice/data";
-import { PATH_ROOT, lessonPath, path } from "@/lib/engineering-thinking";
+import { PATH_ROOT, assembly, lessonPath, pathIn } from "@/lib/engineering-thinking";
 import { WARMUP_AFTER, layout, route } from "@/lib/trail";
 import { screenCount } from "@/lib/lesson-screens";
 import { isLocale } from "@/lib/i18n/config";
@@ -37,7 +37,7 @@ const checksIn = (steps: string[]) =>
 
 /** The band a typed-number check accepts, from the lesson that asks it. */
 function band(lesson: string, id: string) {
-  const found = path.lessons[lesson].steps
+  const found = pathIn("en").lessons[lesson].steps
     .join("")
     .match(new RegExp(`data-check="${id}" data-lo="([^"]+)" data-hi="([^"]+)"`));
   if (!found) throw new Error(`The first-visit question's check "${id}" is gone from the lesson "${lesson}"`);
@@ -70,12 +70,10 @@ export default async function PathPage({ params }: Params) {
   if (!isLocale(locale)) notFound();
   const dict = await getDictionary(locale);
   const t = dict.path;
+  const path = pathIn(locale);
   const hrefs = Object.fromEntries(
     path.cards.flatMap((c) => c.lessons.map((l) => [l.id, localizeHref(locale, lessonPath(l.id))])),
   );
-  // The route's own needs and outcomes come from the Lab, in English; the
-  // French page leads with its own tagline and intro instead.
-  const english = locale === "en";
 
   const lessons = path.cards.flatMap((c) =>
     c.open
@@ -112,7 +110,7 @@ export default async function PathPage({ params }: Params) {
     ...cards.map((c, i) => ({
       id: c.id,
       label: `${fmt(tt.unit, { n: c.number! })} · ${c.lessons.length === 1 ? tt.oneLesson : fmt(tt.lessons, { n: c.lessons.length })}`,
-      title: t.cards[c.id]?.title ?? c.title,
+      title: c.title,
       dark: i % 2 === 1,
       nodes: [
         ...c.lessons.map((l) => ({
@@ -140,7 +138,7 @@ export default async function PathPage({ params }: Params) {
     {
       id: "boss",
       label: tt.final,
-      title: t.cards.boss?.title ?? boss?.title ?? names[BRACKET_ID].title,
+      title: boss?.title ?? names[BRACKET_ID].title,
       dark: true,
       nodes: [
         {
@@ -186,7 +184,7 @@ export default async function PathPage({ params }: Params) {
             cards={markCards}
             bracketId={BRACKET_ID}
             allReadHref="#trail"
-            assembly={path.assembly}
+            assembly={assembly}
             taster={band(TASTER.lesson, TASTER.check)}
             lang={locale}
             t={dict.board}
@@ -200,26 +198,23 @@ export default async function PathPage({ params }: Params) {
         <h1 className="mt-3 text-display-sm text-foreground">{t.title}</h1>
         <p className="mt-3 text-lead text-foreground">{t.tagline}</p>
         <p className="mt-4 text-lead text-muted">{t.intro}</p>
-        {t.languageNote && <p className="readout mt-3">{t.languageNote}</p>}
-        <p className="readout mt-1">{tt.device}</p>
+        <p className="readout mt-3">{tt.device}</p>
 
-        {english && (
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            {[
-              { title: t.need, items: path.need },
-              { title: t.able, items: path.able },
-            ].map((b) => (
-              <div key={b.title} className="rounded-2xl bg-surface p-5">
-                <h2 className="text-sm font-semibold text-muted">{b.title}</h2>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-foreground">
-                  {b.items.map((x) => (
-                    <li key={x}>{x}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        )}
+        <div className="mt-8 grid gap-3 sm:grid-cols-2">
+          {[
+            { title: t.need, items: path.need },
+            { title: t.able, items: path.able },
+          ].map((b) => (
+            <div key={b.title} className="rounded-2xl bg-surface p-5">
+              <h2 className="text-sm font-semibold text-muted">{b.title}</h2>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-foreground">
+                {b.items.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
 
         <div className="mt-10">
           <Trail

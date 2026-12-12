@@ -26,7 +26,7 @@ export type FreeResource = {
   /** True for a path on this site, so the page localises it. */
   internal?: boolean;
   cost: Cost;
-  lang: "en" | "fr";
+  lang: "en" | "fr" | "both";
   note: string;
   /** The note in French, for the cards a French reader is most likely to need. */
   noteFr?: string;
@@ -261,10 +261,10 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         url: "/academy/engineering-thinking",
         internal: true,
         cost: "free",
-        lang: "en",
+        lang: "both",
         preview: "/images/previews/engineering-thinking.webp",
-        note: "Our own path: eleven short lessons from a hanging load to a force and a bending moment, then a steel plate sized for strength and stiffness. A check at every step, no account. The lessons are in English.",
-        noteFr: "Notre propre parcours : onze leçons courtes, d'une charge suspendue jusqu'à la force et au moment de flexion, puis une plaque d'acier dimensionnée en résistance et en rigidité. Un exercice à chaque étape, sans compte. Les leçons sont en anglais.",
+        note: "Our own path: thirteen short lessons from a hanging load to a force and a bending moment, then a steel plate sized for strength and stiffness. A check at every step, no account. In English and in French.",
+        noteFr: "Notre propre parcours : treize leçons courtes, d'une charge suspendue jusqu'à la force et au moment de flexion, puis une plaque d'acier dimensionnée en résistance et en rigidité. Un exercice à chaque étape, sans compte. En français et en anglais.",
       },
       {
         name: "MIT OpenCourseWare: mechanical engineering",

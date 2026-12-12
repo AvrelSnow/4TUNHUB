@@ -95,7 +95,7 @@ test("route: one curve through every point, starting at the first", () => {
 
 test("every warm-up in the content has a place after a card that exists", () => {
   const warmups = JSON.parse(readFileSync(new URL("../src/content/warmup.json", import.meta.url), "utf8"));
-  const path = JSON.parse(readFileSync(new URL("../src/content/engineering-thinking.json", import.meta.url), "utf8"));
+  const path = JSON.parse(readFileSync(new URL("../src/content/engineering-thinking.json", import.meta.url), "utf8")).en;
   const cards = new Set(path.cards.filter((c) => c.kind === "card").map((c) => c.id));
   for (const lang of ["en", "fr"]) {
     for (const w of warmups[lang]) assert.ok(cards.has(WARMUP_AFTER[w.id]), `${lang} ${w.id}`);

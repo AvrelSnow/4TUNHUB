@@ -28,8 +28,9 @@ const fmt = (text: string, vars: Record<string, string | number>) =>
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, lesson: id } = await params;
-  const found = findLesson(id);
-  if (!isLocale(locale) || !found) return {};
+  if (!isLocale(locale)) return {};
+  const found = findLesson(id, locale);
+  if (!found) return {};
   const dict = await getDictionary(locale);
   const title = `${found.lesson.title} · ${dict.path.title}`;
   const share = { title: `${title} · ${SITE_NAME}`, description: dict.path.metaDescription };
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function LessonPage({ params }: Params) {
   const { locale, lesson: id } = await params;
   if (!isLocale(locale)) notFound();
-  const found = findLesson(id);
+  const found = findLesson(id, locale);
   if (!found) notFound();
   const dict = await getDictionary(locale);
   const t = dict.path;
@@ -80,7 +81,6 @@ export default async function LessonPage({ params }: Params) {
               {fmt(t.lesson.head, { c: card.number ?? "", i: index + 1, t: card.lessons.length, m: lesson.minutes })}
             </p>
             <h1 className="mt-2 text-display-sm text-foreground">{lesson.title}</h1>
-            {t.languageNote && <p className="readout mt-2">{t.languageNote}</p>}
           </div>
         </header>
 

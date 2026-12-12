@@ -823,7 +823,7 @@ const en = {
           design: "Design and drawing",
         },
       },
-      lang: { label: "Language", options: { en: "English", fr: "Français" } },
+      lang: { label: "Language", options: { en: "English", fr: "Français", both: "English · Français" } },
       price: { label: "Price", options: { free: "Free", paid: "Paid" } },
     },
     ctaTitle: "Not sure where to start?",
@@ -849,7 +849,7 @@ const en = {
       account: "Free account",
       audit: "Free to audit",
     } as Record<string, string>,
-    langs: { en: "English", fr: "Français" } as Record<string, string>,
+    langs: { en: "English", fr: "Français", both: "English · Français" } as Record<string, string>,
     groups: {
       solidworks: {
         title: "SolidWorks and the CSWA exam",
@@ -965,15 +965,12 @@ const en = {
     tagline: "From a load to a part.",
     intro:
       "Short lessons, one part at a time. Every formula comes with a drawing, where it comes from, the trap, a worked example and a check you answer yourself. No account: your progress stays on this device.",
-    languageNote: "",
     free: "Free",
     need: "You need",
     able: "You will be able to",
     bossBody: "Size the wall bracket on numbers of your own: eight answers. Checking an uploaded part file is not available here yet.",
     start: "Start the path",
     resume: "Continue where you stopped",
-    /** Translations of the cards' words, by id; English comes from the Lab. */
-    cards: {} as Record<string, { title: string; able: string[] }>,
     trail: {
       unit: "Unit {n}",
       lessons: "{n} lessons",

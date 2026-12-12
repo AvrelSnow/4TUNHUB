@@ -11,7 +11,7 @@ const { SCREENS, screenAt, labPartsAt, screenCount } = await import("../src/lib/
 const { earnedKeys } = await import("../src/lib/xp-streak.ts");
 const { readRecord } = await import("../src/lib/path-record.ts");
 
-const path = JSON.parse(readFileSync(new URL("../src/content/engineering-thinking.json", import.meta.url), "utf8"));
+const path = JSON.parse(readFileSync(new URL("../src/content/engineering-thinking.json", import.meta.url), "utf8")).en;
 const checksIn = (html) => (html.match(/data-check="/g) ?? []).length;
 
 for (const [id, ends] of Object.entries(SCREENS)) {

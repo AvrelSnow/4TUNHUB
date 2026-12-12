@@ -154,3 +154,50 @@ All 13 lessons now run as short screens (`lib/lesson-screens.ts`). The warm-ups 
 
 ### Not tested
 Every lesson by hand (only cantilever, datums, stress and turning-force were walked through), real phones, Safari, Firefox, a screen reader.
+
+## Step 4b: the French version (2026-12-12)
+
+The handover overstated what was missing: P001-P006, the bracket and the warm-ups already had their French. What was missing was the 13 lessons and the words of the cards and the path (about 6,600 words).
+
+### Method (approved by Fortune before translating)
+- **Translated in the Lab, exported in both languages.** Each lesson has a `<id>.fr.yaml` beside its English, holding words and the same `{{placeholders}}`. The Lab's engine fills the numbers in both, so no number, formula or answer band was typed by hand.
+- **A guard in the Lab** (`Path.translation_problems`): the export stops if a French lesson is missing, differs from its English in anything but words, or was not updated after the English changed (each French file carries a fingerprint of the English it translates).
+- **The export** (`scripts/export-lab-path.py`) writes `en` and `fr` into `engineering-thinking.json`, and applies the same site wording to both (no file checker here). The English part is identical to the previous file. The site reads it with `pathIn(locale)`.
+- The "in English" notes are gone (path, lessons, Academy page, free resources, shelf, the bracket sheet). On the shelf the path is now found under either language.
+- The French path page now shows "Il vous faut" and "Vous saurez", as the English one does. Card titles come from the Lab, so card 5 is "Des nombres à la pièce" (was "Des chiffres à la pièce").
+
+### Glossary (approved)
+| English | French |
+|---|---|
+| moment, bending moment | moment, moment de flexion |
+| lever arm | bras de levier |
+| cantilever (the beam) | poutre en porte-à-faux |
+| bracket (the part) | console |
+| root | encastrement |
+| stress, allowable stress | contrainte, contrainte admissible |
+| yield strength | limite d'élasticité (replaces "limite élastique" everywhere) |
+| safety factor | coefficient de sécurité |
+| section modulus Z | module de flexion |
+| second moment of area I | moment quadratique |
+| tip deflection | flèche en bout |
+| stock thickness | épaisseur du commerce |
+| datum | référence |
+| free-body diagram | schéma de la pièce isolée (**to confirm**) |
+
+Formal "vous"; decimal comma; no-break spaces for thousands, before `: ; ? !` and between a number and its unit.
+
+### For Fortune to decide
+1. **Read the French** before the merge.
+2. **"Schéma de la pièce isolée"** for free-body diagram: was not in the glossary he approved.
+3. **An error in the English `stress` lesson**, "The area in the wrong unit": it says the bar "looks a million times too strong". Read as MPa, the number is a million times too big, so the bar looks far too weak. The French is written correctly; the English is unchanged until he agrees.
+
+### Also fixed
+French plurals on the streak and unit counters ("1 jours d'affilée", "0 sur 1 faits").
+
+### Tested
+- Lab: 725 tests, 1 failure (`test_034_doctor … test_healthy`), which fails the same way on the Lab's untouched `main`; 36 skipped.
+- Site: 153/153 tests (new: `tests/lesson-french.test.mjs`: same checks, bands, answers, formulas, drawings and numbers part by part; every number a French lesson prints can be typed back), `tsc`, `eslint`, token check, `next build`, budget 239.4 / 246 KB (unchanged), and the browser engine against the Lab's for the 7 challenges.
+- Production build in the browser, French, 375 px: all 13 lessons to the end screen, answers typed with a comma and a space; a wrong answer twice, then right (`stress`); the bracket (8/8, after one wrong answer) and P002 (3/3); the shelf filter; all 88 Academy pages in the sitemap answer 200. No console error, no sideways overflow in the lessons.
+
+### Not tested
+Real phones, Safari, Firefox, a screen reader; the warm-ups and P001, P003-P006 by hand in French (covered by tests only). No French-speaking engineer has read the text yet.

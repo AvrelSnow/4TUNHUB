@@ -71,10 +71,11 @@ BRIEF_EDITS = {
                      "C'est la façon la plus courante de rater la pièce"),
         "chain": [
             ("Le Lab et votre rapport les appellent étapes 1 à 8.", "Les cases de réponse les appellent étapes 1 à 8."),
-            ("sur la carte du Lab", "sur le parcours"),
+            # The lessons it sends to are in French here.
+            ("sur la carte du Lab. Ces leçons sont pour l'instant en anglais ; les pages « Apprendre » "
+             "de votre dossier couvrent les mêmes étapes en français.", "sur le parcours."),
             # False once values print with a French comma.
             ("Les nombres de cette feuille utilisent le point décimal. ", ""),
-            ("les pages « Apprendre » de votre dossier couvrent", "les questions d'échauffement de la page Pratique couvrent"),
         ],
         "part_head": "## 8 · La pièce (facultatif ici)",
         "part_intro": "Pour terminer le travail, modélisez la console dans n'importe quel logiciel de\nCAO. La vérification de votre fichier n'est pas encore disponible ici : ce sont\nvos huit réponses qui sont vérifiées.",

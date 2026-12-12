@@ -1,7 +1,7 @@
 # Academy path: what comes next (handover, 2026-12-12)
 
 Read this first in a new session, then `docs/academy-path-build-log.md`
-(steps 1 to 4, every decision and what was and wasn't tested).
+(steps 1 to 4b, every decision and what was and wasn't tested).
 
 ## Where things stand
 
@@ -11,7 +11,9 @@ Read this first in a new session, then `docs/academy-path-build-log.md`
 - Steps 1–4 are done and committed: XP and streak, the winding path in its
   scroll window, the More practice page, the lesson player, and all 13
   lessons cut into 5 to 8 screens (`src/lib/lesson-screens.ts`).
-- 108/108 tests, build OK, client JS 239.4 / 246 KB.
+- Step 4b is done and committed: the Academy path is fully in French. Fortune
+  still has to read the French.
+- 153/153 tests, build OK, client JS 239.4 / 246 KB.
 - The worktree's local `main` ref is stale (4ffec8a). Compare and merge
   against `origin/main` after `git fetch`.
 
@@ -19,7 +21,7 @@ Read this first in a new session, then `docs/academy-path-build-log.md`
 
 | Step | What | Session |
 |---|---|---|
-| **4b** | The French version: everything a French visitor sees in the Academy, lessons included | new chat 1 |
+| **4b** | The French version: everything a French visitor sees in the Academy, lessons included | **done 2026-12-12, to be read by Fortune** |
 | **5** | Final checks, branch preview, one merge to `main` | chat 1 if it still has room, otherwise new chat 2 |
 | **6** | A new walkthrough video of the platform, recorded on the live site | its own chat, after step 5 |
 
@@ -28,84 +30,23 @@ merge, it would show the old path or need recording again.
 
 ---
 
-## Step 4b: the French version
+## Step 4b: the French version (done 2026-12-12)
 
-### What is still in English (as of 2026-12-12)
+Built; method, glossary, tests and open points are in the build log. What
+the next session needs to know:
 
-| Content | File | Size | Source |
-|---|---|---|---|
-| 13 lessons, card titles, tagline, "You need" / "You will be able to" | `src/content/engineering-thinking.json` | ~7,600 words | the Lab, through `scripts/export-lab-path.py` |
-| P001–P006 and the wall bracket challenge | `src/content/practice.json` | ~12,400 words | the Lab, through `scripts/export-lab-challenges.py` |
-| Warm-ups | `src/content/warmup.json` | already has `en` and `fr` | `export-lab-challenges.py`; check the French is complete |
-| Site labels (buttons, path, player, end screen) | `src/lib/i18n/dictionaries/fr.ts` | done | review only |
-
-The French pages say "Les leçons sont en anglais pour l'instant" in
-several places: remove that note once each piece is translated.
-
-### The rule that decides the method
-
-The handover and Fortune's first instruction: **never hand-edit Lab
-numbers, formulas or answer bands; they come from the export scripts.**
-The JSON files are generated: `export-lab-path.py` says "never edit the
-JSON by hand". A French version must therefore not be a hand-edited copy
-of the English JSON.
-
-**First task of the session: read how the Lab stores its lessons
-(`C:\4TUNHUBLAB.COM`) and propose the method to Fortune before translating
-anything.** Two candidates:
-
-1. **Translate in the Lab, export both languages (recommended if the Lab
-   keeps lesson text as templates with the numbers filled in by its engine).**
-   The engine then writes the numbers into the French text itself, so a
-   French number can never differ from the English one. Cost: changes in a
-   second repository, the Lab, which has its own `main`.
-2. **A French text file in the site, applied by the export script.**
-   For each lesson part, the reviewed French text; the script swaps it in
-   and refuses to write if any number, formula, check id or answer band
-   differs from the English part. Everything stays in this repo; when a
-   lesson changes in the Lab, its French part goes stale and must be
-   flagged.
-
-Whichever is chosen, add a test that compares each English and French
-part: same `data-check` ids, same `data-lo` / `data-hi`, same answer
-letters, same drawings, and the same numbers in the text (allowing for
-French number formatting, see below).
-
-### French details to get right
-
-- **Typed answers.** French learners write `37,5` and `37 500`. Check that
-  the answer reader (`readNumber` in `src/components/LessonPlayer.tsx` and
-  `LessonRunner.tsx`) accepts a decimal comma and a space as the thousands
-  separator, and that it still refuses truly ambiguous input. Add tests.
-- **Shown numbers.** French typography: decimal comma, a thin non-breaking
-  space for thousands (`37 500`), a non-breaking space before `:` `;` `!`
-  `?`, units after a non-breaking space (`150 N`, `250 mm`). Formulas and
-  symbols (`M = F · d`, `σ`, `Re`) stay as they are.
-- **Vocabulary.** Agree a short glossary with Fortune before the bulk
-  work and keep it in the repo, for example: moment, contrainte, limite
-  d'élasticité (Re), contrainte admissible, coefficient de sécurité,
-  module de flexion (Z), flèche, porte-à-faux (console), section, épaisseur
-  du commerce, plan de référence (référence, datum). He is the engineer
-  and the teacher: he decides the terms; the session proposes.
-- **Register.** Formal "vous", as the rest of the French site; short
-  sentences, the same tone as the English.
-- **Brand** stays 4TUNHub. Drawing labels inside the SVGs: translate the
-  words, keep the symbols.
-
-### Done means
-
-- Every French Academy page shows French: path, lessons, warm-ups, More
-  practice, challenges, end and streak screens. No "en anglais" note left
-  where the content is now French.
-- Numbers, formulas and answer bands identical to English, proved by the
-  test above. Lab export rules respected.
-- Tests, `tsc`, `eslint`, token check, `next build`, budget pass. The
-  budget counts client JS only: lesson text rendered on the server should
-  not move it, but check.
-- Browser: at least one lesson per card and two challenges walked through
-  in French on a phone-sized screen, typing answers with a comma.
-- Build log updated with the method, the glossary and what was tested;
-  commit on the branch, no push. Fortune reviews before step 5.
+- **The French lives in the Lab**, branch `claude/path-french`, worktree
+  `C:\4TUNHUBLAB.COM\.claude\worktrees\path-french`, not merged or pushed.
+  Pushing the Lab's `main` rebuilds the Lab's own site on Cloudflare Pages
+  (`docs/cloudflare-setup.md` there), so it needs Fortune's go-ahead.
+- **Merge the Lab branch before anyone re-exports from the Lab's `main`.**
+  Until then the export stops with an error there (no French lessons), and
+  must be run with `--lab` pointing at the worktree above. The site build
+  itself does not need the Lab: the JSON is committed.
+- **To correct a French sentence:** edit `paths/branch-1/lessons/<id>.fr.yaml`
+  in the Lab, run its `tests.test_026_path` from `checker/`, then
+  `python scripts/export-lab-path.py --lab <Lab folder>` and `npm test` here.
+  Never edit the JSON.
 
 ---
 
