@@ -119,7 +119,7 @@ Model lesson: `turning-force` (Card 1, lesson 3). The other 12 lessons still use
 1. **No `v:3` migration.** The step-1 plan was to map `parts[id]` to the new split through the record's version. Instead `parts` keeps counting Lab parts and the cut converts on read (`screenAt`, `labPartsAt`). Same result for old records, and changing a cut later never needs another migration. Tested: a record saved at Lab part 8 opens on screen 6.
 2. **XP per screen** for cut lessons: turning-force is 8 × 10 + 20 = 100 XP (was 11 × 10 + 20). Carried XP for an old record is counted the same way, so an old learner's total can drop by a few parts' worth; nobody loses a streak day.
 3. The mockup's "Feel it" part and its hand-written wrong-answer hints are not built (mockup only, not Lab content). The not-yet message is generic.
-4. After two misses the working shows in the card (as the old runner did). Fortune's 2026-12-12 message ("I don't want you to put the answer") may mean it should stay hidden: asked.
+4. After two misses the working shows in the card (as the old runner did). **Decided 2026-12-12 (Fortune): keep it shown.** His "I don't want you to put the answer" was about the feedback panel repeating the working, which it no longer does.
 
 ### Bundle
 239.1 / 246 KB. The player first cost 8.5 KB because the lesson page carried a second copy of the runner and the progress code; exporting the player from `LessonRunner.tsx` makes both share one chunk, leaving about 3 KB for the player.
