@@ -11,8 +11,9 @@ Read this first in a new session, then `docs/academy-path-build-log.md`
 
 ## What is left
 
-1. **`/blueprint` and `docs/PROJECT-STATE.md`** do not mention this release
-   yet. `/blueprint` needs a deploy: add it to the next batch.
+1. **`/blueprint` and `docs/PROJECT-STATE.md`** record this release
+   since 2026-12-12, on branch `claude/academy-path-data-model-c33bad` only.
+   `/blueprint` goes live with the next batch merged to `main`.
 2. **The old tour videos** on YouTube (`nzFCsygr2Do`, `6s9JhQwasJU`):
    deleted on 2026-12-12 at Fortune's request.
 3. **Never tested:** Safari, Firefox, a real screen reader.

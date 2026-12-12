@@ -4,6 +4,13 @@ _Last updated 2026-11-11, end of session (PR #2 live; R-03 passed; payment readi
 
 _Account 2FA status is deliberately not recorded in this public repo; it lives in the owner's private notes._
 
+> **Newer than the rest of this page (2026-12-12):** the Academy path, its
+> French version and the new tour are live (`main` = `6e8bf02`, PR #16), after
+> the security fixes of PR #15. What was built and tested:
+> `docs/academy-path-build-log.md`. What is left: `docs/academy-path-next-sessions.md`.
+> Credits: about 203 of 300 left after that deploy, cycle ends 2026-12-18.
+> The sections below date from 2026-11-11 and were not re-checked.
+
 - **Identity:** 4TUNHub, https://4tunhub.com (apex canonical, www → apex).
 - **Stack:** production **Next 16.4.6** (since 2026-11-11; `main` = `68fa9fe` after PR #2). React 19.2.4, TypeScript, npm; Node 22 on Netlify (Next.js Runtime v5.16.1).
 - **Repo:** `C:\4TUNHUB.com`, GitHub `AvrelSnow/4TUNHUB` (**public**). Current work: branch `claude/4tunhub-security-audit-cont-9a733c`, draft PR #3 (not merged).
