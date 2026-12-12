@@ -2233,7 +2233,7 @@ const en = {
   tour: {
     label: "A tour of the site",
     question: "Would you like a free tour?",
-    body: "A 90-second walkthrough of what we do and how to use the platform.",
+    body: "A 75-second tour of what we do and how to use the platform.",
     note: "With sound · plays from YouTube",
     yes: "Yes, show me",
     no: "No, thanks",

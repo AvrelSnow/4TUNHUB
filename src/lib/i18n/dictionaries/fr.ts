@@ -2190,7 +2190,7 @@ const fr: Dictionary = {
   tour: {
     label: "Visite du site",
     question: "Voulez-vous une visite guidée gratuite ?",
-    body: "En 90 secondes : ce que nous faisons et comment utiliser la plateforme.",
+    body: "En 75 secondes : ce que nous faisons et comment utiliser la plateforme.",
     note: "Avec le son · lecture depuis YouTube",
     yes: "Oui, montrez-moi",
     no: "Non, merci",

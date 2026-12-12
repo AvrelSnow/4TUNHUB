@@ -22,7 +22,7 @@ import type { Locale } from "@/lib/i18n/config";
 
 const TOUR_KEY = "4tun.tour";
 /** The tour on YouTube (unlisted): a copy on Netlify would cost credits per view. */
-const TOUR_YOUTUBE: Record<Locale, string> = { en: "nzFCsygr2Do", fr: "6s9JhQwasJU" };
+const TOUR_YOUTUBE: Record<Locale, string> = { en: "zLrI4OrGMe4", fr: "NV6ZSrj9jqY" };
 const DELAY_MS = 3000;
 const MAX_NOS = 5;
 
