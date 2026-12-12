@@ -7,12 +7,12 @@ Read this first in a new session, then `docs/academy-path-build-log.md`
 
 - Branch `claude/academy-path-data-model-c33bad`, worktree
   `C:\4TUNHUB.com\.claude\worktrees\academy-path-data-model-c33bad`.
-  Work there. Nothing is pushed and there is no PR.
+  Work there. Pushed 2026-12-12; no PR yet.
 - Steps 1–4 are done and committed: XP and streak, the winding path in its
   scroll window, the More practice page, the lesson player, and all 13
   lessons cut into 5 to 8 screens (`src/lib/lesson-screens.ts`).
-- Step 4b is done and committed: the Academy path is fully in French. Fortune
-  still has to read the French.
+- Step 4b is done: the Academy path is fully in French. Fortune read it and
+  approved it (2026-12-12). Step 5 is under way (build log).
 - 153/153 tests, build OK, client JS 239.4 / 246 KB.
 - The worktree's local `main` ref is stale (4ffec8a). Compare and merge
   against `origin/main` after `git fetch`.
@@ -21,7 +21,7 @@ Read this first in a new session, then `docs/academy-path-build-log.md`
 
 | Step | What | Session |
 |---|---|---|
-| **4b** | The French version: everything a French visitor sees in the Academy, lessons included | **done 2026-12-12, to be read by Fortune** |
+| **4b** | The French version: everything a French visitor sees in the Academy, lessons included | **done and approved 2026-12-12** |
 | **5** | Final checks, branch preview, one merge to `main` | chat 1 if it still has room, otherwise new chat 2 |
 | **6** | A new walkthrough video of the platform, recorded on the live site | its own chat, after step 5 |
 
@@ -59,8 +59,9 @@ From the handover: accessibility check, branch preview, one merge.
    end screen); `prefers-reduced-motion` turns every animation off;
    contrast of the amber button text.
 2. Read `node_modules/next/dist/docs/` for anything new touched.
-3. Push the branch (branch deploys are free) and review the branch-deploy
-   URL on a real phone with Fortune: Android Chrome at least, iOS Safari
+3. Open a pull request: **Netlify builds previews from pull requests only,
+   a pushed branch alone builds nothing** (checked 2026-12-12). Previews are
+   free. Review its `deploy-preview-<n>--4tunhub.netlify.app` on a real phone with Fortune: Android Chrome at least, iOS Safari
    if possible (the trail window inside the page, the answer box with the
    on-screen keyboard).
 4. **Before merging, check the Netlify credits** (15 per production deploy;

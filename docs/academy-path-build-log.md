@@ -187,7 +187,7 @@ The handover overstated what was missing: P001-P006, the bracket and the warm-up
 Formal "vous"; decimal comma; no-break spaces for thousands, before `: ; ? !` and between a number and its unit.
 
 ### For Fortune to decide
-1. **Read the French** before the merge.
+1. ~~Read the French before the merge.~~ **Approved 2026-12-12.**
 2. **"Schéma de la pièce isolée"** for free-body diagram: was not in the glossary he approved.
 3. ~~An error in the English `stress` lesson~~ **Fixed 2026-12-12, with his agreement.** An area in m² made the bar look "a million times too strong"; it now says the number is a million times too big and the bar looks far too weak. Corrected in the Lab and re-exported; no other English text changed.
 
@@ -201,3 +201,20 @@ French plurals on the streak and unit counters ("1 jours d'affilée", "0 sur 1 f
 
 ### Not tested
 Real phones, Safari, Firefox, a screen reader; the warm-ups and P001, P003-P006 by hand in French (covered by tests only). No French-speaking engineer has read the text yet.
+
+## Step 5: final checks (2026-12-12)
+
+### Fixed
+- **Contrast:** the XP counter in the player (3.8:1) and the "Soon" labels on the course bar (3.0:1) are darker; both now pass 4.5:1.
+- **Keyboard:** a challenge's drawing scrolls sideways on a phone; it can now be reached and scrolled with the keyboard.
+- **Screen readers:** after an answer the focus moves to the button, which is now described by the verdict ("Right." / "Not yet" and its note).
+
+### Tested
+- axe-core (WCAG 2.0 to 2.2 A and AA, plus best practice), 375 px, English and French: the path, an open node, a lesson through wrong, right and choice answers, the end and streak screens, More practice, three challenges, a warm-up, the Academy page. Left: the blank corner cell of three of the Lab's tables (minor).
+- The lesson `units` from start to end with the keyboard alone, in both languages; focus visible at every stop and never hidden. The path's nodes in order, Escape returns to the node.
+- Reduced motion: no animation left running on the path, the lesson or the end screen.
+- A record made on the live site (one lesson done, one half read) opened on this build: the lesson stays done, the other reopens at the same place, the day is kept.
+- `origin/main` has nothing this branch lacks: the merge is clean. Netlify: 219 credits left on 2026-12-12, cycle ends 12-18; one merge costs 15.
+
+### Not tested
+A real screen reader (names and roles were checked, not heard), real phones, Safari, Firefox.
