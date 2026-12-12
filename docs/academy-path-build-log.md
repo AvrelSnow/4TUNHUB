@@ -93,7 +93,7 @@ Fortune's request: the path page was far too long. He chose the three proposals 
 - The "progress lives on this device" note moved above the window, under the language note.
 
 ### Bundle
-236.0 / 236 KB (passes, no margin left). The new page needed its own small list: it reads which challenges are cleared directly from the saved record and gets the "+30 XP" label from the server, instead of loading the practice store or the XP module (each of which put it over the limit). **Steps 3–5 will not fit without trimming elsewhere or a justified raise of the budget.**
+236.0 / 236 KB (passes, no margin left). The new page needed its own small list: it reads which challenges are cleared directly from the saved record and gets the "+30 XP" label from the server, instead of loading the practice store or the XP module (each of which put it over the limit). **Decided 2026-12-12 (Fortune): raise the total from 236 to 246 KB** for steps 3–5, with the reason recorded in `performance-budgets.json`. Drawings and icons stay server-rendered SVG so they cost no JS.
 
 ### Tested
 - 50/50 tests, `tsc`, `eslint`, token check, `next build`, budget.
