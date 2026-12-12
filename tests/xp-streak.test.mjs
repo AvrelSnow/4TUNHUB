@@ -152,9 +152,10 @@ test("old saved progress keeps every field exactly", () => {
 
 test("old saved progress is carried into XP, undated", () => {
   const r = readRecord(structuredClone(OLD), OLD_PRACTICE);
-  // kilogram and units: 11 parts + bonus each; turning-force: parts 1-3;
+  // kilogram and units: 11 parts + bonus each; turning-force is cut into
+  // screens and Lab part 4 is on screen 3, so screens 1-2 (lib/lesson-screens.ts);
   // warm-up 30; one cleared practice challenge 30.
-  assert.equal(xpTotal(r.xp), 2 * (110 + 20) + 30 + 30 + 30);
+  assert.equal(xpTotal(r.xp), 2 * (110 + 20) + 20 + 30 + 30);
   assert.ok(Object.values(r.xp).every((d) => d === CARRIED));
   assert.deepEqual(xpByDay(r.xp), {}, "no fake spike in this week's chart");
 });

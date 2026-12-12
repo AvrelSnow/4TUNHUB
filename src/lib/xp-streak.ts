@@ -55,7 +55,17 @@ const isWarmup = (id: string) => id.startsWith("warmup-");
  * is not finished until the lesson is seen. A warm-up runs in the lesson
  * runner but is a practice node: it earns its 30 once, and no part XP.
  */
-export function earnedKeys(state: Earnable, practice: PracticeCleared): string[] {
+/**
+ * `screens`: lessons cut into short screens (lib/lesson-screens.ts), as the
+ * last Lab part of each screen. A cut lesson earns its part XP per screen;
+ * `parts` still counts Lab parts, and the screen holding that part is the
+ * one open. An uncut lesson earns per Lab part.
+ */
+export function earnedKeys(
+  state: Earnable,
+  practice: PracticeCleared,
+  screens: Readonly<Record<string, readonly number[]>> = {},
+): string[] {
   const keys: string[] = [];
   const lessons = new Set([...Object.keys(state.seen), ...Object.keys(state.parts)]);
   for (const id of lessons) {
@@ -66,7 +76,13 @@ export function earnedKeys(state: Earnable, practice: PracticeCleared): string[]
     }
     const open = state.parts[id];
     const counted = Number.isInteger(open) && open > 0 ? Math.min(open, MAX_PARTS) : 0;
-    const finished = seen ? counted : Math.max(0, counted - 1);
+    const ends = screens[id];
+    let finished = seen ? counted : Math.max(0, counted - 1);
+    if (ends) {
+      const at = ends.findIndex((end) => end >= counted);
+      const on = at < 0 ? ends.length + 1 : at + 1;
+      finished = seen ? ends.length : Math.min(ends.length, on - 1);
+    }
     for (let n = 1; n <= finished; n++) keys.push(`part:${id}:${n}`);
     if (seen) keys.push(`lesson:${id}`);
   }

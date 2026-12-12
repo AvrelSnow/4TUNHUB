@@ -12,6 +12,7 @@ import {
   type Progress,
 } from "@/lib/path-progress";
 import { usePractice, type Practice } from "@/lib/practice/progress";
+import { screenAt } from "@/lib/lesson-screens";
 import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 
 /**
@@ -155,7 +156,7 @@ function Taster({
 
 /** Where to go back to: the last page if unfinished, else the next lesson. */
 function resume(p: Progress, practice: Practice, { lessons, warmups, challenges, allReadHref, t }: BoardProps) {
-  const at = (id: string, parts: number) => fmt(t.part, { n: Math.min(p.parts[id] ?? 1, parts), t: parts });
+  const at = (id: string, parts: number) => fmt(t.part, { n: Math.min(screenAt(id, p.parts[id] ?? 1), parts), t: parts });
   const { last } = p;
   if (last?.kind === "challenge" && challenges[last.id] && !practice[last.id]?.cleared) {
     return { ...challenges[last.id], detail: t.challenge };

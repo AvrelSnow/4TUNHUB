@@ -20,6 +20,7 @@ import {
 } from "@/lib/practice/data";
 import { PATH_ROOT, lessonPath, path } from "@/lib/engineering-thinking";
 import { WARMUP_AFTER, layout, route } from "@/lib/trail";
+import { screenCount } from "@/lib/lesson-screens";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
@@ -82,7 +83,7 @@ export default async function PathPage({ params }: Params) {
           id: l.id,
           title: l.title,
           href: hrefs[l.id],
-          parts: path.lessons[l.id].steps.length,
+          parts: screenCount(l.id, path.lessons[l.id].steps.length),
         }))
       : [],
   );
@@ -120,7 +121,7 @@ export default async function PathPage({ params }: Params) {
           title: l.title,
           href: hrefs[l.id],
           minutes: l.minutes,
-          parts: path.lessons[l.id].steps.length,
+          parts: screenCount(l.id, path.lessons[l.id].steps.length),
           icon: TOPIC[l.id] ?? GLYPH.star,
         })),
         ...warmups

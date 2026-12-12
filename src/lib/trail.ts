@@ -1,4 +1,5 @@
 import type { PracticeCleared } from "./xp-streak";
+import { screenAt } from "./lesson-screens";
 
 /**
  * The path as a winding trail of nodes: its order, where each node sits and
@@ -141,5 +142,5 @@ export function trailStates(
 /** Parts of a lesson or warm-up already finished: the open one is not. */
 export function partsDone(n: Pick<TrailNode, "id" | "parts">, p: Remembered): number {
   if (p.seen[n.id]) return n.parts;
-  return Math.min(n.parts, Math.max(0, (p.parts[n.id] ?? 0) - 1));
+  return Math.min(n.parts, Math.max(0, screenAt(n.id, p.parts[n.id] ?? 0) - 1));
 }

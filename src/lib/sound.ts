@@ -10,6 +10,8 @@
  *             pitched higher as the value rises
  *   warn()    a low two-tone when something crosses a limit (steel yields)
  *   tick()    a soft click when a toggle changes state
+ *   chime()   a soft two-note bell: a lesson answer is right
+ *   low()     a soft falling low tone: try again
  *
  * Nothing plays on hover, scroll or page load. Browsers only allow audio
  * after a user gesture, and every sound here answers one.
@@ -116,4 +118,43 @@ export function warn() {
     o.start(t);
     o.stop(t + 0.22);
   });
+}
+
+/** One soft bell note: a sine with a quiet octave above it. */
+function bell(c: AudioContext, freq: number, delay: number) {
+  [1, 2].forEach((mult, i) => {
+    const o = c.createOscillator();
+    o.type = "sine";
+    o.frequency.value = freq * mult;
+    const g = c.createGain();
+    const t = c.currentTime + delay;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(i ? 0.012 : 0.05, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+    o.connect(g);
+    g.connect(c.destination);
+    o.start(t);
+    o.stop(t + 0.65);
+  });
+}
+
+/** A lesson answer is right: two rising bell notes. */
+export function chime() {
+  const c = audio();
+  if (!c) return;
+  bell(c, 784, 0); // G5
+  bell(c, 1175, 0.11); // D6
+}
+
+/** Not yet: one soft tone that falls, never a buzzer. */
+export function low() {
+  const c = audio();
+  if (!c) return;
+  const o = c.createOscillator();
+  o.type = "triangle";
+  o.frequency.setValueAtTime(300, c.currentTime);
+  o.frequency.exponentialRampToValueAtTime(190, c.currentTime + 0.28);
+  o.connect(envelope(c, 0.05, 0.01, 0.3));
+  o.start();
+  o.stop(c.currentTime + 0.34);
 }

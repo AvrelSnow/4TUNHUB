@@ -101,3 +101,32 @@ Fortune's request: the path page was far too long. He chose the three proposals 
 
 ### Not tested
 Real phones (especially the window inside the page on iOS Safari: how a swipe passes from the window to the page), Firefox, a screen reader. The site footer is 1,743 px tall at 375 px; it is not part of this change.
+
+## Step 3: the lesson player, one lesson (2026-12-12)
+
+Model lesson: `turning-force` (Card 1, lesson 3). The other 12 lessons still use the old runner until Fortune approves this one.
+
+### What was built
+- **`components/LessonPlayer.tsx`**: the lesson as short screens, one at a time. Top row: close (keeps your place), a thick amber progress bar, the XP earned in this lesson today. One button under the exercise: "Check" (off until an answer is typed or picked) or "Continue".
+- **The cut** lives in site code, `lib/lesson-screens.ts`: turning-force's 11 Lab parts become 8 screens (`[1, 3, 4, 6, 7, 8, 9, 10]`, each number the last Lab part on that screen; part 11, the closing text, is on the end screen). The Lab export is untouched: no number, formula, answer band or text changed. Tests check the cut covers every part in order, at most one check per screen, every check on a screen.
+- **Answers stay with the exercise** (Fortune, 2026-12-12: nothing pinned over the screen). "Right." / "Not yet" and the next button appear in the page directly under the card, in the same place as the Check button, so the rest of the site stays usable while scrolling. Moving to the next screen brings the lesson's top back under the header if it had scrolled away.
+- **Wrong answers:** first miss, "Not yet. Have another look, then try again." Second miss: the Lab's own working opens inside the card, the right option is outlined (choice checks), and the answer must still be typed or picked; that check then no longer counts toward "Practised". The panel never repeats the working.
+- **End screen:** medal, tiles (XP, first try, time), the tally (screens × 10 + 20 bonus), the Lab's closing text, Continue. **Streak screen** when this lesson made today a new counted day. Then Next lesson, or the card's warm-up when it is the last lesson of a card (this applies to the old runner too).
+- **Sounds** (opt-in setting only): a two-note chime when right, a low falling tone when not.
+- **Review mode:** a finished lesson reopens at screen 1 with a note that XP was earned the first time; nothing is saved.
+
+### Judgement calls for Fortune to check
+1. **No `v:3` migration.** The step-1 plan was to map `parts[id]` to the new split through the record's version. Instead `parts` keeps counting Lab parts and the cut converts on read (`screenAt`, `labPartsAt`). Same result for old records, and changing a cut later never needs another migration. Tested: a record saved at Lab part 8 opens on screen 6.
+2. **XP per screen** for cut lessons: turning-force is 8 × 10 + 20 = 100 XP (was 11 × 10 + 20). Carried XP for an old record is counted the same way, so an old learner's total can drop by a few parts' worth; nobody loses a streak day.
+3. The mockup's "Feel it" part and its hand-written wrong-answer hints are not built (mockup only, not Lab content). The not-yet message is generic.
+4. After two misses the working shows in the card (as the old runner did). Fortune's 2026-12-12 message ("I don't want you to put the answer") may mean it should stay hidden: asked.
+
+### Bundle
+239.1 / 246 KB. The player first cost 8.5 KB because the lesson page carried a second copy of the runner and the progress code; exporting the player from `LessonRunner.tsx` makes both share one chunk, leaving about 3 KB for the player.
+
+### Tested
+- 58/58 tests (new: `tests/lesson-screens.test.mjs`), `tsc`, `eslint`, token check, `next build`, budget.
+- Production build in the browser, 375 px and desktop, English: a new learner through all 8 screens (50 XP after 5 screens, Lab part 8 saved at screen 6, today counted); two wrong answers then right (not recorded as passed); a wrong then right choice; end screen 100 XP; streak 1 → 2 and the next-lesson link; resume from an old record; review mode; feedback panel in the page flow, nothing fixed; the lesson top returns under the header on Continue.
+
+### Not tested
+French in the browser (the dictionary is written and type-checked), real phones, Safari, Firefox, a screen reader, the warm-up link at the end of a card in the browser (the code path is shared with the next-lesson link that was checked).

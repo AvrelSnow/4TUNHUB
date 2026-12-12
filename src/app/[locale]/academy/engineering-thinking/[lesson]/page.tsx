@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { LessonRunner } from "@/components/LessonRunner";
+import { LessonPlayer, LessonRunner } from "@/components/LessonRunner";
+import { GLYPH } from "@/components/trail/icons";
+import { SCREENS } from "@/lib/lesson-screens";
+import { WARMUP_AFTER } from "@/lib/trail";
+import { warmupPath } from "@/lib/practice/data";
 import { PATH_ROOT, findLesson, lessonIds, lessonPath } from "@/lib/engineering-thinking";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -47,6 +51,15 @@ export default async function LessonPage({ params }: Params) {
   const t = dict.path;
   const { lesson, card, index, next } = found;
   const nextInCard = card.lessons[index + 1]?.id;
+  // Inside a card the next lesson; at its end the warm-up that tests the
+  // card, if there is one, then the next card's first lesson.
+  const warmup = nextInCard ? undefined : Object.keys(WARMUP_AFTER).find((w) => WARMUP_AFTER[w] === card.id);
+  const nextHref = warmup
+    ? localizeHref(locale, warmupPath(warmup))
+    : nextInCard || next
+      ? localizeHref(locale, lessonPath((nextInCard ?? next)!))
+      : undefined;
+  const ends = SCREENS[id];
 
   return (
     <article className="pt-10 sm:pt-14">
@@ -71,18 +84,31 @@ export default async function LessonPage({ params }: Params) {
           </div>
         </header>
 
+        {ends ? (
+          <LessonPlayer
+            id={id}
+            steps={lesson.steps}
+            ends={ends}
+            nextHref={nextHref}
+            nextLabel={warmup ? t.player.toWarmup : t.lesson.next}
+            pathHref={localizeHref(locale, `${PATH_ROOT}#trail`)}
+            lang={locale}
+            glyph={{ bolt: GLYPH.bolt, flame: GLYPH.flame }}
+            t={{ ...t.player, check: t.check, part: t.lesson.part, toPath: t.lesson.toPath, next: t.lesson.next }}
+          />
+        ) : (
         <LessonRunner
           id={id}
           steps={lesson.steps}
           minutes={lesson.minutes}
           cardLessons={card.lessons.map((l) => l.id)}
           index={index}
-          // Inside a card the next lesson; at its end, the next card's first.
-          nextHref={nextInCard || next ? localizeHref(locale, lessonPath((nextInCard ?? next)!)) : undefined}
+          nextHref={nextHref}
           pathHref={localizeHref(locale, PATH_ROOT)}
           lang={locale}
           t={{ ...t.lesson, check: t.check }}
         />
+        )}
       </Container>
     </article>
   );

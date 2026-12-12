@@ -1,4 +1,5 @@
 import { CARRIED, award, earnedKeys, type Ledger, type PracticeCleared } from "./xp-streak";
+import { SCREENS } from "./lesson-screens";
 
 /**
  * The shape of a learner's place on the path, as saved on this device, and
@@ -76,7 +77,7 @@ export function readRecord(saved: unknown, practice: PracticeCleared): Progress 
   };
   // Before version 2 there was no ledger: carry everything already done.
   if (!(isNumber(p.v) && p.v >= 2)) {
-    record.xp = award(record.xp, earnedKeys(record, practice), CARRIED);
+    record.xp = award(record.xp, earnedKeys(record, practice, SCREENS), CARRIED);
   }
   return record;
 }
@@ -91,7 +92,7 @@ export function withDay(p: Progress, today: string): Progress {
  * XP means something was finished, so it also counts the day.
  */
 export function settle(p: Progress, practice: PracticeCleared, today: string): Progress {
-  const xp = award(p.xp, earnedKeys(p, practice), today);
+  const xp = award(p.xp, earnedKeys(p, practice, SCREENS), today);
   const next = p.v === PROGRESS_VERSION ? p : { ...p, v: PROGRESS_VERSION };
   return xp === p.xp ? next : withDay({ ...next, xp }, today);
 }
