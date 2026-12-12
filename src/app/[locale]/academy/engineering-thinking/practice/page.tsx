@@ -2,21 +2,22 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { PathSwitch } from "@/components/practice/PathSwitch";
-import { ChallengeState, UnitState } from "@/components/practice/PracticeState";
-import {
-  BRACKET_ID,
-  GROUPS,
-  PRACTICE_ROOT,
-  challengePath,
-  summaries,
-  warmupPath,
-  warmupUnits,
-} from "@/lib/practice/data";
+import { PracticeList } from "@/components/trail/PracticeList";
+import { GLYPH } from "@/components/trail/icons";
+import { GROUPS, PRACTICE_ROOT, challengePath, summaries } from "@/lib/practice/data";
+import { PATH_ROOT } from "@/lib/engineering-thinking";
+import { XP } from "@/lib/xp-streak";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
 import { ACADEMY_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
+import "../trail.css";
+
+/**
+ * More practice: the challenges beyond the bracket, P001 to P006, kept off
+ * the path so the path page stays short. Reached from the button under the
+ * path; each challenge comes back here.
+ */
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -34,84 +35,38 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-const fmt = (text: string, vars: Record<string, string | number>) =>
-  text.replace(/\{(\w+)\}/g, (m, k: string) => (vars[k] != null ? String(vars[k]) : m));
-
-const CARD =
-  "flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface-2 p-4 shadow-e1 transition-colors hover:bg-surface";
-
-export default async function PracticePage({ params }: Params) {
+export default async function MorePracticePage({ params }: Params) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = await getDictionary(locale);
-  const t = dict.practice;
-  const all = summaries(locale);
-
-  const row = (id: string) => (
-    <li key={id}>
-      <Link href={localizeHref(locale, challengePath(id))} className={CARD}>
-        <span className="min-w-0">
-          <span className="block font-semibold text-foreground">
-            {id.slice(0, 4).toUpperCase()} · {all[id].title}
-          </span>
-          <span className="readout">{fmt(t.steps, { n: all[id].steps.length })}</span>
-        </span>
-        <ChallengeState id={id} steps={all[id].steps} t={t.state} />
-      </Link>
-    </li>
-  );
+  const t = dict.path.trail;
+  const names = summaries(locale);
+  const groups = (["calculator", "cad"] as const).map((g) => ({
+    title: dict.practice.groups[g].title,
+    body: dict.practice.groups[g].body,
+    items: GROUPS[g].map((id) => ({
+      id,
+      title: `${id.slice(0, 4).toUpperCase()} · ${names[id].title}`,
+      href: localizeHref(locale, challengePath(id)),
+      steps: names[id].steps.length,
+    })),
+  }));
 
   return (
-    <section className="pt-12 pb-24 sm:pt-16">
+    <section className="pt-10 pb-24 sm:pt-14">
       <Container className="max-w-3xl">
-        <PathSwitch locale={locale} here="practice" t={t.switch} />
-        <h1 className="text-display-sm text-foreground">{t.title}</h1>
-        <p className="mt-3 text-lead text-muted">{t.intro}</p>
-
-        <div className="mt-8 rounded-3xl bg-ink-900 p-6 text-white sm:p-8">
-          <p className="text-sm font-semibold text-brand-500">{t.finalEyebrow}</p>
-          <h2 className="mt-1 text-headline">{all[BRACKET_ID].title}</h2>
-          <p className="mt-2 text-sm text-white/70">{t.finalBody}</p>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <Link
-              href={localizeHref(locale, challengePath(BRACKET_ID))}
-              className="inline-flex h-11 items-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary-hover"
-            >
-              {t.finalCta}
-            </Link>
-            <span className="rounded-full bg-white">
-              <ChallengeState id={BRACKET_ID} steps={all[BRACKET_ID].steps} t={t.state} />
-            </span>
-          </div>
-        </div>
-
-        {(["calculator", "cad"] as const).map((group) => (
-          <section key={group} className="mt-10">
-            <h2 className="text-xl font-semibold tracking-tight text-foreground">{t.groups[group].title}</h2>
-            <p className="mt-1 text-sm text-muted">{t.groups[group].body}</p>
-            <ul className="mt-4 grid gap-3">{GROUPS[group].map(row)}</ul>
-          </section>
-        ))}
-
-        <section className="mt-10">
-          <h2 className="text-xl font-semibold tracking-tight text-foreground">{t.warmup.title}</h2>
-          <p className="mt-1 text-sm text-muted">{t.warmup.body}</p>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-            {warmupUnits(locale).map((u) => (
-              <li key={u.id}>
-                <Link href={localizeHref(locale, warmupPath(u.id))} className={CARD}>
-                  <span>
-                    <span className="block font-semibold text-foreground">{u.title}</span>
-                    <span className="readout">{t.warmup.questions}</span>
-                  </span>
-                  <UnitState id={u.id} t={t.state} />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <p className="readout mt-10">{t.honesty}</p>
+        <Link href={localizeHref(locale, `${PATH_ROOT}#trail`)} className="readout transition-colors hover:text-accent">
+          ← {dict.path.lesson.back}
+        </Link>
+        <h1 className="mt-6 text-display-sm text-foreground">{t.more}</h1>
+        <p className="mt-3 text-lead text-muted">{t.moreBody}</p>
+        <PracticeList
+          groups={groups}
+          glyph={{ check: GLYPH.check, wrench: GLYPH.wrench }}
+          xp={t.xp.replace("{n}", String(XP.practice))}
+          t={t}
+        />
+        <p className="readout mt-10">{t.device}</p>
       </Container>
     </section>
   );

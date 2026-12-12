@@ -79,7 +79,8 @@ export function ChallengeRunner({
       (_, src: string) =>
         `<img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(fill(challenge.drawings[src], values, lang))}"`,
     );
-    return { __html: html };
+    // The drawing scrolls sideways on a phone: the keyboard must reach it.
+    return { __html: html.replaceAll('<div class="pan">', '<div class="pan" tabindex="0">') };
   }, [params, challenge, constants, lang]);
 
   if (!run || !params || !sheet) {
@@ -251,7 +252,7 @@ function StepBox({
           {challenge.strings.step[step.id]}
         </label>
         <div className="mt-3 flex flex-wrap items-center gap-3">
-          <span className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-hairline bg-background px-3">
+          <span className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-hairline bg-background px-3 transition-[border-color,box-shadow] duration-200 focus-within:border-accent focus-within:ring-4 focus-within:ring-accent/15">
             <input
               id={inputId}
               // Scientific notation and minus signs need the full keyboard on a phone.
@@ -264,7 +265,7 @@ function StepBox({
                 setText(e.target.value);
                 setUnread("");
               }}
-              className="h-11 w-full min-w-0 bg-transparent text-base tabular-nums text-foreground outline-offset-4"
+              className="h-11 w-full min-w-0 bg-transparent text-base tabular-nums text-foreground focus:outline-none"
             />
             <span className="readout whitespace-nowrap">{UNIT[step.unit] ?? step.unit}</span>
           </span>

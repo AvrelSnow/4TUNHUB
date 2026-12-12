@@ -16,7 +16,7 @@ import type { Locale } from "@/lib/i18n/config";
 import type { Constants, ParamSpec, Step } from "./engine";
 
 export const PRACTICE_ROOT = `${PATH_ROOT}/practice`;
-export const BRACKET_ID = "001-bracket";
+export { BRACKET_ID } from "./ids";
 export const challengePath = (id: string) => `${PRACTICE_ROOT}/${id}`;
 export const warmupPath = (id: string) => `${PRACTICE_ROOT}/warmup/${id.replace("warmup-", "")}`;
 

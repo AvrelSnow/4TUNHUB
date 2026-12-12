@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { LessonRunner } from "@/components/LessonRunner";
-import { PRACTICE_ROOT, warmupPath, warmupUnits } from "@/lib/practice/data";
+import { warmupPath, warmupUnits } from "@/lib/practice/data";
+import { PATH_ROOT } from "@/lib/engineering-thinking";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
@@ -39,15 +40,14 @@ export default async function WarmupPage({ params }: Params) {
   const index = units.findIndex((u) => u.id === `warmup-${unit}`);
   if (index < 0) notFound();
   const found = units[index];
-  const next = units[index + 1];
   const dict = await getDictionary(locale);
   const t = dict.practice;
 
   return (
     <article className="pt-10 sm:pt-14">
       <Container className="max-w-3xl">
-        <Link href={localizeHref(locale, PRACTICE_ROOT)} className="readout transition-colors hover:text-accent">
-          ← {t.back}
+        <Link href={localizeHref(locale, PATH_ROOT)} className="readout transition-colors hover:text-accent">
+          ← {dict.path.lesson.back}
         </Link>
         <header className="mt-6 mb-8">
           <p className="eyebrow">{t.warmup.title}</p>
@@ -59,8 +59,9 @@ export default async function WarmupPage({ params }: Params) {
           minutes={found.minutes}
           cardLessons={units.map((u) => u.id)}
           index={index}
-          nextHref={next ? localizeHref(locale, warmupPath(next.id)) : undefined}
-          pathHref={localizeHref(locale, PRACTICE_ROOT)}
+          // Warm-ups sit between units on the path now: what comes next is
+          // there, not the next warm-up.
+          pathHref={localizeHref(locale, `${PATH_ROOT}#trail`)}
           lang={locale}
           t={{
             ...dict.path.lesson,
@@ -68,7 +69,7 @@ export default async function WarmupPage({ params }: Params) {
             done: t.warmup.done,
             cardDone: t.warmup.allDone,
             next: t.warmup.next,
-            toPath: t.back,
+            toPath: dict.path.lesson.toPath,
             check: dict.path.check,
           }}
         />

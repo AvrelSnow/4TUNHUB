@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { ChallengeRunner } from "@/components/practice/ChallengeRunner";
 import { BRACKET_ID, PRACTICE_ROOT, challengeIds, challengePath, challengeView } from "@/lib/practice/data";
+import { PATH_ROOT } from "@/lib/engineering-thinking";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
@@ -44,8 +45,11 @@ export default async function ChallengePage({ params }: Params) {
   return (
     <article className="pt-10 pb-24 sm:pt-14">
       <Container className="max-w-3xl">
-        <Link href={localizeHref(locale, PRACTICE_ROOT)} className="readout transition-colors hover:text-accent">
-          ← {t.back}
+        <Link
+          href={localizeHref(locale, id === BRACKET_ID ? `${PATH_ROOT}#trail` : PRACTICE_ROOT)}
+          className="readout transition-colors hover:text-accent"
+        >
+          ← {id === BRACKET_ID ? dict.path.lesson.back : dict.path.trail.more}
         </Link>
         <p className="eyebrow mt-6">{id.slice(0, 1) === "p" ? id.slice(0, 4).toUpperCase() : t.finalEyebrow}</p>
         <h1 className="mt-2 text-display-sm text-foreground">{challenge.title}</h1>

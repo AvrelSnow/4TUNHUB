@@ -220,3 +220,119 @@
   .lab .step, .lab .stamp, .lab .shake { animation: none; }
   .lab-dock-seg > i { transition: none; }
 }
+
+/* ============================================================
+   The lesson player (components/LessonPlayer.tsx): a lesson as short
+   screens, one at a time. Visual target: the lesson phone in
+   docs/mockups/academy-path-preview.html (v3.4). Every rule outside the
+   motion block is the finished state, which is what reduced motion shows.
+   ============================================================ */
+.pl { position: relative; overflow-anchor: none; }
+
+.pl-top {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin: 0 -0.5rem; padding: 0.5rem; border-radius: 1rem; background: var(--color-background);
+}
+.pl-x { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; flex: none; border-radius: 0.75rem; color: var(--color-ink-400); }
+.pl-x:hover { background: var(--color-ink-50); color: var(--color-foreground); }
+.pl-x svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.pl-bar { position: relative; flex: 1; height: 1rem; border-radius: 9999px; background: var(--color-ink-100); overflow: hidden; }
+.pl-bar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--color-brand-500); transition: width 0.7s var(--ease-spring); }
+.pl-bar i::after { content: ""; position: absolute; left: 0.5rem; right: 0.5rem; top: 0.25rem; height: 0.25rem; border-radius: 2px; background: rgb(255 255 255 / 0.5); }
+.pl-xp { display: inline-flex; align-items: center; gap: 0.2rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--color-brand-800); }
+.pl-xp svg { width: 1.25rem; height: 1.25rem; }
+.pl-review {
+  margin: 0.5rem 0 0; padding: 0.4rem 0.75rem; border-radius: 0.6rem; background: var(--color-ink-50);
+  font-size: 0.85rem; font-weight: 700; color: var(--color-ink-600);
+}
+
+.pl-body { margin-top: 1rem; }
+.pl-screen:focus { outline: none; }
+/* One part's next action is the button bar: the Lab's own Check button hides. */
+.pl .check-actions { display: none; }
+.pl .lab .step, .pl .step { animation: none; }
+.pl .option.is-hint { border-style: dashed; border-color: var(--color-brand-600); background: var(--color-brand-50); }
+
+/* The one next step, right under the exercise, in the page. */
+.pl-foot { margin-top: 1rem; }
+.pl-sheet { margin-top: 1rem; padding: 1rem 1.1rem 1.1rem; border-radius: 1rem; }
+.pl-btn {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 3.25rem; padding: 0 1.25rem;
+  border-radius: 1rem; background: var(--color-brand-500); color: var(--color-ink-900);
+  font-weight: 850; letter-spacing: 0.06em; text-transform: uppercase; box-shadow: 0 4px 0 var(--color-brand-600);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.pl-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--color-brand-600); }
+.pl-btn:focus-visible { outline: 3px solid var(--color-foreground); outline-offset: 3px; }
+.pl-btn:disabled { background: var(--color-ink-100); color: var(--color-ink-400); box-shadow: 0 4px 0 var(--color-ink-200); cursor: not-allowed; }
+
+/* Right or not yet: in the same place as the button it replaces. */
+.pl-sheet.is-good { background: color-mix(in srgb, var(--color-success) 13%, var(--color-background)); color: var(--color-success); }
+.pl-sheet.is-bad { background: color-mix(in srgb, var(--color-danger) 10%, var(--color-background)); color: var(--color-danger); }
+.pl-sheet-t { display: flex; align-items: center; gap: 0.6rem; font-size: 1.3rem; font-weight: 850; }
+.pl-sheet-t span { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--color-background); font-size: 1.1rem; }
+.pl-note { margin-top: 0.4rem; font-size: 0.9rem; color: var(--color-ink-700); }
+.pl-sheet .pl-btn { margin-top: 0.9rem; }
+.pl-sheet.is-good .pl-btn { background: var(--color-success); color: #fff; box-shadow: 0 4px 0 color-mix(in srgb, var(--color-success) 70%, #000); }
+.pl-sheet.is-bad .pl-btn { background: var(--color-danger); color: #fff; box-shadow: 0 4px 0 color-mix(in srgb, var(--color-danger) 70%, #000); }
+
+/* Lesson complete. */
+.pl-end, .pl-streak { padding: 1.5rem 0 0; text-align: center; }
+.pl-end:focus, .pl-streak:focus { outline: none; }
+.pl-medal svg { display: block; width: 7rem; height: 7rem; margin: 0 auto 0.5rem; }
+.pl-medal .ribbon { fill: var(--color-ink-900); }
+.pl-medal .rim { fill: var(--color-brand-600); }
+.pl-medal .face { fill: var(--color-brand-500); }
+.pl-medal .ring { fill: none; stroke: #fff; stroke-width: 3; stroke-dasharray: 4 5; opacity: 0.75; }
+.pl-medal .tick { fill: none; stroke: var(--color-ink-900); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.pl-end h2 { font-size: 1.6rem; font-weight: 850; color: var(--color-foreground); }
+.pl-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: 0.5rem; margin: 1.25rem 0 0; }
+.pl-tile { --tc: var(--color-ink-800); border: 2px solid var(--tc); border-radius: 0.9rem; overflow: hidden; background: var(--color-background); }
+.pl-tile small { display: block; padding: 0.25rem 0; background: var(--tc); color: #fff; font-size: 0.7rem; font-weight: 850; letter-spacing: 0.08em; text-transform: uppercase; }
+.pl-tile b { display: flex; align-items: center; justify-content: center; gap: 0.25rem; padding: 0.6rem 0.25rem; font-size: 1.2rem; font-weight: 850; font-variant-numeric: tabular-nums; color: var(--color-foreground); }
+.pl-tile b svg { width: 1.2rem; height: 1.2rem; }
+.pl-tile.is-xp { --tc: var(--color-brand-500); }
+.pl-tile.is-xp small { color: var(--color-ink-900); }
+.pl-tile.is-ok { --tc: var(--color-success); }
+.pl-tally {
+  display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 1rem; margin: 1rem 0 0; padding: 0.8rem 1rem;
+  border-radius: 0.9rem; background: var(--color-ink-50); text-align: left; font-size: 0.9rem; color: var(--color-ink-700);
+}
+.pl-tally dd { margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; color: var(--color-foreground); }
+.pl-tally .tot { padding-top: 0.3rem; border-top: 1px solid var(--color-ink-200); font-weight: 850; color: var(--color-foreground); }
+p.pl-tally { display: block; }
+.pl-closing { margin: 1rem 0 0; text-align: left; }
+.pl-end-go { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+.pl-link { font-weight: 700; color: var(--color-muted); text-decoration: underline; text-underline-offset: 3px; }
+
+/* The day streak. */
+.pl-flame svg { width: 6rem; height: 6rem; margin: 0 auto; }
+.pl-flame .o { fill: var(--color-brand-500); }
+.pl-flame .m { fill: var(--color-brand-200); }
+.pl-streak > p { margin-top: 0.75rem; font-size: 1.1rem; font-weight: 700; color: var(--color-muted); }
+#pl-streak { margin-top: 0; font-size: 1.6rem; font-weight: 850; color: var(--color-brand-700); }
+.pl-roll { display: block; height: 4.5rem; overflow: hidden; line-height: 4.5rem; }
+.pl-roll > span { display: flex; flex-direction: column; transform: translateY(-4.5rem); }
+.pl-roll b { display: block; font-size: 4rem; font-weight: 900; color: var(--color-brand-600); }
+.pl-streak .pl-btn { margin-top: 1.5rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pl-screen:not([hidden]) { animation: pl-in 0.4s var(--ease-out-quart); }
+  .pl-sheet { animation: pl-rise 0.35s var(--ease-out-quart); }
+  .pl-sheet-t span { animation: pl-pop 0.5s var(--ease-spring) 0.12s both; }
+  .pl-xp .is-up { display: inline-block; animation: pl-pop 0.5s var(--ease-spring); }
+  .pl-bar i::before {
+    content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.75) 50%, transparent 70%);
+    animation: pl-glint 0.9s ease-out;
+  }
+  .pl-medal svg { animation: pl-pop 0.7s var(--ease-spring) both; }
+  .pl-rise { animation: pl-rise 0.6s var(--ease-out-quart) var(--d, 0s) both; }
+  .pl-flame svg { transform-origin: 50% 90%; animation: pl-pop 0.6s var(--ease-spring) both, pl-flicker 1.6s ease-in-out 0.6s infinite; }
+  .pl-roll > span { animation: pl-roll 0.7s var(--ease-spring) 0.5s both; }
+}
+@keyframes pl-in { from { opacity: 0; transform: translateX(24px); } }
+@keyframes pl-pop { from { transform: scale(0); } }
+@keyframes pl-glint { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes pl-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes pl-flicker { 0%, 100% { transform: scale(1) rotate(-2deg); } 50% { transform: scale(1.06, 1.12) rotate(3deg); } }
+@keyframes pl-roll { from { transform: translateY(0); } to { transform: translateY(-4.5rem); } }

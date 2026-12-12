@@ -69,6 +69,15 @@
   --color-dot-green: #1f9d55;
   --color-dot-violet: #7c3aed;
 
+  /* Practice nodes on the Academy path: the marquee's violet, a deeper
+     edge below it, and a pale pair for a practice node still locked.
+     White on --color-practice is 5.7:1. */
+  --color-practice: #7c3aed;
+  --color-practice-deep: #5b21b6;
+  --color-practice-pale: #ece6f8;
+  --color-practice-pale-deep: #d9cff2;
+  --color-practice-faint: #b7a6e3;
+
   /* --- Semantic tokens. One theme: the logo's black on white, cream
          bands. Ratios measured against --color-background unless
          stated. --- */

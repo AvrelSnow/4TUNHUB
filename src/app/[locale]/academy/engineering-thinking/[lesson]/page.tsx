@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { LessonRunner } from "@/components/LessonRunner";
+import { LessonPlayer, LessonRunner } from "@/components/LessonRunner";
+import { GLYPH } from "@/components/trail/icons";
+import { SCREENS } from "@/lib/lesson-screens";
+import { WARMUP_AFTER } from "@/lib/trail";
+import { warmupPath } from "@/lib/practice/data";
 import { PATH_ROOT, findLesson, lessonIds, lessonPath } from "@/lib/engineering-thinking";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -24,8 +28,9 @@ const fmt = (text: string, vars: Record<string, string | number>) =>
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, lesson: id } = await params;
-  const found = findLesson(id);
-  if (!isLocale(locale) || !found) return {};
+  if (!isLocale(locale)) return {};
+  const found = findLesson(id, locale);
+  if (!found) return {};
   const dict = await getDictionary(locale);
   const title = `${found.lesson.title} · ${dict.path.title}`;
   const share = { title: `${title} · ${SITE_NAME}`, description: dict.path.metaDescription };
@@ -41,12 +46,21 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function LessonPage({ params }: Params) {
   const { locale, lesson: id } = await params;
   if (!isLocale(locale)) notFound();
-  const found = findLesson(id);
+  const found = findLesson(id, locale);
   if (!found) notFound();
   const dict = await getDictionary(locale);
   const t = dict.path;
   const { lesson, card, index, next } = found;
   const nextInCard = card.lessons[index + 1]?.id;
+  // Inside a card the next lesson; at its end the warm-up that tests the
+  // card, if there is one, then the next card's first lesson.
+  const warmup = nextInCard ? undefined : Object.keys(WARMUP_AFTER).find((w) => WARMUP_AFTER[w] === card.id);
+  const nextHref = warmup
+    ? localizeHref(locale, warmupPath(warmup))
+    : nextInCard || next
+      ? localizeHref(locale, lessonPath((nextInCard ?? next)!))
+      : undefined;
+  const ends = SCREENS[id];
 
   return (
     <article className="pt-10 sm:pt-14">
@@ -67,22 +81,34 @@ export default async function LessonPage({ params }: Params) {
               {fmt(t.lesson.head, { c: card.number ?? "", i: index + 1, t: card.lessons.length, m: lesson.minutes })}
             </p>
             <h1 className="mt-2 text-display-sm text-foreground">{lesson.title}</h1>
-            {t.languageNote && <p className="readout mt-2">{t.languageNote}</p>}
           </div>
         </header>
 
+        {ends ? (
+          <LessonPlayer
+            id={id}
+            steps={lesson.steps}
+            ends={ends}
+            nextHref={nextHref}
+            nextLabel={warmup ? t.player.toWarmup : t.lesson.next}
+            pathHref={localizeHref(locale, `${PATH_ROOT}#trail`)}
+            lang={locale}
+            glyph={{ bolt: GLYPH.bolt, flame: GLYPH.flame }}
+            t={{ ...t.player, check: t.check, part: t.lesson.part, toPath: t.lesson.toPath, next: t.lesson.next }}
+          />
+        ) : (
         <LessonRunner
           id={id}
           steps={lesson.steps}
           minutes={lesson.minutes}
           cardLessons={card.lessons.map((l) => l.id)}
           index={index}
-          // Inside a card the next lesson; at its end, the next card's first.
-          nextHref={nextInCard || next ? localizeHref(locale, lessonPath((nextInCard ?? next)!)) : undefined}
+          nextHref={nextHref}
           pathHref={localizeHref(locale, PATH_ROOT)}
           lang={locale}
           t={{ ...t.lesson, check: t.check }}
         />
+        )}
       </Container>
     </article>
   );

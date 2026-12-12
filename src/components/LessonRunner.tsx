@@ -6,6 +6,12 @@ import { Container } from "@/components/ui/Container";
 import { readNumber, readProgress, updateProgress, useProgress, withToday } from "@/lib/path-progress";
 import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 
+// The lesson player is exported from here too, so the lesson and warm-up
+// pages load the same modules and share one chunk: imported from its own
+// file, it gave the lesson page a second copy of this runner and the
+// progress code (about 5.5 KB gzip).
+export { LessonPlayer } from "./LessonPlayer";
+
 /**
  * A Lab lesson, one part at a time — the Lab's lesson.js, rebuilt for the
  * Academy. It compares and it shows; it never computes. Each check in the

@@ -11,5 +11,6 @@ export const SHELF_PRICES = ["free", "paid"] as const;
 
 export type ShelfKind = (typeof SHELF_KINDS)[number];
 export type ShelfSubject = (typeof SHELF_SUBJECTS)[number];
-export type ShelfLang = (typeof SHELF_LANGS)[number];
+/** "both": found under either language. */
+export type ShelfLang = (typeof SHELF_LANGS)[number] | "both";
 export type ShelfPrice = (typeof SHELF_PRICES)[number];

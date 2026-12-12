@@ -54,7 +54,7 @@ export const shelfItems: ShelfItem[] = [
     by: "4TUNHub",
     kind: "course",
     subject: "mechanical",
-    lang: "en",
+    lang: "both",
     price: "free",
     url: PATH_ROOT,
     internal: true,
@@ -65,7 +65,7 @@ export const shelfItems: ShelfItem[] = [
     },
     about: {
       en: "Short lessons that take a hanging load to a sized steel plate, with a check at every step. Start here if you are new.",
-      fr: "De courtes leçons qui mènent d'une charge suspendue à une plaque d'acier dimensionnée, avec une vérification à chaque étape. Commencez ici si vous débutez. En anglais.",
+      fr: "De courtes leçons qui mènent d'une charge suspendue à une plaque d'acier dimensionnée, avec une vérification à chaque étape. Commencez ici si vous débutez.",
     },
   },
   {

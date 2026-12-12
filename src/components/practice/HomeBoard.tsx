@@ -12,6 +12,7 @@ import {
   type Progress,
 } from "@/lib/path-progress";
 import { usePractice, type Practice } from "@/lib/practice/progress";
+import { screenAt } from "@/lib/lesson-screens";
 import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 
 /**
@@ -30,7 +31,8 @@ export type BoardProps = {
   challenges: Record<string, BoardPage>;
   cards: MarkCard[];
   bracketId: string;
-  practiceHref: string;
+  /** Where "every lesson is read" sends the learner: the trail. */
+  allReadHref: string;
   /** The bracket drawing, one piece per card. */
   assembly: string;
   /** The first-visit question: a check of the first lesson, with its band. */
@@ -153,8 +155,8 @@ function Taster({
 }
 
 /** Where to go back to: the last page if unfinished, else the next lesson. */
-function resume(p: Progress, practice: Practice, { lessons, warmups, challenges, practiceHref, t }: BoardProps) {
-  const at = (id: string, parts: number) => fmt(t.part, { n: Math.min(p.parts[id] ?? 1, parts), t: parts });
+function resume(p: Progress, practice: Practice, { lessons, warmups, challenges, allReadHref, t }: BoardProps) {
+  const at = (id: string, parts: number) => fmt(t.part, { n: Math.min(screenAt(id, p.parts[id] ?? 1), parts), t: parts });
   const { last } = p;
   if (last?.kind === "challenge" && challenges[last.id] && !practice[last.id]?.cleared) {
     return { ...challenges[last.id], detail: t.challenge };
@@ -165,7 +167,7 @@ function resume(p: Progress, practice: Practice, { lessons, warmups, challenges,
   const current = last?.kind === "lesson" ? lessons.find((l) => l.id === last.id && !p.seen[l.id]) : undefined;
   const lesson = current ?? lessons.find((l) => !p.seen[l.id]);
   if (lesson) return { title: lesson.title, href: lesson.href, detail: at(lesson.id, lesson.parts) };
-  return { title: t.allRead, href: practiceHref, detail: t.allReadBody };
+  return { title: t.allRead, href: allReadHref, detail: t.allReadBody };
 }
 
 function Welcome(props: BoardProps & { progress: Progress; practice: Practice }) {

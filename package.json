@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "node --import ./tests/resolve-ts.mjs --test \"tests/*.test.mjs\"",
     "analyze": "cross-env ANALYZE=true next build",
     "perf:budget": "node scripts/check-bundle-size.mjs",
     "perf": "next build && node scripts/check-bundle-size.mjs",

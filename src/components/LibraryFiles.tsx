@@ -143,7 +143,7 @@ export function LibraryFiles({
                   defaultValue={state.values?.email}
                   aria-invalid={fieldError ? true : undefined}
                   aria-describedby={fieldError ? `${id}-error` : undefined}
-                  className="h-11 w-full min-w-0 flex-1 rounded-full border border-hairline bg-surface-2 px-5 text-sm text-foreground transition-[border-color,box-shadow] duration-200 placeholder:text-muted hover:border-subtle focus:border-accent focus:ring-4 focus:ring-accent/15 focus:outline-none aria-[invalid=true]:border-danger"
+                  className="h-11 w-full min-w-0 rounded-full sm:flex-1 border border-hairline bg-surface-2 px-5 text-sm text-foreground transition-[border-color,box-shadow] duration-200 placeholder:text-muted hover:border-subtle focus:border-accent focus:ring-4 focus:ring-accent/15 focus:outline-none aria-[invalid=true]:border-danger"
                 />
                 <Button type="submit" disabled={pending} className="shrink-0">
                   {pending ? t.submitting : t.submit}
