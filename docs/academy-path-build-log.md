@@ -189,7 +189,7 @@ Formal "vous"; decimal comma; no-break spaces for thousands, before `: ; ? !` an
 ### For Fortune to decide
 1. **Read the French** before the merge.
 2. **"Schéma de la pièce isolée"** for free-body diagram: was not in the glossary he approved.
-3. **An error in the English `stress` lesson**, "The area in the wrong unit": it says the bar "looks a million times too strong". Read as MPa, the number is a million times too big, so the bar looks far too weak. The French is written correctly; the English is unchanged until he agrees.
+3. ~~An error in the English `stress` lesson~~ **Fixed 2026-12-12, with his agreement.** An area in m² made the bar look "a million times too strong"; it now says the number is a million times too big and the bar looks far too weak. Corrected in the Lab and re-exported; no other English text changed.
 
 ### Also fixed
 French plurals on the streak and unit counters ("1 jours d'affilée", "0 sur 1 faits").
