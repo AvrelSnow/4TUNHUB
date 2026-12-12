@@ -11,6 +11,7 @@ import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 // file, it gave the lesson page a second copy of this runner and the
 // progress code (about 5.5 KB gzip).
 export { LessonPlayer } from "./LessonPlayer";
+export { ShareCard } from "./ShareCard";
 
 /**
  * A Lab lesson, one part at a time — the Lab's lesson.js, rebuilt for the

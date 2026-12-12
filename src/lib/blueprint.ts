@@ -789,6 +789,27 @@ export const decisions: Decision[] = [
       "A course that shows a real first step done is more likely to be continued (Nunes and Dreze, 2006). The bar counts passed checks and nothing else, so no progress is ever invented.",
     status: "locked",
   },
+  {
+    decision:
+      "The Engineer's Shelf is now the Library, at /academy/library (2026-12-13): engineering books only, shown by their real covers with no card around them. A press opens the cover like a book to who it is for, what is inside and the link. The old address redirects.",
+    rationale:
+      "Fortune's direction. A shelf of covers is read at a glance, and the words wait inside the book. Our course and our videos left it, because each has its own place on the Academy page. A book whose cover we could not get is not listed: the Centrale Nantes strength of materials course and the fluid mechanics lab manual, for now. Covers are small copies that only point at the book on its owner's page; permission for each was not asked one by one.",
+    status: "locked",
+  },
+  {
+    decision:
+      "The YouTube videos have their own section on the Academy page (2026-12-13): the six newest by their thumbnails, then a link to all of them. The YouTube library is called YouTube videos from now on; its address, /academy/youtube, does not change.",
+    rationale:
+      "Two things called library would confuse. The thumbnails are our own files, so YouTube learns nothing until someone presses play.",
+    status: "locked",
+  },
+  {
+    decision:
+      "A learner who finishes a unit can make a picture of it to share (2026-12-13). It says finished and says it is not a certificate. The name is optional, typed on the device, never saved and never sent.",
+    rationale:
+      "A finished unit is worth showing, and a picture in a WhatsApp status is how people here share. The picture is drawn when the site is built and turned into a PNG in the browser, so there is nothing to store and nothing to protect.",
+    status: "locked",
+  },
 ];
 
 /* ============================================================

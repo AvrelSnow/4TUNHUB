@@ -34,7 +34,7 @@ const en = {
     careers: "Careers",
     contact: "Contact",
     cohort: "Cohort 0",
-    lsdyna: "YouTube library",
+    lsdyna: "YouTube videos",
     path: "Engineering Thinking",
     waitlist: "Waitlist",
     privacy: "Privacy",
@@ -753,11 +753,11 @@ const en = {
           alt: "The first page of the Engineering Thinking path",
         },
         library: {
-          goal: "I want to learn LS-DYNA",
-          title: "The YouTube library.",
-          body: "Every tutorial from the channel, in order, with the keyword decks and model files used on camera. Build the model alongside the video.",
-          cta: "Open the library",
-          alt: "A thumbnail from the 4TUNHUB channel",
+          goal: "I want a good book",
+          title: "The Library.",
+          body: "Engineering books, free to read, in English and French. Press a cover to open it: who it is for, what is inside and where to read it.",
+          cta: "Open the Library",
+          alt: "Four book covers from the Library",
         },
         free: {
           goal: "I want to go further, for free",
@@ -769,11 +769,13 @@ const en = {
       },
     },
 
-    shelf: {
-      eyebrow: "The Engineer's Shelf",
-      title: "Books and courses, all in one place.",
-      body: "Mechanical, electronics, maths, programming and design, in English and French. Filter until you find yours.",
-      cta: "Browse the shelf",
+    videos: {
+      eyebrow: "On YouTube",
+      title: "Watch how it is done.",
+      intro:
+        "The newest simulation tutorials from the @4TUNHUB channel. Each one plays here, with its chapters and the model files used on camera.",
+      watch: "Watch",
+      all: "See all {n} videos",
     },
 
     cta: {
@@ -785,36 +787,26 @@ const en = {
     },
   },
 
-  /** The Engineer's Shelf: books and courses behind filters. */
+  /** The Library: engineering books, shown by their covers. */
   shelf: {
-    metaTitle: "The Engineer's Shelf: engineering books and courses",
+    metaTitle: "Library: free engineering books",
     metaDescription:
-      "Engineering books and courses in English and French, filtered by subject, language and price: mechanical, electronics, maths, programming and design.",
-    eyebrow: "Academy · The Engineer's Shelf",
-    title: "Find the book that gets you unstuck.",
-    intro:
-      "Engineering books and courses, picked for what you want to do next. Filter by subject, language and price.",
-    rule: "Books by other authors open on their owner's own page. We do not host or sell them.",
-    searchLabel: "Search the shelf",
+      "Engineering books in English and French, free to read on their owners' own pages: mechanical, electronics, maths, programming and design.",
+    eyebrow: "Academy",
+    title: "Library",
+    intro: "Engineering books, free to read. Press a cover to open it.",
+    rule: "Each book opens on its owner's own page. We do not host or sell them.",
+    searchLabel: "Search the Library",
     searchPlaceholder: "Search: statics, Python, circuits…",
     all: "All",
-    results: "shown",
+    results: "books",
     reset: "Clear filters",
-    empty: "Nothing on the shelf matches that yet.",
-    noPaid: "Our paid books and courses are not out yet.",
-    joinList: "Tell me when one opens",
-    start: "Start",
+    empty: "No book matches that yet.",
+    free: "Free",
     readFree: "Read it free",
     buy: "Buy",
-    preview: "Preview",
-    enlarge: "Enlarge the preview",
     close: "Close",
     filters: {
-      kind: {
-        label: "Type",
-        options: { book: "Books", course: "Courses" },
-        one: { book: "Book", course: "Course" },
-      },
       subject: {
         label: "Subject",
         options: {
@@ -825,8 +817,7 @@ const en = {
           design: "Design and drawing",
         },
       },
-      lang: { label: "Language", options: { en: "English", fr: "Français", both: "English · Français" } },
-      price: { label: "Price", options: { free: "Free", paid: "Paid" } },
+      lang: { label: "Language", options: { en: "English", fr: "Français" } },
     },
     ctaTitle: "Not sure where to start?",
     ctaSubtitle: "The Academy has a guided path for beginners and a list of free places to learn.",
@@ -886,7 +877,7 @@ const en = {
     ctaSubtitle:
       "These are free to take alone. For the Academy's own material, start at the Academy.",
     ctaPrimary: "See the Academy",
-    ctaSecondary: "YouTube library",
+    ctaSecondary: "YouTube videos",
   },
 
   /** Session cards: a session we hosted, with its picture, speaker and a pop-up player. */
@@ -901,12 +892,12 @@ const en = {
     roles: { hosted: "Hosted", cohosted: "Co-hosted", spoke: "Speaker" } as Record<string, string>,
   },
 
-  /** The YouTube library: the YouTube tutorials, with their files. */
+  /** The YouTube videos: the YouTube tutorials, with their files. */
   library: {
-    metaTitle: "YouTube library: tutorials and files",
+    metaTitle: "YouTube videos: tutorials and files",
     metaDescription:
       "Every LS-DYNA and LS-PrePost tutorial from the @4TUNHUB channel, in order, with the keyword decks and model files used on camera. Free.",
-    eyebrow: "Academy · YouTube library",
+    eyebrow: "Academy · YouTube videos",
     title: "Every tutorial, with the files used on camera.",
     intro:
       "Every tutorial from the @4TUNHUB YouTube channel, in the order to take them, with the files used on camera so you can build the model alongside. Physics first, software second. Free.",
@@ -1017,6 +1008,19 @@ const en = {
       xp: "{n} XP",
       xpBody: "A finished part earns 10, a finished lesson 20 more, a warm-up or practice challenge 30, the bracket 100. Only the first time.",
       xpToday: "Today: {n} XP.",
+    },
+    // The picture a learner can make at the end of a unit (lib/share-card.ts).
+    share: {
+      title: "You finished this unit. Make a card of it.",
+      body: "A picture for WhatsApp or LinkedIn. It is made on this device: your name is not saved and not sent to us.",
+      name: "Your name (optional)",
+      save: "Save the picture",
+      share: "Share",
+      failed: "The picture could not be made. Try again, or take a screenshot of it.",
+      alt: "Preview of your card",
+      // On the picture itself.
+      headline: "Unit {n} finished",
+      honest: "Finished online, not a certificate.",
     },
     player: {
       close: "Close the lesson: your place is kept",
@@ -1983,7 +1987,7 @@ const en = {
           when: "Dates to come",
         },
         lsdyna: {
-          title: "YouTube library",
+          title: "YouTube videos",
           desc: "Each new LS-DYNA tutorial on the @4TUNHUB channel, with the keyword decks and model files to follow along.",
           when: "Running now",
         },
@@ -2069,7 +2073,7 @@ const en = {
     sections: [
       {
         title: "What we collect",
-        body: "The contact form asks for your name, your email and your message. A cohort application also asks for your WhatsApp number, your SolidWorks version, why you want a seat, and four screenshots of your follows. Cohort 0 applicants also gave us their LinkedIn profile and their school or employer. The waitlist asks for an email address, a name if you care to give one, and which subjects you want to hear about. The YouTube library asks for an email address before its files download: it joins the same list, for new episodes only. If you pay for a seat, Fapshi handles the payment: we see your name, the Mobile Money number that paid, the amount, the date and the payment reference, never your PIN.",
+        body: "The contact form asks for your name, your email and your message. A cohort application also asks for your WhatsApp number, your SolidWorks version, why you want a seat, and four screenshots of your follows. Cohort 0 applicants also gave us their LinkedIn profile and their school or employer. The waitlist asks for an email address, a name if you care to give one, and which subjects you want to hear about. The YouTube videos asks for an email address before its files download: it joins the same list, for new episodes only. If you pay for a seat, Fapshi handles the payment: we see your name, the Mobile Money number that paid, the amount, the date and the payment reference, never your PIN.",
       },
       {
         title: "Why",
@@ -2077,7 +2081,7 @@ const en = {
       },
       {
         title: "Where it goes",
-        body: "Five companies handle any of it, and only to do a job we asked them to do: Resend delivers form submissions to our inbox, which is a Gmail account run by Google, Netlify hosts the site and keeps ordinary server logs, Fapshi processes payments for paid seats under its own privacy terms, and — only if you allow it — Umami counts anonymous visits. The YouTube library's videos, and the recorded sessions on the Academy page, play from YouTube, which is contacted only when you press play or open a session. A Cohort 0 application is also seen by MKV Academy, which runs the cohort with us; both of us may write to you about later sessions and workshops, and either will stop if you ask. Beyond that we do not sell or share your details, and we never add you to a mailing list without asking.",
+        body: "Five companies handle any of it, and only to do a job we asked them to do: Resend delivers form submissions to our inbox, which is a Gmail account run by Google, Netlify hosts the site and keeps ordinary server logs, Fapshi processes payments for paid seats under its own privacy terms, and — only if you allow it — Umami counts anonymous visits. The YouTube videos's videos, and the recorded sessions on the Academy page, play from YouTube, which is contacted only when you press play or open a session. A Cohort 0 application is also seen by MKV Academy, which runs the cohort with us; both of us may write to you about later sessions and workshops, and either will stop if you ask. Beyond that we do not sell or share your details, and we never add you to a mailing list without asking.",
       },
       {
         title: "Outside Cameroon",
@@ -2123,9 +2127,9 @@ const en = {
           refuse: "Without it we would have to ask the same question on every page. Clearing your browser data removes it.",
         },
         {
-          what: "YouTube library",
+          what: "YouTube videos",
           key: "4tun.library",
-          why: "Remembers that you already gave an address for the library's files, so every episode's files stay open without asking again.",
+          why: "Remembers that you already gave an address for the videos' files, so every episode's files stay open without asking again.",
           kept: "Your browser, on this device. It is never sent anywhere.",
           refuse: "It only exists once you ask for the files. Clearing your browser data removes it.",
         },

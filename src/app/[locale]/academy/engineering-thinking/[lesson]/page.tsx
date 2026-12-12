@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { LessonPlayer, LessonRunner } from "@/components/LessonRunner";
+import { LessonPlayer, LessonRunner, ShareCard } from "@/components/LessonRunner";
 import { GLYPH } from "@/components/trail/icons";
 import { SCREENS } from "@/lib/lesson-screens";
+import { NAME_SLOT, unitCardSvg, unitSteps } from "@/lib/share-card";
 import { WARMUP_AFTER } from "@/lib/trail";
 import { warmupPath } from "@/lib/practice/data";
 import { PATH_ROOT, findLesson, lessonIds, lessonPath } from "@/lib/engineering-thinking";
@@ -109,6 +110,15 @@ export default async function LessonPage({ params }: Params) {
           lang={locale}
           t={{ ...t.lesson, check: t.check }}
         />
+        )}
+        {!nextInCard && (
+          <ShareCard
+            steps={unitSteps(card.id)}
+            svg={unitCardSvg(card.id, locale, t.share)}
+            slot={NAME_SLOT}
+            file={`4tunhub-${card.id}.png`}
+            t={t.share}
+          />
         )}
       </Container>
     </article>

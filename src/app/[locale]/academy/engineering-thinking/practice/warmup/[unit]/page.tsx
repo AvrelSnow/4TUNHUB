@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { LessonRunner } from "@/components/LessonRunner";
+import { LessonRunner, ShareCard } from "@/components/LessonRunner";
+import { NAME_SLOT, unitCardSvg, unitSteps } from "@/lib/share-card";
+import { WARMUP_AFTER } from "@/lib/trail";
 import { warmupPath, warmupUnits } from "@/lib/practice/data";
 import { PATH_ROOT } from "@/lib/engineering-thinking";
 import { isLocale } from "@/lib/i18n/config";
@@ -42,6 +44,7 @@ export default async function WarmupPage({ params }: Params) {
   const found = units[index];
   const dict = await getDictionary(locale);
   const t = dict.practice;
+  const card = WARMUP_AFTER[found.id];
 
   return (
     <article className="pt-10 sm:pt-14">
@@ -72,6 +75,13 @@ export default async function WarmupPage({ params }: Params) {
             toPath: dict.path.lesson.toPath,
             check: dict.path.check,
           }}
+        />
+        <ShareCard
+          steps={unitSteps(card)}
+          svg={unitCardSvg(card, locale, dict.path.share)}
+          slot={NAME_SLOT}
+          file={`4tunhub-${card}.png`}
+          t={dict.path.share}
         />
       </Container>
     </article>

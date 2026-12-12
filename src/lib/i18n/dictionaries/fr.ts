@@ -34,7 +34,7 @@ const fr: Dictionary = {
     careers: "Carrières",
     contact: "Contact",
     cohort: "Cohorte 0",
-    lsdyna: "Bibliothèque YouTube",
+    lsdyna: "Vidéos YouTube",
     path: "Raisonner en ingénieur",
     waitlist: "Liste d'attente",
     privacy: "Confidentialité",
@@ -734,11 +734,11 @@ const fr: Dictionary = {
           alt: "La première page du parcours Engineering Thinking",
         },
         library: {
-          goal: "Je veux apprendre LS-DYNA",
-          title: "La bibliothèque YouTube.",
-          body: "Tous les tutoriels de la chaîne, dans l'ordre, avec les fichiers keyword et les modèles utilisés à l'écran. Construisez le modèle en même temps que la vidéo.",
+          goal: "Je veux un bon livre",
+          title: "La bibliothèque.",
+          body: "Des livres d'ingénierie à lire gratuitement, en français et en anglais. Appuyez sur une couverture pour l'ouvrir : à qui il s'adresse, ce qu'il contient et où le lire.",
           cta: "Ouvrir la bibliothèque",
-          alt: "Une vignette de la chaîne 4TUNHUB",
+          alt: "Quatre couvertures de livres de la bibliothèque",
         },
         free: {
           goal: "Je veux aller plus loin, gratuitement",
@@ -750,11 +750,13 @@ const fr: Dictionary = {
       },
     },
 
-    shelf: {
-      eyebrow: "L'étagère de l'ingénieur",
-      title: "Livres et cours, au même endroit.",
-      body: "Mécanique, électronique, maths, programmation et conception, en français et en anglais. Filtrez jusqu'à trouver le vôtre.",
-      cta: "Parcourir l'étagère",
+    videos: {
+      eyebrow: "Sur YouTube",
+      title: "Regardez comment on fait.",
+      intro:
+        "Les derniers tutoriels de simulation de la chaîne @4TUNHUB, en anglais. Chacun se regarde ici, avec ses chapitres et les fichiers utilisés à l'écran.",
+      watch: "Regarder",
+      all: "Voir les {n} vidéos",
     },
 
     cta: {
@@ -766,36 +768,26 @@ const fr: Dictionary = {
     },
   },
 
-  /** L'étagère de l'ingénieur : livres et cours, avec des filtres. */
+  /** La bibliothèque : des livres d'ingénierie, montrés par leur couverture. */
   shelf: {
-    metaTitle: "L'étagère de l'ingénieur : livres et cours d'ingénierie",
+    metaTitle: "Bibliothèque : livres d'ingénierie gratuits",
     metaDescription:
-      "Livres et cours d'ingénierie en français et en anglais, filtrés par matière, langue et prix : mécanique, électronique, maths, programmation et conception.",
-    eyebrow: "Académie · L'étagère de l'ingénieur",
-    title: "Trouvez le livre qui vous débloque.",
-    intro:
-      "Des livres et des cours d'ingénierie, choisis selon ce que vous voulez faire ensuite. Filtrez par matière, langue et prix.",
-    rule: "Les livres d'autres auteurs s'ouvrent sur la page de leur propriétaire. Nous ne les hébergeons pas et ne les vendons pas.",
-    searchLabel: "Chercher sur l'étagère",
+      "Des livres d'ingénierie en français et en anglais, à lire gratuitement sur la page de leur propriétaire : mécanique, électronique, maths, programmation et conception.",
+    eyebrow: "Académie",
+    title: "Bibliothèque",
+    intro: "Des livres d'ingénierie à lire gratuitement. Appuyez sur une couverture pour l'ouvrir.",
+    rule: "Chaque livre s'ouvre sur la page de son propriétaire. Nous ne les hébergeons pas et ne les vendons pas.",
+    searchLabel: "Chercher dans la bibliothèque",
     searchPlaceholder: "Chercher : statique, Python, circuits…",
     all: "Tout",
-    results: "affichés",
+    results: "livres",
     reset: "Effacer les filtres",
-    empty: "Rien sur l'étagère ne correspond pour l'instant.",
-    noPaid: "Nos livres et cours payants ne sont pas encore sortis.",
-    joinList: "Prévenez-moi à l'ouverture",
-    start: "Commencer",
+    empty: "Aucun livre ne correspond pour l'instant.",
+    free: "Gratuit",
     readFree: "Lire gratuitement",
     buy: "Acheter",
-    preview: "Aperçu",
-    enlarge: "Agrandir l'aperçu",
     close: "Fermer",
     filters: {
-      kind: {
-        label: "Type",
-        options: { book: "Livres", course: "Cours" },
-        one: { book: "Livre", course: "Cours" },
-      },
       subject: {
         label: "Matière",
         options: {
@@ -806,8 +798,7 @@ const fr: Dictionary = {
           design: "Conception et dessin",
         },
       },
-      lang: { label: "Langue", options: { en: "English", fr: "Français", both: "English · Français" } },
-      price: { label: "Prix", options: { free: "Gratuit", paid: "Payant" } },
+      lang: { label: "Langue", options: { en: "English", fr: "Français" } },
     },
     ctaTitle: "Vous ne savez pas par où commencer ?",
     ctaSubtitle: "L'Académie propose un parcours guidé pour débuter et une liste de lieux pour apprendre gratuitement.",
@@ -866,7 +857,7 @@ const fr: Dictionary = {
     ctaSubtitle:
       "Tout cela se suit seul, gratuitement. Pour le contenu de l'Academy, commencez par l'Academy.",
     ctaPrimary: "Voir l'Academy",
-    ctaSecondary: "Bibliothèque YouTube",
+    ctaSecondary: "Vidéos YouTube",
   },
 
   /** Cartes de séance : une séance que nous avons organisée, avec son image, son intervenant et un lecteur en fenêtre. */
@@ -882,10 +873,10 @@ const fr: Dictionary = {
   },
 
   library: {
-    metaTitle: "Bibliothèque YouTube : tutoriels et fichiers",
+    metaTitle: "Vidéos YouTube : tutoriels et fichiers",
     metaDescription:
       "Tous les tutoriels LS-DYNA et LS-PrePost de la chaîne @4TUNHUB, dans l'ordre, avec les fichiers keyword et les modèles utilisés à l'écran. Gratuit.",
-    eyebrow: "Académie · Bibliothèque YouTube",
+    eyebrow: "Académie · Vidéos YouTube",
     title: "Chaque tutoriel, avec les fichiers utilisés à l'écran.",
     intro:
       "Tous les tutoriels de la chaîne YouTube @4TUNHUB, dans l'ordre où les suivre, avec les fichiers utilisés à l'écran pour construire le modèle en même temps. La physique d'abord, le logiciel ensuite. Gratuit.",
@@ -995,6 +986,17 @@ const fr: Dictionary = {
       xp: "{n} XP",
       xpBody: "Une étape terminée rapporte 10, une leçon terminée 20 de plus, un échauffement ou un défi pratique 30, la console 100. Seulement la première fois.",
       xpToday: "Aujourd'hui : {n} XP.",
+    },
+    share: {
+      title: "Vous avez terminé cette unité. Faites-en une carte.",
+      body: "Une image pour WhatsApp ou LinkedIn. Elle est créée sur cet appareil : votre nom n'est ni enregistré ni envoyé.",
+      name: "Votre nom (facultatif)",
+      save: "Enregistrer l'image",
+      share: "Partager",
+      failed: "L'image n'a pas pu être créée. Réessayez, ou faites une capture d'écran.",
+      alt: "Aperçu de votre carte",
+      headline: "Unité {n} terminée",
+      honest: "Terminé en ligne, pas un certificat.",
     },
     player: {
       close: "Fermer la leçon : votre place est gardée",
@@ -1943,7 +1945,7 @@ const fr: Dictionary = {
           when: "Dates à venir",
         },
         lsdyna: {
-          title: "Bibliothèque YouTube",
+          title: "Vidéos YouTube",
           desc: "Chaque nouveau tutoriel LS-DYNA de la chaîne @4TUNHUB, avec les fichiers keyword et les modèles pour suivre pas à pas.",
           when: "En cours",
         },
@@ -2079,9 +2081,9 @@ const fr: Dictionary = {
           refuse: "Sans lui, il faudrait reposer la même question à chaque page. Effacer les données de votre navigateur le supprime.",
         },
         {
-          what: "Bibliothèque YouTube",
+          what: "Vidéos YouTube",
           key: "4tun.library",
-          why: "Retient que vous avez déjà donné une adresse pour les fichiers de la bibliothèque, pour que les fichiers de chaque épisode restent ouverts sans vous la redemander.",
+          why: "Retient que vous avez déjà donné une adresse pour les fichiers des vidéos, pour que les fichiers de chaque épisode restent ouverts sans vous la redemander.",
           kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
           refuse: "Il n'existe qu'à partir du moment où vous demandez les fichiers. Effacer les données de votre navigateur le supprime.",
         },

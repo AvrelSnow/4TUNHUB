@@ -12,7 +12,8 @@ import { SessionCard } from "@/components/SessionCard";
 import { EmailCaptureBand } from "@/components/EmailCaptureBand";
 import { UntilJoined } from "@/components/UntilJoined";
 import { talks, TALKS_ARCHIVE_URL } from "@/lib/talks";
-import { LIBRARY_PATH } from "@/lib/lsdyna";
+import Link from "next/link";
+import { LIBRARY_PATH, episodePath, episodes } from "@/lib/lsdyna";
 import { FREE_RESOURCES_PATH } from "@/lib/free-resources";
 import { PATH_ROOT } from "@/lib/engineering-thinking";
 import { SHELF_PATH } from "@/lib/shelf";
@@ -20,11 +21,11 @@ import { COHORT_PATH, applicationsOpen } from "@/lib/cohort";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
-import { ACADEMY_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
+import { ACADEMY_OG_IMAGE, SITE_NAME, SITE_URL, YOUTUBE_URL } from "@/lib/site";
 
 const startCards = [
   { key: "path", href: PATH_ROOT, image: "/images/previews/engineering-thinking.webp" },
-  { key: "library", href: LIBRARY_PATH, image: "/images/previews/youtube-library.webp" },
+  { key: "library", href: SHELF_PATH, image: "/images/previews/library.webp" },
   { key: "free", href: FREE_RESOURCES_PATH, image: "/images/previews/free-places.webp" },
 ] as const;
 
@@ -83,7 +84,7 @@ export default async function AcademyPage({ params }: Params) {
       <CohortFeature locale={locale} dict={dict} />
 
       {/* START HERE — three ways in, by what the visitor wants to do, each
-          with a real preview: our own page, a thumbnail from the channel,
+          with a real preview: our own page, covers from the Library,
           covers of the resources on the list. Images are ours (the CSP
           allows none from elsewhere, and a third-party image would tell
           that third party who is reading). */}
@@ -120,23 +121,44 @@ export default async function AcademyPage({ params }: Params) {
           })}
         </div>
 
-        {/* The shelf sits under the three ways in: one wide card. */}
-        <Reveal>
-          <div className="mt-5 flex flex-col gap-6 rounded-3xl bg-surface p-7 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <p className="eyebrow">{t.shelf.eyebrow}</p>
-              <h3 className="mt-3 text-3xl leading-tight font-bold tracking-tight text-foreground">
-                {t.shelf.title}
-              </h3>
-              <p className="mt-3 text-muted">{t.shelf.body}</p>
-            </div>
-            <div className="shrink-0">
-              <Button as="a" href={localizeHref(locale, SHELF_PATH)}>
-                {t.shelf.cta}
-              </Button>
-            </div>
-          </div>
-        </Reveal>
+      </Section>
+
+      {/* YOUTUBE — the channel's newest tutorials, by their own thumbnails
+          (our files, so YouTube learns nothing until someone plays one).
+          Each opens its page here: the video, its chapters and its files. */}
+      <Section tone="surface" eyebrow={t.videos.eyebrow} title={t.videos.title} intro={t.videos.intro}>
+        <ul className="mt-10 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {episodes
+            .slice(-6)
+            .reverse()
+            .map((e, i) => (
+              <li key={e.slug}>
+                <Reveal delay={(i % 3) * 80}>
+                  <Link href={localizeHref(locale, episodePath(e.slug))} className="group block">
+                    <span className="relative block">
+                      <Media src={`/images/youtube/${e.slug}.webp`} alt="" className="aspect-video w-full rounded-2xl" />
+                      {/* In the corner: the thumbnails carry their own words. */}
+                      <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-primary py-1.5 pr-3 pl-2.5 text-2xs font-semibold text-primary-foreground transition-transform duration-200 group-hover:scale-105">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="currentColor">
+                          <path d="M8 5.5v13a.75.75 0 0 0 1.14.64l10.5-6.5a.75.75 0 0 0 0-1.28l-10.5-6.5A.75.75 0 0 0 8 5.5Z" />
+                        </svg>
+                        {e.length ?? t.videos.watch}
+                      </span>
+                    </span>
+                    <h3 className="mt-4 text-lg leading-snug font-semibold tracking-tight text-foreground">{e.title}</h3>
+                  </Link>
+                </Reveal>
+              </li>
+            ))}
+        </ul>
+        <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <Button as="a" href={localizeHref(locale, LIBRARY_PATH)}>
+            {t.videos.all.replace("{n}", String(episodes.length))}
+          </Button>
+          <ArrowLink href={YOUTUBE_URL} external>
+            {dict.library.subscribe}
+          </ArrowLink>
+        </div>
       </Section>
 
       {/* 2b · HOSTED IN PUBLIC — each session as a card with its picture,

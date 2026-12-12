@@ -141,6 +141,8 @@ reduced motion.
 | Submit label | the form is sending | submit | the two labels swap in one cell, so the button keeps its width | 0.15 s out-quart | same | CSS | fades in place |
 | Tick | it went through | the thank-you appears | the check draws itself | 0.35 s out-quart, once | same | CSS | drawn already |
 | Error shake | which field to fix | a submit the server refused | the affected fields shift ±5 px; the first is scrolled to and focused | 0.32 s ease-out | same | Web Animations in `FormParts.tsx` | none; the text stays |
+| Book tilt | a cover is a thing you can open | hover on the still button around it | the cover turns −20° on its spine over a white page | 0.35 s out-quart | none | CSS | none |
+| Book opening | the cover becomes the page you read | press on a cover | cover and left page turn together around the spine, the spread centres | 0.6 s in-out-quart; closing is instant; none from the keyboard | the cover swings off the single page | CSS on a native `<dialog>` | already open |
 
 Scroll-driven animations ship in Chrome, Safari 26+ and Firefox 159+ (all
 engines since October 2026, per caniuse). Browsers without them get the
