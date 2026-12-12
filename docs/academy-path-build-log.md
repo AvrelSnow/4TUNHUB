@@ -218,3 +218,20 @@ Real phones, Safari, Firefox, a screen reader; the warm-ups and P001, P003-P006 
 
 ### Not tested
 A real screen reader (names and roles were checked, not heard), real phones, Safari, Firefox.
+
+### After step 5, same day
+- The email box was 21 px high on phones on every page that has one; now 44 px.
+- The challenge answer field has a rounded focus ring; French streak plurals.
+
+## Step 6: the tour, redone (2026-12-12)
+
+- Two new videos replace the old tour: English 76.1 s, French 76.7 s, filmed from this version of the site, 1920x1080 at 60 frames a second, synthetic voices. Fortune watched and approved both.
+- Filmed one screenshot per frame on a controlled clock, so nothing stutters: 9 of 1,626 moving frames repeat in English, 11 of 1,682 in French (113 of 657 in the old video).
+- YouTube, unlisted, with subtitles: `zLrI4OrGMe4` (English), `NV6ZSrj9jqY` (French), set in `src/components/TourCard.tsx`.
+- Source, scripts and full-quality files: `C:\Users\fortu\Videos\4TUNHub\` (`work\tour2`). To change it: `script.py` (words), `speak.py`, `film.py en|fr`, `sound.py`, `check.py`.
+
+### Tested on the pull-request preview (PR 16)
+11 pages answer 200; at phone size in both languages: the right tour plays, the path shows 18 nodes with no sideways overflow, `turning-force` runs to the streak screen, no page error.
+
+### Not tested
+Safari, Firefox, a real screen reader.
