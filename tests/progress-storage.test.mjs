@@ -57,8 +57,9 @@ test("old saved progress reads back whole, with its XP carried", () => {
   for (const field of ["seen", "passed", "parts", "last", "days", "noted"]) {
     assert.deepEqual(p[field], OLD_PATH[field], field);
   }
-  // kilogram: 11 parts + 20; units: parts 1-2; one practice challenge.
-  assert.equal(xpTotal(p.xp), 130 + 20 + 30);
+  // Counted per screen (lib/lesson-screens.ts): kilogram, 8 screens + 20;
+  // units at Lab part 3 is on screen 2, so screen 1 done; one practice challenge.
+  assert.equal(xpTotal(p.xp), 100 + 10 + 30);
   assert.ok(Object.values(p.xp).every((d) => d === CARRIED));
   assert.equal(readProgress(), p, "the same object while nothing changes (React needs this)");
   // Reading writes nothing, and the practice record is left as it was.
@@ -78,14 +79,14 @@ test("the first change saves the new shape and loses nothing", () => {
   assert.deepEqual(s.last, OLD_PATH.last);
   assert.deepEqual(s.days, OLD_PATH.days, "no day counted: nothing was finished");
   assert.deepEqual(s.noted, ["card-1:seen", "card-1:practised"]);
-  assert.equal(xpTotal(s.xp), 180);
+  assert.equal(xpTotal(s.xp), 140);
   assert.deepEqual(xpByDay(s.xp), {});
 });
 
 test("lesson runner: finishing parts and the lesson earns XP once, today", () => {
   seedOld();
   const today = localDate();
-  // LessonRunner's effect, as the learner presses Continue on units (11 parts).
+  // Saving as the lessons do (in Lab parts), as the learner moves through units (11 Lab parts, 8 screens).
   for (let shown = 4; shown <= 11; shown++) {
     updateProgress((p) => {
       const done = shown >= 11;
@@ -99,15 +100,15 @@ test("lesson runner: finishing parts and the lesson earns XP once, today", () =>
     });
   }
   const p = readProgress();
-  // Parts 3-11 of units (9) and its bonus are new today.
-  assert.deepEqual(xpByDay(p.xp), { [today]: 9 * 10 + 20 });
-  assert.equal(xpTotal(p.xp), 180 + 110);
+  // Screens 2-8 of units (7) and its bonus are new today.
+  assert.deepEqual(xpByDay(p.xp), { [today]: 7 * 10 + 20 });
+  assert.equal(xpTotal(p.xp), 140 + 90);
   assert.equal(p.days.at(-1), today);
   assert.equal(p.days.filter((d) => d === today).length, 1);
 
   // Opening the finished lesson again: the runner writes the same parts.
   updateProgress((p) => ({ ...p, parts: { ...p.parts, units: 11 }, last: { kind: "lesson", id: "units" } }));
-  assert.equal(xpTotal(readProgress().xp), 290, "a replay earns 0");
+  assert.equal(xpTotal(readProgress().xp), 230, "a replay earns 0");
 });
 
 test("challenge runner: clearing a challenge earns 30, the bracket 100, once", () => {
@@ -139,7 +140,7 @@ test("a backup from before XP restores with its XP carried, practice and all", (
   const p = readProgress();
   assert.deepEqual(p.seen, OLD_PATH.seen);
   assert.deepEqual(p.days, OLD_PATH.days);
-  assert.equal(xpTotal(p.xp), 180);
+  assert.equal(xpTotal(p.xp), 140);
   assert.deepEqual(xpByDay(p.xp), {}, "nothing in the file is dated today");
   assert.equal(readPractice()["p004-limits-and-fits"].cleared, true);
 });
@@ -175,8 +176,9 @@ test("storage that throws: the page keeps working for this visit", () => {
     },
   };
   try {
+    // Stress at Lab part 3 is on screen 2: one screen done.
     updateProgress((p) => ({ ...p, parts: { ...p.parts, stress: 3 } }));
-    assert.equal(xpTotal(readProgress().xp), 20);
+    assert.equal(xpTotal(readProgress().xp), 10);
   } finally {
     globalThis.localStorage = real;
   }

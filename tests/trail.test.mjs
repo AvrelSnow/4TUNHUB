@@ -58,10 +58,11 @@ test("the bracket is done when cleared; everything done means no next node", () 
 });
 
 test("parts done: the open part is not finished; a seen lesson is whole", () => {
-  assert.equal(partsDone({ id: "units", parts: 11 }, { seen: {}, parts: { units: 4 } }), 3);
-  assert.equal(partsDone({ id: "units", parts: 11 }, { seen: {}, parts: {} }), 0);
-  assert.equal(partsDone({ id: "units", parts: 11 }, { seen: { units: true }, parts: { units: 2 } }), 11);
-  assert.equal(partsDone({ id: "units", parts: 11 }, { seen: {}, parts: { units: 40 } }), 11);
+  // units: 8 screens; saved Lab part 4 is on screen 3, so two are done.
+  assert.equal(partsDone({ id: "units", parts: 8 }, { seen: {}, parts: { units: 4 } }), 2);
+  assert.equal(partsDone({ id: "units", parts: 8 }, { seen: {}, parts: {} }), 0);
+  assert.equal(partsDone({ id: "units", parts: 8 }, { seen: { units: true }, parts: { units: 2 } }), 8);
+  assert.equal(partsDone({ id: "units", parts: 8 }, { seen: {}, parts: { units: 40 } }), 8);
 });
 
 test("layout: units stack, nodes wind inside the trail and go down", () => {

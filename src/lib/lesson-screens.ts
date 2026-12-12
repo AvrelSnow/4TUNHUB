@@ -12,13 +12,43 @@
  * cut can change at any time without moving anyone back: the learner lands
  * on the screen that holds the part they had reached.
  *
- * A lesson not listed here is not cut yet: one Lab part is one part.
+ * A lesson not listed here (none at present) is not cut: one Lab part is
+ * one part, and the old one-page runner shows it.
  */
 
+// The Lab's usual 11-part lesson: 1 hook · 2-3 the formula and its one
+// sentence · 4 where it comes from · 5-6 sense check and trap · 7 worked ·
+// 8 half done · 9 your turn · 10 check yourself · (11 at the end).
+const USUAL = [1, 3, 4, 6, 7, 8, 9, 10] as const;
+
+// Four checks (a two-step final) leave four screens for the teaching, so the
+// parts before the checks go in pairs: hook · formula · where it comes from
+// with its sense check · trap with the worked example.
+const FOUR_CHECKS = (hook: number) => [hook, hook + 2, hook + 4, hook + 6, hook + 7, hook + 8, hook + 9, hook + 10];
+
 export const SCREENS: Record<string, readonly number[]> = {
-  // 1 hook · 2-3 the idea · 4 where it comes from · 5-6 sense and trap ·
-  // 7 worked · 8 half done · 9 your turn · 10 check yourself · (11 at the end)
-  "turning-force": [1, 3, 4, 6, 7, 8, 9, 10],
+  kilogram: USUAL,
+  units: USUAL,
+  "turning-force": USUAL,
+  // 1-2 hook and what the wall does · 3-4 formula · 5-6 where, sense ·
+  // 7-8 trap, worked · 9 half done · 10-11 the two-step final · 12 check · (13)
+  cantilever: FOUR_CHECKS(2),
+  stress: USUAL,
+  allowable: USUAL,
+  // 1 hook · 2-3 formula · 4-5 where, sense · 6-7 trap, worked · 8 half done ·
+  // 9-10 the two-step final · 11 check · (12)
+  bending: FOUR_CHECKS(1),
+  section: USUAL,
+  // The hook is two lines, so it opens with the formula: 1-3 · 4 where ·
+  // 5-6 sense, trap · 7 worked · 8 half done · 9-10 two-step final · 11 · (12)
+  thickness: [3, 4, 6, 7, 8, 9, 10, 11],
+  sag: USUAL,
+  limit: USUAL,
+  // 1 what the checker is · 2-3 the drawing and how to read it · 4, 5, 6 the
+  // three checks · (7)
+  datums: [1, 3, 4, 5, 6],
+  // 1 the checker · 2 program by program · 3 what it measures · 4, 5, 6 · (7)
+  export: [1, 2, 3, 4, 5, 6],
 };
 
 /** How many parts a lesson shows the learner: its screens, or its Lab parts. */

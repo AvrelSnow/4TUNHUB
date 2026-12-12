@@ -43,6 +43,21 @@ for (const [id, ends] of Object.entries(SCREENS)) {
   });
 }
 
+test("every lesson of the export is cut", () => {
+  assert.deepEqual(Object.keys(SCREENS).sort(), Object.keys(path.lessons).sort());
+});
+
+for (const [id, ends] of Object.entries(SCREENS)) {
+  test(`${id}: each screen saves a Lab part that brings the learner back to it`, () => {
+    const parts = path.lessons[id].steps.length;
+    for (let n = 1; n <= ends.length + 1; n++) assert.equal(screenAt(id, labPartsAt(id, n, parts)), n);
+    for (let lab = 1; lab <= parts; lab++) {
+      const n = screenAt(id, lab);
+      assert.ok(labPartsAt(id, n, parts) >= lab, `Lab part ${lab} is on screen ${n}, which saves at least that far`);
+    }
+  });
+}
+
 test("turning-force: saved Lab parts land on the screen that holds them", () => {
   // Screens end at parts 1, 3, 4, 6, 7, 8, 9, 10; part 11 closes the lesson.
   assert.equal(screenAt("turning-force", 0), 1);
@@ -63,10 +78,11 @@ test("turning-force: a screen saves the last Lab part on it", () => {
   for (let n = 1; n <= 8; n++) assert.equal(screenAt("turning-force", labPartsAt("turning-force", n, 11)), n);
 });
 
-test("a lesson not cut yet: one Lab part is one part", () => {
-  assert.equal(screenAt("kilogram", 4), 4);
-  assert.equal(labPartsAt("kilogram", 4, 11), 4);
-  assert.equal(screenCount("kilogram", 11), 11);
+test("a lesson not cut: one Lab part is one part", () => {
+  // Every lesson is cut today; a new lesson from the Lab starts uncut.
+  assert.equal(screenAt("a-new-lesson", 4), 4);
+  assert.equal(labPartsAt("a-new-lesson", 4, 11), 4);
+  assert.equal(screenCount("a-new-lesson", 11), 11);
 });
 
 test("XP per screen for a cut lesson, per Lab part otherwise", () => {
@@ -76,7 +92,7 @@ test("XP per screen for a cut lesson, per Lab part otherwise", () => {
   assert.equal(whole.filter((k) => k.startsWith("part:")).length, 8);
   assert.ok(whole.includes("lesson:turning-force"));
   // 8 screens x 10 + 20 bonus: the lesson is worth 100 XP.
-  const uncut = earnedKeys({ seen: {}, parts: { kilogram: 5 } }, {}, SCREENS);
+  const uncut = earnedKeys({ seen: {}, parts: { "a-new-lesson": 5 } }, {}, SCREENS);
   assert.equal(uncut.length, 4);
 });
 

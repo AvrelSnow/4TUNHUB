@@ -87,12 +87,13 @@ test("first time only: doing it again earns 0 and keeps the first date", () => {
 });
 
 test("XP never goes down when the record shrinks, and regaining earns nothing", () => {
+  // units is 8 screens: 8 x 10 + 20.
   let p = settle({ ...EMPTY, seen: { units: true }, parts: { units: 11 } }, {}, "2026-12-09");
-  assert.equal(xpTotal(p.xp), 130);
+  assert.equal(xpTotal(p.xp), 100);
   p = settle({ ...p, seen: {}, parts: {} }, {}, "2026-12-10");
-  assert.equal(xpTotal(p.xp), 130);
+  assert.equal(xpTotal(p.xp), 100);
   p = settle({ ...p, seen: { units: true }, parts: { units: 11 } }, {}, "2026-12-11");
-  assert.equal(xpTotal(p.xp), 130);
+  assert.equal(xpTotal(p.xp), 100);
 });
 
 test("a damaged part count cannot flood the ledger", () => {
@@ -152,10 +153,10 @@ test("old saved progress keeps every field exactly", () => {
 
 test("old saved progress is carried into XP, undated", () => {
   const r = readRecord(structuredClone(OLD), OLD_PRACTICE);
-  // kilogram and units: 11 parts + bonus each; turning-force is cut into
-  // screens and Lab part 4 is on screen 3, so screens 1-2 (lib/lesson-screens.ts);
+  // Counted per screen (lib/lesson-screens.ts): kilogram and units, 8 screens
+  // + bonus each; turning-force at Lab part 4 is on screen 3, so screens 1-2;
   // warm-up 30; one cleared practice challenge 30.
-  assert.equal(xpTotal(r.xp), 2 * (110 + 20) + 20 + 30 + 30);
+  assert.equal(xpTotal(r.xp), 2 * (80 + 20) + 20 + 30 + 30);
   assert.ok(Object.values(r.xp).every((d) => d === CARRIED));
   assert.deepEqual(xpByDay(r.xp), {}, "no fake spike in this week's chart");
 });

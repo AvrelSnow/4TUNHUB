@@ -1020,7 +1020,7 @@ const fr: Dictionary = {
       review: "Révision : les XP ont été gagnés la première fois",
       complete: "Leçon terminée",
       xp: "XP",
-      firstTry: "Du premier coup",
+      firstTry: "1er essai",
       time: "Temps",
       tally: "{n} étapes × 10",
       bonus: "Bonus de leçon",

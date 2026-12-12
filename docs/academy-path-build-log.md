@@ -130,3 +130,27 @@ Model lesson: `turning-force` (Card 1, lesson 3). The other 12 lessons still use
 
 ### Not tested
 French in the browser (the dictionary is written and type-checked), real phones, Safari, Firefox, a screen reader, the warm-up link at the end of a card in the browser (the code path is shared with the next-lesson link that was checked).
+
+## Step 4: every lesson on the player (2026-12-12)
+
+All 13 lessons now run as short screens (`lib/lesson-screens.ts`). The warm-ups keep the old one-page runner, which also stays as the lesson page's fallback for a lesson that has no cut (none today).
+
+### The cuts
+- **Nine lessons follow the usual pattern**, the same as turning-force: kilogram, units, turning-force, stress, allowable, section, sag, limit (8 screens each).
+- **Four checks, 8 screens** (the handover's limit): cantilever and bending have a two-step final, so the teaching gets four screens and the parts go in pairs: hook · formula · where it comes from with its sense check · the trap with the worked example. Cantilever's hook keeps "what the wall does" with it.
+- **Thickness** has a two-line hook, so it opens together with the formula; the rest is the usual pattern (8 screens).
+- **Datums** 5 screens (the drawing goes with how to read it), **export** 6 screens.
+- The Lab export is unchanged (no commit from step 1 on touches `src/content` or `scripts/export-lab-path.py`).
+
+### Judgement calls for Fortune to check
+1. XP follows the screens: a usual lesson is 100 XP, datums 70, export 80. Counted again for old records, so totals can drop by a few parts' worth.
+2. The paired screens in cantilever and bending are the longest in the course (about 900 to 1,000 characters plus a drawing).
+3. French end tile "Du premier coup" became "1er essai" so the three tiles line up on a phone.
+
+### Tested
+- 108/108 tests (new: every lesson is cut; every screen's save brings the learner back to it), `tsc`, `eslint`, token check, `next build`, budget 239.4 / 246 KB.
+- All 13 lessons in English and French answer 200 with the planned number of screens.
+- In the browser, 375 px: cantilever in French end to end (4 checks right first time, 100 XP, next = the card's warm-up, no streak screen because today was already counted); datums (3 choices, 70 XP, next = export); stress in French (tiles line up).
+
+### Not tested
+Every lesson by hand (only cantilever, datums, stress and turning-force were walked through), real phones, Safari, Firefox, a screen reader.
