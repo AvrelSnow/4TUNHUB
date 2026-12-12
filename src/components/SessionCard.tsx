@@ -84,7 +84,7 @@ export function SessionCard({
           setOpen(true);
           dialogRef.current?.showModal();
         }}
-        className="group flex h-full w-full flex-col overflow-hidden rounded-3xl bg-surface text-left transition-transform duration-200 hover:-translate-y-0.5"
+        className="flex h-full w-full flex-col overflow-hidden rounded-3xl bg-surface text-left transition-transform duration-200 group-hover:-translate-y-0.5"
         aria-label={`${labels.watch}: ${talk.title}`}
       >
         <div className="relative">

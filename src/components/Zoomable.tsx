@@ -28,6 +28,8 @@ export function Zoomable({
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
+  // Opened from the keyboard, the picture is simply there: no animation.
+  const [instant, setInstant] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -46,7 +48,10 @@ export function Zoomable({
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={(e) => {
+          setInstant(e.detail === 0);
+          setOpen(true);
+        }}
         aria-label={label}
         aria-haspopup="dialog"
         className={cn(
@@ -82,7 +87,10 @@ export function Zoomable({
             aria-modal="true"
             aria-label={alt}
             onClick={() => setOpen(false)}
-            className="fixed inset-0 z-50 flex animate-fade-in items-center justify-center bg-ink-975/90 p-4 backdrop-blur-xl sm:p-10"
+            className={cn(
+              "on-dark fixed inset-0 z-50 flex items-center justify-center bg-ink-975/90 p-4 backdrop-blur-xl sm:p-10",
+              !instant && "animate-overlay",
+            )}
           >
             <button
               type="button"

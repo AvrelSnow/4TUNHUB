@@ -135,9 +135,9 @@ reduced motion.
 | Marquee | the disciplines, like a shop-floor ticker | always; pauses on hover/focus | 40 s linear loop | — | same | CSS | stops and wraps |
 | Photo fan | the set opens like cards in a hand | hover on the hero photos | ±10 px, ±2° | 0.7 s out-quart | none (no hover) | CSS | none |
 | Spotlight | tiles answer the pointer in their hue | pointer move | radial glow follows the cursor | per frame, batched | resting glow | one delegated listener (PointerFX) | none |
-| Lift | a card rises like a part picked off the bench | hover | −6 px + shadow | 0.5 s out-quart | none | CSS | none |
+| Lift | a card rises like a part picked off the bench | hover on the still `.lift-zone` around it | −6 px (`--lift`) + shadow | 0.2 s out-quart | none | CSS | none |
 | Magnetic CTA | the main action leans toward the pointer | pointer over it | ≤6 px pull, spring back | 0.35 s spring | none | same listener | none |
-| Mega menu | grouped choices with one-line descriptions | click, or hover after 90 ms | fade in | 0.6 s out-quart | phone menu instead | small client component | instant |
+| Mega menu | grouped choices with one-line descriptions | click, or hover after 90 ms | fade in | 0.18 s out-quart; none from the keyboard | phone menu instead | small client component | instant |
 
 Scroll-driven animations ship in Chrome, Safari 26+ and Firefox 159+ (all
 engines since October 2026, per caniuse). Browsers without them get the

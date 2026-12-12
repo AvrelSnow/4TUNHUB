@@ -79,7 +79,7 @@ export function ShelfBrowser({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={labels.searchPlaceholder}
-          className="h-12 w-full rounded-full border border-hairline bg-surface-2 px-6 text-base text-foreground placeholder:text-muted"
+          className="h-12 w-full rounded-full border border-field bg-surface-2 px-6 text-base text-foreground placeholder:text-muted"
         />
       </label>
 

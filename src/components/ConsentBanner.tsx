@@ -62,7 +62,7 @@ export function ConsentBanner({
     <div
       role="region"
       aria-label={strings.label}
-      className="fixed inset-x-0 bottom-0 z-40 animate-fade-in p-4 sm:p-6"
+      className="fixed inset-x-0 bottom-0 z-40 animate-overlay p-4 sm:p-6"
     >
       <div className="mx-auto flex max-w-3xl flex-col gap-5 rounded-2xl border border-border bg-surface-2 p-5 shadow-e2 sm:flex-row sm:items-center sm:gap-8 sm:p-6">
         <div className="min-w-0">

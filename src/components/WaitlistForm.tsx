@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useId } from "react";
+import { useActionState, useEffect, useId, useRef } from "react";
 import { InputField } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
+import { markJoined } from "@/components/joined-store";
 import { submitWaitlist } from "@/lib/waitlist-action";
 import { TRACK_VALUES, WAITLIST_LIMITS, initialWaitlistState } from "@/lib/waitlist";
 import { ANALYTICS_EVENTS, useTrackOnce } from "@/lib/track";
@@ -35,6 +36,14 @@ export function WaitlistForm({
   // `form: "page"` separates this from the one-field blocks, so we can
   // see which of the two actually brings addresses in.
   useTrackOnce(state.status === "success", ANALYTICS_EVENTS.waitlist, { form: "page" });
+  const thanks = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (state.status !== "success") return;
+    markJoined();
+    // The thank-you is far shorter than the form it replaces, so on a phone
+    // it would land above the screen, out of sight.
+    thanks.current?.scrollIntoView({ block: "center" });
+  }, [state.status]);
   const f = t.form;
   const err = (code?: string) => (code ? f.errors[code] : undefined);
   const v = state.values ?? {};
@@ -42,7 +51,7 @@ export function WaitlistForm({
 
   if (state.status === "success") {
     return (
-      <div role="status" className="py-12 text-center">
+      <div ref={thanks} role="status" className="py-12 text-center">
         <span
           aria-hidden="true"
           className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-success text-white"
@@ -76,7 +85,7 @@ export function WaitlistForm({
     <form action={formAction} noValidate className="flex flex-col gap-8">
       <fieldset className="flex flex-col gap-3">
         <legend className="text-sm font-medium text-foreground">{f.tracksLabel}</legend>
-        <p className="text-2xs text-muted">{f.tracksHint}</p>
+        <p className="text-sm text-muted">{f.tracksHint}</p>
         <div
           className="mt-1 grid gap-3 sm:grid-cols-2"
           aria-describedby={tracksError ? `${groupId}-error` : undefined}
@@ -109,7 +118,7 @@ export function WaitlistForm({
           })}
         </div>
         {tracksError && (
-          <p id={`${groupId}-error`} className="text-2xs font-medium text-danger">
+          <p id={`${groupId}-error`} className="text-sm font-medium text-danger">
             {tracksError}
           </p>
         )}

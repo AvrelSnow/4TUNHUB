@@ -10,6 +10,7 @@ import { Media } from "@/components/ui/Media";
 import { CohortFeature } from "@/components/CohortFeature";
 import { SessionCard } from "@/components/SessionCard";
 import { EmailCaptureBand } from "@/components/EmailCaptureBand";
+import { UntilJoined } from "@/components/UntilJoined";
 import { talks, TALKS_ARCHIVE_URL } from "@/lib/talks";
 import { LIBRARY_PATH } from "@/lib/lsdyna";
 import { FREE_RESOURCES_PATH } from "@/lib/free-resources";
@@ -89,7 +90,7 @@ export default async function AcademyPage({ params }: Params) {
       <Section
         id="start"
         rhythm="compressed"
-        className="pt-0 sm:pt-0 lg:pt-0"
+        className="scroll-mt-24 pt-0 sm:pt-0 lg:pt-0"
         eyebrow={t.start.eyebrow}
         title={t.start.title}
         intro={t.start.intro}
@@ -149,7 +150,7 @@ export default async function AcademyPage({ params }: Params) {
             .filter((talk) => talk.lesson && talk.recording)
             .map((talk, i) => (
               <li key={talk.href}>
-                <Reveal delay={(i % 3) * 80} className="h-full">
+                <Reveal delay={(i % 3) * 80} className="group h-full">
                   <SessionCard
                     talk={talk}
                     roleLabel={dict.session.roles[talk.role]}
@@ -179,17 +180,25 @@ export default async function AcademyPage({ params }: Params) {
 
       {/* 6 · ENROLMENT — with the list right above it, a second "join the
           waitlist" button would be asking twice for the same thing. While
-          Cohort 0 is open the page closes on the seat instead. */}
-      <CtaPanel
-        title={t.cta.title}
-        subtitle={t.cta.subtitle}
-        primary={
-          applicationsOpen()
-            ? { label: dict.home.cohort.cta, href: localizeHref(locale, COHORT_PATH) }
-            : { label: t.cta.primary, href: localizeHref(locale, "/waitlist?track=academy") }
-        }
-        secondary={{ label: t.cta.secondary, href: localizeHref(locale, "/projects") }}
-      />
+          Cohort 0 is open the page closes on the seat instead; once it is
+          closed this panel only offers the list, so it leaves with it. */}
+      {applicationsOpen() ? (
+        <CtaPanel
+          title={t.cta.title}
+          subtitle={t.cta.subtitle}
+          primary={{ label: dict.home.cohort.cta, href: localizeHref(locale, COHORT_PATH) }}
+          secondary={{ label: t.cta.secondary, href: localizeHref(locale, "/projects") }}
+        />
+      ) : (
+        <UntilJoined>
+          <CtaPanel
+            title={t.cta.title}
+            subtitle={t.cta.subtitle}
+            primary={{ label: t.cta.primary, href: localizeHref(locale, "/waitlist?track=academy") }}
+            secondary={{ label: t.cta.secondary, href: localizeHref(locale, "/projects") }}
+          />
+        </UntilJoined>
+      )}
     </div>
   );
 }

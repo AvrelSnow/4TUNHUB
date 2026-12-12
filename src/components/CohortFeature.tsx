@@ -24,7 +24,7 @@ export function CohortFeature({ locale, dict }: { locale: Locale; dict: Dictiona
     <section className="py-6 sm:py-10">
       <Container>
         <Reveal>
-          <div className="grid gap-10 overflow-hidden rounded-3xl bg-ink-900 p-8 text-white sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-16 lg:p-16">
+          <div className="grid gap-10 overflow-hidden on-dark rounded-3xl bg-ink-900 p-8 text-white sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-16 lg:p-16">
             <div>
               <p className="inline-flex items-center gap-2 text-sm font-semibold text-brand-400">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-brand-500" />

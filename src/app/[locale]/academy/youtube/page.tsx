@@ -71,10 +71,10 @@ export default async function LibraryPage({ params }: Params) {
             <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((e, i) => (
                 <Reveal key={e.slug} delay={(i % 3) * 60}>
-                  <li className="h-full">
+                  <li className="group h-full">
                     <Link
                       href={localizeHref(locale, episodePath(e.slug))}
-                      className="group flex h-full flex-col rounded-3xl bg-surface-2 p-6 shadow-e1 transition-transform duration-200 hover:-translate-y-0.5"
+                      className="flex h-full flex-col rounded-3xl bg-surface-2 p-6 shadow-e1 transition-transform duration-200 group-hover:-translate-y-0.5"
                     >
                       <div className="flex items-center justify-between gap-3">
                         <span className="readout">

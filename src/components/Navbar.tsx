@@ -66,7 +66,7 @@ export function Navbar({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               {braking && (
                 <Link
                   href={L(projectDetailPath("locomotive-braking-analysis"))}
-                  className="group flex flex-col overflow-hidden rounded-2xl bg-surface"
+                  className="group flex flex-col overflow-hidden rounded-[calc(var(--radius-3xl)-13px)] bg-surface"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -101,7 +101,7 @@ export function Navbar({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                   <MenuItem href={L("/contact")} icon="mail" title={m.contact} desc={m.contactDesc} />
                 </ul>
               </div>
-              <div className="spotlight flex flex-col justify-between rounded-2xl bg-surface p-5">
+              <div className="spotlight flex flex-col justify-between rounded-[calc(var(--radius-3xl)-13px)] bg-surface p-5">
                 <div>
                   <p className="inline-flex items-center gap-2 text-2xs font-semibold text-foreground">
                     <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-500" />
@@ -186,7 +186,7 @@ function MenuItem({
       </span>
     </>
   );
-  const cls = "group flex gap-3 rounded-2xl p-3 transition-colors hover:bg-surface";
+  const cls = "group flex gap-3 rounded-xl p-3 transition-colors hover:bg-surface";
   return (
     <li>
       {external ? (

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useEffect, useId, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/Button";
+import { markJoined } from "@/components/joined-store";
 import { submitWaitlist } from "@/lib/waitlist-action";
 import { initialWaitlistState, WAITLIST_LIMITS } from "@/lib/waitlist";
 import { ANALYTICS_EVENTS, track, useTrackOnce } from "@/lib/track";
@@ -80,6 +81,11 @@ export function LibraryFiles({
     if (opened) unlock();
   }, [opened]);
 
+  // Only a real signup: when the mail failed the files open, but nobody joined.
+  useEffect(() => {
+    if (state.status === "success") markJoined();
+  }, [state.status]);
+
   const fieldError = state.fieldErrors?.email ? waitlist.form.errors[state.fieldErrors.email] : undefined;
 
   return (
@@ -127,10 +133,10 @@ export function LibraryFiles({
               <p className="font-medium text-foreground">{t.gateTitle}</p>
               <p className="mt-2 text-sm text-muted">{t.gateBody}</p>
 
-              <label htmlFor={id} className="sr-only">
+              <label htmlFor={id} className="mt-4 block text-sm font-medium text-foreground">
                 {waitlist.inline.label}
               </label>
-              <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-2 flex flex-col gap-3 sm:flex-row">
                 <input
                   id={id}
                   name="email"
@@ -143,7 +149,7 @@ export function LibraryFiles({
                   defaultValue={state.values?.email}
                   aria-invalid={fieldError ? true : undefined}
                   aria-describedby={fieldError ? `${id}-error` : undefined}
-                  className="h-11 w-full min-w-0 rounded-full sm:flex-1 border border-hairline bg-surface-2 px-5 text-sm text-foreground transition-[border-color,box-shadow] duration-200 placeholder:text-muted hover:border-subtle focus:border-accent focus:ring-4 focus:ring-accent/15 focus:outline-none aria-[invalid=true]:border-danger"
+                  className="h-11 w-full min-w-0 rounded-full sm:flex-1 border border-field bg-surface-2 px-5 text-sm text-foreground transition-[border-color,box-shadow] duration-200 placeholder:text-muted hover:border-muted focus:border-accent focus:ring-4 focus:ring-accent/15 focus:outline-none aria-[invalid=true]:border-danger"
                 />
                 <Button type="submit" disabled={pending} className="shrink-0">
                   {pending ? t.submitting : t.submit}
@@ -159,7 +165,7 @@ export function LibraryFiles({
               </div>
 
               {fieldError && (
-                <p id={`${id}-error`} role="alert" className="mt-3 text-2xs font-medium text-danger">
+                <p id={`${id}-error`} role="alert" className="mt-3 text-sm font-medium text-danger">
                   {fieldError}
                 </p>
               )}

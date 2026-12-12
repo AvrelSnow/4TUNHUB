@@ -239,7 +239,7 @@ export function ApplyForm({
           </span>
         </label>
         {consentError && (
-          <p id={`${consentId}-error`} className="text-2xs font-medium text-danger">
+          <p id={`${consentId}-error`} className="text-sm font-medium text-danger">
             {consentError}
           </p>
         )}

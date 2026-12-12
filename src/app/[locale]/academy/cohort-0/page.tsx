@@ -251,7 +251,7 @@ export default async function CohortPage({ params }: Params) {
       <section className="pb-24 sm:pb-32">
         <Container>
           <Reveal>
-            <div className="rounded-3xl bg-ink-900 p-8 text-white sm:p-12 lg:p-16">
+            <div className="on-dark rounded-3xl bg-ink-900 p-8 text-white sm:p-12 lg:p-16">
               <p className="text-sm font-semibold text-brand-400">{t.deal.eyebrow}</p>
               <h2 className="mt-3 text-display-sm text-white">{t.deal.title}</h2>
               <p className="mt-5 max-w-2xl text-lead text-white/70">{t.deal.intro}</p>

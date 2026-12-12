@@ -2050,7 +2050,7 @@ const en = {
 
   privacy: {
     title: "Privacy",
-    updated: "Last updated 24 November 2026",
+    updated: "Last updated 12 December 2026",
     intro:
       "This site collects personal details only when you send them through a form, and stores almost nothing in your browser. This note says what we keep, why, for how long, and how to have it removed.",
     sections: [
@@ -2090,7 +2090,7 @@ const en = {
     storage: {
       title: "Cookies and storage",
       intro:
-        "This site sets no cookies — not one, not even our own. Three things are stored in your browser and never leave your device, and one thing is counted, only if you allow it. That is the entire list.",
+        "This site sets no cookies — not one, not even our own. The items below are kept in your browser and never leave your device, and one thing is counted, only if you allow it. That is the entire list.",
       columns: {
         what: "What",
         why: "Why",
@@ -2132,6 +2132,20 @@ const en = {
           why: "Counts how many times you said no to the video tour offered on the home page, so the question stops after the fifth.",
           kept: "Your browser, on this device. It is never sent anywhere.",
           refuse: "It only exists once you say no. Clearing your browser data removes it.",
+        },
+        {
+          what: "That you joined the list",
+          key: "4tun.joined",
+          why: "Remembers that you left your address, so the sign-up boxes stop asking for it. It holds a yes, not the address.",
+          kept: "Your browser, on this device. It is never sent anywhere.",
+          refuse: "It only exists once you join. Clearing your browser data removes it.",
+        },
+        {
+          what: "Interface sounds",
+          key: "4tun.sound",
+          why: "Remembers whether you turned the sounds on or off.",
+          kept: "Your browser, on this device. It is never sent anywhere.",
+          refuse: "It only exists once you press the sound button. Clearing your browser data removes it.",
         },
         {
           what: "Anonymous visit counting",
@@ -2273,22 +2287,6 @@ const en = {
     reach: "Reach us",
     whatsapp: "WhatsApp community",
     backToTop: "Back to top",
-  },
-
-  notFound: {
-    eyebrow: "404 · Not found",
-    title: "This drawing isn't in the archive.",
-    body: "The page you're looking for doesn't exist or has moved. The ecosystem map below will get you back on track.",
-    backHome: "Back to home",
-    report: "Report a broken link",
-  },
-
-  error: {
-    eyebrow: "Error · Something failed",
-    title: "A component didn't hold.",
-    body: "Something went wrong on our side — not yours. Try again; if it persists, tell us and we'll fix it.",
-    tryAgain: "Try again",
-    backHome: "Back to home",
   },
 };
 

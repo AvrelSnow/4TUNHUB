@@ -85,13 +85,13 @@ export default async function CommunityPage({ params }: Params) {
             const copy = t.channels[channel.key];
             if (!copy) return null;
             return (
-              <Reveal key={channel.key} delay={i * 80}>
+              <Reveal key={channel.key} delay={i * 80} className="lift-zone">
                 <a
                   href={channel.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(
-                    "group flex h-full flex-col rounded-3xl p-8 transition-[transform,box-shadow] duration-500 [transition-timing-function:var(--ease-apple)] hover:-translate-y-1 hover:shadow-e2 sm:p-10",
+                    "lift group flex h-full flex-col rounded-3xl p-8 [--lift:4px] sm:p-10",
                     // The live channel is a dark tile in both themes, so its amber
                     // action keeps ~10:1 whatever the page behind it is doing.
                     channel.live ? "bg-ink-900 text-white" : "bg-surface",

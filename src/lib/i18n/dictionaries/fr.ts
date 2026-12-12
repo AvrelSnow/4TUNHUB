@@ -2007,7 +2007,7 @@ const fr: Dictionary = {
 
   privacy: {
     title: "Confidentialité",
-    updated: "Dernière mise à jour : 24 novembre 2026",
+    updated: "Dernière mise à jour : 12 décembre 2026",
     intro:
       "Ce site ne recueille de données personnelles que lorsque vous les transmettez par un formulaire, et n'enregistre presque rien dans votre navigateur. Cette note indique ce que nous conservons, pourquoi, combien de temps, et comment le faire effacer.",
     sections: [
@@ -2047,7 +2047,7 @@ const fr: Dictionary = {
     storage: {
       title: "Cookies et stockage",
       intro:
-        "Ce site ne dépose aucun cookie — pas un seul, pas même le nôtre. Trois éléments sont enregistrés dans votre navigateur et ne quittent jamais votre appareil ; un seul élément est compté, et seulement si vous l'autorisez. C'est toute la liste.",
+        "Ce site ne dépose aucun cookie — pas un seul, pas même le nôtre. Les éléments ci-dessous sont enregistrés dans votre navigateur et ne quittent jamais votre appareil ; un seul élément est compté, et seulement si vous l'autorisez. C'est toute la liste.",
       columns: {
         what: "Quoi",
         why: "Pourquoi",
@@ -2089,6 +2089,20 @@ const fr: Dictionary = {
           why: "Compte le nombre de fois où vous avez refusé la visite vidéo proposée sur la page d'accueil, pour ne plus poser la question après le cinquième refus.",
           kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
           refuse: "Il n'existe qu'à partir de votre premier refus. Effacer les données de votre navigateur le supprime.",
+        },
+        {
+          what: "Votre inscription à la liste",
+          key: "4tun.joined",
+          why: "Retient que vous avez laissé votre adresse, pour que les encadrés d'inscription ne vous la redemandent plus. Il contient un oui, pas l'adresse.",
+          kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
+          refuse: "Il n'existe qu'une fois inscrit. Effacer les données de votre navigateur le supprime.",
+        },
+        {
+          what: "Les sons de l'interface",
+          key: "4tun.sound",
+          why: "Retient si vous avez activé ou coupé les sons.",
+          kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
+          refuse: "Il n'existe qu'après un appui sur le bouton du son. Effacer les données de votre navigateur le supprime.",
         },
         {
           what: "Comptage anonyme des visites",
@@ -2229,22 +2243,6 @@ const fr: Dictionary = {
     reach: "Nous joindre",
     whatsapp: "Communauté WhatsApp",
     backToTop: "Haut de page",
-  },
-
-  notFound: {
-    eyebrow: "404 · Introuvable",
-    title: "Ce plan ne figure pas dans les archives.",
-    body: "La page que vous cherchez n'existe pas ou a été déplacée. La carte de l'écosystème ci-dessous vous remettra sur la bonne voie.",
-    backHome: "Retour à l'accueil",
-    report: "Signaler un lien brisé",
-  },
-
-  error: {
-    eyebrow: "Erreur · Une défaillance est survenue",
-    title: "Un composant a cédé.",
-    body: "Quelque chose s'est mal passé de notre côté — pas du vôtre. Réessayez ; si le problème persiste, dites-le-nous et nous le corrigerons.",
-    tryAgain: "Réessayer",
-    backHome: "Retour à l'accueil",
   },
 };
 

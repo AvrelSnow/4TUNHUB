@@ -129,7 +129,7 @@ export function ProofUpload({
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium leading-5 text-foreground">{title}</p>
-                <p className={cn("mt-0.5 text-2xs", error ? "font-medium text-danger" : "text-muted")} id={errorId}>
+                <p className={cn("mt-0.5 text-sm", error ? "font-medium text-danger" : "text-muted")} id={errorId}>
                   {busy[slot] ? copy.preparing : error ?? (p ? copy.added : "")}
                 </p>
               </div>

@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useId } from "react";
+import { useActionState, useEffect, useId } from "react";
 import { Button } from "@/components/ui/Button";
+import { markJoined } from "@/components/joined-store";
 import { submitWaitlist } from "@/lib/waitlist-action";
 import { initialWaitlistState, WAITLIST_LIMITS, type TrackValue } from "@/lib/waitlist";
 import { ANALYTICS_EVENTS, useTrackOnce } from "@/lib/track";
@@ -42,6 +43,10 @@ export function EmailCapture({
   const [state, formAction, pending] = useActionState(submitWaitlist, initialWaitlistState);
   const done = state.status === "success";
   useTrackOnce(done, ANALYTICS_EVENTS.waitlist, { track, form: tone });
+  // The thank-you shows, then every email block leaves (UntilJoined).
+  useEffect(() => {
+    if (done) markJoined();
+  }, [done]);
 
   const f = t.inline;
   const id = useId();
@@ -79,7 +84,7 @@ export function EmailCapture({
           this block renders under; it is never taken from the URL. */}
       <input type="hidden" name="tracks" value={track} />
 
-      <label htmlFor={id} className="sr-only">
+      <label htmlFor={id} className="mb-2 block text-sm font-medium text-foreground">
         {f.label}
       </label>
       <div className={cn("flex flex-col gap-3 sm:flex-row", footer ? "sm:max-w-md" : "sm:max-w-xl")}>
@@ -96,8 +101,8 @@ export function EmailCapture({
           aria-invalid={fieldError ? true : undefined}
           aria-describedby={fieldError || formError ? `${id}-error` : undefined}
           className={cn(
-            "w-full min-w-0 rounded-full border border-hairline bg-surface-2 px-5 sm:flex-1 text-foreground placeholder:text-muted",
-            "transition-[border-color,box-shadow] duration-200 hover:border-subtle",
+            "w-full min-w-0 rounded-full border border-field bg-surface-2 px-5 sm:flex-1 text-foreground placeholder:text-muted",
+            "transition-[border-color,box-shadow] duration-200 hover:border-muted",
             "focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15",
             "aria-[invalid=true]:border-danger",
             footer ? "h-11 text-sm" : "h-12 text-base",
@@ -117,7 +122,7 @@ export function EmailCapture({
       </div>
 
       {(fieldError || formError) && (
-        <p id={`${id}-error`} role="alert" className="mt-3 text-2xs font-medium text-danger">
+        <p id={`${id}-error`} role="alert" className="mt-3 text-sm font-medium text-danger">
           {fieldError ?? formError}{" "}
           {lost && (
             <a

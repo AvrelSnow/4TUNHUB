@@ -67,7 +67,7 @@ export function HomeBoard(props: BoardProps) {
     Object.values(practice).some((e) => e.cleared || Object.keys(e.run?.results ?? {}).length > 0);
 
   return (
-    <div className="min-h-72 rounded-3xl bg-ink-900 p-6 text-white sm:p-8">
+    <div className="min-h-72 on-dark rounded-3xl bg-ink-900 p-6 text-white sm:p-8">
       {started && !tried ? (
         <Welcome {...props} progress={progress} practice={practice} />
       ) : (
@@ -122,7 +122,7 @@ function Taster({
       ) : (
         <form onSubmit={submit} noValidate className="mt-5">
           <div className="flex flex-wrap gap-3">
-            <label className="flex min-w-48 flex-1 items-center gap-2 rounded-full bg-white px-5 text-ink-900">
+            <label className="on-light flex min-w-48 flex-1 items-center gap-2 rounded-full bg-white px-5 text-ink-900">
               <span className="sr-only">{t.answer}</span>
               <input
                 inputMode="decimal"

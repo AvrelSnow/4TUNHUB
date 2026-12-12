@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
  *
  * It separates from the page by tone, not by border or shadow: `surface`
  * on a white section, `raised` on a grey one. Interactive cards lift a
- * little on hover.
+ * little on hover; the still box around them is what reads the pointer.
  */
 type Tone = "surface" | "raised" | "outline";
 
@@ -27,17 +27,17 @@ export function Card({
   interactive?: boolean;
   children: React.ReactNode;
 }) {
-  return (
+  const card = (
     <div
       className={cn(
         "relative overflow-hidden rounded-2xl p-7 sm:p-8",
         tones[tone],
-        interactive &&
-          "transition-[transform,box-shadow] duration-500 [transition-timing-function:var(--ease-apple)] hover:-translate-y-1 hover:shadow-e2",
+        interactive && "lift [--lift:4px]",
         className,
       )}
     >
       {children}
     </div>
   );
+  return interactive ? <div className="lift-zone h-full">{card}</div> : card;
 }

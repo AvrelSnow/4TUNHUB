@@ -15,7 +15,7 @@
   border-radius: 0.75rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--color-ink-400);
   transition: background-color 0.2s;
 }
-.pill:hover { background: var(--color-ink-50); }
+@media (hover: hover) { .pill:hover { background: var(--color-ink-50); } }
 .pill[aria-expanded="true"] { background: var(--color-brand-50); }
 .pill svg { width: 1.25rem; height: 1.25rem; flex: none; }
 .pill.is-lit, .pill.is-xp { color: var(--color-brand-700); }
@@ -35,7 +35,7 @@
 }
 .course-seg svg { width: 1.1rem; height: 1.1rem; flex: none; }
 .course-seg .is-here { background: var(--color-background); color: var(--color-foreground); box-shadow: 0 1px 0 var(--color-ink-200), 0 2px 6px -2px rgb(20 24 29 / 0.18); }
-.course-seg button:hover { color: var(--color-foreground); }
+@media (hover: hover) { .course-seg button:hover { color: var(--color-foreground); } }
 .course-seg button[aria-expanded="true"] { background: var(--color-background); }
 .course-seg small { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-ink-500); }
 @media (max-width: 26rem) {
@@ -169,7 +169,7 @@
   border: 1px solid var(--color-border); background: var(--color-surface-2); box-shadow: var(--shadow-e1);
   transition: background-color 0.2s;
 }
-.trail-extra:hover { background: var(--color-surface); }
+@media (hover: hover) { .trail-extra:hover { background: var(--color-surface); } }
 .trail-extra .xn {
   display: grid; place-items: center; width: 2.5rem; height: 2.5rem; flex: none; border-radius: 50%;
   background: var(--color-practice); color: #fff; box-shadow: 0 3px 0 var(--color-practice-deep);

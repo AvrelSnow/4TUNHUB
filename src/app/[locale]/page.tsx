@@ -177,7 +177,7 @@ export default async function Home({
           <SectionHeader eyebrow={t.doEyebrow} title={t.doTitle} intro={t.doIntro} />
 
           <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
-            <Reveal className="lg:col-span-2">
+            <Reveal className="lift-zone lg:col-span-2">
               <Link
                 href={href("services")}
                 className="spotlight lift group grid h-full grid-cols-1 overflow-hidden rounded-3xl bg-surface-2 lg:grid-cols-2"
@@ -392,7 +392,7 @@ function PillarTile({
   alt: string;
 }) {
   return (
-    <Reveal>
+    <Reveal className="lift-zone">
       <Link
         href={href}
         className="spotlight lift group flex h-full flex-col overflow-hidden rounded-3xl bg-surface-2"
@@ -417,13 +417,17 @@ function LogoChip({ name, logo, href, wide = false }: { name: string; logo: stri
   // eslint-disable-next-line @next/next/no-img-element
   const art = <img src={logo} alt={name} loading="lazy" />;
   const cls = cn("chip-logo lift", wide && "chip-logo-wide");
-  return href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" title={name} className={cls}>
-      {art}
-    </a>
-  ) : (
-    <span title={name} className={cls}>
-      {art}
+  return (
+    <span className="lift-zone inline-block">
+      {href ? (
+        <a href={href} target="_blank" rel="noopener noreferrer" title={name} className={cls}>
+          {art}
+        </a>
+      ) : (
+        <span title={name} className={cls}>
+          {art}
+        </span>
+      )}
     </span>
   );
 }

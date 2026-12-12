@@ -754,6 +754,13 @@ export const decisions: Decision[] = [
       "Fortune wanted a walkthrough offered every time someone comes to the home page; asking once, after a scroll, was missed. A video that starts by itself would be silenced by the browser, cost data nobody asked to spend, and cover the page being read. The videos show the pages of PR #7, so they must be recorded again when those pages change.",
     status: "proposed",
   },
+  {
+    decision:
+      "Once a visitor joins the list, the site stops asking (2026-12-12): the thank-you stays six seconds, then every “get notified” block folds away and the page closes up, on that visit and the next ones. The full form on the waitlist page stays.",
+    rationale:
+      "Fortune's direction: a block whose job is done should give its space back. The browser keeps only the fact that someone joined (4tun.joined), never the address, and the privacy note says so. The waitlist page keeps its form so that a person can still add a subject or sign up another address.",
+    status: "locked",
+  },
 ];
 
 /* ============================================================

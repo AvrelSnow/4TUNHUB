@@ -52,10 +52,10 @@ export default async function ProductsPage({ params }: Params) {
             const copy = t.items[p.key];
             if (!copy) return null;
             return (
-              <Reveal key={p.key} delay={i * 80}>
+              <Reveal key={p.key} delay={i * 80} className="lift-zone">
                 <Link
                   href={localizeHref(locale, `/products/${p.slug}`)}
-                  className="group flex h-full flex-col rounded-3xl bg-surface-2 p-8 transition-[transform,box-shadow] duration-500 [transition-timing-function:var(--ease-apple)] hover:-translate-y-1 hover:shadow-e2"
+                  className="lift group flex h-full flex-col rounded-3xl bg-surface-2 p-8 [--lift:4px]"
                 >
                   <Badge variant={p.status === "in-development" ? "amber" : "outline"} className="w-fit">
                     {t.statuses[p.status]}

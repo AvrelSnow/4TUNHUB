@@ -31,6 +31,8 @@ export function NavMenu({
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  // Opened from the keyboard, the panel is simply there: no animation.
+  const [instant, setInstant] = useState(false);
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -62,7 +64,10 @@ export function NavMenu({
   const hover = (next: boolean) => (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse") return;
     window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setOpen(next), next ? 90 : 160);
+    timer.current = window.setTimeout(() => {
+      if (next) setInstant(false);
+      setOpen(next);
+    }, next ? 90 : 160);
   };
 
   return (
@@ -79,7 +84,9 @@ export function NavMenu({
         type="button"
         aria-expanded={open}
         aria-controls={id}
-        onClick={() => {
+        onClick={(e) => {
+          // `detail` counts pointer clicks; Enter and Space report 0.
+          setInstant(e.detail === 0);
           setOpen((o) => !o);
           tick();
         }}
@@ -112,7 +119,12 @@ export function NavMenu({
         hidden={!open}
         className="absolute inset-x-0 top-full pt-3"
       >
-        <div className="menu-panel animate-fade-in overflow-hidden rounded-3xl border border-border bg-surface-2 shadow-e2">
+        <div
+          className={cn(
+            "menu-panel overflow-hidden rounded-3xl border border-border bg-surface-2 shadow-e2",
+            !instant && "animate-overlay",
+          )}
+        >
           {children}
         </div>
       </div>

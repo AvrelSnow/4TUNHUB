@@ -89,6 +89,7 @@
   --color-subtle: #8e9298; /* decorative only */
   --color-border: #e8e8f2;
   --color-hairline: #d6d6e4;
+  --color-field: #8a8e94; /* edge of a text field: 3.3:1 on white, 3:1 is the minimum */
   --color-primary: #ffb000; /* the logo's colour is the action colour */
   --color-primary-foreground: #14181d; /* 9.7:1 */
   --color-primary-hover: #ffc233;
@@ -154,6 +155,10 @@
 
   --animate-fade-up: fade-up 0.9s var(--ease-apple) both;
   --animate-fade-in: fade-in 0.6s var(--ease-out-quart) both;
+  /* Menus, sheets and dialogs answer a press, so they are quick. Opened from
+     the keyboard they do not animate at all (the component leaves it off). */
+  --animate-overlay: fade-in 0.18s var(--ease-out-quart) both;
+  --animate-grow: grow 0.18s var(--ease-out-quart) both;
 }
 
 /* The entrance rises but is never invisible: these classes sit on hero
@@ -178,6 +183,18 @@
   }
   to {
     opacity: 1;
+  }
+}
+
+/* A small menu opening out of its button: set transform-origin at the button. */
+@keyframes grow {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -220,6 +237,16 @@
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
+  }
+
+  /* Black on a black panel is no ring at all: inside one it turns amber
+     (9.7:1). A white field inside the panel keeps the black ring. */
+  .on-dark :focus-visible {
+    outline-color: var(--color-brand-500);
+  }
+
+  .on-dark .on-light :focus-visible {
+    outline-color: var(--color-accent);
   }
 
   /* Figures in rows of stats and dates never jitter. */
@@ -283,9 +310,11 @@
     transition: transform 0.9s var(--ease-apple);
   }
 
-  .group:hover .media-zoom > img,
-  .media-zoom:hover > img {
-    transform: scale(1.035);
+  @media (hover: hover) {
+    .group:hover .media-zoom > img,
+    .media-zoom:hover > img {
+      transform: scale(1.035);
+    }
   }
 
   /* Drawings and sheets: shown whole, on white, in both themes, because
@@ -608,8 +637,10 @@
     transition: opacity 0.5s var(--ease-out-quart);
   }
 
-  .spotlight:hover::before {
-    opacity: 1;
+  @media (hover: hover) {
+    .spotlight:hover::before {
+      opacity: 1;
+    }
   }
 
   /* One accent hue now: the logo's amber. `--hue` is the glow,
@@ -634,16 +665,21 @@
 
   /* ---------- Lift ----------
      PURPOSE: a card rises toward the pointer like a part picked off
-     the bench. TRIGGER: hover. 0.5s out-quart. */
+     the bench. TRIGGER: hover on the `.lift-zone` around it, which stays
+     still: a card that moves from under the pointer would lose the hover
+     and flicker at its lower edge. 0.2s out-quart. TOUCH: none.
+     `--lift` sets the height (6px unless a smaller card says so). */
   .lift {
     transition:
-      transform 0.5s var(--ease-out-quart),
-      box-shadow 0.5s var(--ease-out-quart);
+      transform 0.2s var(--ease-out-quart),
+      box-shadow 0.2s var(--ease-out-quart);
   }
 
-  .lift:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-e2);
+  @media (hover: hover) {
+    .lift-zone:hover > .lift {
+      transform: translateY(calc(-1 * var(--lift, 6px)));
+      box-shadow: var(--shadow-e2);
+    }
   }
 
   /* ---------- Magnetic ----------
@@ -658,8 +694,10 @@
       box-shadow 0.35s var(--ease-out-quart);
   }
 
-  [data-magnetic]:hover {
-    box-shadow: 0 12px 32px -12px color-mix(in oklab, var(--color-brand-500) 70%, transparent);
+  @media (hover: hover) {
+    [data-magnetic]:hover {
+      box-shadow: 0 12px 32px -12px color-mix(in oklab, var(--color-brand-500) 70%, transparent);
+    }
   }
 
   /* ---------- Bouquet ----------
@@ -694,18 +732,28 @@
   }
 
   .bouquet a {
-    transition: transform 0.4s var(--ease-out-quart);
+    transition: transform 0.2s var(--ease-out-quart);
   }
 
-  .bouquet > li:hover,
   .bouquet > li:focus-within {
     position: relative;
     z-index: 10;
   }
 
-  .bouquet a:hover,
   .bouquet a:focus-visible {
-    transform: translateY(-1rem) scale(1.08);
+    transform: translateY(-1rem) scale(1.03);
+  }
+
+  /* The hover is read on the list item, which does not move. */
+  @media (hover: hover) {
+    .bouquet > li:hover {
+      position: relative;
+      z-index: 10;
+    }
+
+    .bouquet > li:hover a {
+      transform: translateY(-1rem) scale(1.03);
+    }
   }
 
   @supports (animation-timeline: view()) {
@@ -741,5 +789,5 @@
   .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; }
   .marquee-track[aria-hidden="true"] { display: none; }
   [data-magnetic] { transform: none; }
-  .lift:hover { transform: none; }
+  .lift-zone:hover > .lift { transform: none; }
 }
