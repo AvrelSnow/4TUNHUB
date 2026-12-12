@@ -33,6 +33,8 @@ export type WaitlistError =
   | "tracksRequired"
   | "rateLimited"
   | "failed"
+  /** The connection dropped before an answer came back. */
+  | "offline"
   /** No mail provider on this host: the client offers email instead. */
   | "unavailable";
 
@@ -45,6 +47,17 @@ export type WaitlistState = {
 };
 
 export const initialWaitlistState: WaitlistState = { status: "idle" };
+
+/** The connection dropped: what was typed stays in the form, to send again. */
+export const waitlistLost = (data: FormData): WaitlistState => ({
+  status: "error",
+  formError: "offline",
+  values: {
+    email: String(data.get("email") ?? ""),
+    name: String(data.get("name") ?? ""),
+    tracks: data.getAll("tracks") as TrackValue[],
+  },
+});
 
 export const WAITLIST_LIMITS = {
   nameMax: 120,

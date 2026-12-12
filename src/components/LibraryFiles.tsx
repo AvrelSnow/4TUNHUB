@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useId, useSyncExternalStore } from "react";
+import { useEffect, useId, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/Button";
+import { SubmitButton, useFormAnswer } from "@/components/ui/FormParts";
 import { markJoined } from "@/components/joined-store";
 import { submitWaitlist } from "@/lib/waitlist-action";
-import { initialWaitlistState, WAITLIST_LIMITS } from "@/lib/waitlist";
+import { initialWaitlistState, waitlistLost, WAITLIST_LIMITS } from "@/lib/waitlist";
 import { ANALYTICS_EVENTS, track, useTrackOnce } from "@/lib/track";
 import type { LibraryFile } from "@/lib/lsdyna";
 import type { Dictionary } from "@/lib/i18n/dictionaries/en";
@@ -69,11 +70,10 @@ export function LibraryFiles({
   privacyHref: string;
 }) {
   const unlocked = useSyncExternalStore(subscribe, readUnlocked, () => false);
-  const [state, formAction, pending] = useActionState(submitWaitlist, initialWaitlistState);
+  const [state, formAction, pending, form] = useFormAnswer(submitWaitlist, initialWaitlistState, waitlistLost);
   const id = useId();
 
-  const lost =
-    state.formError === "unavailable" || state.formError === "failed" || state.formError === "rateLimited";
+  const lost = state.formError !== undefined;
   const opened = state.status === "success" || lost;
   useTrackOnce(state.status === "success", ANALYTICS_EVENTS.waitlist, { track: "lsdyna", form: "library" });
 
@@ -128,7 +128,7 @@ export function LibraryFiles({
           </ul>
 
           {!unlocked && (
-            <form action={formAction} noValidate className="mt-6">
+            <form ref={form} action={formAction} noValidate className="mt-6">
               <input type="hidden" name="tracks" value="lsdyna" />
               <p className="font-medium text-foreground">{t.gateTitle}</p>
               <p className="mt-2 text-sm text-muted">{t.gateBody}</p>
@@ -151,9 +151,7 @@ export function LibraryFiles({
                   aria-describedby={fieldError ? `${id}-error` : undefined}
                   className="h-11 w-full min-w-0 rounded-full sm:flex-1 border border-field bg-surface-2 px-5 text-sm text-foreground transition-[border-color,box-shadow] duration-200 placeholder:text-muted hover:border-muted focus:border-accent focus:ring-4 focus:ring-accent/15 focus:outline-none aria-[invalid=true]:border-danger"
                 />
-                <Button type="submit" disabled={pending} className="shrink-0">
-                  {pending ? t.submitting : t.submit}
-                </Button>
+                <SubmitButton pending={pending} label={t.submit} busy={t.submitting} size="md" className="shrink-0" />
               </div>
 
               {/* Honeypot — off-screen, ignored by real users, filled by naive bots. */}

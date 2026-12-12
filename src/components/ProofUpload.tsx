@@ -114,7 +114,7 @@ export function ProofUpload({
           const error = code ? errorText(code) : undefined;
           const errorId = `proof-${slot}-error`;
           return (
-            <li key={slot} className="flex items-center gap-3 rounded-2xl bg-surface-2 p-3">
+            <li key={slot} data-shake className="flex items-center gap-3 rounded-2xl bg-surface-2 p-3">
               <div className="flex h-14 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-surface">
                 {p?.thumb ? (
                   // eslint-disable-next-line @next/next/no-img-element

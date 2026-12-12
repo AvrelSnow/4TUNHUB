@@ -5,6 +5,13 @@ import { usePathname } from "next/navigation";
 import { tick } from "@/lib/sound";
 import { cn } from "@/lib/cn";
 
+/** Hover must rest this long to open a menu, or only briefly once one is open. */
+const REST = 300;
+const NEXT = 90;
+const LEAVE = 160;
+/** When the pointer last left an open menu: its neighbour then opens quickly. */
+let leftAt = -REST;
+
 /**
  * A mega-menu trigger in the floating bar. The panel's content is rendered
  * on the server and passed in as children; this component only owns the
@@ -18,7 +25,8 @@ import { cn } from "@/lib/cn";
  *
  * The panel spans the bar's full width (it is positioned against the pill,
  * which is `relative`), and a transparent 12px bridge above it keeps the
- * hover alive while the pointer crosses the gap.
+ * hover alive while the pointer crosses the gap. Its short fade and drop are
+ * CSS (`.nav-panel`), skipped when the keyboard did the opening or closing.
  */
 export function NavMenu({
   label,
@@ -46,6 +54,7 @@ export function NavMenu({
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        setInstant(true);
         setOpen(false);
         button.current?.focus();
       }
@@ -64,10 +73,12 @@ export function NavMenu({
   const hover = (next: boolean) => (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse") return;
     window.clearTimeout(timer.current);
+    if (!next && open) leftAt = e.timeStamp;
+    const wait = !next ? LEAVE : e.timeStamp - leftAt < REST ? NEXT : REST;
     timer.current = window.setTimeout(() => {
-      if (next) setInstant(false);
+      setInstant(false);
       setOpen(next);
-    }, next ? 90 : 160);
+    }, wait);
   };
 
   return (
@@ -87,6 +98,8 @@ export function NavMenu({
         onClick={(e) => {
           // `detail` counts pointer clicks; Enter and Space report 0.
           setInstant(e.detail === 0);
+          // A click during the hover delay must not be undone by it.
+          window.clearTimeout(timer.current);
           setOpen((o) => !o);
           tick();
         }}
@@ -117,14 +130,10 @@ export function NavMenu({
       <div
         id={id}
         hidden={!open}
-        className="absolute inset-x-0 top-full pt-3"
+        data-instant={instant || undefined}
+        className="nav-panel absolute inset-x-0 top-full pt-3"
       >
-        <div
-          className={cn(
-            "menu-panel overflow-hidden rounded-3xl border border-border bg-surface-2 shadow-e2",
-            !instant && "animate-overlay",
-          )}
-        >
+        <div className="menu-panel overflow-hidden rounded-3xl border border-border bg-surface-2 shadow-e2">
           {children}
         </div>
       </div>

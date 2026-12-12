@@ -195,14 +195,6 @@ export const EMAIL_RE = /^[^\s@,;<>()[\]\\"]+@[^\s@,;<>()[\]\\"]+\.[^\s@,;<>()[\
 /** International phone: optional +, then 8–15 digits once spaces and dashes go. */
 export const PHONE_RE = /^\+?\d{8,15}$/;
 
-/**
- * A LinkedIn profile, however it was copied: with or without the protocol,
- * with or without www, a country subdomain (fr.linkedin.com), a trailing
- * slash or tracking query. We only need it to be a profile on LinkedIn —
- * whether it is the right person is a human check, not a regex.
- */
-export const LINKEDIN_RE = /^(https?:\/\/)?([a-z]{2,3}\.)?(www\.)?linkedin\.com\/(in|pub)\/[^\s/?#]{2,}/i;
-
 // Bidirectional overrides and isolates can make an email line read backwards
 // ("moc.liamg" shown as "gmail.com"); no form needs them.
 const BIDI = /[\u202A-\u202E\u2066-\u2069]/g;

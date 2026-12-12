@@ -120,21 +120,32 @@ export default async function Home({
 
         {/* The disciplines behind the work, as a ticker. The second copy
             only makes the loop seamless, so assistive tech skips it. */}
-        <div className="marquee relative mt-14 py-6 sm:mt-20">
-          {[false, true].map((dup) => (
-            <ul
-              key={String(dup)}
-              aria-hidden={dup ? "true" : undefined}
-              className="marquee-track items-center gap-x-10 pr-10 text-lg font-semibold tracking-tight text-muted sm:text-xl"
-            >
-              {t.disciplines.map((d, i) => (
-                <li key={d} className="flex items-center gap-10 whitespace-nowrap">
-                  {d}
-                  <span aria-hidden="true" className={cn("h-1.5 w-1.5 rounded-full", DOTS[i % DOTS.length])} />
-                </li>
-              ))}
-            </ul>
-          ))}
+        <div className="ticker relative mt-14 flex items-center pr-3 sm:mt-20 sm:pr-6">
+          <div className="marquee min-w-0 flex-1 py-6">
+            {[false, true].map((dup) => (
+              <ul
+                key={String(dup)}
+                aria-hidden={dup ? "true" : undefined}
+                className="marquee-track items-center gap-x-10 pr-10 text-lg font-semibold tracking-tight text-muted sm:text-xl"
+              >
+                {t.disciplines.map((d, i) => (
+                  <li key={d} className="flex items-center gap-10 whitespace-nowrap">
+                    {d}
+                    <span aria-hidden="true" className={cn("h-1.5 w-1.5 rounded-full", DOTS[i % DOTS.length])} />
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+          <label className="ticker-pause flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:bg-foreground/5 hover:text-foreground has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent">
+            <input type="checkbox" aria-label={t.pauseTicker} className="peer sr-only" />
+            <svg viewBox="0 0 20 20" aria-hidden="true" className="h-5 w-5 peer-checked:hidden" fill="currentColor">
+              <path d="M6 4.5h2.5v11H6zM11.5 4.5H14v11h-2.5z" />
+            </svg>
+            <svg viewBox="0 0 20 20" aria-hidden="true" className="hidden h-5 w-5 peer-checked:block" fill="currentColor">
+              <path d="M6.5 4.5v11l9-5.5z" />
+            </svg>
+          </label>
         </div>
       </section>
 

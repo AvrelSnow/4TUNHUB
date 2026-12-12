@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useId } from "react";
-import { Button } from "@/components/ui/Button";
+import { useEffect, useId } from "react";
+import { SubmitButton, Tick, useFormAnswer } from "@/components/ui/FormParts";
 import { markJoined } from "@/components/joined-store";
 import { submitWaitlist } from "@/lib/waitlist-action";
-import { initialWaitlistState, WAITLIST_LIMITS, type TrackValue } from "@/lib/waitlist";
+import { initialWaitlistState, waitlistLost, WAITLIST_LIMITS, type TrackValue } from "@/lib/waitlist";
 import { ANALYTICS_EVENTS, useTrackOnce } from "@/lib/track";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { cn } from "@/lib/cn";
@@ -40,7 +40,7 @@ export function EmailCapture({
   tone?: "band" | "footer";
   className?: string;
 }) {
-  const [state, formAction, pending] = useActionState(submitWaitlist, initialWaitlistState);
+  const [state, formAction, pending, form] = useFormAnswer(submitWaitlist, initialWaitlistState, waitlistLost);
   const done = state.status === "success";
   useTrackOnce(done, ANALYTICS_EVENTS.waitlist, { track, form: tone });
   // The thank-you shows, then every email block leaves (UntilJoined).
@@ -53,7 +53,7 @@ export function EmailCapture({
   const footer = tone === "footer";
   const fieldError = state.fieldErrors?.email ? t.form.errors[state.fieldErrors.email] : undefined;
   const formError = state.formError ? t.form.errors[state.formError] : undefined;
-  const lost = state.formError === "unavailable" || state.formError === "failed";
+  const lost = state.formError && state.formError !== "rateLimited";
 
   if (done) {
     return (
@@ -65,21 +65,14 @@ export function EmailCapture({
           className,
         )}
       >
-        <span
-          aria-hidden="true"
-          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success text-white"
-        >
-          <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4.5 10.5 8 14l7.5-8" />
-          </svg>
-        </span>
+        <Tick small />
         {f.done}
       </p>
     );
   }
 
   return (
-    <form action={formAction} noValidate className={cn("w-full", className)}>
+    <form ref={form} action={formAction} noValidate className={cn("w-full", className)}>
       {/* The track is the consent. It is fixed here and stated in the copy
           this block renders under; it is never taken from the URL. */}
       <input type="hidden" name="tracks" value={track} />
@@ -108,9 +101,13 @@ export function EmailCapture({
             footer ? "h-11 text-sm" : "h-12 text-base",
           )}
         />
-        <Button type="submit" size={footer ? "md" : "lg"} disabled={pending} className="shrink-0">
-          {pending ? f.submitting : f.submit}
-        </Button>
+        <SubmitButton
+          pending={pending}
+          label={f.submit}
+          busy={f.submitting}
+          size={footer ? "md" : "lg"}
+          className="shrink-0"
+        />
       </div>
 
       {/* Honeypot — off-screen, ignored by real users, filled by naive bots. */}

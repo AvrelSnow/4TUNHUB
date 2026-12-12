@@ -132,12 +132,15 @@ reduced motion.
 | Scroll reveal | content arrives as you reach it | element enters viewport | rise 32 px + fade | first 35% of entry, scroll-linked | same | **no JS** (scroll-driven) | shown |
 | Reading progress | how far down the page you are | page scroll | indigo→amber→laterite hairline under the nav | scroll-linked | same | no JS | stays |
 | Nav raise | the bar gains weight once content is under it | first 120 px of scroll | shadow e1→e2 | scroll-linked | same | no JS | stays |
-| Marquee | the disciplines, like a shop-floor ticker | always; pauses on hover/focus | 40 s linear loop | — | same | CSS | stops and wraps |
+| Marquee | the disciplines, like a shop-floor ticker | always; pauses on hover, or with the button beside it (touch and keyboard) | 40 s linear loop | — | same | CSS | stops and wraps |
 | Photo fan | the set opens like cards in a hand | hover on the hero photos | ±10 px, ±2° | 0.7 s out-quart | none (no hover) | CSS | none |
 | Spotlight | tiles answer the pointer in their hue | pointer move | radial glow follows the cursor | per frame, batched | resting glow | one delegated listener (PointerFX) | none |
 | Lift | a card rises like a part picked off the bench | hover on the still `.lift-zone` around it | −6 px (`--lift`) + shadow | 0.2 s out-quart | none | CSS | none |
 | Magnetic CTA | the main action leans toward the pointer | pointer over it | ≤6 px pull, spring back | 0.35 s spring | none | same listener | none |
-| Mega menu | grouped choices with one-line descriptions | click, or hover after 90 ms | fade in | 0.18 s out-quart; none from the keyboard | phone menu instead | small client component | instant |
+| Mega menu | grouped choices with one-line descriptions | click, or hover after 300 ms (90 ms from an open neighbour) | fade and 6 px drop, both ways | 0.15 s out-quart; none from the keyboard | phone menu instead | small client component | instant |
+| Submit label | the form is sending | submit | the two labels swap in one cell, so the button keeps its width | 0.15 s out-quart | same | CSS | fades in place |
+| Tick | it went through | the thank-you appears | the check draws itself | 0.35 s out-quart, once | same | CSS | drawn already |
+| Error shake | which field to fix | a submit the server refused | the affected fields shift ±5 px; the first is scrolled to and focused | 0.32 s ease-out | same | Web Animations in `FormParts.tsx` | none; the text stays |
 
 Scroll-driven animations ship in Chrome, Safari 26+ and Firefox 159+ (all
 engines since October 2026, per caniuse). Browsers without them get the

@@ -775,6 +775,20 @@ export const decisions: Decision[] = [
       "Proof comes before play. The Lab was folded into Engineering Thinking on 2026-11-25, so its December date could not be kept, and the site must not promise a link it does not have.",
     status: "locked",
   },
+  {
+    decision:
+      "The cohort application asks for five answers (2026-12-12): name, email, WhatsApp, SolidWorks version and why. LinkedIn profile and school or employer are gone; the four follow screenshots stay.",
+    rationale:
+      "The profile was asked only to check the follows, which the screenshots already show, and school or employer decides no seat. What is typed is kept on the device (4tun.apply) until it is sent, erased or 14 days old, because a dropped connection used to replace the form with the error page and lose it.",
+    status: "locked",
+  },
+  {
+    decision:
+      "The first-visit question counts as the course's first exercise (2026-12-12): the home board shows how many of the card's exercises are done.",
+    rationale:
+      "A course that shows a real first step done is more likely to be continued (Nunes and Dreze, 2006). The bar counts passed checks and nothing else, so no progress is ever invented.",
+    status: "locked",
+  },
 ];
 
 /* ============================================================

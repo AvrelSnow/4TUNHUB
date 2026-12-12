@@ -181,6 +181,7 @@ const fr: Dictionary = {
       partner: "Partenaire de 4TUNHub",
     },
 
+    pauseTicker: "Mettre en pause le texte qui défile",
     disciplines: [
       "Conception mécanique",
       "Simulation par éléments finis",
@@ -566,6 +567,7 @@ const fr: Dictionary = {
         messageTooShort: "Veuillez ajouter un peu plus de détails.",
         messageTooLong: "C'est un peu trop long — veuillez raccourcir.",
         rateLimited: "Trop de messages depuis cette connexion. Patientez un instant et réessayez.",
+        offline: "La connexion a été coupée : votre message n'est peut-être pas parti. Votre texte est toujours là ; vérifiez votre connexion et renvoyez-le.",
         failed: "L'envoi de votre message a échoué. Réessayez, ou écrivez-nous directement.",
         unavailable:
           "Notre service de messagerie n'est pas encore activé : le message n'est pas parti. Votre texte est conservé ; envoyez-le plutôt par e-mail.",
@@ -1122,6 +1124,7 @@ const fr: Dictionary = {
     miss: "Pas encore. Une masse n'est pas une force : qu'est-ce qui transforme l'une en l'autre ?",
     right: "Dans la tolérance.",
     rightBody: "C'était votre premier exercice. Les leçons partent de là et vont jusqu'à une vraie pièce.",
+    cardBar: "Exercices de la carte {c} faits : {n} sur {t}",
     start: "Commencer la première leçon",
     skip: "Ou aller directement à la première leçon",
     welcome: "Reprendre où vous en étiez",
@@ -1768,15 +1771,6 @@ const fr: Dictionary = {
         placeholder: "+237 6XX XX XX XX",
         hint: "Avec l'indicatif du pays. Les exercices de la cohorte se font dans un groupe WhatsApp.",
       },
-      linkedin: {
-        label: "Votre profil LinkedIn",
-        placeholder: "linkedin.com/in/votre-nom",
-        hint: "C'est sur ce profil que nous vérifions vos abonnements LinkedIn.",
-      },
-      org: {
-        label: "École ou employeur",
-        placeholder: "Université de Dschang, IUC, votre entreprise…",
-      },
       sw: {
         label: "Votre version de SolidWorks",
         placeholder: "Choisissez",
@@ -1803,6 +1797,11 @@ const fr: Dictionary = {
         added: "Ajoutée",
         guide: "Ce qui compte comme capture",
       },
+      draft: {
+        kept: "Vos réponses sont gardées sur cet appareil jusqu'à l'envoi. Les captures ne le sont pas.",
+        restored: "Vos réponses de la dernière fois sont revenues. Ajoutez de nouveau les captures.",
+        erase: "Effacer mes réponses",
+      },
       consent: "J'accepte que 4TUNHub et MKV Academy, qui organisent ensemble la Cohorte 0, conservent ces informations pour étudier ma candidature et puissent m'informer de leurs prochaines sessions.",
       privacy: "Lire la note de confidentialité",
       submit: "Envoyer ma candidature",
@@ -1812,7 +1811,6 @@ const fr: Dictionary = {
         required: "Ce champ est obligatoire.",
         emailInvalid: "Saisissez une adresse e-mail valide.",
         whatsappInvalid: "Saisissez un numéro WhatsApp avec l'indicatif, par ex. +237 6XX XX XX XX.",
-        linkedinInvalid: "Collez l'adresse de votre profil LinkedIn, par ex. linkedin.com/in/jeanne-dupont.",
         choose: "Veuillez choisir une option.",
         tooShort: "Ajoutez un peu plus de détails : deux ou trois phrases.",
         tooLong: "C'est un peu long. Merci de raccourcir.",
@@ -1823,6 +1821,7 @@ const fr: Dictionary = {
         proofUnreadable: "Cette image n'a pas pu être lue. Essayez une capture en JPG ou PNG.",
         closed: "Les candidatures pour la Cohorte 0 sont closes.",
         rateLimited: "Trop d'envois depuis cette connexion. Patientez un instant puis réessayez.",
+        offline: "La connexion a été coupée : votre candidature n'est peut-être pas partie. Vos réponses sont toujours là ; vérifiez votre connexion et renvoyez-la.",
         failed: "L'envoi de votre candidature a échoué. Réessayez, ou envoyez-la par e-mail.",
         unavailable:
           "Notre service de candidatures n'est pas encore activé : l'envoi n'a pas eu lieu. Vos réponses sont conservées ; envoyez-les plutôt par e-mail.",
@@ -1976,6 +1975,7 @@ const fr: Dictionary = {
         emailInvalid: "Saisissez une adresse e-mail valide.",
         tracksRequired: "Choisissez au moins un sujet.",
         rateLimited: "Trop de tentatives. Réessayez dans quelques minutes.",
+        offline: "La connexion a été coupée : vous n'êtes peut-être pas encore inscrit. Vérifiez votre connexion et réessayez.",
         failed:
           "Une erreur est survenue lors de votre inscription. Réessayez, ou écrivez-nous directement.",
         unavailable:
@@ -2025,7 +2025,7 @@ const fr: Dictionary = {
     sections: [
       {
         title: "Ce que nous recueillons",
-        body: "Le formulaire de contact demande votre nom, votre adresse e-mail et votre message. Une candidature à la Cohorte 0 demande en outre votre numéro WhatsApp, votre école ou votre employeur, votre version de SolidWorks et les raisons de votre candidature. La liste d'attente demande une adresse e-mail, un nom si vous souhaitez le donner, et les sujets qui vous intéressent. La bibliothèque YouTube demande une adresse e-mail avant le téléchargement de ses fichiers : elle rejoint la même liste, pour les nouveaux épisodes seulement. Si vous payez une place, Fapshi traite le paiement : nous voyons votre nom, le numéro Mobile Money qui a payé, le montant, la date et la référence du paiement, jamais votre code secret.",
+        body: "Le formulaire de contact demande votre nom, votre adresse e-mail et votre message. Une candidature à une cohorte demande en outre votre numéro WhatsApp, votre version de SolidWorks, les raisons de votre candidature et quatre captures de vos abonnements. Les candidats de la Cohorte 0 nous ont aussi donné leur profil LinkedIn et leur école ou leur employeur. La liste d'attente demande une adresse e-mail, un nom si vous souhaitez le donner, et les sujets qui vous intéressent. La bibliothèque YouTube demande une adresse e-mail avant le téléchargement de ses fichiers : elle rejoint la même liste, pour les nouveaux épisodes seulement. Si vous payez une place, Fapshi traite le paiement : nous voyons votre nom, le numéro Mobile Money qui a payé, le montant, la date et la référence du paiement, jamais votre code secret.",
       },
       {
         title: "Pourquoi",
@@ -2112,6 +2112,13 @@ const fr: Dictionary = {
           why: "Retient que vous avez laissé votre adresse, pour que les encadrés d'inscription ne vous la redemandent plus. Il contient un oui, pas l'adresse.",
           kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
           refuse: "Il n'existe qu'une fois inscrit. Effacer les données de votre navigateur le supprime.",
+        },
+        {
+          what: "Une candidature commencée",
+          key: "4tun.apply",
+          why: "Garde votre nom, votre e-mail, votre numéro WhatsApp, votre version de SolidWorks et vos raisons de postuler, pour qu'une connexion coupée ne vous fasse pas perdre vos réponses. Les captures ne sont pas gardées.",
+          kept: "Votre navigateur, sur cet appareil, jusqu'à l'envoi de la candidature. Après 14 jours, elle est supprimée à la prochaine ouverture du formulaire.",
+          refuse: "Appuyez sur « Effacer mes réponses » dans le formulaire. Faites-le sur un ordinateur partagé.",
         },
         {
           what: "Les sons de l'interface",

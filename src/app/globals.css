@@ -428,6 +428,10 @@
   to { transform: translateX(-50%); }
 }
 
+@keyframes tick-draw {
+  from { stroke-dashoffset: 1.2; }
+}
+
 @keyframes word-in {
   from { opacity: 0.001; transform: translateY(0.45em); filter: blur(6px); }
   to { opacity: 1; transform: none; filter: none; }
@@ -595,10 +599,65 @@
   }
 
 
+  /* ---------- Menu panel ----------
+     PURPOSE: the panel belongs to the bar it drops from. TRIGGER:
+     open and close by pointer; never from the keyboard. DURATION:
+     0.15s. REDUCED: fades in place. */
+  .nav-panel {
+    --drop: -6px;
+    transition:
+      opacity 0.15s var(--ease-out-quart),
+      translate 0.15s var(--ease-out-quart),
+      display 0.15s allow-discrete;
+  }
+
+  .nav-panel[hidden] {
+    opacity: 0;
+    translate: 0 var(--drop);
+    pointer-events: none;
+  }
+
+  @starting-style {
+    .nav-panel:not([hidden]) {
+      opacity: 0;
+      translate: 0 var(--drop);
+    }
+  }
+
+  .nav-panel[data-instant] { transition: none; }
+
+  /* ---------- Submit label ----------
+     PURPOSE: the button says it is working without changing size.
+     TRIGGER: sending. DURATION: 0.15s. REDUCED: fades in place. */
+  .label-swap {
+    --rise: 60%;
+    display: grid;
+  }
+
+  .label-swap > span {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.15s var(--ease-out-quart),
+      translate 0.15s var(--ease-out-quart);
+  }
+
+  .label-swap:not([data-busy]) > :last-child { opacity: 0; translate: 0 var(--rise); }
+  .label-swap[data-busy] > :first-child { opacity: 0; translate: 0 calc(-1 * var(--rise)); }
+
+  /* ---------- Tick ----------
+     PURPOSE: it went through. TRIGGER: the thank-you appears.
+     DURATION: 0.35s, once. REDUCED: drawn already. The gap is longer
+     than the line so no round cap shows before it starts. */
+  .tick {
+    stroke-dasharray: 1 1.5;
+    animation: tick-draw 0.35s var(--ease-out-quart) 0.12s backwards;
+  }
+
   /* ---------- Marquee ----------
      PURPOSE: the disciplines behind the work, passing like a ticker
-     on a shop floor. TRIGGER: always; pauses on hover and focus.
-     DURATION: 40s per loop, linear. REDUCED: stops and wraps. */
+     on a shop floor. TRIGGER: always; pauses on hover, or for as long
+     as the visitor likes with the button beside it (a checkbox, so
+     touch and keyboard have it without any script). DURATION: 40s per loop, linear. REDUCED: stops and wraps. */
   .marquee {
     display: flex;
     overflow: hidden;
@@ -612,7 +671,7 @@
   }
 
   .marquee:hover .marquee-track,
-  .marquee:focus-within .marquee-track {
+  .ticker:has(:checked) .marquee-track {
     animation-play-state: paused;
   }
 
@@ -787,6 +846,10 @@
   .bouquet a { transition: none; }
   .marquee { mask-image: none; }
   .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; }
+  .ticker-pause { display: none; }
+  .nav-panel { --drop: 0px; }
+  .label-swap { --rise: 0%; }
+  .tick { animation: none; }
   .marquee-track[aria-hidden="true"] { display: none; }
   [data-magnetic] { transform: none; }
   .lift-zone:hover > .lift { transform: none; }

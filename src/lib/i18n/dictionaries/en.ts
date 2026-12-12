@@ -185,6 +185,7 @@ const en = {
     },
 
     /** The ticker under the hero: the disciplines behind the work. */
+    pauseTicker: "Pause the moving text",
     disciplines: [
       "Mechanical design",
       "FEA simulation",
@@ -584,6 +585,7 @@ const en = {
         messageTooShort: "Please add a little more detail.",
         messageTooLong: "That's a bit too long — please shorten it.",
         rateLimited: "Too many messages from this connection. Please wait a moment and try again.",
+        offline: "The connection dropped, so your message may not have been sent. Your text is still here: check your connection and send it again.",
         failed: "Something went wrong sending your message. Please try again, or email us directly.",
         unavailable:
           "Our message service isn't switched on yet, so this didn't send. Your text is kept: send it by email instead.",
@@ -1147,6 +1149,7 @@ const en = {
     miss: "Not yet. A mass is not a force: what turns one into the other?",
     right: "In tolerance.",
     rightBody: "That was your first check. The lessons build from it to a real part.",
+    cardBar: "Exercises done on card {c}: {n} of {t}",
     start: "Start the first lesson",
     skip: "Or go straight to the first lesson",
     welcome: "Continue where you stopped",
@@ -1803,15 +1806,6 @@ const en = {
         placeholder: "+237 6XX XX XX XX",
         hint: "With the country code. The cohort's exercises run in a WhatsApp group.",
       },
-      linkedin: {
-        label: "Your LinkedIn profile",
-        placeholder: "linkedin.com/in/your-name",
-        hint: "We check your LinkedIn follows against this profile.",
-      },
-      org: {
-        label: "School or employer",
-        placeholder: "University of Dschang, IUC, your company…",
-      },
       sw: {
         label: "Your SolidWorks version",
         placeholder: "Choose one",
@@ -1838,6 +1832,11 @@ const en = {
         added: "Added",
         guide: "What counts as a screenshot",
       },
+      draft: {
+        kept: "Your answers are kept on this device until you send them. The screenshots are not.",
+        restored: "Your answers from last time are back. Add the screenshots again.",
+        erase: "Erase my answers",
+      },
       consent: "I agree that 4TUNHub and MKV Academy, who run Cohort 0 together, keep these details to review my application and may tell me about their future sessions.",
       privacy: "Read the privacy note",
       submit: "Send my application",
@@ -1847,8 +1846,6 @@ const en = {
         required: "This field is required.",
         emailInvalid: "Enter a valid email address.",
         whatsappInvalid: "Enter a WhatsApp number with its country code, e.g. +237 6XX XX XX XX.",
-
-        linkedinInvalid: "Paste the address of your LinkedIn profile, e.g. linkedin.com/in/jane-doe.",
         choose: "Please choose one.",
         tooShort: "Please add a little more: two or three sentences.",
         tooLong: "That's a bit long. Please shorten it.",
@@ -1859,6 +1856,7 @@ const en = {
         proofUnreadable: "This image could not be read. Try a JPG or PNG screenshot.",
         closed: "Applications for Cohort 0 are closed.",
         rateLimited: "Too many submissions from this connection. Please wait a moment and try again.",
+        offline: "The connection dropped, so your application may not have been sent. Your answers are still here: check your connection and send it again.",
         failed: "Something went wrong sending your application. Please try again, or send it by email.",
         unavailable:
           "Our application service isn't switched on yet, so this didn't send. Your answers are kept: send them by email instead.",
@@ -2017,6 +2015,7 @@ const en = {
         emailInvalid: "Enter a valid email address.",
         tracksRequired: "Choose at least one thing to hear about.",
         rateLimited: "Too many attempts. Please try again in a few minutes.",
+        offline: "The connection dropped, so you may not be on the list yet. Check your connection and try again.",
         failed: "Something went wrong adding you to the list. Please try again, or email us directly.",
         unavailable: "The list isn't reachable right now. Email us and we'll add you by hand.",
       } as Record<string, string>,
@@ -2070,7 +2069,7 @@ const en = {
     sections: [
       {
         title: "What we collect",
-        body: "The contact form asks for your name, your email and your message. A Cohort 0 application also asks for your WhatsApp number, your school or employer, your SolidWorks version, and why you want a seat. The waitlist asks for an email address, a name if you care to give one, and which subjects you want to hear about. The YouTube library asks for an email address before its files download: it joins the same list, for new episodes only. If you pay for a seat, Fapshi handles the payment: we see your name, the Mobile Money number that paid, the amount, the date and the payment reference, never your PIN.",
+        body: "The contact form asks for your name, your email and your message. A cohort application also asks for your WhatsApp number, your SolidWorks version, why you want a seat, and four screenshots of your follows. Cohort 0 applicants also gave us their LinkedIn profile and their school or employer. The waitlist asks for an email address, a name if you care to give one, and which subjects you want to hear about. The YouTube library asks for an email address before its files download: it joins the same list, for new episodes only. If you pay for a seat, Fapshi handles the payment: we see your name, the Mobile Money number that paid, the amount, the date and the payment reference, never your PIN.",
       },
       {
         title: "Why",
@@ -2157,6 +2156,13 @@ const en = {
           why: "Remembers that you left your address, so the sign-up boxes stop asking for it. It holds a yes, not the address.",
           kept: "Your browser, on this device. It is never sent anywhere.",
           refuse: "It only exists once you join. Clearing your browser data removes it.",
+        },
+        {
+          what: "A cohort application you have started",
+          key: "4tun.apply",
+          why: "Keeps your name, email, WhatsApp number, SolidWorks version and reason for applying, so a dropped connection does not cost you your answers. The screenshots are not kept.",
+          kept: "Your browser, on this device, until you send the application. After 14 days it is deleted the next time you open the form.",
+          refuse: "Press “Erase my answers” on the form. Do that on a shared computer.",
         },
         {
           what: "Interface sounds",
