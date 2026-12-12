@@ -442,7 +442,7 @@ export function LessonPlayer({
               </span>
             </span>
             <span className="sr-only">{s.current} </span>
-            {t.streak}
+            {s.current > 1 ? t.streakMany : t.streak}
           </p>
           <p className="pl-rise" style={{ "--d": "1s" } as CSSProperties}>
             {fmt(t.streakBody, { n: s.current + 1 })}

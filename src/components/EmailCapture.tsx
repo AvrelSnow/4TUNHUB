@@ -96,7 +96,7 @@ export function EmailCapture({
           aria-invalid={fieldError ? true : undefined}
           aria-describedby={fieldError || formError ? `${id}-error` : undefined}
           className={cn(
-            "w-full min-w-0 flex-1 rounded-full border border-hairline bg-surface-2 px-5 text-foreground placeholder:text-muted",
+            "w-full min-w-0 rounded-full border border-hairline bg-surface-2 px-5 sm:flex-1 text-foreground placeholder:text-muted",
             "transition-[border-color,box-shadow] duration-200 hover:border-subtle",
             "focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15",
             "aria-[invalid=true]:border-danger",

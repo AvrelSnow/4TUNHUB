@@ -1038,6 +1038,8 @@ const en = {
       bonus: "Lesson bonus",
       total: "This lesson",
       streak: "day streak!",
+      // From two days on; French needs the plural.
+      streakMany: "day streak!",
       streakBody: "Today counts. Come back tomorrow to make it {n}.",
       toWarmup: "Next: the warm-up",
     },
