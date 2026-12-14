@@ -90,7 +90,7 @@ export function ShelfBrowser({
                     aria-pressed={on}
                     onClick={() => setSelected((s) => ({ ...s, [key]: value }))}
                     className={cn(
-                      "h-9 rounded-full px-4 text-sm font-medium transition-colors duration-200",
+                      "h-11 rounded-full px-4 text-sm font-medium transition-colors duration-200",
                       on ? "bg-secondary text-secondary-foreground" : "bg-surface text-muted hover:text-foreground",
                     )}
                   >
@@ -176,7 +176,7 @@ export function ShelfBrowser({
                         aria-label={labels.close}
                         className="flex h-11 w-11 items-center justify-center rounded-full bg-surface text-foreground shadow-e1 transition-colors hover:bg-border"
                       >
-                        <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
                           <path d="M5 5 L15 15 M15 5 L5 15" />
                         </svg>
                       </button>

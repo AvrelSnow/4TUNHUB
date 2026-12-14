@@ -96,7 +96,7 @@ export function ResumeMenu({ label, items }: { label: string; items: Item[] }) {
                 className="flex items-center justify-between gap-3 rounded-[calc(var(--radius-2xl)-7px)] px-3.5 py-3 text-sm text-foreground transition-colors hover:bg-surface"
               >
                 <span className="font-medium">{item.label}</span>
-                <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                   {item.external ? (
                     <path d="M6 3h7v7 M13 3 L6.5 9.5 M11 9v4H3V5h4" />
                   ) : (

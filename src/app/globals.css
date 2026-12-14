@@ -89,6 +89,11 @@
   --color-subtle: #8e9298; /* decorative only */
   --color-border: #e8e8f2;
   --color-hairline: #d6d6e4;
+  /* The same two lines as ink over whatever is behind them: identical on
+     white, still visible on a tint or a photo. border-* and divide-* read
+     these; fills (bg-border) keep the solid colours above. */
+  --border-color-border: rgb(25 25 125 / 0.1);
+  --border-color-hairline: rgb(27 27 105 / 0.18);
   --color-field: #8a8e94; /* edge of a text field: 3.3:1 on white, 3:1 is the minimum */
   --color-primary: #ffb000; /* the logo's colour is the action colour */
   --color-primary-foreground: #14181d; /* 9.7:1 */
@@ -321,7 +326,7 @@
      that is the paper they were drawn on. */
   .media-doc {
     background: #ffffff;
-    box-shadow: inset 0 0 0 1px var(--color-border);
+    box-shadow: inset 0 0 0 1px var(--border-color-border);
   }
 
   /* Translucent chrome over content: the nav bar and the mobile sheet. */
@@ -342,7 +347,7 @@
     padding: 8px;
     border-radius: var(--radius-lg);
     background: #ffffff;
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--border-color-border);
     transition: transform 0.3s var(--ease-out-quart);
   }
 
@@ -366,6 +371,41 @@
 
   .rail::-webkit-scrollbar {
     display: none;
+  }
+
+  /* A row or a wide table that scrolls sideways fades at the side where
+     there is more. The scroll position drives it, so there is no script;
+     with nothing to scroll, or in a browser without scroll timelines,
+     both fades stay at 0 and nothing is hidden. */
+  @supports (animation-timeline: scroll()) {
+    .edge-fade,
+    .lab .table,
+    .sheet .table {
+      mask-image: linear-gradient(90deg, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+      animation: edge-fade linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* Two drawings of one icon, stacked: the outgoing one blurs and fades
+     while the incoming one sharpens. data-instant: keyboard and first paint. */
+  .icon-swap {
+    display: grid;
+  }
+
+  .icon-swap > * {
+    grid-area: 1 / 1;
+    transition: opacity 0.2s var(--ease-out-quart), filter 0.2s var(--ease-out-quart), scale 0.2s var(--ease-out-quart);
+  }
+
+  .icon-swap > [data-off] {
+    opacity: 0;
+    filter: blur(3px);
+    scale: 0.9;
+  }
+
+  .icon-swap[data-instant] > * {
+    transition: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -422,6 +462,25 @@
 @keyframes bouquet-open {
   from { transform: translate(var(--x), 3rem) rotate(0deg); }
   to { transform: translateY(var(--y)) rotate(var(--r)); }
+}
+
+/* Typed, so the edge fades can be interpolated. */
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes edge-fade {
+  0% { --fade-start: 0px; --fade-end: 40px; }
+  12%, 88% { --fade-start: 40px; --fade-end: 40px; }
+  100% { --fade-start: 40px; --fade-end: 0px; }
 }
 
 @keyframes marquee {
