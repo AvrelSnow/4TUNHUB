@@ -18,6 +18,13 @@ export type ProjectCategory =
   | "electronics"
   | "user-centered";
 
+/**
+ * A picture beside one part of the story: an index into `gallery`, or the main
+ * picture. `crop` fills the frame (photos, renders); otherwise it is a sheet or
+ * a plot and is shown whole.
+ */
+export type StoryShot = { pick: number | "main"; crop?: "photo" | "wide" | "square" };
+
 export type Project = {
   slug: string;
   category: ProjectCategory;
@@ -28,6 +35,12 @@ export type Project = {
   image?: string;
   /** Extra real documentation shots; captions live in the dictionary. */
   gallery?: string[];
+  /** The main picture is wide and sharp enough to run across the page. */
+  wide?: boolean;
+  /** Opens on a dark full-width panel. One project only, so it keeps its effect. */
+  darkOpening?: boolean;
+  /** Pictures beside the problem, the approach and the result, in that order. */
+  story?: [StoryShot | null, StoryShot | null, StoryShot | null];
   /** True when `image` illustrates the subject but isn't the engineer's own output. */
   imageIllustrative?: boolean;
   /** Self-hosted animation (public/videos/…) and the still shown before it plays. */
@@ -81,6 +94,7 @@ export const projects: Project[] = [
     tools: ["SolidWorks", "Mechanical sizing", "Lab testing"],
     image: `${IMG}/banana-hero.webp`,
     gallery: Array.from({ length: 14 }, (_, i) => `${IMG}/banana-${i + 1}.webp`),
+    story: [null, { pick: 2 }, { pick: 1 }],
     portfolioUrl: `${PORTFOLIO}/project-banana-shredder.html`,
     featured: true,
   },
@@ -91,6 +105,7 @@ export const projects: Project[] = [
     tools: ["Reverse engineering", "2D/3D drawings", "MIG-MAG welding"],
     image: `${IMG}/braking-hero.webp`,
     gallery: [`${IMG}/braking-1.webp`, `${IMG}/braking-2.webp`, `${IMG}/braking-3.webp`],
+    story: [null, { pick: 1, crop: "photo" }, { pick: 0, crop: "wide" }],
     portfolioUrl: `${PORTFOLIO}/project-train-braking-system.html`,
     featured: true,
   },
@@ -101,6 +116,8 @@ export const projects: Project[] = [
     tools: ["Hands-on fabrication", "Welding", "Ergonomic design"],
     image: `${IMG}/wheelbarrow-hero.webp`,
     gallery: Array.from({ length: 8 }, (_, i) => `${IMG}/wheelbarrow-${i + 1}.webp`),
+    wide: true,
+    story: [null, { pick: 3, crop: "photo" }, null],
     portfolioUrl: `${PORTFOLIO}/project-wheelbarrow.html`,
   },
   {
@@ -113,6 +130,8 @@ export const projects: Project[] = [
     gallery: [1, 2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map((n) => `${IMG}/pedal-${n}.webp`),
     video: { src: "/videos/pedal-power-charger.mp4", poster: `${IMG}/pedal-poster.webp` },
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/pedal-plan-${i + 1}.webp`),
+    darkOpening: true,
+    story: [{ pick: 9, crop: "photo" }, { pick: 5 }, { pick: "main", crop: "square" }],
     portfolioUrl: `${PORTFOLIO}/project-pedal-power.html`,
   },
   {
@@ -125,6 +144,7 @@ export const projects: Project[] = [
     gallery: [1, 2, 3, 4, 7, 8, 9, 10].map((n) => `${IMG}/beans-${n}.webp`),
     video: { src: "/videos/beans-unwrapping-machine.mp4", poster: `${IMG}/beans-poster.webp` },
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/beans-plan-${i + 1}.webp`),
+    story: [null, { pick: 6 }, { pick: 7 }],
     portfolioUrl: `${PORTFOLIO}/project-beans-unwrapping.html`,
   },
   {
@@ -141,6 +161,8 @@ export const projects: Project[] = [
     gallery: Array.from({ length: 4 }, (_, i) => `${IMG}/reducer-${i + 1}.webp`),
     video: { src: "/videos/helical-gear-reducer.mp4", poster: `${IMG}/reducer-poster.webp` },
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/reducer-plan-${i + 1}.webp`),
+    wide: true,
+    story: [null, { pick: 1, crop: "photo" }, { pick: 0, crop: "photo" }],
     onPaper: true,
   },
 ];

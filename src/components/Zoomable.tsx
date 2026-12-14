@@ -17,6 +17,7 @@ export function Zoomable({
   closeLabel,
   fit = "cover",
   position,
+  priority = false,
   className,
 }: {
   src: string;
@@ -25,6 +26,8 @@ export function Zoomable({
   closeLabel: string;
   fit?: "cover" | "contain";
   position?: string;
+  /** The first picture on the page: load it at once. */
+  priority?: boolean;
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -65,7 +68,8 @@ export function Zoomable({
         <img
           src={src}
           alt={alt}
-          loading="lazy"
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
           decoding="async"
           style={position ? { objectPosition: position } : undefined}
           className={cn("h-full w-full", fit === "cover" ? "object-cover" : "object-contain p-3")}

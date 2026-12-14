@@ -311,6 +311,14 @@ const en = {
         title: "Pedal-power mobile phone charger",
         outcome:
           "A human-powered charging station for energy-scarce environments — FEA-validated weldment frame, sized for the 5th to 95th anthropometric percentile.",
+        lead: "A human-powered charging station for energy-scarce environments.",
+        facts: [
+          { label: "Time to build", value: "3 weeks" },
+          { label: "Team", value: "3 people" },
+          { label: "Fits riders", value: "5th to 95th percentile" },
+          { label: "Shown at", value: "HTTTC Festival, 2023" },
+        ],
+        mainCaption: "The prototype in the workshop",
         problem:
           "Frequent power cuts at the University of Douala regularly left students unable to charge their phones — part of a wider reality of unreliable electricity across Cameroon. As project leader I set a team of three at HTTTC a hard goal: design and build a human-powered charger in three weeks for the Science & Engineering Festival, on a tight budget, with no prior weldment or FEA experience, and comfortable for users from the 5th to the 95th percentile.",
         approach:
@@ -363,6 +371,11 @@ const en = {
         problem: string;
         approach: string;
         results: string;
+        /** One short line for the opening, when `outcome` is too long for it. */
+        lead?: string;
+        /** Key facts in the dark opening. Each one is stated in the story below. */
+        facts?: { label: string; value: string }[];
+        mainCaption?: string;
         videoNote?: string;
         ctaTitle?: string;
         ctaBody?: string;
@@ -419,9 +432,9 @@ const en = {
         "Support structure — critical load-bearing components",
         "Von Mises stress under 800 N loading",
         "Support structure — alternate perspective",
-        "Built prototype — view 1",
-        "Built prototype — view 2",
-        "Built prototype — view 3",
+        "3D model — view 1",
+        "3D model — view 2",
+        "3D model — view 3",
         "Rear mount assembly",
         "Force analysis of the pedal mechanism",
       ],

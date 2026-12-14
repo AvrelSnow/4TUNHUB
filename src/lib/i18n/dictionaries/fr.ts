@@ -307,6 +307,14 @@ const fr: Dictionary = {
         title: "Chargeur de téléphone à pédales",
         outcome:
           "Une station de recharge à énergie humaine pour les milieux à faible accès à l'électricité — châssis mécano-soudé validé par FEA, dimensionné du 5ᵉ au 95ᵉ percentile anthropométrique.",
+        lead: "Une station de recharge à énergie humaine pour les milieux à faible accès à l'électricité.",
+        facts: [
+          { label: "Temps de construction", value: "3 semaines" },
+          { label: "Équipe", value: "3 personnes" },
+          { label: "Convient aux utilisateurs", value: "du 5ᵉ au 95ᵉ percentile" },
+          { label: "Présenté au", value: "Festival de l'HTTTC, 2023" },
+        ],
+        mainCaption: "Le prototype dans l'atelier",
         problem:
           "Les coupures fréquentes à l'Université de Douala empêchaient régulièrement les étudiants de recharger leur téléphone — le reflet d'une électricité peu fiable partout au Cameroun. En tant que chef de projet, j'ai fixé à une équipe de trois à l'HTTTC un objectif exigeant : concevoir et construire un chargeur à énergie humaine en trois semaines pour le Festival Sciences & Ingénierie, à budget serré, sans expérience préalable en mécano-soudure ni en FEA, et confortable du 5ᵉ au 95ᵉ percentile.",
         approach:
@@ -402,9 +410,9 @@ const fr: Dictionary = {
         "Structure de support — composants porteurs critiques",
         "Contrainte de von Mises sous charge de 800 N",
         "Structure de support — autre perspective",
-        "Prototype construit — vue 1",
-        "Prototype construit — vue 2",
-        "Prototype construit — vue 3",
+        "Modèle 3D — vue 1",
+        "Modèle 3D — vue 2",
+        "Modèle 3D — vue 3",
         "Ensemble de montage arrière",
         "Analyse des efforts du mécanisme de pédalage",
       ],
