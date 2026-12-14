@@ -98,7 +98,6 @@ const fr: Dictionary = {
   },
 
   home: {
-    eyebrow: "Conception mécanique, simulation & formation CAO · Dschang, Cameroun",
     title: "Nous concevons des machines. Apprenez à le faire.",
     subtitle:
       "Conception mécanique, simulation par éléments finis et formation pratique en CAO, depuis Dschang au Cameroun. Chaque leçon vient d'une machine réellement construite.",
@@ -1613,7 +1612,7 @@ const fr: Dictionary = {
     metaDescription:
       "Un bootcamp gratuit de huit séances pour préparer le CSWA, en direct et en anglais, animé par Donfack Fortune et Joseph Celestine Donald, en partenariat avec MKV Academy. 20 places sur candidature et un bon d'examen offert à l'arrivée. Octobre–novembre 2026.",
     back: "Académie",
-    eyebrow: "Académie 4TUNHub · Cohorte 0",
+    eyebrow: "Académie 4TUNHub",
     title: "Bootcamp CSWA. Cohorte 0.",
     inPartnership: "En partenariat avec",
     subtitle:

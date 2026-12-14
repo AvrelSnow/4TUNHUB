@@ -104,7 +104,7 @@ export function Navbar({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               <div className="spotlight flex flex-col justify-between rounded-[calc(var(--radius-3xl)-13px)] bg-surface p-5">
                 <div>
                   <p className="inline-flex items-center gap-2 text-2xs font-semibold text-foreground">
-                    <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-500" />
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-500" />
                     {dict.community.live}
                   </p>
                   <p className="mt-2 font-semibold leading-snug text-foreground">{m.communityTitle}</p>

@@ -99,7 +99,6 @@ const en = {
   },
 
   home: {
-    eyebrow: "Mechanical design, simulation & CAD training · Dschang, Cameroon",
     title: "We design machines. And teach you how.",
     subtitle:
       "Mechanical design, FEA simulation and hands-on CAD training from Dschang, Cameroon. Every lesson comes from a machine that was actually built.",
@@ -1640,7 +1639,7 @@ const en = {
     metaDescription:
       "A free, eight-session CSWA preparation bootcamp taught live in English by Donfack Fortune and Joseph Celestine Donald, in partnership with MKV Academy. 20 seats by application, and a free exam voucher on finishing. October–November 2026.",
     back: "Academy",
-    eyebrow: "4TUNHub Academy · Cohort 0",
+    eyebrow: "4TUNHub Academy",
     title: "CSWA Bootcamp. Cohort 0.",
     /** Followed by the MKV Academy logo, which links to their site. */
     inPartnership: "In partnership with",

@@ -77,8 +77,7 @@ export default async function Home({
         <div aria-hidden="true" className="atmosphere atmosphere-fade" />
         <Container className="relative">
           <div className="mx-auto max-w-5xl text-center">
-            <p className="eyebrow animate-fade-in">{t.eyebrow}</p>
-            <h1 className="mt-5 text-display-lg text-foreground">
+            <h1 className="text-display-lg text-foreground">
               <HeroTitle text={t.title} />
             </h1>
             <p className="mx-auto mt-7 max-w-2xl animate-fade-up text-lead text-muted [animation-delay:420ms]">
@@ -238,7 +237,7 @@ export default async function Home({
                   <div className="flex items-center gap-3">
                     <PillarName>{dict.routes.community}</PillarName>
                     <Badge variant="amber">
-                      <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-500" />
+                      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-500" />
                       {dict.community.live}
                     </Badge>
                   </div>
