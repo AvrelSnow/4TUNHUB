@@ -253,6 +253,8 @@ const fr: Dictionary = {
       illustrativeNote: "Illustration de référence — le travail de conception est en CAO et en analyse FEA/CFD.",
       zoom: "Voir en grand",
       close: "Fermer",
+      explode: "Voir les pièces",
+      renderedNote: "Rendu 3D",
       plansTitle: "Les plans",
       plansHint: "Un aperçu flouté. Pour voir les plans, écrivez-moi.",
       plansBadge: "Écrire pour voir",
@@ -263,6 +265,28 @@ const fr: Dictionary = {
         title: "Conception d'une voiture Formule FSAE",
         outcome:
           "Une voiture Formule SAE complète menée du concept à la simulation — huit sous-systèmes, en solo, en pleine conformité avec le règlement de la compétition.",
+        lead: "Une voiture Formule SAE complète, du concept à la simulation.",
+        headlines: [
+          "Une voiture de course complète, conçue en solo.",
+          "Huit systèmes, un par un.",
+          "Chaque système majeur, vérifié en simulation.",
+        ],
+        facts: [
+          { label: "Systèmes", value: "8" },
+          { label: "Équipe", value: "Solo" },
+          { label: "Vérifié par", value: "FEA et CFD" },
+          { label: "Statut", value: "Pas encore fabriquée" },
+        ],
+        systems: [
+          "Règlement FSAE",
+          "Châssis",
+          "Analyse de crash",
+          "Aérodynamique",
+          "Suspension",
+          "Motopropulseur",
+          "Freinage",
+          "Direction",
+        ],
         problem:
           "Concevoir de A à Z une voiture Formule SAE prête à concourir, respectant l'intégralité du règlement FSAE — en projet solo indépendant, avec un financement limité excluant toute fabrication physique.",
         approach:
@@ -274,6 +298,18 @@ const fr: Dictionary = {
         title: "Broyeur de pseudo-tronc de bananier",
         outcome:
           "Un broyeur mono-disque à entraînement par courroie qui transforme les déchets de récolte du bananier en biomasse utilisable — conçu pour le contexte camerounais et validé en laboratoire sur du pseudo-tronc réel.",
+        lead: "Un broyeur à courroie qui transforme les déchets de récolte du bananier en biomasse utilisable.",
+        headlines: [
+          "Après la récolte, le tronc est brûlé ou jeté.",
+          "Un disque, une courroie, peu d'entretien.",
+          "Testé en laboratoire sur du pseudo-tronc réel.",
+        ],
+        facts: [
+          { label: "Coupe", value: "1 disque" },
+          { label: "Transmission", value: "Courroie" },
+          { label: "Testé sur", value: "Pseudo-tronc réel" },
+          { label: "Lieu", value: "Université de Douala" },
+        ],
         problem:
           "Le Cameroun est un grand producteur de bananes, mais le pseudo-tronc fibreux laissé après récolte est le plus souvent brûlé ou jeté — une biomasse perdue et un gaspillage inutile. Les équipements de broyage disponibles sont soit importés à coût élevé, soit conçus pour des conditions étrangères aux réalités locales. Il fallait une machine pensée dès l'origine pour être construite avec des matériaux et un outillage disponibles sur place.",
         approach:
@@ -285,6 +321,18 @@ const fr: Dictionary = {
         title: "Rétro-ingénierie de systèmes de freinage ferroviaire",
         outcome:
           "Triangles de frein reproduits localement pour les locomotives CC2200 et CC3300-AC chez CAMRAIL — rétro-conçus à partir d'originaux usés.",
+        lead: "Des triangles de frein pour les locomotives CC2200 et CC3300-\u2060AC, refaits localement à partir d'originaux usés.",
+        headlines: [
+          "Les pièces d'origine n'étaient plus vendues.",
+          "Mesuré à la main, dessiné pour être fabriqué.",
+          "Validé sur tout le trajet Douala\u2060–\u2060Yaoundé.",
+        ],
+        facts: [
+          { label: "Unités reproduites", value: "2" },
+          { label: "Équipe", value: "4 personnes" },
+          { label: "Locomotives", value: "CC2200 et CC3300-\u2060AC" },
+          { label: "Essai en service", value: "Douala–Yaoundé" },
+        ],
         problem:
           "Les CC2200 et CC3300-AC sont des locomotives vétérans du parc de CAMRAIL, et leurs pièces d'origine ne sont plus sur le marché — chaque triangle de frein défaillant devenait une crise de maintenance. Une équipe de quatre devait reproduire deux unités fonctionnelles à partir de matériaux et d'outillages disponibles localement, suffisamment fidèles aux originaux pour s'intégrer directement en service, tout en passant du soudage SMAW au soudage MIG-MAG pour des exigences structurelles plus élevées.",
         approach:
@@ -296,6 +344,18 @@ const fr: Dictionary = {
         title: "Brouette motorisée",
         outcome:
           "Une brouette motorisée construite à la main en trois semaines — moteur de trottinette électrique reconditionné, confortable pour des utilisateurs de 1,5 m à 1,9 m.",
+        lead: "Construite à la main, avec un moteur de trottinette électrique reconditionné.",
+        headlines: [
+          "Une brouette manuelle fatigue vite.",
+          "Souder, couper, essayer, corriger.",
+          "Trois semaines de travail, et moins d'effort pour l'opérateur.",
+        ],
+        facts: [
+          { label: "Construite en", value: "3 semaines" },
+          { label: "Utilisateurs de", value: "1,5 à 1,9 m" },
+          { label: "Moteur", value: "Trottinette électrique reconditionnée" },
+          { label: "Fabrication", value: "Entièrement à la main" },
+        ],
         problem:
           "Sur les chantiers et dans les exploitations agricoles au Cameroun, une brouette manuelle exige un effort lourd et soutenu — elle fatigue vite et exclut quiconque dispose de moins de force dans le haut du corps. Le cahier des charges : une brouette motorisée facile et confortable pour des tailles de 1,5 m à 1,9 m, à budget serré et sans aucun outil de modélisation 3D ni de simulation.",
         approach:
@@ -309,12 +369,17 @@ const fr: Dictionary = {
           "Une station de recharge à énergie humaine pour les milieux à faible accès à l'électricité — châssis mécano-soudé validé par FEA, dimensionné du 5ᵉ au 95ᵉ percentile anthropométrique.",
         lead: "Une station de recharge à énergie humaine pour les milieux à faible accès à l'électricité.",
         facts: [
-          { label: "Temps de construction", value: "3 semaines" },
+          { label: "Construit en", value: "3 semaines" },
           { label: "Équipe", value: "3 personnes" },
-          { label: "Convient aux utilisateurs", value: "du 5ᵉ au 95ᵉ percentile" },
+          { label: "Utilisateurs", value: "du 5ᵉ au 95ᵉ percentile" },
           { label: "Présenté au", value: "Festival de l'HTTTC, 2023" },
         ],
         mainCaption: "Le prototype dans l'atelier",
+        headlines: [
+          "Sans courant, impossible de recharger son téléphone.",
+          "L'essentiel de l'effort a porté sur le châssis.",
+          "Un prototype fonctionnel, présenté au festival.",
+        ],
         problem:
           "Les coupures fréquentes à l'Université de Douala empêchaient régulièrement les étudiants de recharger leur téléphone — le reflet d'une électricité peu fiable partout au Cameroun. En tant que chef de projet, j'ai fixé à une équipe de trois à l'HTTTC un objectif exigeant : concevoir et construire un chargeur à énergie humaine en trois semaines pour le Festival Sciences & Ingénierie, à budget serré, sans expérience préalable en mécano-soudure ni en FEA, et confortable du 5ᵉ au 95ᵉ percentile.",
         approach:
@@ -331,6 +396,18 @@ const fr: Dictionary = {
         title: "Machine à décortiquer les haricots",
         outcome:
           "Une machine automatisée à poulie double gorge pour petits agriculteurs — portable, entretenable localement et conçue pour un rendement de plus de 85 % avec un effort minimal.",
+        lead: "Une machine portable pour petits agriculteurs, entretenable sur place.",
+        headlines: [
+          "À Maroua, les haricots se décortiquaient à la main.",
+          "Des lames réglées pour décortiquer sans casser les grains.",
+          "Construite et entretenue là où elle est nécessaire.",
+        ],
+        facts: [
+          { label: "Rendement visé", value: "85 %+" },
+          { label: "Espacement des lames", value: "5 cm" },
+          { label: "Une lame tous les", value: "120°" },
+          { label: "Conçue pour", value: "Petits agriculteurs" },
+        ],
         problem:
           "Lors d'une visite à Maroua, dans le nord du Cameroun, j'ai vu des agriculteurs décortiquer les haricots entièrement à la main — un travail lent et éprouvant qui bridait leur production. Les machines pour le faire étaient soit indisponibles localement, soit inabordables pour les petites et moyennes exploitations. Toute vraie solution devait convenir à l'Afrique centrale rurale : matériaux limités, pas de maintenance spécialisée, portabilité entre communautés dispersées — tout en atteignant plus de 85 % de rendement, en réduisant l'effort et en respectant l'hygiène et la sécurité, à budget serré.",
         approach:
@@ -347,6 +424,18 @@ const fr: Dictionary = {
         title: "Rétro-conception d'un réducteur à engrenages hélicoïdaux",
         outcome:
           "Un projet en freelance : un réducteur à deux étages arrivé en pièces, sans plans, reconstruit en 3D, vérifié et reconçu.",
+        lead: "Un projet en freelance : un réducteur à deux étages, reconstruit en 3D, vérifié et reconçu.",
+        headlines: [
+          "Il est arrivé en pièces, sans aucun plan.",
+          "Reconstruit en 3D, puis audité pièce par pièce.",
+          "Les mêmes engrenages. Enfin guidés, arrêtés, étanches et lubrifiés.",
+        ],
+        facts: [
+          { label: "Étages", value: "2" },
+          { label: "Plans reçus", value: "Aucun" },
+          { label: "Rapport global", value: "Inchangé" },
+          { label: "Statut", value: "Étude, pas encore fabriqué" },
+        ],
         problem:
           "En freelance, on m'a confié un réducteur de vitesse industriel. Il était déjà démonté : aucun plan, aucune trace de l'ordre de montage et, au début, même pas la puissance du moteur. Il restait des pièces, des photos d'atelier et des croquis à la main. Il fallait comprendre la machine, la juger et la corriger.",
         approach:
@@ -363,6 +452,17 @@ const fr: Dictionary = {
 
     videoTitle: "L'assemblage en mouvement",
     galleryTitle: "Documentation technique",
+    /** Captions of the pictures used in the stories, by file name. */
+    captions: {
+      "pedal-12": "Modèle 3D : la roue arrière sur son support",
+      "pedal-13": "Modèle 3D : le coffre où les téléphones se rechargent",
+      "pedal-9": "Simulation : contrainte de von Mises dans le support de roue",
+      "banana-2": "Essais de coupe à quatre angles de lame",
+      "banana-3": "Comment la puissance arrive au disque à lames",
+      "braking-1": "Le triangle de frein CC3300-AC, après le trajet Douala–Yaoundé",
+      "beans-8": "Modèle 3D : la machine, ouverte",
+      "beans-9": "Modèle 3D : l'arbre et ses lames",
+    },
     galleries: {
       "helical-gear-reducer": [
         "Le réducteur reconçu, fermé",

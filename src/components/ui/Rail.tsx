@@ -11,9 +11,12 @@ import { cn } from "@/lib/cn";
  */
 export function Rail({
   labels,
+  wide = false,
   className,
   children,
 }: {
+  /** Lines up with a wide Container instead of the default one. */
+  wide?: boolean;
   labels: { previous: string; next: string; region: string };
   className?: string;
   children: React.ReactNode;
@@ -58,11 +61,20 @@ export function Rail({
         role="region"
         aria-label={labels.region}
         tabIndex={0}
-        className="rail flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-2 sm:scroll-px-8 sm:px-8 xl:scroll-px-[max(2rem,calc((100%_-_72rem)/2_+_2rem))] xl:px-[max(2rem,calc((100%_-_72rem)/2_+_2rem))]"
+        className={cn(
+          "rail flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-2 sm:scroll-px-8 sm:px-8",
+          wide
+            ? "xl:scroll-px-[max(2rem,calc((100%_-_80rem)/2_+_2rem))] xl:px-[max(2rem,calc((100%_-_80rem)/2_+_2rem))]"
+            : "xl:scroll-px-[max(2rem,calc((100%_-_72rem)/2_+_2rem))] xl:px-[max(2rem,calc((100%_-_72rem)/2_+_2rem))]",
+        )}
       >
         {children}
       </div>
-      <div className="mx-auto mt-8 flex max-w-6xl justify-end gap-3 px-5 sm:px-8">
+      <div className={cn(
+          "mx-auto mt-8 justify-end gap-3 px-5 sm:px-8",
+          wide ? "max-w-7xl" : "max-w-6xl",
+          edge.start && edge.end ? "hidden" : "flex",
+        )}>
         <button
           type="button"
           onClick={() => page(-1)}

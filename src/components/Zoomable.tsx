@@ -12,6 +12,8 @@ import { cn } from "@/lib/cn";
  */
 export function Zoomable({
   src,
+  srcSet,
+  sizes,
   alt,
   label,
   closeLabel,
@@ -21,6 +23,9 @@ export function Zoomable({
   className,
 }: {
   src: string;
+  /** Smaller copies for small screens. The zoomed view always shows `src`. */
+  srcSet?: string;
+  sizes?: string;
   alt: string;
   label: string;
   closeLabel: string;
@@ -67,6 +72,8 @@ export function Zoomable({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
+          srcSet={srcSet}
+          sizes={srcSet && sizes}
           alt={alt}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : undefined}

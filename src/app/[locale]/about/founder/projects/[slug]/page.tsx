@@ -4,44 +4,20 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Chevron } from "@/components/ui/ArrowLink";
 import { CtaPanel } from "@/components/ui/CtaPanel";
-import { Reveal } from "@/components/ui/Reveal";
 import { Zoomable } from "@/components/Zoomable";
 import { JsonLd } from "@/components/JsonLd";
 import { cn } from "@/lib/cn";
-import { projects, getProject, projectDetailPath, type StoryShot } from "@/lib/projects";
+import { Rail } from "@/components/ui/Rail";
+import { Opening } from "@/components/project/Opening";
+import { Chapter, Facts, Plate, type Picture } from "@/components/project/Story";
+import { projects, getProject, pictureName, pictureSrc, projectDetailPath } from "@/lib/projects";
+import { pictureSizes } from "@/lib/project-pictures";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
 import { SITE_URL, OG_IMAGE } from "@/lib/site";
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
-
-/** Frames for the story pictures, close to the shape each one was taken in. */
-const FRAME = { photo: "aspect-[16/10]", wide: "aspect-[2/1]", square: "aspect-square" };
-
-/** A small sheet is never stretched past its own pixels. */
-const SHARP = "[&>img]:object-scale-down";
-
-/**
- * Widths of the remaining pictures on a 6-column grid: rows of two large and
- * three small, so the sheets never read as a table and no row ends short.
- */
-function mixedSpans(count: number): string[] {
-  if (count === 1) return ["lg:col-span-4"];
-  let twos = count % 3 === 1 ? 2 : count % 3 === 2 ? 1 : count >= 6 ? 3 : 0;
-  const spans: string[] = [];
-  let large = twos > 0;
-  while (spans.length < count) {
-    if (large && twos > 0) {
-      spans.push("lg:col-span-3", "lg:col-span-3");
-      twos -= 1;
-    } else if (count - spans.length > twos * 2) {
-      spans.push("lg:col-span-2", "lg:col-span-2", "lg:col-span-2");
-    }
-    large = !large;
-  }
-  return spans;
-}
 
 /** One static page per project (× each locale). */
 export function generateStaticParams() {
@@ -86,38 +62,34 @@ export default async function ProjectDetail({ params }: Params) {
     keywords: project.tools.join(", "),
   };
 
-  const captions = t.galleries[slug] ?? [];
+  const labels = { zoom: t.detail.zoom, close: t.detail.close, explode: t.detail.explode };
   const gallery = project.gallery ?? [];
 
-  const picture = (shot: StoryShot | null | undefined) => {
-    if (!shot) return null;
-    const src = shot.pick === "main" ? project.image : gallery[shot.pick];
-    if (!src) return null;
-    const caption = shot.pick === "main" ? copy.mainCaption : captions[shot.pick];
-    return { src, caption, crop: shot.crop };
+  const picture = (name: string): Picture => {
+    const [width, height] = pictureSizes[name];
+    const main = project.image === pictureSrc(name) ? copy.mainCaption : undefined;
+    const caption = t.captions[name] ?? t.galleries[slug]?.[gallery.indexOf(pictureSrc(name))] ?? main;
+    return { src: pictureSrc(name), alt: caption ?? copy.title, caption, width, height };
   };
 
-  const [problem, approach, results] = [
-    { label: t.detail.problem, body: copy.problem, shot: picture(project.story?.[0]) },
-    { label: t.detail.approach, body: copy.approach, shot: picture(project.story?.[1]) },
-    { label: t.detail.results, body: copy.results, shot: picture(project.story?.[2]) },
-  ];
+  const parts = {
+    problem: { part: t.detail.problem, headline: copy.headlines[0], body: copy.problem },
+    approach: { part: t.detail.approach, headline: copy.headlines[1], body: copy.approach, list: copy.systems },
+    results: { part: t.detail.results, headline: copy.headlines[2], body: copy.results },
+  };
 
-  // A tall or small main picture stands beside the problem, whole and sharp.
-  const besideProblem = !project.darkOpening && !project.wide && Boolean(project.image);
-  const chapters = besideProblem ? [approach, results] : [problem, approach, results];
+  // Pictures already shown in the story are not repeated in the documents.
+  const told = new Set(project.story.flatMap((block) => ("shot" in block ? [block.shot] : [])));
+  const sheets = gallery.map(pictureName).filter((name) => !told.has(name)).map(picture);
 
-  // Pictures already shown in the story are not repeated below it.
-  const told = new Set(project.story?.map((shot) => shot?.pick));
-  const sheets = gallery.map((src, i) => ({ src, caption: captions[i] })).filter((_, i) => !told.has(i));
-  const spans = mixedSpans(sheets.length);
+  const { opening } = project;
 
   const back = (
     <Link
       href={localizeHref(locale, "/about/founder")}
       className={cn(
-        "inline-flex min-h-11 items-center gap-1 text-sm transition-colors",
-        project.darkOpening ? "text-white/75 hover:text-white" : "text-muted hover:text-foreground",
+        "inline-flex min-h-11 items-center gap-1 text-base transition-colors",
+        opening.dark ? "text-white/75 hover:text-white" : "text-muted hover:text-foreground",
       )}
     >
       <span className="rotate-180">
@@ -127,132 +99,71 @@ export default async function ProjectDetail({ params }: Params) {
     </Link>
   );
 
-  const mainPicture = (className: string) =>
-    project.image && (
-      <figure className="animate-fade-up [animation-delay:160ms]">
-        <Zoomable
-          src={project.image}
-          alt={copy.mainCaption ?? copy.title}
-          label={t.detail.zoom}
-          closeLabel={t.detail.close}
-          priority
-          className={cn("rounded-3xl", className)}
-        />
-        {project.imageIllustrative && (
-          <figcaption className="readout mt-3">{t.detail.illustrativeNote}</figcaption>
-        )}
-      </figure>
-    );
-
   return (
     <>
       <JsonLd data={jsonLd} />
 
-      {project.darkOpening ? (
-        /* DARK OPENING — the machine, its name and its key facts on one
-           screen. It runs up behind the sticky navigation bar. */
-        <section className="on-dark -mt-17 bg-ink-900 pb-14 pt-24 text-white sm:pb-20 sm:pt-28">
-          <Container size="wide" className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-            <div>
-              {back}
-              <h1 className="mt-6 animate-fade-up text-display">{copy.title}</h1>
-              <p className="mt-6 max-w-xl animate-fade-up text-lead text-white/75 [animation-delay:80ms]">
-                {copy.lead ?? copy.outcome}
-              </p>
-              {copy.facts && (
-                <dl className="mt-10 grid animate-fade-up grid-cols-2 gap-x-6 gap-y-7 [animation-delay:160ms]">
-                  {copy.facts.map((fact) => (
-                    <div key={fact.label}>
-                      <dt className="text-sm text-white/70">{fact.label}</dt>
-                      <dd className="figure mt-1 text-lg font-semibold leading-snug sm:text-xl">{fact.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-            </div>
-            {mainPicture("aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] lg:max-h-160")}
-          </Container>
-        </section>
-      ) : (
-        /* MAGAZINE OPENING — title, one line, one large picture. */
-        <section className="pt-8 sm:pt-12">
-          <Container>
-            {back}
-            <div className="mt-6 grid gap-6 lg:grid-cols-[1.7fr_1fr] lg:items-end lg:gap-16">
-              <h1 className="animate-fade-up text-display text-foreground">{copy.title}</h1>
-              <p className="max-w-xl animate-fade-up text-lead text-muted [animation-delay:80ms]">{copy.outcome}</p>
-            </div>
+      {/* One panel for the opening and its facts, so the light in it is one light. */}
+      <div
+        className={cn(opening.layout !== "wide" && "-mt-17", opening.dark && "on-dark studio text-white")}
+      >
+        <Opening
+          shape={opening}
+          title={copy.title}
+          lead={copy.lead ?? copy.outcome}
+          back={back}
+          src={opening.shot ? pictureSrc(opening.shot) : project.image}
+          srcSet={
+            opening.shot || !project.image
+              ? undefined
+              : `${project.image.replace(".webp", "-sm.webp")} 720w, ${project.image} ${pictureSizes[pictureName(project.image)][0]}w`
+          }
+          explodedSrc={opening.exploded && pictureSrc(opening.exploded)}
+          alt={opening.shot ? copy.title : (copy.mainCaption ?? copy.title)}
+          note={
+            project.imageIllustrative
+              ? t.detail.illustrativeNote
+              : opening.rendered
+                ? t.detail.renderedNote
+                : undefined
+          }
+          labels={labels}
+        />
+        <Facts facts={copy.facts} dark={opening.dark} />
+      </div>
 
-            {besideProblem ? (
-              <div className="mt-12 grid gap-10 sm:mt-16 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
-                {mainPicture(project.imageIllustrative ? "aspect-[8/7]" : "aspect-[4/5]")}
-                <div>
-                  <h2 className="text-display-sm text-foreground">{problem.label}</h2>
-                  <p className="mt-6 text-lead text-muted">{problem.body}</p>
-                </div>
-              </div>
-            ) : (
-              <div className="mt-12 sm:mt-16">{mainPicture("aspect-[4/3] sm:aspect-[16/9]")}</div>
-            )}
-          </Container>
-        </section>
+      {/* THE STORY. Each project sets its own order in src/lib/projects.ts. */}
+      {project.story.map((block) =>
+        block.kind === "plate" ? (
+          <Plate key={block.shot} picture={picture(block.shot)} focus={block.focus} labels={labels} />
+        ) : (
+          <Chapter
+            key={block.part}
+            {...parts[block.part]}
+            layout={block.layout}
+            picture={"shot" in block ? picture(block.shot) : undefined}
+            paper={"shot" in block && block.paper}
+            whole={"shot" in block && block.whole}
+            labels={labels}
+          />
+        ),
       )}
 
-      {/* THE STORY — each part beside the picture that shows it. */}
-      <section className="py-20 sm:py-28">
-        <Container className="space-y-20 sm:space-y-28">
-          {chapters.map((c, i) =>
-            c.shot ? (
-              <Reveal key={c.label}>
-                <div className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-16">
-                  <div className={cn(i % 2 === 1 && "lg:order-last")}>
-                    <h2 className="text-display-sm text-foreground">{c.label}</h2>
-                    <p className="mt-6 text-lead text-muted">{c.body}</p>
-                  </div>
-                  <figure>
-                    <Zoomable
-                      src={c.shot.src}
-                      alt={c.shot.caption ?? copy.title}
-                      label={t.detail.zoom}
-                      closeLabel={t.detail.close}
-                      fit={c.shot.crop ? "cover" : "contain"}
-                      className={cn("rounded-3xl", c.shot.crop ? FRAME[c.shot.crop] : cn("aspect-[4/3]", SHARP))}
-                    />
-                    {c.shot.caption && (
-                      <figcaption className="mt-3 text-sm leading-6 text-muted">{c.shot.caption}</figcaption>
-                    )}
-                  </figure>
-                </div>
-              </Reveal>
-            ) : (
-              <Reveal key={c.label}>
-                <div className="grid gap-6 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
-                  <h2 className="text-display-sm text-foreground">{c.label}</h2>
-                  <p className="text-lead text-muted">{c.body}</p>
-                </div>
-              </Reveal>
-            ),
-          )}
-
-          {/* Facts */}
-          <dl className="grid gap-8 border-y border-border py-8 sm:grid-cols-[auto_auto_1fr] sm:gap-16">
+      {/* HOW IT WAS MADE */}
+      <section className="pb-24 sm:pb-32">
+        <Container size="wide">
+          <dl className="grid gap-8 border-t border-border pt-8 sm:grid-cols-[auto_auto_1fr] sm:gap-16">
             <div>
-              <dt className="text-sm text-muted">{t.detail.year}</dt>
-              <dd className="figure mt-1 font-medium text-foreground">{project.year}</dd>
+              <dt className="text-muted">{t.detail.year}</dt>
+              <dd className="figure mt-1 font-semibold text-foreground">{project.year}</dd>
             </div>
             <div>
-              <dt className="text-sm text-muted">{t.detail.category}</dt>
-              <dd className="mt-1 font-medium text-foreground">{t.categories[project.category]}</dd>
+              <dt className="text-muted">{t.detail.category}</dt>
+              <dd className="mt-1 font-semibold text-foreground">{t.categories[project.category]}</dd>
             </div>
             <div>
-              <dt className="text-sm text-muted">{t.detail.tools}</dt>
-              <dd className="mt-2 flex flex-wrap gap-2">
-                {project.tools.map((tool) => (
-                  <span key={tool} className="rounded-full bg-surface px-3 py-1 text-sm text-foreground">
-                    {tool}
-                  </span>
-                ))}
-              </dd>
+              <dt className="text-muted">{t.detail.tools}</dt>
+              <dd className="mt-1 font-semibold text-foreground">{project.tools.join(", ")}</dd>
             </div>
           </dl>
         </Container>
@@ -261,7 +172,7 @@ export default async function ProjectDetail({ params }: Params) {
       {/* ANIMATION — self-hosted, nothing is downloaded until play. */}
       {project.video && (
         <section className="pb-24 sm:pb-32">
-          <Container>
+          <Container size="wide">
             <h2 className="text-display-sm text-foreground">{t.videoTitle}</h2>
             <video
               controls
@@ -273,36 +184,41 @@ export default async function ProjectDetail({ params }: Params) {
             >
               <source src={project.video.src} type="video/mp4" />
             </video>
-            {copy.videoNote && <p className="readout mt-3 text-center">{copy.videoNote}</p>}
+            {copy.videoNote && <p className="mt-4 text-base text-muted">{copy.videoNote}</p>}
           </Container>
         </section>
       )}
 
-      {/* DOCUMENTATION — the other real images, in mixed sizes, each zoomable. */}
+      {/* DOCUMENTATION. The other real images, laid out in one row like sheets
+          on a table: one height, each in its own shape, each zoomable. */}
       {sheets.length > 0 && (
         <section className="bg-surface py-24 sm:py-32">
-          <Container>
+          <Container size="wide">
             <h2 className="text-display-sm text-foreground">{t.galleryTitle}</h2>
-            <div className="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
-              {sheets.map((sheet, i) => (
-                <Reveal key={sheet.src} className={spans[i]}>
-                  <figure>
-                    <Zoomable
-                      src={sheet.src}
-                      alt={sheet.caption ?? copy.title}
-                      label={t.detail.zoom}
-                      closeLabel={t.detail.close}
-                      fit="contain"
-                      className={cn("aspect-[4/3] rounded-2xl", SHARP)}
-                    />
-                    {sheet.caption && (
-                      <figcaption className="mt-3 text-sm leading-6 text-muted">{sheet.caption}</figcaption>
-                    )}
-                  </figure>
-                </Reveal>
-              ))}
-            </div>
           </Container>
+          <Rail
+            wide
+            className="mt-10 sm:mt-12"
+            labels={{ previous: dict.a11y.previous, next: dict.a11y.next, region: t.galleryTitle }}
+          >
+            {sheets.map((sheet) => (
+              <figure
+                key={sheet.src}
+                className="sheet-card shrink-0 snap-start"
+                style={{ "--ratio": sheet.width / sheet.height } as React.CSSProperties}
+              >
+                <Zoomable
+                  src={sheet.src}
+                  alt={sheet.alt}
+                  label={t.detail.zoom}
+                  closeLabel={t.detail.close}
+                  fit="contain"
+                  className="h-64 rounded-xl sm:h-80 lg:h-96"
+                />
+                {sheet.caption && <figcaption className="mt-4 text-base text-muted">{sheet.caption}</figcaption>}
+              </figure>
+            ))}
+          </Rail>
         </section>
       )}
 
@@ -348,6 +264,7 @@ export default async function ProjectDetail({ params }: Params) {
             ? { label: t.detail.portfolio, href: project.portfolioUrl, external: true }
             : undefined
         }
+        wide
         className={sheets.length > 0 ? "border-t border-border" : undefined}
       />
     </>

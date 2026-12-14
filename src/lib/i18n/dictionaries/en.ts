@@ -257,6 +257,8 @@ const en = {
       illustrativeNote: "Illustrative reference — the design work is CAD models and FEA/CFD analysis.",
       zoom: "View full size",
       close: "Close",
+      explode: "See the parts",
+      renderedNote: "3D rendering",
       plansTitle: "The drawings",
       plansHint: "A blurred preview. To see the drawings, write to me.",
       plansBadge: "Write to see",
@@ -267,6 +269,28 @@ const en = {
         title: "Formula FSAE car design",
         outcome:
           "A complete Formula SAE vehicle taken from concept to simulation — eight sub-systems, solo, in full compliance with the competition rules.",
+        lead: "A complete Formula SAE vehicle, taken from concept to simulation.",
+        headlines: [
+          "A full race car, designed alone.",
+          "Eight systems, one by one.",
+          "Every major system, checked in simulation.",
+        ],
+        facts: [
+          { label: "Systems", value: "8" },
+          { label: "Team", value: "Solo" },
+          { label: "Checked with", value: "FEA and CFD" },
+          { label: "Status", value: "Not built yet" },
+        ],
+        systems: [
+          "FSAE rules",
+          "Chassis",
+          "Crash analysis",
+          "Aerodynamics",
+          "Suspension",
+          "Powertrain",
+          "Braking",
+          "Steering",
+        ],
         problem:
           "Design a competition-ready Formula SAE car from scratch, meeting the full FSAE rulebook — as an independent solo project, with limited funding that ruled out physical fabrication.",
         approach:
@@ -278,6 +302,18 @@ const en = {
         title: "Banana-pseudostem shredding machine",
         outcome:
           "A belt-driven mono-disc shredder that turns banana-harvest waste into usable biomass — designed for Cameroonian conditions and lab-validated on real pseudostem.",
+        lead: "A belt-driven shredder that turns banana-harvest waste into usable biomass.",
+        headlines: [
+          "After the harvest, the stem is burned or dumped.",
+          "One disc, one belt, little to maintain.",
+          "Tested in the lab on real pseudostem.",
+        ],
+        facts: [
+          { label: "Cutter", value: "1 disc" },
+          { label: "Drive", value: "Belt" },
+          { label: "Tested on", value: "Real pseudostem" },
+          { label: "Where", value: "University of Douala" },
+        ],
         problem:
           "Cameroon is a leading banana producer, yet the fibrous pseudostem left after harvest is routinely burned or dumped — lost biomass and needless waste. The shredding equipment on offer is either imported at high cost or built for conditions that don't match local realities. What was needed was a machine designed from the ground up to be built with locally available materials and tooling.",
         approach:
@@ -289,6 +325,18 @@ const en = {
         title: "Reverse engineering of train braking systems",
         outcome:
           "Brake triangles reproduced locally for CC2200 and CC3300-AC locomotives at CAMRAIL — reverse-engineered from worn originals.",
+        lead: "Brake triangles for CC2200 and CC3300-\u2060AC locomotives, remade locally from worn originals.",
+        headlines: [
+          "The spare parts were no longer sold.",
+          "Measured by hand, drawn to be built.",
+          "Proven on the full Douala\u2060–\u2060Yaoundé route.",
+        ],
+        facts: [
+          { label: "Units reproduced", value: "2" },
+          { label: "Team", value: "4 people" },
+          { label: "Locomotives", value: "CC2200 and CC3300-\u2060AC" },
+          { label: "Run in service", value: "Douala–Yaoundé" },
+        ],
         problem:
           "The CC2200 and CC3300-AC are veteran locomotives in CAMRAIL's fleet, and original spare parts are no longer on the market — every failed brake triangle became a maintenance crisis. A team of four was tasked with reproducing two functional units from locally available materials and tooling, matching the originals closely enough to drop straight into service, while transitioning from SMAW to MIG-MAG welding for higher structural standards.",
         approach:
@@ -300,6 +348,18 @@ const en = {
         title: "Motorised wheelbarrow",
         outcome:
           "A motorised wheelbarrow built by hand in three weeks — reconditioned e-scooter drive, comfortable for users from 1.5 m to 1.9 m.",
+        lead: "Built by hand, with a reconditioned e-\u2060scooter motor.",
+        headlines: [
+          "A manual wheelbarrow tires people fast.",
+          "Weld, cut, try it, correct it.",
+          "Three weeks of work, and less effort for the operator.",
+        ],
+        facts: [
+          { label: "Time to build", value: "3 weeks" },
+          { label: "Fits users from", value: "1.5 to 1.9 m" },
+          { label: "Motor", value: "Reconditioned e-\u2060scooter" },
+          { label: "Made", value: "Entirely by hand" },
+        ],
         problem:
           "On Cameroon's building sites and farms, a manual wheelbarrow demands heavy, sustained effort — it tires workers fast and excludes anyone with less upper-body strength. The brief: a motorised wheelbarrow that's easy and comfortable to use across heights from 1.5 m to 1.9 m, on a tight budget, and with no 3D modelling or simulation tools available.",
         approach:
@@ -319,6 +379,11 @@ const en = {
           { label: "Shown at", value: "HTTTC Festival, 2023" },
         ],
         mainCaption: "The prototype in the workshop",
+        headlines: [
+          "Power cuts left students unable to charge their phones.",
+          "Most of the effort went into the frame.",
+          "A working prototype, shown at the festival.",
+        ],
         problem:
           "Frequent power cuts at the University of Douala regularly left students unable to charge their phones — part of a wider reality of unreliable electricity across Cameroon. As project leader I set a team of three at HTTTC a hard goal: design and build a human-powered charger in three weeks for the Science & Engineering Festival, on a tight budget, with no prior weldment or FEA experience, and comfortable for users from the 5th to the 95th percentile.",
         approach:
@@ -335,6 +400,18 @@ const en = {
         title: "Beans unwrapping machine",
         outcome:
           "An automated double-groove-pulley machine for small farmers — portable, locally maintainable, and built to 85%+ yield with minimal operator effort.",
+        lead: "A portable machine for small farmers that can be maintained locally.",
+        headlines: [
+          "In Maroua, farmers were opening beans by hand.",
+          "Blades tuned to free the beans without breaking them.",
+          "It can be built and maintained where it is needed.",
+        ],
+        facts: [
+          { label: "Yield target", value: "85%+" },
+          { label: "Blade spacing", value: "5 cm" },
+          { label: "Blades set every", value: "120°" },
+          { label: "Made for", value: "Small farmers" },
+        ],
         problem:
           "During a visit to Maroua in northern Cameroon, I watched farmers unwrap beans entirely by hand — slow, punishing work that throttled their output. Machinery to do it was either unavailable locally or unaffordable for small and medium producers. Any real solution had to suit rural Central Africa: limited materials, no specialist maintenance, portability across dispersed communities — while still hitting 85%+ yield, cutting operator effort and meeting health-and-safety requirements on a tight budget.",
         approach:
@@ -351,6 +428,18 @@ const en = {
         title: "Reverse engineering of a helical gear reducer",
         outcome:
           "A freelance project: a two-stage reducer that arrived in pieces, with no drawings, rebuilt in 3D, checked and redesigned.",
+        lead: "A freelance project: a two-stage reducer, rebuilt in 3D, checked and redesigned.",
+        headlines: [
+          "It arrived in pieces, with no drawings.",
+          "We rebuilt it in 3D, then questioned every part.",
+          "The same gears. Now guided, retained, sealed and lubricated.",
+        ],
+        facts: [
+          { label: "Stages", value: "2" },
+          { label: "Drawings received", value: "None" },
+          { label: "Gear ratio", value: "Unchanged" },
+          { label: "Status", value: "Design stage, not built yet" },
+        ],
         problem:
           "A freelance client brought me an industrial speed reducer. It had already been taken apart: no drawings, no record of the assembly order and, at first, not even the motor power. What remained was a set of parts, workshop photos and hand sketches. The unit had to be understood, judged and corrected.",
         approach:
@@ -373,8 +462,12 @@ const en = {
         results: string;
         /** One short line for the opening, when `outcome` is too long for it. */
         lead?: string;
-        /** Key facts in the dark opening. Each one is stated in the story below. */
-        facts?: { label: string; value: string }[];
+        /** What each part says, set large above it: problem, approach, result. */
+        headlines: string[];
+        /** Key facts under the opening. Each one is stated in the story below. */
+        facts: { label: string; value: string }[];
+        /** The approach as a list, when the work is a set of separate systems. */
+        systems?: string[];
         mainCaption?: string;
         videoNote?: string;
         ctaTitle?: string;
@@ -385,6 +478,17 @@ const en = {
 
     videoTitle: "The assembly in motion",
     galleryTitle: "Technical documentation",
+    /** Captions of the pictures used in the stories, by file name. */
+    captions: {
+      "pedal-12": "3D model: the rear wheel on its support",
+      "pedal-13": "3D model: the box where the phones charge",
+      "pedal-9": "Simulation: von Mises stress in the wheel support",
+      "banana-2": "Cutting tests at four blade angles",
+      "banana-3": "How the power reaches the blade disc",
+      "braking-1": "The CC3300-AC brake triangle, after the Douala–Yaoundé route",
+      "beans-8": "3D model: the machine, open",
+      "beans-9": "3D model: the shaft and its blades",
+    } as Record<string, string>,
     galleries: {
       "helical-gear-reducer": [
         "The redesigned reducer, closed",

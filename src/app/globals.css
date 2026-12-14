@@ -459,6 +459,21 @@
   to { opacity: 1; transform: none; }
 }
 
+@keyframes settle {
+  from { transform: scale(1.06); }
+  to { transform: none; }
+}
+
+@keyframes ink-in {
+  from { background-position: 0 100%; }
+  to { background-position: 0 0; }
+}
+
+@keyframes plate-open {
+  from { clip-path: inset(0 9% round 2.25rem); }
+  to { clip-path: inset(0 0 round 0rem); }
+}
+
 @keyframes bouquet-open {
   from { transform: translate(var(--x), 3rem) rotate(0deg); }
   to { transform: translateY(var(--y)) rotate(var(--r)); }
@@ -818,6 +833,133 @@
     }
   }
 
+  /* ---------- Project pages ----------
+     Set out in src/components/project. Pictures run to the edges of the
+     screen; the words keep the column of the page. */
+  .column-start { padding-left: 1.25rem; }
+  .column-end { padding-right: 1.25rem; }
+
+  @media (min-width: 640px) {
+    .column-start { padding-left: max(2rem, calc((100vw - 80rem) / 2 + 2rem)); }
+    .column-end { padding-right: max(2rem, calc((100vw - 80rem) / 2 + 2rem)); }
+  }
+
+  /* A dark opening has a lamp in it: light behind the machine, a warm
+     reflection low on the left, and the page's grain so it does not band. */
+  .studio {
+    background:
+      radial-gradient(58% 70% at 62% 30%, var(--color-ink-700), transparent 72%),
+      radial-gradient(70% 34% at 0% 100%, color-mix(in oklab, var(--color-brand-500) 9%, transparent), transparent 72%),
+      var(--color-ink-900);
+  }
+
+  /* The dark side of a rendered scene melts into the panel, so the words
+     stand on it. Renders only: a photograph is never faded. */
+  .stage-fade { mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent); }
+
+  @media (min-width: 1024px) {
+    .stage-fade {
+      mask-image:
+        linear-gradient(90deg, transparent, rgb(0 0 0 / 0.45) 30%, #000 58%),
+        linear-gradient(to bottom, #000 72%, transparent);
+      mask-composite: intersect;
+    }
+  }
+
+  /* A picture that runs off the screen cannot show a ring around itself:
+     the ring is drawn inside, in two tones, so it is seen on any picture. */
+  .shot:focus-visible { outline: none; }
+
+  .shot:focus-visible::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 3px solid var(--color-brand-500);
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 2px var(--color-ink-900), 0 0 0 2px var(--color-ink-900);
+  }
+
+  @media (hover: hover) {
+    .shot.media-zoom:hover > img { transform: scale(1.02); }
+  }
+
+  /* PURPOSE: the machine settles into place, as a camera stops. TRIGGER:
+     load, once. DURATION: 1.6s. REDUCED: still. */
+  .settle > img { animation: settle 1.6s var(--ease-out-quart) both; }
+
+  /* PURPOSE: the headline is read into being, like ink taking on paper.
+     TRIGGER: scroll. It starts at 3.3:1, so it is readable all along.
+     NO SUPPORT or REDUCED: plain black. */
+  @supports (animation-timeline: view()) {
+    .ink-in {
+      color: transparent;
+      background: linear-gradient(to bottom, var(--color-foreground) 50%, var(--color-ink-400) 66%) 0 100% / 100% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      padding-bottom: 0.12em;
+      animation: ink-in linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 46%;
+    }
+  }
+
+  /* PURPOSE: a picture opens until it fills the screen. TRIGGER: scroll.
+     NO SUPPORT or REDUCED: it is already full width. */
+  @supports (animation-timeline: view()) {
+    .plate {
+      animation: plate-open linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 48%;
+    }
+  }
+
+  /* One sheet in the row of documents: as wide as its own shape asks. */
+  .sheet-card { width: min(82vw, calc(16rem * var(--ratio))); }
+
+  @media (min-width: 640px) { .sheet-card { width: min(82vw, calc(20rem * var(--ratio))); } }
+  @media (min-width: 1024px) { .sheet-card { width: min(60vw, calc(24rem * var(--ratio))); } }
+
+  /* ---------- Exploded view ----------
+     PURPOSE: show the parts of the machine, then close it again. TRIGGER:
+     a switch, or hover on a computer. A checkbox, so touch and keyboard
+     have it without any script. DURATION: 0.5s. */
+  .machine { position: relative; isolation: isolate; }
+
+  .machine-open {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s var(--ease-in-out-quart);
+  }
+
+  .machine:has(:checked) .machine-open { opacity: 1; }
+
+  @media (hover: hover) {
+    .machine:hover .machine-open { opacity: 1; }
+  }
+
+  .machine-switch {
+    position: absolute;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    border-radius: 99px;
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .machine-switch:has(:checked) { background: var(--color-surface-2); }
+  .machine-switch:has(:focus-visible) { outline: 3px solid var(--color-brand-500); outline-offset: 3px; }
+
   /* ---------- Bouquet ----------
      PURPOSE: drawings that are not published still show that they exist,
      as a hand of cards that opens when reached. TRIGGER: scroll into view
@@ -902,6 +1044,8 @@
   .words > span { animation: none; }
   .reveal { animation: none !important; }
   .bouquet > li { animation: none !important; }
+  .settle > img, .plate { animation: none; }
+  .ink-in { animation: none; background: none; color: inherit; }
   .bouquet a { transition: none; }
   .marquee { mask-image: none; }
   .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; }

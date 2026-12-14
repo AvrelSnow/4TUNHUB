@@ -18,12 +18,42 @@ export type ProjectCategory =
   | "electronics"
   | "user-centered";
 
+export type StoryPart = "problem" | "approach" | "results";
+
 /**
- * A picture beside one part of the story: an index into `gallery`, or the main
- * picture. `crop` fills the frame (photos, renders); otherwise it is a sheet or
- * a plot and is shown whole.
+ * The story of a project is a list of blocks, so each page gets its own rhythm.
+ * A picture is the name of a file in public/images/projects, without ".webp".
+ *
+ * chapter · one part of the story, with its headline.
+ *   layout  "statement"     the words alone, very large
+ *           "right", "left" the picture runs off that side of the screen
+ *           "under"         a wide picture, then the words
+ *   paper   a plot or a sheet: shown whole on the page, never cropped
+ *   whole   a photo or a render that must not lose its edges
+ * plate   · one picture across the whole screen; `focus` is its object-position.
  */
-export type StoryShot = { pick: number | "main"; crop?: "photo" | "wide" | "square" };
+export type StoryBlock =
+  | { kind: "chapter"; part: StoryPart; layout: "statement" }
+  | { kind: "chapter"; part: StoryPart; layout: "right" | "left" | "under"; shot: string; paper?: boolean; whole?: boolean }
+  | { kind: "plate"; shot: string; focus?: string };
+
+/**
+ * The opening of a page.
+ *   "cover" a tall picture fills one half of the first screen, to the edges
+ *   "stage" a wide dark picture fills the whole first screen
+ *   "wide"  the title, then one wide picture
+ * `exploded`: the same view with the parts apart. The opening then gets a
+ * button (and a hover) that shows it.
+ * `rendered`: the picture is a 3D rendering, so it says so.
+ */
+export type Opening = {
+  layout: "cover" | "stage" | "wide";
+  dark?: boolean;
+  /** Replaces `image` in the opening only. `image` then stays for the story. */
+  shot?: string;
+  exploded?: string;
+  rendered?: boolean;
+};
 
 export type Project = {
   slug: string;
@@ -35,12 +65,8 @@ export type Project = {
   image?: string;
   /** Extra real documentation shots; captions live in the dictionary. */
   gallery?: string[];
-  /** The main picture is wide and sharp enough to run across the page. */
-  wide?: boolean;
-  /** Opens on a dark full-width panel. One project only, so it keeps its effect. */
-  darkOpening?: boolean;
-  /** Pictures beside the problem, the approach and the result, in that order. */
-  story?: [StoryShot | null, StoryShot | null, StoryShot | null];
+  opening: Opening;
+  story: StoryBlock[];
   /** True when `image` illustrates the subject but isn't the engineer's own output. */
   imageIllustrative?: boolean;
   /** Self-hosted animation (public/videos/…) and the still shown before it plays. */
@@ -75,6 +101,10 @@ const IMG = "/images/projects";
 export const PROJECT_DETAIL_BASE = "/about/founder/projects";
 export const projectDetailPath = (slug: string) => `${PROJECT_DETAIL_BASE}/${slug}`;
 
+/** The file of a picture, and back: "pedal-13" ⇄ "/images/projects/pedal-13.webp". */
+export const pictureSrc = (name: string) => `${IMG}/${name}.webp`;
+export const pictureName = (src: string) => src.slice(IMG.length + 1, -".webp".length);
+
 export const projects: Project[] = [
   {
     slug: "fsae-race-car",
@@ -84,6 +114,12 @@ export const projects: Project[] = [
     image: `${IMG}/fsae-hero.webp`,
     /** The photo illustrates the vehicle class; the real work is CAD + FEA/CFD. */
     imageIllustrative: true,
+    opening: { layout: "cover" },
+    story: [
+      { kind: "chapter", part: "problem", layout: "statement" },
+      { kind: "chapter", part: "approach", layout: "statement" },
+      { kind: "chapter", part: "results", layout: "statement" },
+    ],
     portfolioUrl: `${PORTFOLIO}/project-fsae-car.html`,
     featured: true,
   },
@@ -94,7 +130,12 @@ export const projects: Project[] = [
     tools: ["SolidWorks", "Mechanical sizing", "Lab testing"],
     image: `${IMG}/banana-hero.webp`,
     gallery: Array.from({ length: 14 }, (_, i) => `${IMG}/banana-${i + 1}.webp`),
-    story: [null, { pick: 2 }, { pick: 1 }],
+    opening: { layout: "cover" },
+    story: [
+      { kind: "chapter", part: "problem", layout: "statement" },
+      { kind: "chapter", part: "approach", layout: "left", shot: "banana-3", paper: true },
+      { kind: "chapter", part: "results", layout: "under", shot: "banana-2", paper: true },
+    ],
     portfolioUrl: `${PORTFOLIO}/project-banana-shredder.html`,
     featured: true,
   },
@@ -105,7 +146,12 @@ export const projects: Project[] = [
     tools: ["Reverse engineering", "2D/3D drawings", "MIG-MAG welding"],
     image: `${IMG}/braking-hero.webp`,
     gallery: [`${IMG}/braking-1.webp`, `${IMG}/braking-2.webp`, `${IMG}/braking-3.webp`],
-    story: [null, { pick: 1, crop: "photo" }, { pick: 0, crop: "wide" }],
+    opening: { layout: "cover" },
+    story: [
+      { kind: "chapter", part: "problem", layout: "statement" },
+      { kind: "chapter", part: "approach", layout: "right", shot: "braking-2", whole: true },
+      { kind: "chapter", part: "results", layout: "under", shot: "braking-1" },
+    ],
     portfolioUrl: `${PORTFOLIO}/project-train-braking-system.html`,
     featured: true,
   },
@@ -116,8 +162,12 @@ export const projects: Project[] = [
     tools: ["Hands-on fabrication", "Welding", "Ergonomic design"],
     image: `${IMG}/wheelbarrow-hero.webp`,
     gallery: Array.from({ length: 8 }, (_, i) => `${IMG}/wheelbarrow-${i + 1}.webp`),
-    wide: true,
-    story: [null, { pick: 3, crop: "photo" }, null],
+    opening: { layout: "wide" },
+    story: [
+      { kind: "chapter", part: "problem", layout: "statement" },
+      { kind: "chapter", part: "approach", layout: "statement" },
+      { kind: "chapter", part: "results", layout: "statement" },
+    ],
     portfolioUrl: `${PORTFOLIO}/project-wheelbarrow.html`,
   },
   {
@@ -130,8 +180,18 @@ export const projects: Project[] = [
     gallery: [1, 2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map((n) => `${IMG}/pedal-${n}.webp`),
     video: { src: "/videos/pedal-power-charger.mp4", poster: `${IMG}/pedal-poster.webp` },
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/pedal-plan-${i + 1}.webp`),
-    darkOpening: true,
-    story: [{ pick: 9, crop: "photo" }, { pick: 5 }, { pick: "main", crop: "square" }],
+    /**
+     * When the 3D rendering is ready: opening → add shot: "<file>", rendered: true
+     * and exploded: "<file>"; then give "results" layout "left" and shot "pedal-hero",
+     * so the workshop photo stands beside the result.
+     */
+    opening: { layout: "cover", dark: true },
+    story: [
+      { kind: "chapter", part: "problem", layout: "right", shot: "pedal-13", whole: true },
+      { kind: "plate", shot: "pedal-12" },
+      { kind: "chapter", part: "approach", layout: "left", shot: "pedal-9", paper: true },
+      { kind: "chapter", part: "results", layout: "statement" },
+    ],
     portfolioUrl: `${PORTFOLIO}/project-pedal-power.html`,
   },
   {
@@ -144,7 +204,12 @@ export const projects: Project[] = [
     gallery: [1, 2, 3, 4, 7, 8, 9, 10].map((n) => `${IMG}/beans-${n}.webp`),
     video: { src: "/videos/beans-unwrapping-machine.mp4", poster: `${IMG}/beans-poster.webp` },
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/beans-plan-${i + 1}.webp`),
-    story: [null, { pick: 6 }, { pick: 7 }],
+    opening: { layout: "cover" },
+    story: [
+      { kind: "chapter", part: "problem", layout: "statement" },
+      { kind: "chapter", part: "approach", layout: "right", shot: "beans-9", whole: true },
+      { kind: "chapter", part: "results", layout: "left", shot: "beans-8", whole: true },
+    ],
     portfolioUrl: `${PORTFOLIO}/project-beans-unwrapping.html`,
   },
   {
@@ -161,8 +226,14 @@ export const projects: Project[] = [
     gallery: Array.from({ length: 4 }, (_, i) => `${IMG}/reducer-${i + 1}.webp`),
     video: { src: "/videos/helical-gear-reducer.mp4", poster: `${IMG}/reducer-poster.webp` },
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/reducer-plan-${i + 1}.webp`),
-    wide: true,
-    story: [null, { pick: 1, crop: "photo" }, { pick: 0, crop: "photo" }],
+    opening: { layout: "stage", dark: true },
+    story: [
+      { kind: "chapter", part: "problem", layout: "statement" },
+      { kind: "plate", shot: "reducer-3", focus: "100% 100%" },
+      { kind: "chapter", part: "approach", layout: "left", shot: "reducer-2" },
+      { kind: "plate", shot: "reducer-4" },
+      { kind: "chapter", part: "results", layout: "right", shot: "reducer-1" },
+    ],
     onPaper: true,
   },
 ];

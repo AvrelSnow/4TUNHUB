@@ -32,6 +32,7 @@ export function CtaPanel({
   primary,
   secondary,
   quote = true,
+  wide = false,
   className,
 }: {
   title: string;
@@ -39,6 +40,8 @@ export function CtaPanel({
   primary: CtaAction;
   secondary?: CtaAction;
   quote?: boolean;
+  /** Lines up with a page set in wide Containers. */
+  wide?: boolean;
   className?: string;
 }) {
   const action = (a: CtaAction, variant: "primary" | "raised") => (
@@ -62,7 +65,7 @@ export function CtaPanel({
 
   return (
     <section className={cn("bg-background py-24 sm:py-32", className)}>
-      <Container>
+      <Container size={wide ? "wide" : "default"}>
         <Reveal className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <h2 className="text-display-sm text-foreground">{title}</h2>
