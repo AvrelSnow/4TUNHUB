@@ -82,6 +82,9 @@ const nextConfig: NextConfig = {
   // descriptions, posts) keep working, with or without a language prefix.
   async redirects() {
     return [
+      // Project pages left the founder section on 2026-12-14.
+      { source: "/about/founder/projects/:path*", destination: "/projects/:path*", permanent: true },
+      { source: "/:locale(en|fr)/about/founder/projects/:path*", destination: "/:locale/projects/:path*", permanent: true },
       { source: "/academy/ls-dyna", destination: "/academy/youtube", permanent: true },
       { source: "/academy/ls-dyna/:path*", destination: "/academy/youtube/:path*", permanent: true },
       { source: "/:locale(en|fr)/academy/ls-dyna", destination: "/:locale/academy/youtube", permanent: true },

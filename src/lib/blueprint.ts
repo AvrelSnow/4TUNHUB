@@ -156,7 +156,7 @@ export const pageSpecs: PageSpec[] = [
     sections: [
       "Biography — engineer, energy specialist, educator",
       "Experience — CAMRAIL (Senior Engineer), ENSET Douala & U. Dschang (Lecturer), REM (Energy Analyst)",
-      "Portfolio — links into /projects",
+      "Projects — one link to /projects, never a copy of it",
       "Certifications",
       "Awards",
       "Résumé — downloadable",
@@ -169,7 +169,7 @@ export const pageSpecs: PageSpec[] = [
     acceptance: [
       "Experience entries carry role, organization, and dates",
       "Résumé is downloadable and the download works",
-      "Portfolio links resolve to real project pages",
+      "The projects link opens /projects; no project is shown twice",
       "Framing stays founder-of-org, never 'this website is about me'",
     ],
   },
@@ -506,9 +506,9 @@ export const decisions: Decision[] = [
   },
   {
     decision:
-      "Canonical project case studies live in the founder portfolio (/about/founder/projects/[slug]). The /projects pillar, home and services proof cards all link INTO them; the founder portfolio never links back out to /projects.",
+      "Each section keeps its own content (2026-12-14). Projects holds the projects, at /projects/[slug]; Community the community; Academy the academy. Everything about the founder is on the About and founder pages. Replaces the earlier decision that project pages live in the founder portfolio.",
     rationale:
-      "Fortune's direction: clicking a project anywhere redirects to the founder-portfolio version in the About section, not vice versa. Old /projects/[slug] route retired; one detail page per project, no duplicates.",
+      "Fortune found that going back from a project led to the founder page. Project pages moved from /about/founder/projects, and the old addresses redirect for good. The founder page links to Projects once instead of repeating the seven cards; his employers' logos left the home page and the footer for his page; the organisation's LinkedIn links open the 4TUNHub page. Kept on purpose, because each proves who leads or teaches: the portrait block on the home page, one line on Research, the teacher on Cohort 0 and one line naming the engineer on each project.",
     status: "locked",
   },
   {

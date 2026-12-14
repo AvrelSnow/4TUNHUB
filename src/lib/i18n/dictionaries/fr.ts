@@ -175,10 +175,7 @@ const fr: Dictionary = {
 
     heroCaption: "CFD · répartition de pression",
 
-    strip: {
-      founder: "Là où le fondateur a travaillé et enseigné",
-      partner: "Partenaire de 4TUNHub",
-    },
+    partner: "Partenaire de 4TUNHub",
 
     pauseTicker: "Mettre en pause le texte qui défile",
     disciplines: [
@@ -258,7 +255,7 @@ const fr: Dictionary = {
       plansTitle: "Les plans",
       plansHint: "Un aperçu flouté. Pour voir les plans, écrivez-moi.",
       plansBadge: "Écrire pour voir",
-      portfolio: "Voir plus sur le portfolio du fondateur",
+      engineer: "Ingénieur",
     },
     items: {
       "fsae-race-car": {
@@ -719,7 +716,7 @@ const fr: Dictionary = {
     ],
     founderEyebrow: "Le fondateur",
     founderTitle: "L'ingénieur derrière l'écosystème.",
-    founderCta: "Voir le portfolio complet",
+    founderCta: "Lire son parcours",
   },
 
   founderPage: {
@@ -729,13 +726,14 @@ const fr: Dictionary = {
     sections: {
       experience: "Expérience",
       education: "Formation",
-      portfolio: "Portfolio",
       skills: "Compétences & outils",
       certifications: "Certifications",
       awards: "Prix & distinctions",
       connect: "Contact",
     },
-    portfolioIntro: "Les projets d'ingénierie derrière 4TUNHub — chacun documenté sous forme d'étude de cas complète.",
+    affiliations: "Là où il a travaillé et enseigné",
+    projectsIntro: "Les machines et les analyses ont leur propre section, avec une page par projet.",
+    projectsCta: "Voir tous les projets",
 
     talks: {
       title: "Conférences & sessions",
@@ -746,7 +744,6 @@ const fr: Dictionary = {
       videos: "Voir les sessions",
     },
     skillGroups: { software: "Logiciels", technical: "Technique", workshop: "Atelier" },
-    viewProject: "Voir l'étude de cas",
   },
 
   community: {
@@ -778,7 +775,7 @@ const fr: Dictionary = {
       },
       linkedin: {
         title: "LinkedIn",
-        desc: "Suivez le fondateur pour des comptes rendus de projets, des analyses d'ingénierie et l'actualité de la communauté.",
+        desc: "Suivez 4TUNHub pour des comptes rendus de projets, des analyses d'ingénierie et l'actualité de la communauté.",
         action: "Suivre sur LinkedIn",
       },
     } as Record<string, { title: string; desc: string; action: string }>,
@@ -2354,13 +2351,6 @@ const fr: Dictionary = {
   },
 
   footer: {
-    trustEyebrow: "L'ingénierie derrière 4TUNHub",
-    founderLine:
-      "Fondé par Donfack Fortune — ingénieur mécanicien passé par les secteurs ferroviaire, énergétique et de la formation en ingénierie au Cameroun.",
-    meetFounder: "Découvrir le fondateur",
-    affiliations: "Affiliations",
-    affiliationsNote: "Affiliations du fondateur — et non des partenariats d'entreprise.",
-    partners: "Partenaires",
     partnersNote: "Partenaires de 4TUNHub.",
     newTab: "s'ouvre dans un nouvel onglet",
     blurb:

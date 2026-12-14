@@ -177,11 +177,7 @@ const en = {
 
     heroCaption: "CFD · pressure distribution",
 
-    /** The logo strip under the hero. Worded for what the logos are. */
-    strip: {
-      founder: "Where the founder has worked and taught",
-      partner: "Partner of 4TUNHub",
-    },
+    partner: "Partner of 4TUNHub",
 
     /** The ticker under the hero: the disciplines behind the work. */
     pauseTicker: "Pause the moving text",
@@ -262,7 +258,7 @@ const en = {
       plansTitle: "The drawings",
       plansHint: "A blurred preview. To see the drawings, write to me.",
       plansBadge: "Write to see",
-      portfolio: "See more on the founder's portfolio",
+      engineer: "Engineer",
     },
     items: {
       "fsae-race-car": {
@@ -746,7 +742,7 @@ const en = {
     ],
     founderEyebrow: "The founder",
     founderTitle: "The engineer behind the ecosystem.",
-    founderCta: "See the full portfolio",
+    founderCta: "Read his story",
   },
 
   founderPage: {
@@ -756,13 +752,14 @@ const en = {
     sections: {
       experience: "Experience",
       education: "Education",
-      portfolio: "Portfolio",
       skills: "Skills & tools",
       certifications: "Certifications",
       awards: "Awards & honours",
       connect: "Connect",
     },
-    portfolioIntro: "The engineering projects behind 4TUNHub — each documented as a full case study.",
+    affiliations: "Where he has worked and taught",
+    projectsIntro: "The machines and analyses have their own section, with one page for each project.",
+    projectsCta: "See all projects",
 
     /** Every entry links to the event that proves it — see src/lib/talks.ts. */
     talks: {
@@ -774,7 +771,6 @@ const en = {
       videos: "Watch the sessions",
     },
     skillGroups: { software: "Software", technical: "Technical", workshop: "Workshop" },
-    viewProject: "View case study",
   },
 
   community: {
@@ -806,7 +802,7 @@ const en = {
       },
       linkedin: {
         title: "LinkedIn",
-        desc: "Follow the founder for project write-ups, engineering insight and community updates.",
+        desc: "Follow 4TUNHub for project write-ups, engineering insight and community updates.",
         action: "Follow on LinkedIn",
       },
     } as Record<string, { title: string; desc: string; action: string }>,
@@ -2409,13 +2405,6 @@ const en = {
   },
 
   footer: {
-    trustEyebrow: "The engineering behind 4TUNHub",
-    founderLine:
-      "Founded by Donfack Fortune — a mechanical engineer who has worked across Cameroon's railway, energy and engineering-education sectors.",
-    meetFounder: "Meet the founder",
-    affiliations: "Affiliations",
-    affiliationsNote: "Founder affiliations — not corporate partnerships.",
-    partners: "Partners",
     partnersNote: "Partners of 4TUNHub.",
     newTab: "opens in a new tab",
     blurb:

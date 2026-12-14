@@ -2,10 +2,11 @@
  * ============================================================
  * TRUST & CREDIBILITY — real-only (locked decision).
  * ============================================================
- * The footer trust hub renders from this data. Rules:
+ * The home page, the footer and the founder page render from this data. Rules:
  *  - Nothing here is fabricated. Empty arrays render nothing.
  *  - Founder affiliations are attributed to the FOUNDER, never
- *    implied as 4TUNHub corporate partnerships/sponsorships.
+ *    implied as 4TUNHub corporate partnerships/sponsorships. They appear
+ *    on the founder page only (2026-12-14).
  *  - Populate `partners`, `awards`, `memberships` only when a
  *    genuine, correctly-attributed item exists.
  */

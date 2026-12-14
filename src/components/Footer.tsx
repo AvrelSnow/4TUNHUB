@@ -9,13 +9,13 @@ import {
   CONTACT_EMAIL,
   SITE_LOCATION,
   WHATSAPP_COMMUNITY_URL,
-  LINKEDIN_URL,
   YOUTUBE_URL,
   MEDIUM_URL,
 } from "@/lib/site";
+import { HUB_LINKEDIN_URL } from "@/lib/cohort";
+import { LogoChip } from "./ui/LogoChip";
 import { Glyph, type GlyphName } from "./ui/Glyph";
 import {
-  founderAffiliations,
   partners,
   awards,
   memberships,
@@ -27,9 +27,9 @@ import { localizeHref } from "@/lib/i18n/routing";
 
 /**
  * Footer — the closing scene on the white page, its cards in Ghost White:
- * the list, the map, the people behind it, and the fine print.
- * Trust content is REAL-ONLY: affiliations are attributed to the founder,
- * and partner/award/membership rows render only when populated.
+ * the list, the map, the partners, and the fine print.
+ * Trust content is REAL-ONLY: partner/award/membership rows render only
+ * when populated.
  */
 
 /** A footer link: a sitemap key (localised, hidden pages dropped) or an
@@ -58,7 +58,7 @@ const columns: { title: (d: Dictionary) => string; links: FooterLink[] }[] = [
 ];
 
 const socials: { name: string; href: string; icon: GlyphName }[] = [
-  { name: "LinkedIn", href: LINKEDIN_URL, icon: "linkedin" },
+  { name: "LinkedIn", href: HUB_LINKEDIN_URL, icon: "linkedin" },
   { name: "YouTube", href: YOUTUBE_URL, icon: "youtube" },
   { name: "WhatsApp", href: WHATSAPP_COMMUNITY_URL, icon: "whatsapp" },
   { name: "Medium", href: MEDIUM_URL, icon: "medium" },
@@ -78,38 +78,6 @@ function CredibilityRow({ title, items }: { title: string; items: Affiliation[] 
         ))}
       </ul>
     </div>
-  );
-}
-
-/** Logo chips, each a link to the organisation's official site when it has one. */
-function LogoRow({ items, wide = false, newTab }: { items: Affiliation[]; wide?: boolean; newTab: string }) {
-  return (
-    <ul className="mt-3 flex flex-wrap items-center gap-2 lg:justify-end">
-      {items.map((a) => {
-        // eslint-disable-next-line @next/next/no-img-element
-        const art = <img src={a.logo} alt={a.name} loading="lazy" />;
-        const cls = wide ? "chip-logo chip-logo-wide" : "chip-logo";
-        return (
-          <li key={a.name}>
-            {a.href ? (
-              <a
-                href={a.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={`${a.name} (${newTab})`}
-                className={`${cls} hover:border-foreground/30`}
-              >
-                {art}
-              </a>
-            ) : (
-              <span className={cls} title={a.name}>
-                {art}
-              </span>
-            )}
-          </li>
-        );
-      })}
-    </ul>
   );
 }
 
@@ -223,36 +191,16 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </div>
         </div>
 
-        {/* The founder's record, stated as his, never as the Hub's partners.
-            The Hub's own partners sit beside it under their own heading, so
-            the two can never be read as one list. Every logo opens the
-            organisation's official site: a claim a visitor can check. */}
-        <div className="mt-16 flex flex-col gap-8 border-t border-border pt-10 lg:flex-row lg:items-start lg:justify-between">
-          <div className="max-w-md">
-            <p className="text-sm font-semibold text-foreground">{dict.footer.trustEyebrow}</p>
-            <p className="mt-2 text-sm leading-6">{dict.footer.founderLine}</p>
-            <Link
-              href={localizeHref(locale, "/about/founder")}
-              className="inline-block py-2 text-sm text-accent underline decoration-brand-500 decoration-2 underline-offset-4"
-            >
-              {dict.footer.meetFounder}
-            </Link>
+        {/* The Hub's own partners. The founder's record is on his page only
+            (one link, in the map above). */}
+        {partners.length > 0 && (
+          <div className="mt-16 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-8">
+            <p className="text-sm">{dict.footer.partnersNote}</p>
+            {partners.map((a) => (
+              <LogoChip key={a.name} {...a} wide />
+            ))}
           </div>
-          <div className="flex flex-col gap-8 sm:flex-row sm:gap-12 lg:justify-end">
-            {partners.length > 0 && (
-              <div className="lg:text-right">
-                <p className="text-sm font-semibold text-foreground">{dict.footer.partners}</p>
-                <LogoRow items={partners} wide newTab={dict.footer.newTab} />
-                <p className="mt-3">{dict.footer.partnersNote}</p>
-              </div>
-            )}
-            <div className="lg:text-right">
-              <p className="text-sm font-semibold text-foreground">{dict.footer.affiliations}</p>
-              <LogoRow items={founderAffiliations} newTab={dict.footer.newTab} />
-              <p className="mt-3">{dict.footer.affiliationsNote}</p>
-            </div>
-          </div>
-        </div>
+        )}
 
         {(awards.length > 0 || memberships.length > 0) && (
           <div className="mt-10 grid gap-6 sm:grid-cols-3">

@@ -201,7 +201,7 @@ from `AvrelSnow/4TUNHUB` if nothing else uses it; enable 2FA on Vercel either wa
 - **Change:** new `src/components/JsonLd.tsx`. `serializeJsonLd()` escapes `<`, `>`, `&` and
   U+2028/2029 as JSON unicode escapes (the approach in the Next.js JSON-LD guide). All four JSON-LD
   blocks use `<JsonLd data={...} />`: `layout.tsx` (WebSite and Organization), `about/founder`
-  (Person), `about/founder/projects/[slug]` (CreativeWork), `academy/cohort-0` (Course).
+  (Person), `projects/[slug]` (CreativeWork; at `about/founder/projects/[slug]` until 2026-12-14), `academy/cohort-0` (Course).
 - **Why:** the content was static and safe (Semgrep findings triaged as false positives), but raw
   `JSON.stringify` inside `<script>` breaks if a value ever holds `</script>`. Now one place handles it.
 - **CI:** the workflow's `--exclude-rule ...react-dangerouslysetinnerhtml` is removed. Locally,

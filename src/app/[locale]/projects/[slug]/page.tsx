@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { Chevron } from "@/components/ui/ArrowLink";
+import { ArrowLink, Chevron } from "@/components/ui/ArrowLink";
 import { CtaPanel } from "@/components/ui/CtaPanel";
 import { Zoomable } from "@/components/Zoomable";
 import { JsonLd } from "@/components/JsonLd";
@@ -12,6 +12,7 @@ import { Opening } from "@/components/project/Opening";
 import { Chapter, Facts, Plate, type Picture } from "@/components/project/Story";
 import { projects, getProject, pictureName, pictureSrc, projectDetailPath } from "@/lib/projects";
 import { pictureSizes } from "@/lib/project-pictures";
+import { founder } from "@/lib/founder";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
@@ -58,7 +59,7 @@ export default async function ProjectDetail({ params }: Params) {
     dateCreated: project.year,
     genre: t.categories[project.category],
     url: `${SITE_URL}/${locale}${projectDetailPath(slug)}`,
-    creator: { "@type": "Person", name: "Donfack Fortune" },
+    creator: { "@type": "Person", name: founder.name, url: `${SITE_URL}/${locale}/about/founder` },
     keywords: project.tools.join(", "),
   };
 
@@ -86,7 +87,7 @@ export default async function ProjectDetail({ params }: Params) {
 
   const back = (
     <Link
-      href={localizeHref(locale, "/about/founder")}
+      href={localizeHref(locale, "/projects")}
       className={cn(
         "inline-flex min-h-11 items-center gap-1 text-base transition-colors",
         opening.dark ? "text-white/75 hover:text-white" : "text-muted hover:text-foreground",
@@ -95,7 +96,7 @@ export default async function ProjectDetail({ params }: Params) {
       <span className="rotate-180">
         <Chevron />
       </span>
-      {dict.founderPage.sections.portfolio}
+      {dict.routes.projects}
     </Link>
   );
 
@@ -152,7 +153,7 @@ export default async function ProjectDetail({ params }: Params) {
       {/* HOW IT WAS MADE */}
       <section className="pb-24 sm:pb-32">
         <Container size="wide">
-          <dl className="grid gap-8 border-t border-border pt-8 sm:grid-cols-[auto_auto_1fr] sm:gap-16">
+          <dl className="grid gap-8 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-[auto_auto_auto_1fr] lg:gap-16">
             <div>
               <dt className="text-muted">{t.detail.year}</dt>
               <dd className="figure mt-1 font-semibold text-foreground">{project.year}</dd>
@@ -160,6 +161,12 @@ export default async function ProjectDetail({ params }: Params) {
             <div>
               <dt className="text-muted">{t.detail.category}</dt>
               <dd className="mt-1 font-semibold text-foreground">{t.categories[project.category]}</dd>
+            </div>
+            <div>
+              <dt className="text-muted">{t.detail.engineer}</dt>
+              <dd className="mt-1 font-semibold">
+                <ArrowLink href={localizeHref(locale, "/about/founder")}>{founder.name}</ArrowLink>
+              </dd>
             </div>
             <div>
               <dt className="text-muted">{t.detail.tools}</dt>
@@ -259,11 +266,6 @@ export default async function ProjectDetail({ params }: Params) {
         title={copy.ctaTitle ?? t.detail.ctaTitle}
         subtitle={copy.ctaBody ?? t.detail.ctaBody}
         primary={{ label: copy.cta ?? t.detail.cta, href: localizeHref(locale, "/contact") }}
-        secondary={
-          project.portfolioUrl
-            ? { label: t.detail.portfolio, href: project.portfolioUrl, external: true }
-            : undefined
-        }
         wide
         className={sheets.length > 0 ? "border-t border-border" : undefined}
       />

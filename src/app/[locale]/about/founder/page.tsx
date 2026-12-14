@@ -9,9 +9,10 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Media } from "@/components/ui/Media";
 import { JsonLd } from "@/components/JsonLd";
 import { FounderConnect } from "@/components/FounderConnect";
+import { LogoChip } from "@/components/ui/LogoChip";
 import { ResumeMenu } from "@/components/ResumeMenu";
 import { founder } from "@/lib/founder";
-import { projects, projectDetailPath } from "@/lib/projects";
+import { founderAffiliations } from "@/lib/trust";
 import { talks, TALKS_ARCHIVE_URL, TALKS_VIDEO_URL } from "@/lib/talks";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -111,6 +112,19 @@ export default async function FounderPage({ params }: Params) {
               </div>
             ))}
           </dl>
+
+          {/* His employers and the schools he taught at, not partners of the
+              Hub: the label says so, and they appear on this page only. */}
+          <div className="mt-16">
+            <h2 className="text-sm font-semibold text-foreground">{t.affiliations}</h2>
+            <ul className="mt-4 flex flex-wrap items-center gap-3">
+              {founderAffiliations.map((a) => (
+                <li key={a.name}>
+                  <LogoChip {...a} />
+                </li>
+              ))}
+            </ul>
+          </div>
         </Container>
       </section>
 
@@ -216,44 +230,11 @@ export default async function FounderPage({ params }: Params) {
         </div>
       </Section>
 
-      {/* PORTFOLIO */}
-      <Section
-        tone="surface"
-        eyebrow={s.portfolio}
-        title={dict.routes.projects}
-        intro={t.portfolioIntro}
-      >
-        <div className="mt-10 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p, i) => {
-            const copy = dict.projects.items[p.slug];
-            if (!copy) return null;
-            return (
-              <Reveal key={p.slug} delay={(i % 3) * 70}>
-                <Link href={localizeHref(locale, projectDetailPath(p.slug))} className="group block">
-                  {p.image && (
-                    <Media
-                      src={p.image}
-                      alt={copy.title}
-                      zoom
-                      responsive
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      className="aspect-[4/3] rounded-3xl"
-                    />
-                  )}
-                  <p className="mt-5 text-2xs font-medium text-muted">
-                    {dict.projects.categories[p.category]} · <span className="figure">{p.year}</span>
-                  </p>
-                  <h3 className="mt-1.5 text-headline text-foreground">{copy.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">{copy.outcome}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent underline decoration-brand-500 decoration-2 underline-offset-4">
-                    {t.viewProject}
-                    <Chevron />
-                  </span>
-                </Link>
-              </Reveal>
-            );
-          })}
-        </div>
+      {/* PROJECTS — they have their own section; here, one way in. */}
+      <Section tone="surface" title={dict.routes.projects} intro={t.projectsIntro}>
+        <ArrowLink href={localizeHref(locale, "/projects")} className="mt-7">
+          {t.projectsCta}
+        </ArrowLink>
       </Section>
 
       {/* SKILLS · AWARDS · CERTIFICATIONS · CONNECT */}

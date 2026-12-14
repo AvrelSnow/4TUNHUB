@@ -24,7 +24,7 @@ export function ProjectGrid({
   items: Record<string, Item>;
   categories: Record<string, string>;
   labels: { all: string; filterLabel: string; illustrative: string };
-  /** e.g. "/en/about/founder/projects" */
+  /** e.g. "/en/projects" */
   basePath: string;
 }) {
   const [active, setActive] = useState<ProjectCategory | "all">("all");

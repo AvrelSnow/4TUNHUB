@@ -75,13 +75,8 @@ export type Project = {
   lockedPlans?: string[];
   /** Design work not manufactured yet: stays off the home page's "built" rail. */
   onPaper?: boolean;
-  /** Deep link to this project on the founder's personal portfolio. */
-  portfolioUrl?: string;
   featured?: boolean;
 };
-
-/** The founder's personal portfolio (redirects to donfackfortune.me). */
-const PORTFOLIO = "https://donfackfortune.com/projects";
 
 export const projectCategories: ProjectCategory[] = [
   "simulation",
@@ -94,11 +89,10 @@ export const projectCategories: ProjectCategory[] = [
 const IMG = "/images/projects";
 
 /**
- * The canonical, enriched project case studies live inside the founder's
- * portfolio (About section). The /projects pillar and every proof card link
- * here — one detail page per project, no duplicates.
+ * One page per project, inside the Projects section. Until 2026-12-14 they
+ * lived under /about/founder/projects; next.config.ts redirects that address.
  */
-export const PROJECT_DETAIL_BASE = "/about/founder/projects";
+export const PROJECT_DETAIL_BASE = "/projects";
 export const projectDetailPath = (slug: string) => `${PROJECT_DETAIL_BASE}/${slug}`;
 
 /** The file of a picture, and back: "pedal-13" ⇄ "/images/projects/pedal-13.webp". */
@@ -120,7 +114,6 @@ export const projects: Project[] = [
       { kind: "chapter", part: "approach", layout: "statement" },
       { kind: "chapter", part: "results", layout: "statement" },
     ],
-    portfolioUrl: `${PORTFOLIO}/project-fsae-car.html`,
     featured: true,
   },
   {
@@ -136,7 +129,6 @@ export const projects: Project[] = [
       { kind: "chapter", part: "approach", layout: "left", shot: "banana-3", paper: true },
       { kind: "chapter", part: "results", layout: "under", shot: "banana-2", paper: true },
     ],
-    portfolioUrl: `${PORTFOLIO}/project-banana-shredder.html`,
     featured: true,
   },
   {
@@ -152,7 +144,6 @@ export const projects: Project[] = [
       { kind: "chapter", part: "approach", layout: "right", shot: "braking-2", whole: true },
       { kind: "chapter", part: "results", layout: "under", shot: "braking-1" },
     ],
-    portfolioUrl: `${PORTFOLIO}/project-train-braking-system.html`,
     featured: true,
   },
   {
@@ -168,7 +159,6 @@ export const projects: Project[] = [
       { kind: "chapter", part: "approach", layout: "statement" },
       { kind: "chapter", part: "results", layout: "statement" },
     ],
-    portfolioUrl: `${PORTFOLIO}/project-wheelbarrow.html`,
   },
   {
     slug: "pedal-power-charger",
@@ -192,7 +182,6 @@ export const projects: Project[] = [
       { kind: "chapter", part: "approach", layout: "left", shot: "pedal-9", paper: true },
       { kind: "chapter", part: "results", layout: "statement" },
     ],
-    portfolioUrl: `${PORTFOLIO}/project-pedal-power.html`,
   },
   {
     slug: "beans-unwrapping-machine",
@@ -210,7 +199,6 @@ export const projects: Project[] = [
       { kind: "chapter", part: "approach", layout: "right", shot: "beans-9", whole: true },
       { kind: "chapter", part: "results", layout: "left", shot: "beans-8", whole: true },
     ],
-    portfolioUrl: `${PORTFOLIO}/project-beans-unwrapping.html`,
   },
   {
     /**
