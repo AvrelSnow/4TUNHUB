@@ -28,7 +28,7 @@ export const founder = {
   stats: [
     { value: "300+", label: { en: "students taught", fr: "étudiants formés" } as Loc },
     { value: "3,200+", label: { en: "REM subscribers", fr: "abonnés REM" } as Loc },
-    { value: "6", label: { en: "engineering projects", fr: "projets d'ingénierie" } as Loc },
+    { value: "7", label: { en: "engineering projects", fr: "projets d'ingénierie" } as Loc },
     { value: "4", label: { en: "diplomas, with honours", fr: "diplômes, avec mention" } as Loc },
   ],
 

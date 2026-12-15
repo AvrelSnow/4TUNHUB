@@ -984,6 +984,11 @@
   .bouquet > li:nth-child(3) { --r: 4deg; --y: 0rem; --x: -35%; }
   .bouquet > li:nth-child(4) { --r: 12deg; --y: 1.5rem; --x: -105%; }
 
+  /* A hand of three opens around its middle card. */
+  .bouquet > li:first-child:nth-last-child(3) { --r: -8deg; --y: 1rem; --x: 70%; }
+  .bouquet > li:nth-child(2):nth-last-child(2) { --r: 0deg; --y: 0rem; --x: 0%; }
+  .bouquet > li:nth-child(3):last-child { --r: 8deg; --y: 1rem; --x: -70%; }
+
   @media (min-width: 640px) {
     .bouquet > li {
       width: 27%;

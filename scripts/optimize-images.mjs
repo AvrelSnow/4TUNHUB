@@ -32,32 +32,19 @@ const JOBS = [
 
   // Banana-pseudostem shredder (hero + 14) — full portfolio documentation set
   [PORTFOLIO, "Machine-TOWE-3.jpg", "projects/banana-hero.webp", 1400, { q: 74 }],
-  [PORTFOLIO, "Banana-Pseudo-shredder-machine-A2.jpg", "projects/banana-1.webp", 1400, { q: 80 }],
   [PORTFOLIO, "Resultat-essai-TOWE.jpg", "projects/banana-2.webp", 1200, { q: 80 }],
   [PORTFOLIO, "schema-cinematique-TOWE.jpg", "projects/banana-3.webp", 1200, { q: 80 }],
   [PORTFOLIO, "Principe-de-broyage-TOWE.jpg", "projects/banana-4.webp", 1200, { q: 80 }],
   [PORTFOLIO, "l'essai-de-la-pendule-pesant-TOWE.jpg", "projects/banana-5.webp", 1200, { q: 80 }],
   [PORTFOLIO, "Diagramme-FAST-TOWE.jpg", "projects/banana-6.webp", 1200, { q: 80 }],
-  [PORTFOLIO, "The Blade lock.jpg", "projects/banana-7.webp", 1200, { q: 80 }],
-  [PORTFOLIO, "Shaft.jpg", "projects/banana-8.webp", 1200, { q: 80 }],
-  [PORTFOLIO, "Front plate.jpg", "projects/banana-9.webp", 1200, { q: 80 }],
-  [PORTFOLIO, "Frame.jpg", "projects/banana-10.webp", 1200, { q: 80 }],
-  [PORTFOLIO, "Blade.jpg", "projects/banana-11.webp", 1200, { q: 80 }],
-  [PORTFOLIO, "Blade Box Folded Plate.jpg", "projects/banana-12.webp", 1200, { q: 80 }],
-  [PORTFOLIO, "Blade box back plate.jpg", "projects/banana-13.webp", 1200, { q: 80 }],
-  [PORTFOLIO, "Banana Pseudostem shredding machine full BOM.jpg", "projects/banana-14.webp", 1400, { q: 80 }],
 
-  // Locomotive braking (hero + 3)
+  // Locomotive braking (hero + 2)
   [PORTFOLIO, "CC3300-AC-LOCOMOTIVE.jpg", "projects/braking-hero.webp", 1200, { q: 78 }],
   [PORTFOLIO, "TBS-1.jpg", "projects/braking-1.webp", 1200, { q: 78 }],
   [PORTFOLIO, "BRAKING-SHOES-FOR-CC_2200-LOCOMOTIVES.jpg", "projects/braking-2.webp", 1200, { q: 78 }],
-  [PORTFOLIO, "braking-shoes-of-the-CC2200.png", "projects/braking-3.webp", 1300, { q: 80 }],
 
-  // Motorised wheelbarrow (hero + 8; three motor images pre-converted from BMP)
+  // Motorised wheelbarrow (hero + 5; the drawings are offered on request; three motor images pre-converted from BMP)
   [PORTFOLIO, "WheelBarrow-2.jpg", "projects/wheelbarrow-hero.webp", 1200, { q: 78 }],
-  [PORTFOLIO, "WHEELBARROW FULL 2D ASSEMBLY.png", "projects/wheelbarrow-1.webp", 1400, { q: 80 }],
-  [PORTFOLIO, "WHEELBARROW ASSEMBLY- WHEEL,SHAFT AND DRIVING ORGANE..png", "projects/wheelbarrow-2.webp", 1400, { q: 80 }],
-  [PORTFOLIO, "WHEELBARROW ASSEMBLY - CHASSIS.png", "projects/wheelbarrow-3.webp", 1400, { q: 80 }],
   [SCRATCH, "wheelbarrow-motor-exploded.png", "projects/wheelbarrow-4.webp", 1400, { q: 80 }],
   [PORTFOLIO, "Wheelbarrow 3d model.jpg", "projects/wheelbarrow-5.webp", 1200, { q: 80 }],
   [PORTFOLIO, "Wheelbarrow 3d model-zoomed.jpg", "projects/wheelbarrow-6.webp", 1200, { q: 80 }],

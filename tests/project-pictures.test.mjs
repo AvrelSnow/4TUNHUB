@@ -28,6 +28,16 @@ test("every project picture exists and has its true size on record", () => {
   }
 });
 
+test("drawings on request are small blurred previews, never a gallery sheet", () => {
+  for (const p of projects) {
+    for (const src of p.lockedPlans ?? []) {
+      assert.match(src, /-plan-\d+\.webp$/);
+      assert.deepEqual(webpSize(`public${src}`), [480, 340], src);
+      assert.ok(!p.gallery?.includes(src), src);
+    }
+  }
+});
+
 test("every project tells its problem, its approach and its result once, in that order", () => {
   for (const p of projects) {
     const parts = p.story.flatMap((block) => (block.kind === "chapter" ? [block.part] : []));

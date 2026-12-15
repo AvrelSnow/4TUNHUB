@@ -122,7 +122,9 @@ export const projects: Project[] = [
     year: "2025",
     tools: ["SolidWorks", "Mechanical sizing", "Lab testing"],
     image: `${IMG}/banana-hero.webp`,
-    gallery: Array.from({ length: 14 }, (_, i) => `${IMG}/banana-${i + 1}.webp`),
+    /** Sheets 1 and 7 to 14 were readable drawings: now offered on request. */
+    gallery: [2, 3, 4, 5, 6].map((n) => `${IMG}/banana-${n}.webp`),
+    lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/banana-plan-${i + 1}.webp`),
     opening: { layout: "cover" },
     story: [
       { kind: "chapter", part: "problem", layout: "statement" },
@@ -137,7 +139,8 @@ export const projects: Project[] = [
     year: "2023",
     tools: ["Reverse engineering", "2D/3D drawings", "MIG-MAG welding"],
     image: `${IMG}/braking-hero.webp`,
-    gallery: [`${IMG}/braking-1.webp`, `${IMG}/braking-2.webp`, `${IMG}/braking-3.webp`],
+    /** No drawing, not even blurred: the one shown before carried the client's title block. */
+    gallery: [`${IMG}/braking-1.webp`, `${IMG}/braking-2.webp`],
     opening: { layout: "cover" },
     story: [
       { kind: "chapter", part: "problem", layout: "statement" },
@@ -152,7 +155,9 @@ export const projects: Project[] = [
     year: "2024",
     tools: ["Hands-on fabrication", "Welding", "Ergonomic design"],
     image: `${IMG}/wheelbarrow-hero.webp`,
-    gallery: Array.from({ length: 8 }, (_, i) => `${IMG}/wheelbarrow-${i + 1}.webp`),
+    /** Sheets 1 to 3 were readable drawings: now offered on request. */
+    gallery: [4, 5, 6, 7, 8].map((n) => `${IMG}/wheelbarrow-${n}.webp`),
+    lockedPlans: Array.from({ length: 3 }, (_, i) => `${IMG}/wheelbarrow-plan-${i + 1}.webp`),
     opening: { layout: "wide" },
     story: [
       { kind: "chapter", part: "problem", layout: "statement" },
