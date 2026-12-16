@@ -357,7 +357,7 @@ const fr: Dictionary = {
       "beans-unwrapping-machine": {
         title: "Machine à décortiquer les haricots",
         outcome:
-          "Une machine automatisée à poulie double gorge pour petits agriculteurs — portable, entretenable localement et conçue pour un rendement de plus de 85 % avec un effort minimal.",
+          "Une machine automatisée à poulie double gorge pour petits agriculteurs — portable, entretenable localement et conçue pour un rendement de plus de 70 % avec un effort minimal.",
         lead: "Une machine portable pour petits agriculteurs, entretenable sur place.",
         headlines: [
           "À Maroua, les haricots se décortiquaient à la main.",
@@ -365,13 +365,13 @@ const fr: Dictionary = {
           "Construite et entretenue là où elle est nécessaire.",
         ],
         facts: [
-          { label: "Rendement visé", value: "85 %+" },
+          { label: "Rendement visé", value: "70 %+" },
           { label: "Espacement des lames", value: "5 cm" },
           { label: "Une lame tous les", value: "120°" },
           { label: "Conçue pour", value: "Petits agriculteurs" },
         ],
         problem:
-          "Lors d'une visite à Maroua, dans le nord du Cameroun, j'ai vu des agriculteurs décortiquer les haricots entièrement à la main — un travail lent et éprouvant qui bridait leur production. Les machines pour le faire étaient soit indisponibles localement, soit inabordables pour les petites et moyennes exploitations. Toute vraie solution devait convenir à l'Afrique centrale rurale : matériaux limités, pas de maintenance spécialisée, portabilité entre communautés dispersées — tout en atteignant plus de 85 % de rendement, en réduisant l'effort et en respectant l'hygiène et la sécurité, à budget serré.",
+          "Lors d'une visite à Maroua, dans le nord du Cameroun, j'ai vu des agriculteurs décortiquer les haricots entièrement à la main — un travail lent et éprouvant qui bridait leur production. Les machines pour le faire étaient soit indisponibles localement, soit inabordables pour les petites et moyennes exploitations. Toute vraie solution devait convenir à l'Afrique centrale rurale : matériaux limités, pas de maintenance spécialisée, portabilité entre communautés dispersées — tout en atteignant plus de 70 % de rendement, en réduisant l'effort et en respectant l'hygiène et la sécurité, à budget serré.",
         approach:
           "J'ai construit des configurations de prototype concurrentes avant de trancher, en choisissant la conception finale selon la disponibilité des matériaux et la fabricabilité. Des lames à dimensions variables à intervalles de 120° et 5 cm d'espacement ont été réglées — vitesse de rotation contre couple moteur — pour décortiquer sans casser les grains, avec une poulie double gorge répartissant l'entraînement entre moteur, arbre et ventilateur. Le moteur de 1,1 kW prévu étant indisponible, j'ai adapté la conception à un modèle alternatif sans céder sur les objectifs, et équilibré l'épaisseur d'acier face au poids pour la portabilité.",
         results:

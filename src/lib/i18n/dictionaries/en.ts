@@ -373,7 +373,7 @@ const en = {
       "beans-unwrapping-machine": {
         title: "Beans unwrapping machine",
         outcome:
-          "An automated double-groove-pulley machine for small farmers — portable, locally maintainable, and built to 85%+ yield with minimal operator effort.",
+          "An automated double-groove-pulley machine for small farmers — portable, locally maintainable, and designed for a yield of more than 70% with minimal operator effort.",
         lead: "A portable machine for small farmers that can be maintained locally.",
         headlines: [
           "In Maroua, farmers were opening beans by hand.",
@@ -381,13 +381,13 @@ const en = {
           "It can be built and maintained where it is needed.",
         ],
         facts: [
-          { label: "Yield target", value: "85%+" },
+          { label: "Yield target", value: "70%+" },
           { label: "Blade spacing", value: "5 cm" },
           { label: "Blades set every", value: "120°" },
           { label: "Made for", value: "Small farmers" },
         ],
         problem:
-          "During a visit to Maroua in northern Cameroon, I watched farmers unwrap beans entirely by hand — slow, punishing work that throttled their output. Machinery to do it was either unavailable locally or unaffordable for small and medium producers. Any real solution had to suit rural Central Africa: limited materials, no specialist maintenance, portability across dispersed communities — while still hitting 85%+ yield, cutting operator effort and meeting health-and-safety requirements on a tight budget.",
+          "During a visit to Maroua in northern Cameroon, I watched farmers unwrap beans entirely by hand — slow, punishing work that throttled their output. Machinery to do it was either unavailable locally or unaffordable for small and medium producers. Any real solution had to suit rural Central Africa: limited materials, no specialist maintenance, portability across dispersed communities — while still reaching a yield of more than 70%, cutting operator effort and meeting health-and-safety requirements on a tight budget.",
         approach:
           "I built competing prototype configurations before committing, choosing the final design on material availability and manufacturability. Variable-dimension blades at 120° intervals with 5 cm spacing were tuned — rotation speed against motor torque — to unwrap beans without breaking them, with a double-groove pulley partitioning drive between motor, shaft and fan. When the specified 1.1 kW motor proved unavailable, I adapted the design to an alternative while holding every performance target, and balanced steel thickness against machine weight for portability.",
         results:
