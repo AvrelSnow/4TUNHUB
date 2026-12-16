@@ -15,19 +15,22 @@ export const packs: Record<string, Pack> = {
   },
 };
 
+/** Read on the server and passed down: a visitor downloads one language, not two. */
 export const cartWords = {
   en: {
-    cart: "Cart", count: (n: number) => `Cart, ${n} ${n === 1 ? "item" : "items"}`, close: "Close", empty: "Your cart is empty.",
+    cart: "Cart", one: "Cart, 1 item", many: "Cart, {n} items", close: "Close", empty: "Your cart is empty.",
     price: "Price coming soon", remove: "Remove", pay: "Pay", soon: "Payment is not open yet.", add: "Add to cart", see: "See your cart", added: "Added to your cart.",
     toCatalog: "See the catalog",
   },
   fr: {
-    cart: "Panier", count: (n: number) => `Panier, ${n} article${n > 1 ? "s" : ""}`, close: "Fermer", empty: "Votre panier est vide.",
+    cart: "Panier", one: "Panier, 1 article", many: "Panier, {n} articles", close: "Fermer", empty: "Votre panier est vide.",
     price: "Prix bientôt disponible", remove: "Retirer", pay: "Payer", soon: "Le paiement n'est pas encore ouvert.", add: "Ajouter au panier", see: "Voir le panier", added: "Ajouté au panier.",
     toCatalog: "Voir le catalogue",
   },
 };
 
+export type CartWords = (typeof cartWords)[Locale];
+
 /** "15 000 FCFA", or that the price is coming. */
-export const priceText = (pack: Pack, locale: Locale) =>
-  pack.price === null ? cartWords[locale].price : `${pack.price.toLocaleString(locale)} FCFA`;
+export const priceText = (pack: Pack, locale: Locale, t: CartWords) =>
+  pack.price === null ? t.price : `${pack.price.toLocaleString(locale)} FCFA`;

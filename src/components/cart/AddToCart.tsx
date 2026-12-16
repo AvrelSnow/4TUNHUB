@@ -2,12 +2,10 @@
 
 import { Button } from "@/components/ui/Button";
 import { addToCart, openCart, useCart } from "@/lib/cart";
-import { cartWords } from "@/lib/packs";
-import type { Locale } from "@/lib/i18n/config";
+import type { CartWords } from "@/lib/packs";
 
 /** Puts a pack in the cart; once it is there, the same button opens the cart. */
-export function AddToCart({ sku, locale }: { sku: string; locale: Locale }) {
-  const t = cartWords[locale];
+export function AddToCart({ sku, t }: { sku: string; t: CartWords }) {
   const inCart = useCart().includes(sku);
   return (
     <>

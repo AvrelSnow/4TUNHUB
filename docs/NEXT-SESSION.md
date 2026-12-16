@@ -51,8 +51,9 @@ words in both dictionaries, its files in `public/3d/<slug>/`, then
 
 Before release:
 
-- The JS budget fails (416.7 KB against 246 KB). The cause is three.js, which
-  loads only when a visitor opens a 3D view. It needs the owner's yes.
+- The JS budget passes. The owner accepted the 3D viewer on 2026-12-16: it has
+  its own limit (170 KB) because it loads only when a visitor opens a 3D view.
+  Everything else keeps 246 KB and is almost full: trim before adding code.
 - AR is untested on a phone; Safari is untested.
 
 ## The owner decides, before anything is sold

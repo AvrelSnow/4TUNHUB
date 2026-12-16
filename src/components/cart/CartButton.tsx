@@ -3,13 +3,12 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { OPEN_CART, removeFromCart, useCart } from "@/lib/cart";
-import { cartWords, packs, priceText } from "@/lib/packs";
+import { packs, priceText, type CartWords } from "@/lib/packs";
 import { localizeHref } from "@/lib/i18n/routing";
 import type { Locale } from "@/lib/i18n/config";
 
 /** The cart in the bar: the number of packs on it, and the panel it opens. */
-export function CartButton({ locale }: { locale: Locale }) {
-  const t = cartWords[locale];
+export function CartButton({ locale, t }: { locale: Locale; t: CartWords }) {
   const items = useCart().filter((sku) => packs[sku]);
   const panel = useRef<HTMLDialogElement>(null);
 
@@ -23,7 +22,7 @@ export function CartButton({ locale }: { locale: Locale }) {
     <>
       <button
         type="button"
-        aria-label={t.count(items.length)}
+        aria-label={!items.length ? t.cart : items.length === 1 ? t.one : t.many.replace("{n}", String(items.length))}
         aria-haspopup="dialog"
         onClick={() => panel.current?.showModal()}
         className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/5"
@@ -70,7 +69,7 @@ export function CartButton({ locale }: { locale: Locale }) {
                     <img src={packs[sku].image} alt="" className="h-16 w-20 rounded-xl border border-border bg-background object-contain" />
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold">{packs[sku].name[locale]}</p>
-                      <p className="text-sm text-muted">{priceText(packs[sku], locale)}</p>
+                      <p className="text-sm text-muted">{priceText(packs[sku], locale, t)}</p>
                     </div>
                     <button type="button" onClick={() => removeFromCart(sku)} className="h-11 px-2 text-sm font-semibold underline decoration-brand-500 decoration-2 underline-offset-4">
                       {t.remove}

@@ -431,6 +431,13 @@ export type Decision = {
 export const decisions: Decision[] = [
   {
     decision:
+      "The 3D viewer has its own weight limit (owner, 2026-12-16): 170 KB, next to the 246 KB for all the other code, which does not move.",
+    rationale:
+      "Turning the machine is what makes the catalog worth opening, and the library downloads only when a visitor asks for a 3D view. The build gate now measures the two apart, and fails if any prebuilt page asks for the viewer up front.",
+    status: "locked",
+  },
+  {
+    decision:
       "The cohorts are off the platform (owner, 2026-12-16). Cohort 1: no paid-seat terms, no refund rules for seats, and phase 9 is gone from the plan. Cohort 0: its pages, application form, banners and terms are removed, and its address leads to the Academy.",
     rationale:
       "The owner's decision. The site should not describe a sale that is not coming, nor a bootcamp whose applications closed in October. The privacy page still says what is held about the 2026 applicants, because the data is still held. What was promised to the participants still stands. The removed pages stay in git history. Selling a machine pack will need its own sale and refund terms, written for digital files. Older entries in this log that mention the cohorts are kept as history.",

@@ -6,7 +6,7 @@ import { CtaPanel } from "@/components/ui/CtaPanel";
 import { AddToCart } from "@/components/cart/AddToCart";
 import { ProductGallery } from "@/components/catalog/ProductGallery";
 import { CATALOG, partNames, productPath, products } from "@/lib/catalog";
-import { packs, priceText } from "@/lib/packs";
+import { cartWords, packs, priceText } from "@/lib/packs";
 import { projectDetailPath } from "@/lib/projects";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -55,9 +55,9 @@ export default async function ProductPage({ params }: Params) {
             <div className="lg:sticky lg:top-28 lg:self-start">
               <h1 className="text-display-sm text-foreground">{copy.name}</h1>
               <p className="mt-4 text-lead text-muted">{copy.lead}</p>
-              <p className="figure mt-8 text-headline text-foreground">{priceText(packs[product.sku], locale)}</p>
+              <p className="figure mt-8 text-headline text-foreground">{priceText(packs[product.sku], locale, cartWords[locale])}</p>
               <p className="mt-1 text-muted">{t.onePayment}</p>
-              <AddToCart sku={product.sku} locale={locale} />
+              <AddToCart sku={product.sku} t={cartWords[locale]} />
               <p className="mt-5 border-t border-border pt-5 text-sm text-muted">{t.beforePay}</p>
               <ArrowLink href={localizeHref(locale, projectDetailPath(product.project))} className="mt-5">{t.project}</ArrowLink>
             </div>
