@@ -340,8 +340,8 @@ const fr: Dictionary = {
       "motorised-wheelbarrow": {
         title: "Brouette motorisée",
         outcome:
-          "Une brouette motorisée construite à la main en trois semaines — moteur de trottinette électrique reconditionné, confortable pour des utilisateurs de 1,5 m à 1,9 m.",
-        lead: "Construite à la main, avec un moteur de trottinette électrique reconditionné.",
+          "Une brouette motorisée construite à la main en trois semaines — moteur de scooter à essence reconditionné, confortable pour des utilisateurs de 1,5 m à 1,9 m.",
+        lead: "Construite à la main, avec un moteur de scooter à essence reconditionné.",
         headlines: [
           "Une brouette manuelle fatigue vite.",
           "Souder, couper, essayer, corriger.",
@@ -350,15 +350,15 @@ const fr: Dictionary = {
         facts: [
           { label: "Construite en", value: "3 semaines" },
           { label: "Utilisateurs de", value: "1,5 à 1,9 m" },
-          { label: "Moteur", value: "Trottinette électrique reconditionnée" },
+          { label: "Moteur", value: "Scooter à essence reconditionné" },
           { label: "Fabrication", value: "Entièrement à la main" },
         ],
         problem:
           "Sur les chantiers et dans les exploitations agricoles au Cameroun, une brouette manuelle exige un effort lourd et soutenu — elle fatigue vite et exclut quiconque dispose de moins de force dans le haut du corps. Le cahier des charges : une brouette motorisée facile et confortable pour des tailles de 1,5 m à 1,9 m, à budget serré et sans aucun outil de modélisation 3D ni de simulation.",
         approach:
-          "De l'ingénierie purement manuelle — soudure, découpe et assemblage du châssis à la mesure et par itérations, sans CAO ni FEA en secours ; chaque décision prise physiquement et corrigée à l'atelier. Trois semaines de recherche ont permis de trouver un moteur de trottinette électrique reconditionné avec roue pré-montée de 35–40 cm, idéal pour la plage de tailles. Lorsqu'un collaborateur, Badou, a signalé que les utilisateurs plus petits étaient mal servis et qu'un mécanisme réglable dépassait le budget, la solution a été d'augmenter le diamètre de la roue — rehaussant tout le châssis juste ce qu'il fallait. Une contrainte est devenue un principe de conception.",
+          "De l'ingénierie purement manuelle — soudure, découpe et assemblage du châssis à la mesure et par itérations, sans CAO ni FEA en secours ; chaque décision prise physiquement et corrigée à l'atelier. Trois semaines de recherche ont permis de trouver un moteur de scooter à essence reconditionné avec roue pré-montée de 35–40 cm, idéal pour la plage de tailles. Lorsqu'un collaborateur, Badou, a signalé que les utilisateurs plus petits étaient mal servis et qu'un mécanisme réglable dépassait le budget, la solution a été d'augmenter le diamètre de la roue — rehaussant tout le châssis juste ce qu'il fallait. Une contrainte est devenue un principe de conception.",
         results:
-          "Achevée en trois semaines et validée comme confortable pour des hommes de 1,75–1,90 m et des femmes de 1,50–1,90 m, avec un moteur qui réduit l'effort de l'opérateur et prolonge nettement la durée de travail par rapport à une brouette manuelle. La vraie leçon a porté sur l'échelle des outils : une approche CAO-et-simulation aurait ajouté quatre à six semaines ici, sans gain proportionné. Le bon outil est celui dont le travail a réellement besoin.",
+          "Achevée en trois semaines et validée comme confortable pour des hommes de 1,75–1,90 m et des femmes de 1,50–1,90 m, avec un moteur qui réduit l'effort de l'opérateur et prolonge nettement la durée de travail par rapport à une brouette manuelle. La vraie leçon a porté sur l'échelle des outils : une approche CAO-et-simulation aurait ajouté quatre à six semaines ici, sans gain proportionné. Les modèles 3D et les plans de cette page ont été réalisés après la construction, pour la documenter. Le bon outil est celui dont le travail a réellement besoin.",
       },
       "pedal-power-charger": {
         title: "Chargeur de téléphone à pédales",
@@ -380,7 +380,7 @@ const fr: Dictionary = {
         problem:
           "Les coupures fréquentes à l'Université de Douala empêchaient régulièrement les étudiants de recharger leur téléphone — le reflet d'une électricité peu fiable partout au Cameroun. En tant que chef de projet, j'ai fixé à une équipe de trois à l'HTTTC un objectif exigeant : concevoir et construire un chargeur à énergie humaine en trois semaines pour le Festival Sciences & Ingénierie, à budget serré, sans expérience préalable en mécano-soudure ni en FEA, et confortable du 5ᵉ au 95ᵉ percentile.",
         approach:
-          "Nous avons travaillé selon le Design-for-Manufacturing et une boucle Empathize–Define–Ideate–Prototype–Test ; j'ai appris seul, en une semaine, la mécano-soudure avancée sous SolidWorks et la FEA pour tenir le délai. L'essentiel de l'effort a porté sur le châssis — une transmission par poulie à double gorge et toute l'électronique intégrée dans la structure. Lorsque la FEA a révélé des concentrations de contraintes aux jonctions critiques au-delà de 800 N, j'ai ajouté des goussets de renfort stratégiques contre la fatigue, et retenu du tube acier creux pour son rapport résistance/poids.",
+          "Nous avons travaillé selon le Design-for-Manufacturing et une boucle Empathize–Define–Ideate–Prototype–Test ; j'ai appris seul, en une semaine, la mécano-soudure avancée sous SolidWorks et la FEA pour tenir le délai. L'essentiel de l'effort a porté sur le châssis — une transmission par poulie à double gorge et toute l'électronique intégrée dans la structure. Le support a été dimensionné pour un cycliste de 100 kg (981 N) sur un vélo de 10 kg : 1 079,1 N au total. Lorsque la FEA a révélé des concentrations de contraintes aux jonctions critiques au-delà de 800 N, j'ai ajouté des goussets de renfort stratégiques contre la fatigue, et retenu du tube acier creux pour son rapport résistance/poids.",
         results:
           "Un prototype fonctionnel présenté au Festival de l'HTTTC, prouvant la recharge à énergie humaine comme réponse viable en milieu à faible accès énergétique. L'approche pilotée par la simulation a détecté les faiblesses structurelles avant fabrication et réduit les itérations physiques coûteuses. C'est aussi là qu'un principe s'est ancré : concevoir pour la diversité anthropométrique n'est pas une contrainte — c'est la mesure de la valeur réelle d'une conception.",
         videoNote: "L'animation d'origine du projet. Les textes à l'écran sont en anglais.",
@@ -480,25 +480,25 @@ const fr: Dictionary = {
         "Sabots de frein fabriqués (CC2200)",
       ],
       "motorised-wheelbarrow": [
-        "Ensemble moteur — vue éclatée",
+        "Moteur de scooter — vue éclatée",
         "Modèle 3D — assemblage complet",
-        "Modèle 3D — vue de détail",
-        "Composants du moteur — vue 2",
-        "Composants du moteur — vue 1",
+        "Modèle 3D — le moteur sous la benne",
+        "Moteur de scooter — pièces du carburateur",
+        "Moteur de scooter — pièces de la transmission",
       ],
       "pedal-power-charger": [
         "Calculs de transmission et optimisation du rapport de démultiplication",
         "Schéma du circuit électrique et implantation des composants",
         "Modèle CAO simplifié préparé pour la FEA",
-        "Conditions de charge appliquées au châssis en FEA",
-        "Structure de support — composants porteurs critiques",
+        "Efforts sur le vélo avec un cycliste de 100 kg (981 N)",
+        "Structure de support — pièces, charges appliquées et points fixes",
         "Contrainte de von Mises sous charge de 800 N",
         "Structure de support — autre perspective",
         "Modèle 3D — vue 1",
         "Modèle 3D — vue 2",
         "Modèle 3D — vue 3",
         "Ensemble de montage arrière",
-        "Analyse des efforts du mécanisme de pédalage",
+        "Poids total sur le support : cycliste de 100 kg et vélo de 10 kg",
       ],
       "beans-unwrapping-machine": [
         "Plan explicatif — implantation et assemblage des composants",

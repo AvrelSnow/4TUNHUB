@@ -17,18 +17,18 @@ _Last updated 2026-12-16. State of the project: `docs/PROJECT-STATE.md`. Plan an
 ## Waiting for the owner
 
 1. An opinion on the project pages, then a yes to release PR #18.
-2. Facts for the project texts. The site and the project's own pictures disagree:
-   - wheelbarrow: e-scooter motor in the text, petrol engine in the 3D pictures;
-   - wheelbarrow: the text says no CAD, the pictures show 3D models;
-   - wheelbarrow: who made the drawings;
-   - charger: 800 N in the text, 981 N and 1079.1 N in the pictures;
-   - charger: 2023 or 2024.
+2. The charger year: the site says 2023 (festival 2023), one comparison picture says 2024. Kept at 2023.
+
+Project facts confirmed by the owner on 2026-12-16 and corrected in EN and FR:
+
+- wheelbarrow: reconditioned **petrol** scooter engine, never an e-scooter;
+- wheelbarrow: built without CAD; the owner made the 3D models and drawings after the build;
+- charger: 981 N is a 100 kg rider, 1079.1 N adds a 10 kg bicycle, 800 N is where FEA showed stress concentrations.
 
 ## Next
 
-1. Correct those texts, EN and FR.
-2. Home page with fewer choices: show five or six proposals from real websites before building.
-3. Paid Cohort 1: see "Open for payments" in `docs/PROJECT-STATE.md`.
+1. Home page with fewer choices: show five or six proposals from real websites before building.
+2. Paid Cohort 1: see "Open for payments" in `docs/PROJECT-STATE.md`.
 
 ## Rules
 

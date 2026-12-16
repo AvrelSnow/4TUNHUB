@@ -343,8 +343,8 @@ const en = {
       "motorised-wheelbarrow": {
         title: "Motorised wheelbarrow",
         outcome:
-          "A motorised wheelbarrow built by hand in three weeks — reconditioned e-scooter drive, comfortable for users from 1.5 m to 1.9 m.",
-        lead: "Built by hand, with a reconditioned e-\u2060scooter motor.",
+          "A motorised wheelbarrow built by hand in three weeks — reconditioned petrol scooter engine, comfortable for users from 1.5 m to 1.9 m.",
+        lead: "Built by hand, with a reconditioned petrol scooter engine.",
         headlines: [
           "A manual wheelbarrow tires people fast.",
           "Weld, cut, try it, correct it.",
@@ -353,15 +353,15 @@ const en = {
         facts: [
           { label: "Time to build", value: "3 weeks" },
           { label: "Fits users from", value: "1.5 to 1.9 m" },
-          { label: "Motor", value: "Reconditioned e-\u2060scooter" },
+          { label: "Engine", value: "Reconditioned petrol scooter" },
           { label: "Made", value: "Entirely by hand" },
         ],
         problem:
           "On Cameroon's building sites and farms, a manual wheelbarrow demands heavy, sustained effort — it tires workers fast and excludes anyone with less upper-body strength. The brief: a motorised wheelbarrow that's easy and comfortable to use across heights from 1.5 m to 1.9 m, on a tight budget, and with no 3D modelling or simulation tools available.",
         approach:
-          "Purely hands-on engineering — welding, cutting and assembling the frame from measurement and iteration, with no CAD or FEA to fall back on; every decision made physically and corrected in the workshop. A three-week sourcing hunt landed a reconditioned e-scooter motor with a pre-mounted 35–40 cm wheel, ideal for the height range. When a collaborator, Badou, flagged that shorter users were poorly served and an adjustable mechanism blew the budget, the fix was to enlarge the wheel diameter — raising the whole frame just enough. A constraint became a design principle.",
+          "Purely hands-on engineering — welding, cutting and assembling the frame from measurement and iteration, with no CAD or FEA to fall back on; every decision made physically and corrected in the workshop. A three-week sourcing hunt landed a reconditioned petrol scooter engine with a pre-mounted 35–40 cm wheel, ideal for the height range. When a collaborator, Badou, flagged that shorter users were poorly served and an adjustable mechanism blew the budget, the fix was to enlarge the wheel diameter — raising the whole frame just enough. A constraint became a design principle.",
         results:
-          "Completed in three weeks and validated as comfortable for men from 1.75–1.90 m and women from 1.50–1.90 m, the motor cutting operator effort and extending working time well beyond a manual barrow. The real lesson was about tool scope: a CAD-and-simulation route would have added four to six weeks here for no proportional gain. The right tool is the one the job actually needs.",
+          "Completed in three weeks and validated as comfortable for men from 1.75–1.90 m and women from 1.50–1.90 m, the engine cutting operator effort and extending working time well beyond a manual barrow. The real lesson was about tool scope: a CAD-and-simulation route would have added four to six weeks here for no proportional gain. The 3D models and drawings on this page were made after the build, to document it. The right tool is the one the job actually needs.",
       },
       "pedal-power-charger": {
         title: "Pedal-power mobile phone charger",
@@ -383,7 +383,7 @@ const en = {
         problem:
           "Frequent power cuts at the University of Douala regularly left students unable to charge their phones — part of a wider reality of unreliable electricity across Cameroon. As project leader I set a team of three at HTTTC a hard goal: design and build a human-powered charger in three weeks for the Science & Engineering Festival, on a tight budget, with no prior weldment or FEA experience, and comfortable for users from the 5th to the 95th percentile.",
         approach:
-          "We worked to Design-for-Manufacturing and an Empathize–Define–Ideate–Prototype–Test loop; I taught myself advanced SolidWorks weldment and FEA in a week to hold the deadline. Most of the effort went into the frame — a double-groove pulley transmission and all the electronics packaged inside the structure. When FEA exposed stress concentrations at critical joints above 800 N, I added strategic gusset reinforcements against fatigue, and chose hollow steel tubing for its strength-to-weight ratio.",
+          "We worked to Design-for-Manufacturing and an Empathize–Define–Ideate–Prototype–Test loop; I taught myself advanced SolidWorks weldment and FEA in a week to hold the deadline. Most of the effort went into the frame — a double-groove pulley transmission and all the electronics packaged inside the structure. We sized the stand for a 100 kg rider (981 N) on a 10 kg bicycle: 1,079.1 N in total. When FEA exposed stress concentrations at critical joints above 800 N, I added strategic gusset reinforcements against fatigue, and chose hollow steel tubing for its strength-to-weight ratio.",
         results:
           "A working prototype presented at the HTTTC Festival, proving human-powered charging as a viable answer for energy-scarce settings. The simulation-driven approach caught structural weaknesses before fabrication and cut costly physical iterations. It's also where a principle stuck: designing for anthropometric diversity isn't a constraint — it's the measure of a design's real-world value.",
         videoNote: "The project's own animation. On-screen text is in English.",
@@ -505,25 +505,25 @@ const en = {
         "Manufactured braking shoes (CC2200)",
       ],
       "motorised-wheelbarrow": [
-        "Motor assembly — exploded view",
+        "Scooter engine — exploded view",
         "3D model — full assembly",
-        "3D model — detail view",
-        "Motor components — view 2",
-        "Motor components — view 1",
+        "3D model — the engine under the tray",
+        "Scooter engine — carburettor parts",
+        "Scooter engine — transmission parts",
       ],
       "pedal-power-charger": [
         "Power-transmission calculations and gear-ratio optimisation",
         "Electrical circuit diagram and component layout",
         "Simplified CAD model prepared for FEA",
-        "Load conditions applied to the frame in FEA",
-        "Support structure — critical load-bearing components",
+        "Forces on the bicycle with a 100 kg rider (981 N)",
+        "Support structure — parts, applied loads and fixed points",
         "Von Mises stress under 800 N loading",
         "Support structure — alternate perspective",
         "3D model — view 1",
         "3D model — view 2",
         "3D model — view 3",
         "Rear mount assembly",
-        "Force analysis of the pedal mechanism",
+        "Total weight on the stand: 100 kg rider and 10 kg bicycle",
       ],
       "beans-unwrapping-machine": [
         "Explanation drawing — component layout and assembly",
