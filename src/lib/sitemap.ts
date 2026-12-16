@@ -104,13 +104,6 @@ export const siteTree: SiteNode[] = [
     desc: "Technical training, CAD/SolidWorks workshops, courses & professional development.",
     children: [
       {
-        key: "cohort",
-        label: "CSWA Bootcamp · Cohort 0",
-        href: "/academy/cohort-0",
-        status: "active",
-        desc: "The free first cohort: 20 seats by application, 8 evening sessions in October.",
-      },
-      {
         key: "lsdyna",
         label: "YouTube videos",
         href: "/academy/youtube",

@@ -11,7 +11,6 @@ import { Media } from "@/components/ui/Media";
 import { Rail, RailItem } from "@/components/ui/Rail";
 import { LogoChip } from "@/components/ui/LogoChip";
 import { SectionHeader } from "@/components/ui/Section";
-import { CohortFeature } from "@/components/CohortFeature";
 import { Testimonials } from "@/components/Testimonials";
 import { MachineShow, type ShownMachine } from "@/components/machine3d/MachineShow";
 import { TrailPreview } from "@/components/trail/TrailPreview";
@@ -179,9 +178,6 @@ export default async function Home({
           </Container>
         </section>
       )}
-
-      {/* COHORT 0, while applications are open. */}
-      <CohortFeature locale={locale} dict={dict} />
 
       {/* 3 · WHAT WE DO — four tiles, four hues. Each tile answers the
           pointer with light in its pillar's colour and carries its own

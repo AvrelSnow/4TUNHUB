@@ -361,7 +361,7 @@ export const phases: Phase[] = [
   {
     id: "8",
     name: "Cohort 0",
-    status: "active",
+    status: "done",
     goal:
       "Turn the launch into twenty seated students and, by mid-November, the first real evidence 4TUNHub has ever had: a pass rate and testimonials.",
     items: [
@@ -371,23 +371,7 @@ export const phases: Phase[] = [
       "Partner: MKV Academy under a written agreement (1 Oct); Joseph Celestine Donald, CSWE, co-teaches ✓",
       "Applications closed 11 October ✓ · selections sent by 11 October ✓",
       "Eight sessions, 21 Oct – 13 Nov",
-      "Results, testimonials, then Cohort 1 on evidence",
-    ],
-  },
-  {
-    id: "9",
-    name: "Paid Cohort 1 — taking payments",
-    status: "next",
-    goal:
-      "Take the first payment safely: a provider-hosted Mobile Money link, honest terms of sale, and nothing on 4tunhub.com that ever holds a buyer's money or PIN.",
-    items: [
-      "Payment-readiness gap review ✓ (docs/security/09-payment-readiness.md)",
-      "Provider compared and chosen: Fapshi first ✓",
-      "Terms of sale, refunds and privacy update approved ✓ (live, EN + FR; refunds now follow the 15-day rule of 2026-12-12)",
-      "Allow-listed payment link in commerce.ts ✓ (https on fapshi.com only)",
-      "Fapshi account opened, 2FA on, test payment and refund (Fortune)",
-      "Cohort 1 price, the link and a Pay button with the scam warning on the cohort page",
-      "Register an établissement, then move to CinetPay or Notch Pay for cards and lower fees",
+      "Pages removed from the site on 2026-12-16 ✓",
     ],
   },
   {
@@ -445,6 +429,13 @@ export type Decision = {
 };
 
 export const decisions: Decision[] = [
+  {
+    decision:
+      "The cohorts are off the platform (owner, 2026-12-16). Cohort 1: no paid-seat terms, no refund rules for seats, and phase 9 is gone from the plan. Cohort 0: its pages, application form, banners and terms are removed, and its address leads to the Academy.",
+    rationale:
+      "The owner's decision. The site should not describe a sale that is not coming, nor a bootcamp whose applications closed in October. The privacy page still says what is held about the 2026 applicants, because the data is still held. What was promised to the participants still stands. The removed pages stay in git history. Selling a machine pack will need its own sale and refund terms, written for digital files. Older entries in this log that mention the cohorts are kept as history.",
+    status: "locked",
+  },
   {
     decision:
       "Redesign (2026-09-19): light by day, dark by night, Apple-grade restraint. Supersedes the dark instrument panel.",

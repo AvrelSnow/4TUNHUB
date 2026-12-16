@@ -45,7 +45,6 @@ const en = {
     catalog: "Catalog",
     careers: "Careers",
     contact: "Contact",
-    cohort: "Cohort 0",
     lsdyna: "YouTube videos",
     path: "Engineering Thinking",
     waitlist: "Waitlist",
@@ -115,13 +114,6 @@ const en = {
     subtitle:
       "Mechanical design, FEA simulation and hands-on CAD training from Dschang, Cameroon. Every lesson comes from a machine that was actually built.",
 
-    cohort: {
-      eyebrow: "Applications open",
-      title: "CSWA Bootcamp · Cohort 0",
-      body: "Eight live evenings from 21 October to get ready for the Certified SolidWorks Associate exam, taught in partnership with MKV Academy. Free for 20 selected people, and a free exam voucher for everyone who finishes. In English.",
-      cta: "Apply by 11 October",
-      more: "See the programme",
-    },
     primaryCta: "Work with us",
     secondaryCta: "Explore services",
     learnMore: "Learn more",
@@ -1730,329 +1722,7 @@ const en = {
     },
   },
 
-  /** The announcement bar above the header while Cohort 0 applications are open. */
-  ribbon: {
-    text: "CSWA Bootcamp · Cohort 0 is free, with 20 seats. Applications close 11 October.",
-    short: "Free CSWA Bootcamp · Cohort 0",
-    cta: "Apply",
-  },
 
-  cohort: {
-    metaTitle: "CSWA Bootcamp · Cohort 0",
-    metaDescription:
-      "A free, eight-session CSWA preparation bootcamp taught live in English by Donfack Fortune and Joseph Celestine Donald, in partnership with MKV Academy. 20 seats by application, and a free exam voucher on finishing. October–November 2026.",
-    back: "Academy",
-    eyebrow: "4TUNHub Academy",
-    title: "CSWA Bootcamp. Cohort 0.",
-    /** Followed by the MKV Academy logo, which links to their site. */
-    inPartnership: "In partnership with",
-    subtitle:
-      "Eight live evenings to get you ready for the Certified SolidWorks Associate exam. Free for the 20 people we select — and everyone who finishes leaves with a free exam voucher.",
-    apply: "Apply for a seat",
-    closesOn: "Applications close Sunday 11 October. Seats are given out as applications come in.",
-    closed:
-      "Applications closed on 11 October and Cohort 0 is under way. Leave your address and you hear first about what comes next.",
-    closedCta: "Keep me posted",
-    /** Replaces the application copy once applications have closed. */
-    running: {
-      eyebrow: "Under way",
-      title: "The dates.",
-      heading: "Who teaches Cohort 0.",
-      intro:
-        "Twenty engineers, eight evenings, two instructors. The results are published in the week of 16 November.",
-    },
-    facts: [
-      { label: "Price", value: "Free" },
-      { label: "Seats", value: "20, by application" },
-      { label: "Dates", value: "21 Oct – 13 Nov 2026" },
-      { label: "Schedule", value: "Wed & Fri, 19:30–20:30" },
-      { label: "Where", value: "Online, link sent to you" },
-      { label: "Language", value: "English" },
-    ],
-    outcome: {
-      eyebrow: "What you leave with",
-      title: "Ready to sit the CSWA.",
-      body: "By the last Friday you will have modelled exam-style parts, built an assembly, answered mass-property questions in the format the exam checks, and passed two timed mock exams. Between sessions, one exercise a week in a small WhatsApp group. Finish the cohort and you also leave with a free CSWA exam voucher.",
-    },
-    syllabus: {
-      eyebrow: "The programme",
-      title: "Four weeks, mapped to what the exam tests.",
-      wednesday: "Wednesday",
-      friday: "Friday",
-      exercise: "Exercise",
-      weeks: [
-        {
-          label: "Week 1",
-          dates: "21–23 Oct",
-          wed: "Sketching, relations and fully defined sketches",
-          fri: "Extrude, revolve and cut: a first exam-style part",
-          ex: "Two parts from drawings",
-        },
-        {
-          label: "Week 2",
-          dates: "28–30 Oct",
-          wed: "Fillets, patterns, shells and ribs",
-          fri: "Materials and mass properties, in the answer format the CSWA checks",
-          ex: "Three mass-property parts",
-        },
-        {
-          label: "Week 3",
-          dates: "4–6 Nov",
-          wed: "Assemblies and mates",
-          fri: "Coordinate systems and the centre of mass of an assembly",
-          ex: "One assembly, three questions",
-        },
-        {
-          label: "Week 4",
-          dates: "11–13 Nov",
-          wed: "Drawings, then exam strategy and timing",
-          fri: "A timed mock exam, reviewed live",
-          ex: "Mock exam 2, at home",
-        },
-      ],
-    },
-    deal: {
-      eyebrow: "The deal",
-      title: "Free, not casual.",
-      intro:
-        "A seat is free because we want the first results to be real. In return, we ask for three things.",
-      items: [
-        { title: "Be there", desc: "Attend at least 6 of the 8 sessions." },
-        { title: "Do the work", desc: "Hand in the weekly exercise." },
-        {
-          title: "Share the result",
-          desc: "Sit the final mock exam, share your score, and record a short video \u2014 half a minute, your own words, on what you can do now that you could not do in October.",
-        },
-      ],
-      note: "Miss the commitment and the seat goes to the next person on the waiting list.",
-    },
-    /**
-     * The conditions of a seat: follow both organisations that teach the
-     * cohort, and prove it with screenshots. The words live here; the URLs
-     * live in src/lib/cohort.ts.
-     */
-    requirements: {
-      eyebrow: "How to get a seat",
-      title: "Three steps, none of which cost money.",
-      intro:
-        "Cohort 0 is taught by 4TUNHub and MKV Academy, and following both is a condition of a seat. We check every follow: a seat goes to someone who has done it and can show it.",
-      steps: {
-        hub: {
-          title: "Follow 4TUNHub",
-          desc: "On LinkedIn and on YouTube. Cohort 0's results are announced there first.",
-        },
-        mkv: {
-          title: "Follow MKV Academy",
-          desc: "On LinkedIn and on YouTube. MKV Academy teaches Cohort 0 with us.",
-        },
-        proof: {
-          title: "Apply, with four screenshots",
-          desc: "One for each follow: 4TUNHub on LinkedIn, 4TUNHub on YouTube, MKV Academy on LinkedIn, MKV Academy on YouTube. You attach them to the application itself.",
-        },
-      },
-      links: {
-        hubLinkedin: "4TUNHub on LinkedIn",
-        youtube: "4TUNHub on YouTube",
-        mkvLinkedin: "MKV Academy on LinkedIn",
-        mkvYoutube: "MKV Academy on YouTube",
-        proof: "What counts as a screenshot",
-      },
-      /** The rule, said once and plainly, under the three steps. */
-      warning: {
-        title: "No screenshots, no seat.",
-        body: "The application cannot be sent without all four screenshots. Following without showing it does not count, and neither does showing three of the four.",
-      },
-    },
-
-    before: {
-      eyebrow: "Before you apply",
-      title: "What you need.",
-      items: [
-        {
-          title: "SolidWorks on your computer",
-          desc: "Any recent version. The Student Edition works.",
-        },
-        {
-          title: "One hour, twice a week",
-          desc: "Wednesday and Friday evenings, on a connection good enough for a video call. Replays cover a missed session.",
-        },
-      ],
-    },
-
-    /**
-     * The strongest line in the whole offer, and the reason most of the
-     * students Fortune teaches never sit this exam. It used to be the
-     * third card in "what you need", which is both the wrong section \u2014
-     * it is not a requirement, it is what you get \u2014 and far too quiet
-     * for the one fact that removes the objection.
-     */
-    voucher: {
-      eyebrow: "The best part",
-      title: "The exam, paid for.",
-      body: "Sitting the CSWA costs $99, and that single number is why most of the engineers who could pass it never take it. Everyone who finishes Cohort 0 receives a voucher for it, free, at the end of the four weeks.",
-      note: "Whether and when you sit the exam is still your choice \u2014 the voucher is yours either way.",
-      figure: { from: "$99", to: "$0" },
-    },
-    timeline: {
-      eyebrow: "Key dates",
-      items: [
-        { date: "Sun 11 Oct", label: "Applications close" },
-        { date: "Fri 16 Oct", label: "Every applicant gets a reply" },
-        { date: "Wed 21 Oct", label: "First session" },
-        { date: "Fri 13 Nov", label: "Timed mock exam" },
-      ],
-    },
-    form: {
-      heading: "Apply for Cohort 0.",
-      intro: "Five minutes. Follow both organisations first, then attach the four screenshots to this form: we check every one. We read every application as it arrives and reply to everyone by Friday 16 October.",
-      name: { label: "Full name", placeholder: "Jane Doe" },
-      email: { label: "Email", placeholder: "you@example.com" },
-      whatsapp: {
-        label: "WhatsApp number",
-        placeholder: "+237 6XX XX XX XX",
-        hint: "With the country code. The cohort's exercises run in a WhatsApp group.",
-      },
-      sw: {
-        label: "Your SolidWorks version",
-        placeholder: "Choose one",
-        options: {
-          "2025": "SolidWorks 2025",
-          "2024": "SolidWorks 2024",
-          "2023": "SolidWorks 2023",
-          older: "2022 or older",
-          student: "Student Edition",
-          none: "Not installed yet",
-        } as Record<string, string>,
-      },
-      why: {
-        label: "Why do you want a seat?",
-        placeholder: "Where you are with SolidWorks today, and what the CSWA would change for you.",
-        hint: "Two or three sentences is enough.",
-      },
-      proof: {
-        legend: "Your four screenshots",
-        hint: "One for each follow, showing Following or Subscribed with your own account visible. A screenshot from your phone is perfect; we shrink it before it is sent.",
-        add: "Add screenshot",
-        replace: "Replace",
-        preparing: "Preparing…",
-        added: "Added",
-        guide: "What counts as a screenshot",
-      },
-      draft: {
-        kept: "Your answers are kept on this device until you send them. The screenshots are not.",
-        restored: "Your answers from last time are back. Add the screenshots again.",
-        erase: "Erase my answers",
-      },
-      consent: "I agree that 4TUNHub and MKV Academy, who run Cohort 0 together, keep these details to review my application and may tell me about their future sessions.",
-      privacy: "Read the privacy note",
-      submit: "Send my application",
-      submitting: "Sending…",
-      emailInstead: "Send it by email",
-      errors: {
-        required: "This field is required.",
-        emailInvalid: "Enter a valid email address.",
-        whatsappInvalid: "Enter a WhatsApp number with its country code, e.g. +237 6XX XX XX XX.",
-        choose: "Please choose one.",
-        tooShort: "Please add a little more: two or three sentences.",
-        tooLong: "That's a bit long. Please shorten it.",
-        consent: "Please tick the box to continue.",
-        proofMissing: "Add this screenshot.",
-        proofType: "Use a JPG, PNG or WebP image.",
-        proofTooLarge: "This image is too large. A screenshot works better than a photo of the screen.",
-        proofUnreadable: "This image could not be read. Try a JPG or PNG screenshot.",
-        closed: "Applications for Cohort 0 are closed.",
-        rateLimited: "Too many submissions from this connection. Please wait a moment and try again.",
-        offline: "The connection dropped, so your application may not have been sent. Your answers are still here: check your connection and send it again.",
-        failed: "Something went wrong sending your application. Please try again, or send it by email.",
-        unavailable:
-          "Our application service isn't switched on yet, so this didn't send. Your answers are kept: send them by email instead.",
-      } as Record<string, string>,
-    },
-    /**
-     * The "send the screenshots" page. It exists because a mailto: link
-     * opens nothing on a phone with no mail client, and because an empty
-     * message tells nobody what counts as proof.
-     */
-    screenshots: {
-      back: "Cohort 0",
-      eyebrow: "One step left",
-      title: "Send your four screenshots.",
-      intro:
-        "Your application is in. It cannot be selected until we can see that you follow 4TUNHub and MKV Academy, on LinkedIn and on YouTube. Four screenshots, about two minutes.",
-      shots: {
-        hubLinkedin: {
-          title: "4TUNHub on LinkedIn",
-          desc: "The 4TUNHub company page showing Following rather than Follow. Your own profile picture or name in the corner is what makes it yours.",
-          cta: "Open 4TUNHub on LinkedIn",
-        },
-        hubYoutube: {
-          title: "4TUNHub on YouTube",
-          desc: "The 4TUNHUB channel showing Subscribed, signed in, with your account visible.",
-          cta: "Open 4TUNHub on YouTube",
-        },
-        mkvLinkedin: {
-          title: "MKV Academy on LinkedIn",
-          desc: "The MKV Academy page showing Following rather than Follow, with your profile visible.",
-          cta: "Open MKV Academy on LinkedIn",
-        },
-        mkvYoutube: {
-          title: "MKV Academy on YouTube",
-          desc: "MKV Academy's channel showing Subscribed, signed in, with your account visible.",
-          cta: "Open MKV Academy on YouTube",
-        },
-      },
-      send: {
-        title: "All four to one address.",
-        body:
-          "Attach the four images and send. The subject and the text are already written \u2014 put the name you applied with in the message, and nothing else is needed.",
-        cta: "Write the email",
-      },
-      mailSubject: "Screenshots",
-      mailBody:
-        "Name I applied with:\n\nAttached:\n1. My LinkedIn follow of 4TUNHub\n2. My YouTube subscription to 4TUNHUB\n3. My LinkedIn follow of MKV Academy\n4. My YouTube subscription to MKV Academy\n",
-      notes: [
-        {
-          title: "All four, or none counts",
-          body: "Selection only looks at applications whose four screenshots have arrived. Missing one is the same as missing all of them.",
-        },
-        {
-          title: "By 11 October",
-          body: "The same deadline as the application itself. Screenshots that arrive after it cannot be counted, because selection will already be under way.",
-        },
-        {
-          title: "Use your own name",
-          body: "Send them under the name you applied with. We match every screenshot to an application by hand, and an address we do not recognise is one we cannot place.",
-        },
-        {
-          title: "If you cannot send them",
-          body: "Write to us anyway and say why. We would rather sort it out than lose someone over a screenshot.",
-        },
-      ],
-      notApplied: "Haven't applied yet? Start there",
-    },
-
-    success: {
-      title: "Application received.",
-      body: "Thank you: your details and your four screenshots are in. Seats are given out as applications come in, and we reply to every applicant by Friday 16 October, by email and on WhatsApp.",
-      reference: "Your reference",
-      receipt: "A copy is on its way to your inbox. If you write to us, keep this reference in the subject.",
-      noReceipt: "Keep this reference. If you write to us, put it in the subject.",
-    },
-    /** The automatic receipt. {name} and {ref} are filled in by the server. */
-    receipt: {
-      subject: "Your application to 4TUNHub Cohort 0 · {ref}",
-      body: "Dear {name},\n\nThank you for applying to 4TUNHub Cohort 0. We have your application and your four screenshots.\n\nYour reference is {ref}. If you need to write to us, simply reply to this email so it stays with your application.\n\nWe reply to every applicant by Friday 16 October.\n\nWarm regards,\nDonfack Fortune\n4TUNHub",
-    },
-    instructor: {
-      eyebrow: "Who teaches",
-      coEyebrow: "Co-instructor · MKV Academy",
-      coBody: "Certified SOLIDWORKS Expert and co-founder of MKV Academy, which publishes technical e-books and courses for engineers. He shares the teaching of Cohort 0 and the guidance on its practical work.",
-      coCta: "Visit MKV Academy",
-      title: "Donfack Fortune",
-      body: "Mechanical engineer and state-accredited educator: CSWP-certified and a CSWE candidate. He has taught more than 300 students.",
-      cta: "Read his story",
-    },
-  },
 
   waitlist: {
     eyebrow: "Waitlist",
@@ -2060,12 +1730,6 @@ const en = {
     subtitle:
       "Most of the 4TUNHub ecosystem is still being built. Choose what you want to hear about and we'll write when it's ready — not before.",
 
-    openNow: {
-      badge: "Open now",
-      title: "CSWA Bootcamp · Cohort 0 is taking applications.",
-      body: "Free, 20 seats, eight live evenings from 21 October. Don't wait for a list — apply.",
-      cta: "Apply for a seat",
-    },
 
     insteadCta: "Rather talk to a person? Write to us",
 
@@ -2085,7 +1749,7 @@ const en = {
         },
         academy: {
           title: "Academy courses",
-          desc: "The CSWA bootcamp, and the GD&T and technical-drawing course. Dates are announced once they are fixed.",
+          desc: "The GD&T and technical-drawing course, and what follows it. Dates are announced once they are fixed.",
           when: "Dates to come",
         },
         lsdyna: {
@@ -2145,11 +1809,7 @@ const en = {
       bands: {
         academy: {
           title: "Hear when a course opens.",
-          body: "Leave an address and you'll know the day a course opens — the CSWA bootcamp, or the GD&T course. One email, nothing in between.",
-        },
-        cohort: {
-          title: "Twenty seats. If you don't get one, don't disappear.",
-          body: "Leave your address and this list hears first about what comes next. One email, nothing in between.",
+          body: "Leave an address and you'll know the day a course opens, such as the GD&T course. One email, nothing in between.",
         },
         lsdyna: {
           title: "The next episode, with its files.",
@@ -2162,36 +1822,36 @@ const en = {
       },
       footer: {
         title: "Be told when something opens.",
-        body: "Course dates and cohort openings — one email when there's a seat to take.",
+        body: "Course dates and new releases. One email when something opens.",
       },
     },
   },
 
   privacy: {
     title: "Privacy",
-    updated: "Last updated 12 December 2026",
+    updated: "Last updated 16 December 2026",
     intro:
       "This site collects personal details only when you send them through a form, and stores almost nothing in your browser. This note says what we keep, why, for how long, and how to have it removed.",
     sections: [
       {
         title: "What we collect",
-        body: "The contact form asks for your name, your email and your message. A cohort application also asks for your WhatsApp number, your SolidWorks version, why you want a seat, and four screenshots of your follows. Cohort 0 applicants also gave us their LinkedIn profile and their school or employer. The waitlist asks for an email address, a name if you care to give one, and which subjects you want to hear about. The YouTube videos asks for an email address before its files download: it joins the same list, for new episodes only. If you pay for a seat, Fapshi handles the payment: we see your name, the Mobile Money number that paid, the amount, the date and the payment reference, never your PIN.",
+        body: "The contact form asks for your name, your email and your message. People who applied to our free bootcamp in 2026 also gave us their WhatsApp number, their SolidWorks version, their reasons for applying, screenshots of their follows, their LinkedIn profile and their school or employer. That form is closed. The waitlist asks for an email address, a name if you care to give one, and which subjects you want to hear about. The YouTube videos asks for an email address before its files download: it joins the same list, for new episodes only.",
       },
       {
         title: "Why",
-        body: "To reply to you. For applications, also to select the cohort and to run it: the weekly exercises happen in a WhatsApp group of accepted participants. For the waitlist, to write to you when the thing you asked about opens — and about nothing else. To leave the list, reply “stop” to any email we send you, or write to the address below: we take you off the day we read it.",
+        body: "To reply to you. The bootcamp details served to choose the participants and to run the bootcamp with them. For the waitlist, to write to you when the thing you asked about opens — and about nothing else. To leave the list, reply “stop” to any email we send you, or write to the address below: we take you off the day we read it.",
       },
       {
         title: "Where it goes",
-        body: "Five companies handle any of it, and only to do a job we asked them to do: Resend delivers form submissions to our inbox, which is a Gmail account run by Google, Netlify hosts the site and keeps ordinary server logs, Fapshi processes payments for paid seats under its own privacy terms, and — only if you allow it — Umami counts anonymous visits. The YouTube videos's videos, and the recorded sessions on the Academy page, play from YouTube, which is contacted only when you press play or open a session. A Cohort 0 application is also seen by MKV Academy, which runs the cohort with us; both of us may write to you about later sessions and workshops, and either will stop if you ask. Beyond that we do not sell or share your details, and we never add you to a mailing list without asking.",
+        body: "Four companies handle any of it, and only to do a job we asked them to do: Resend delivers form submissions to our inbox, which is a Gmail account run by Google, Netlify hosts the site and keeps ordinary server logs, and — only if you allow it — Umami counts anonymous visits. The YouTube videos's videos, and the recorded sessions on the Academy page, play from YouTube, which is contacted only when you press play or open a session. The applications to the 2026 bootcamp were also seen by MKV Academy, which ran it with us; both of us may write to you about later sessions and workshops, and either will stop if you ask. Beyond that we do not sell or share your details, and we never add you to a mailing list without asking.",
       },
       {
         title: "Outside Cameroon",
-        body: "Fapshi is Cameroonian. Resend, Google, Netlify and Umami are not: what they handle is kept outside Cameroon, in the United States for Resend. So when you send us a form, your details leave the country. In Cameroon, personal data is protected by Law No. 2024/017 of 23 December 2024.",
+        body: "Resend, Google, Netlify and Umami are not Cameroonian companies: what they handle is kept outside Cameroon, in the United States for Resend. So when you send us a form, your details leave the country. In Cameroon, personal data is protected by Law No. 2024/017 of 23 December 2024.",
       },
       {
         title: "How long we keep it",
-        body: "Applications that are not selected are deleted within three months. Participants' details are kept while the cohort runs and for twelve months after it, unless you ask us to delete them sooner. Payment records are the exception: we keep them for ten years, as OHADA accounting rules require, and use them for nothing else.",
+        body: "Bootcamp applications that were not selected are deleted within three months. Participants' details are kept for twelve months after the bootcamp, unless you ask us to delete them sooner.",
       },
       {
         title: "Cookies",
@@ -2271,13 +1931,6 @@ const en = {
           refuse: "It only exists once you join. Clearing your browser data removes it.",
         },
         {
-          what: "A cohort application you have started",
-          key: "4tun.apply",
-          why: "Keeps your name, email, WhatsApp number, SolidWorks version and reason for applying, so a dropped connection does not cost you your answers. The screenshots are not kept.",
-          kept: "Your browser, on this device, until you send the application. After 14 days it is deleted the next time you open the form.",
-          refuse: "Press “Erase my answers” on the form. Do that on a shared computer.",
-        },
-        {
           what: "Interface sounds",
           key: "4tun.sound",
           why: "Remembers whether you turned the sounds on or off.",
@@ -2287,7 +1940,7 @@ const en = {
         {
           what: "Anonymous visit counting",
           key: "Umami — no cookie, nothing stored on your device",
-          why: "Which pages are read, from which country, on what kind of device and which site sent you — plus four events: a waitlist signup, an application, a message sent, a library file downloaded.",
+          why: "Which pages are read, from which country, on what kind of device and which site sent you — plus three events: a waitlist signup, a message sent, a library file downloaded.",
           kept: "On the analytics provider's servers, as counts. No name, no address, nothing that identifies a person.",
           refuse: "Yes. It does not run at all until you accept, and you can switch it off here at any time.",
         },
@@ -2316,7 +1969,7 @@ const en = {
 
   terms: {
     title: "Terms of use",
-    updated: "Last updated 12 December 2026",
+    updated: "Last updated 16 December 2026",
     intro:
       "The rules of this site and of the training we run. Written plainly, because terms nobody reads protect nobody.",
     sections: [
@@ -2326,31 +1979,7 @@ const en = {
       },
       {
         title: "What this site is",
-        body: "Information about our engineering services, our training and our projects, plus forms for contacting us, applying for a cohort and joining a waiting list. Nothing here is engineering advice to build from without an engagement: the projects describe work done under conditions that were ours, not yours.",
-      },
-      {
-        title: "A Cohort 0 seat",
-        body: "Seats are free and given by selection, not by order of arrival. A seat asks three things in return: attend at least 6 of the 8 sessions, hand in the weekly exercise, and sit the final mock exam, share your score and record a short video about it. Miss them and the seat passes to the waiting list \u2014 that is the whole of it, and there is nothing to pay at any point.",
-      },
-      {
-        title: "Paying for a seat",
-        body: "No paid training is on sale yet. When it is, it will be sold at the price shown on its page at the moment you pay, in CFA francs. Payment will be by MTN Mobile Money or Orange Money through Fapshi, a Cameroonian payment provider; we do not take cards yet. The seller is Donfack Fortune, trading as 4TUNHub in a personal capacity: 4TUNHub is not yet a registered company. Your seat is confirmed when we have matched your payment to your application and written to you, normally within two working days.",
-      },
-      {
-        title: "Refunds",
-        body: "You have 15 days from the day you pay to change your mind, without giving a reason, and we refund the full amount. There is one limit: once you have attended two live sessions, the full refund no longer applies, even within the 15 days. After the 15 days, we refund half until the second live session, and nothing from that session on. To ask, write to the address at the foot of this page. If we cancel or postpone a cohort, you choose: the full amount back, or a seat in the next one. Refunds go back by Mobile Money to the number that paid, within 7 days of your request.",
-      },
-      {
-        title: "Pay only through this site",
-        body: "When paid places open, we will take payment only through the payment link on this site, which opens a Fapshi page. We never ask you to send money to a personal Mobile Money number, by WhatsApp message, or to anyone who contacts you saying they are us. If someone does, do not pay, and tell us.",
-      },
-      {
-        title: "The sessions are recorded",
-        body: "Every live session is recorded so that anyone who misses one can catch up. Your name, your voice and anything you share on screen may be in that recording, and recordings may be published or reused in our teaching. If you would rather not appear, keep your camera off and say so in the group: we will not press you, and it costs you nothing in the cohort.",
-      },
-      {
-        title: "The exam voucher",
-        body: "Everyone who completes the cohort as described above receives a CSWA exam voucher at no cost. If our supply of vouchers changes or fails for reasons outside our control, we will say so publicly and immediately \u2014 and we will not have taken your money for it. Sitting the exam, and passing it, remains yours to do: we prepare you for it and promise nothing about the result.",
+        body: "Information about our engineering services, our training and our projects, plus forms for contacting us and joining a waiting list. Nothing here is engineering advice to build from without an engagement: the projects describe work done under conditions that were ours, not yours.",
       },
       {
         title: "What you send us",
@@ -2362,7 +1991,7 @@ const en = {
       },
       {
         title: "Not affiliated, and a word about names",
-        body: "SOLIDWORKS and CSWA are trademarks of Dassault Syst\u00e8mes. 4TUNHub is not part of Dassault Syst\u00e8mes, is not endorsed by them, and does not award their certifications: we prepare people to sit the exam, which they take with the certifying body. Cohort 0 is taught in partnership with MKV Academy.",
+        body: "SOLIDWORKS and CSWA are trademarks of Dassault Systèmes. 4TUNHub is not part of Dassault Systèmes, is not endorsed by them, and does not award their certifications.",
       },
       {
         title: "Other people's sites",
@@ -2370,11 +1999,11 @@ const en = {
       },
       {
         title: "What we do not promise",
-        body: "The site is provided as it is. We keep it running and correct what we find, but we do not promise it is available at every moment or free of every error. Free training is given in good faith and carries no warranty. Paid training follows the sections on paying and refunds above; other paid work is governed by the contract signed for it, not by this page.",
+        body: "The site is provided as it is. We keep it running and correct what we find, but we do not promise it is available at every moment or free of every error. Free training is given in good faith and carries no warranty. Paid work is governed by the contract signed for it, not by this page.",
       },
       {
         title: "Changes, and the law that applies",
-        body: "These terms may change as the ecosystem grows. The date above says when they last did, and a change is never applied backwards to a cohort already running. Cameroonian law applies, and we would far rather settle anything by writing to each other first.",
+        body: "These terms may change as the ecosystem grows. The date above says when they last did, and a change is never applied backwards to training already given or under way. Cameroonian law applies, and we would far rather settle anything by writing to each other first.",
       },
     ],
     contact: "Questions about any of this \u2014 write to",

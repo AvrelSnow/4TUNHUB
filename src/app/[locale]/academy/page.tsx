@@ -7,7 +7,6 @@ import { ArrowLink } from "@/components/ui/ArrowLink";
 import { CtaPanel } from "@/components/ui/CtaPanel";
 import { Reveal } from "@/components/ui/Reveal";
 import { Media } from "@/components/ui/Media";
-import { CohortFeature } from "@/components/CohortFeature";
 import { SessionCard } from "@/components/SessionCard";
 import { EmailCaptureBand } from "@/components/EmailCaptureBand";
 import { UntilJoined } from "@/components/UntilJoined";
@@ -17,7 +16,6 @@ import { LIBRARY_PATH, episodePath, episodes } from "@/lib/lsdyna";
 import { FREE_RESOURCES_PATH } from "@/lib/free-resources";
 import { PATH_ROOT } from "@/lib/engineering-thinking";
 import { SHELF_PATH } from "@/lib/shelf";
-import { COHORT_PATH, applicationsOpen } from "@/lib/cohort";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
@@ -65,23 +63,14 @@ export default async function AcademyPage({ params }: Params) {
         intro={t.subtitle}
         actions={
           <>
-            {/* While Cohort 0 is recruiting, the hero sends people there. */}
-            {applicationsOpen() ? (
-              <Button as="a" href={localizeHref(locale, COHORT_PATH)} size="lg">
-                {dict.home.cohort.cta}
-              </Button>
-            ) : (
-              <Button as="a" href={localizeHref(locale, "/waitlist?track=academy")} size="lg">
-                {t.primaryCta}
-              </Button>
-            )}
+            <Button as="a" href={localizeHref(locale, "/waitlist?track=academy")} size="lg">
+              {t.primaryCta}
+            </Button>
             <ArrowLink href="#start">{t.secondaryCta}</ArrowLink>
           </>
         }
       >
       </PageHero>
-
-      <CohortFeature locale={locale} dict={dict} />
 
       {/* START HERE — three ways in, by what the visitor wants to do, each
           with a real preview: our own page, covers from the Library,
@@ -200,27 +189,15 @@ export default async function AcademyPage({ params }: Params) {
         moreHref={localizeHref(locale, "/waitlist")}
       />
 
-      {/* 6 · ENROLMENT — with the list right above it, a second "join the
-          waitlist" button would be asking twice for the same thing. While
-          Cohort 0 is open the page closes on the seat instead; once it is
-          closed this panel only offers the list, so it leaves with it. */}
-      {applicationsOpen() ? (
+      {/* 6 · ENROLMENT: offers the list, so it leaves once someone joined. */}
+      <UntilJoined>
         <CtaPanel
           title={t.cta.title}
           subtitle={t.cta.subtitle}
-          primary={{ label: dict.home.cohort.cta, href: localizeHref(locale, COHORT_PATH) }}
+          primary={{ label: t.cta.primary, href: localizeHref(locale, "/waitlist?track=academy") }}
           secondary={{ label: t.cta.secondary, href: localizeHref(locale, "/projects") }}
         />
-      ) : (
-        <UntilJoined>
-          <CtaPanel
-            title={t.cta.title}
-            subtitle={t.cta.subtitle}
-            primary={{ label: t.cta.primary, href: localizeHref(locale, "/waitlist?track=academy") }}
-            secondary={{ label: t.cta.secondary, href: localizeHref(locale, "/projects") }}
-          />
-        </UntilJoined>
-      )}
+      </UntilJoined>
     </div>
   );
 }

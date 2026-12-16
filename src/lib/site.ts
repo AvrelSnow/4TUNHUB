@@ -21,7 +21,7 @@ export const OG_IMAGE = {
   type: "image/jpeg",
 };
 
-/** The Academy card: what a shared Academy or cohort link shows. */
+/** The Academy card: what a shared Academy link shows. */
 export const ACADEMY_OG_IMAGE = {
   url: `${SITE_URL}/academy-card.jpg`,
   width: 1200,
@@ -39,7 +39,7 @@ export const WHATSAPP_COMMUNITY_URL =
   "https://chat.whatsapp.com/IGhDw4IiqJ0LfM4v8hNXpg?mode=gi_t";
 
 /** The founder's LinkedIn, where The REM newsletter runs. For the organisation's
- *  own page, use HUB_LINKEDIN_URL in cohort.ts. */
+ *  own page, use HUB_LINKEDIN_URL below. */
 export const LINKEDIN_URL =
   "https://www.linkedin.com/in/donfack-fortune-476904231";
 
@@ -47,7 +47,7 @@ export const LINKEDIN_URL =
  * published on Medium; the newsletter itself runs on LinkedIn. */
 export const MEDIUM_URL = "https://donfackfortune.medium.com";
 
-/** The channel: LS-DYNA and CAE tutorials. Following it is a condition of a Cohort 0 seat. */
+/** The channel: LS-DYNA and CAE tutorials. */
 export const YOUTUBE_URL = "https://www.youtube.com/@4TUNHUB";
 
 /** Public CAD models & assemblies from real projects. */
@@ -115,3 +115,6 @@ function organizationNode() {
     ],
   };
 }
+
+/** The 4TUNHub company page on LinkedIn, not the founder's profile. */
+export const HUB_LINKEDIN_URL = "https://www.linkedin.com/company/4tunhub/";

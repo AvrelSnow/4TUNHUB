@@ -40,6 +40,8 @@ Branch `claude/nostalgic-wozniak-d9373e`:
   animation, pictures, pack contents, figures, add to cart.
 - The large pack section on the home page is now a small catalog section.
 - `/store` redirects to `/catalog`.
+- The cohorts are gone: pages, application form, banners, seat and refund terms.
+  `/academy/cohort-0` redirects to `/academy`. The last version with them is `19d7064`.
 - The bar shows the round mark on phones and from 1024 to 1279 px, where the
   full logo no longer fits beside the cart and the Catalog link.
 

@@ -75,12 +75,6 @@ const securityHeaders = (wasm = false) => [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false, // don't advertise the framework
-  // The cohort application carries four screenshots (src/lib/cohort.ts,
-  // PROOF_LIMITS). 5 MB holds four at the per-file cap and stays under the
-  // host's 6 MB request ceiling; every other form is a few kilobytes.
-  experimental: {
-    serverActions: { bodySizeLimit: "5mb" },
-  },
   // The library moved from /academy/ls-dyna to /academy/youtube when it
   // stopped being only about LS-DYNA. Links already shared (video
   // descriptions, posts) keep working, with or without a language prefix.
@@ -93,6 +87,10 @@ const nextConfig: NextConfig = {
       { source: "/academy/ls-dyna/:path*", destination: "/academy/youtube/:path*", permanent: true },
       { source: "/:locale(en|fr)/academy/ls-dyna", destination: "/:locale/academy/youtube", permanent: true },
       { source: "/:locale(en|fr)/academy/ls-dyna/:path*", destination: "/:locale/academy/youtube/:path*", permanent: true },
+      // Cohort 0 left the site on 2026-12-16. Temporary, so the address can be
+      // used again if a new bootcamp opens.
+      { source: "/academy/cohort-0/:path*", destination: "/academy", permanent: false },
+      { source: "/:locale(en|fr)/academy/cohort-0/:path*", destination: "/:locale/academy", permanent: false },
       // The catalog replaced the hidden store page on 2026-12-16.
       { source: "/store", destination: "/catalog", permanent: true },
       { source: "/:locale(en|fr)/store", destination: "/:locale/catalog", permanent: true },

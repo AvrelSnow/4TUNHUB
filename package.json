@@ -4,7 +4,6 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "dev:apply": "cross-env NEXT_PUBLIC_PREVIEW_APPLICATIONS=open next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
