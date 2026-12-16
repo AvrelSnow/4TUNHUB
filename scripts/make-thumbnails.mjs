@@ -22,6 +22,10 @@ const targets = [
     .filter((f) => /\.webp$/.test(f) && !/-sm\.webp$/.test(f))
     .map((f) => join(ROOT, "camrail", f)),
   join(ROOT, "founder-portrait.webp"),
+  // The catalog: the machines' 3D pictures.
+  join(ROOT, "projects", "pedal-11.webp"),
+  join(ROOT, "projects", "wheelbarrow-5.webp"),
+  ...["front", "back", "inside", "open"].map((f) => join(ROOT, "..", "3d", "beans-unwrapping-machine", `${f}.webp`)),
 ];
 
 let before = 0;

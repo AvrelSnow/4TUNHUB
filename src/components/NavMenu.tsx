@@ -104,7 +104,7 @@ export function NavMenu({
           tick();
         }}
         className={cn(
-          "group/nav relative flex items-center gap-1 rounded-full px-3.5 py-2 text-sm transition-colors duration-200 hover:bg-foreground/5",
+          "group/nav relative flex items-center gap-1 rounded-full whitespace-nowrap px-3.5 py-2 lg:max-xl:px-2 text-sm transition-colors duration-200 hover:bg-foreground/5",
           open || active ? "text-foreground" : "text-muted hover:text-foreground",
           active ? "font-semibold" : "font-medium",
         )}

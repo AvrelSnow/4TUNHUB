@@ -58,7 +58,6 @@ const JOBS = [
   [PORTFOLIO, "the-design-simplification-for-the-fea-simulation.jpg", "projects/pedal-6.webp", 1200, { q: 80 }],
   [PORTFOLIO, "charges on bicycle.jpg", "projects/pedal-7.webp", 1200, { q: 80 }],
   [PORTFOLIO, "support-description.png", "projects/pedal-8.webp", 1200, { q: 82 }],
-  [PORTFOLIO, "Von-mises-stress.png", "projects/pedal-9.webp", 900, { q: 82 }],
   [PORTFOLIO, "support-description-2.png", "projects/pedal-10.webp", 1200, { q: 82 }],
   [PORTFOLIO, "real-one-ppmpc.273.png", "projects/pedal-11.webp", 1400, { q: 74 }],
   [PORTFOLIO, "real-one-ppmpc.274.png", "projects/pedal-12.webp", 1400, { q: 74 }],

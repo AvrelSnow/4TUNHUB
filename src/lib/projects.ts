@@ -172,7 +172,7 @@ export const projects: Project[] = [
     tools: ["SolidWorks weldment", "FEA", "Electronics"],
     image: `${IMG}/pedal-hero.webp`,
     /** Sheets 3–5 were readable drawings: now offered on request. */
-    gallery: [1, 2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map((n) => `${IMG}/pedal-${n}.webp`),
+    gallery: [1, 2, 6, 7, 8, 10, 11, 12, 13, 14, 15].map((n) => `${IMG}/pedal-${n}.webp`),
     video: { src: "/videos/pedal-power-charger.mp4", poster: `${IMG}/pedal-poster.webp` },
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/pedal-plan-${i + 1}.webp`),
     /**
@@ -184,7 +184,7 @@ export const projects: Project[] = [
     story: [
       { kind: "chapter", part: "problem", layout: "right", shot: "pedal-13", whole: true },
       { kind: "plate", shot: "pedal-12" },
-      { kind: "chapter", part: "approach", layout: "left", shot: "pedal-9", paper: true },
+      { kind: "chapter", part: "approach", layout: "left", shot: "pedal-11", whole: true },
       { kind: "chapter", part: "results", layout: "statement" },
     ],
   },

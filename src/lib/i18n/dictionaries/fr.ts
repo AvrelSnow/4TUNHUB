@@ -30,7 +30,7 @@ const fr: Dictionary = {
     resources: "Ressources",
     community: "Communauté",
     blog: "Blog",
-    store: "Boutique",
+    catalog: "Catalogue",
     careers: "Carrières",
     contact: "Contact",
     cohort: "Cohorte 0",
@@ -114,14 +114,14 @@ const fr: Dictionary = {
     learnMore: "En savoir plus",
     communityMore: "À propos de la communauté",
 
-    trust: {
-      label: "Le parcours du fondateur",
-      stats: [
-        { value: "7", unit: "", label: "projets d'ingénierie" },
-        { value: "300+", unit: "", label: "étudiants formés" },
-        { value: "3 200+", unit: "", label: "lecteurs de la newsletter The REM" },
-        { value: "2", unit: "", label: "universités où il enseigne" },
-      ],
+    academyBody: "Des leçons et des exercices gratuits, une étape à la fois. Commencez par les forces et les moments.",
+    academyCta: "Commencer le parcours",
+
+    catalog: {
+      eyebrow: "Catalogue",
+      title: "Nos machines, en fichiers prêts à construire.",
+      body: "Voyez nos machines en 3D et ce qu'un pack contiendra. Nos ebooks arrivent.",
+      cta: "Voir le catalogue",
     },
 
     doEyebrow: "Ce que nous faisons",
@@ -155,12 +155,6 @@ const fr: Dictionary = {
       viewAll: "Voir tous les projets",
     },
 
-    founder: {
-      eyebrow: "Le fondateur",
-      line: "4TUNHub est fondé par Donfack Fortune — ingénieur mécanicien, spécialiste de l'énergie et enseignant, ancien ingénieur mécanicien senior chez CAMRAIL, le chemin de fer national du Cameroun.",
-      cta: "Lire son parcours",
-    },
-
     outlook: {
       eyebrow: "À venir",
       title: "L'écosystème ne cesse de grandir.",
@@ -169,7 +163,6 @@ const fr: Dictionary = {
       items: [
         { key: "resources", title: "Ressources", desc: "E-books, modèles et références d'ingénierie." },
         { key: "community", title: "Communauté", desc: "Un espace où ingénieurs et étudiants construisent ensemble. Le groupe est déjà ouvert." },
-        { key: "store", title: "Boutique", desc: "Cours, outils et produits numériques payants — vendus en contexte." },
       ],
     },
 
@@ -191,26 +184,6 @@ const fr: Dictionary = {
       "Énergies renouvelables",
       "Conception pour la fabrication",
     ],
-
-    beam: {
-      eyebrow: "Essayez",
-      title: "Chargez la poutre. Regardez l'acier répondre.",
-      intro:
-        "Le calcul à la main derrière chaque vérification par éléments finis, dans votre navigateur. Faites varier la charge : contrainte, flèche et marge de sécurité réagissent.",
-      load: "Charge en bout",
-      deflection: "Flèche en bout",
-      stress: "Contrainte à l'encastrement",
-      safety: "Coefficient de sécurité",
-      spec: "Poutre console en acier, portée 1 m, section 30 × 50 mm, S235 (limite élastique 235 MPa), E = 200 GPa. Théorie des poutres d'Euler–Bernoulli. La couleur montre la contrainte de flexion, maximale à l'encastrement.",
-      scale: "Flèche dessinée ×10",
-      hint: "Utilisez le curseur ou faites glisser sur le dessin.",
-      states: {
-        ok: "Elle tient, avec de la marge.",
-        low: "Elle tient, mais sous une marge de calcul courante de 1,5.",
-        yield: "Elle plastifie : l'acier resterait déformé.",
-      },
-      cta: "Apprenez-le à l'Académie",
-    },
 
     conversion: {
       title: "Un problème d'ingénierie qui mérite d'être résolu ?",
@@ -451,9 +424,9 @@ const fr: Dictionary = {
     galleryTitle: "Documentation technique",
     /** Captions of the pictures used in the stories, by file name. */
     captions: {
+      "pedal-11": "Modèle 3D : le chargeur complet sur son châssis",
       "pedal-12": "Modèle 3D : la roue arrière sur son support",
       "pedal-13": "Modèle 3D : le coffre où les téléphones se rechargent",
-      "pedal-9": "Simulation : contrainte de von Mises dans le support de roue",
       "banana-2": "Essais de coupe à quatre angles de lame",
       "banana-3": "Comment la puissance arrive au disque à lames",
       "braking-1": "Le triangle de frein CC3300-AC, après le trajet Douala–Yaoundé",
@@ -492,7 +465,6 @@ const fr: Dictionary = {
         "Modèle CAO simplifié préparé pour la FEA",
         "Efforts sur le vélo avec un cycliste de 100 kg (981 N)",
         "Structure de support — pièces, charges appliquées et points fixes",
-        "Contrainte de von Mises sous charge de 800 N",
         "Structure de support — autre perspective",
         "Modèle 3D — vue 1",
         "Modèle 3D — vue 2",
@@ -1481,8 +1453,8 @@ const fr: Dictionary = {
     commerceNote: {
       eyebrow: "Gratuit et payant",
       title: "La plupart des ressources sont gratuites. Certaines seront payantes.",
-      body: "À mesure qu'arrivent des cours, e-books et boîtes à outils plus poussés, quelques-uns seront payants — toujours vendus en contexte, là où vous les trouvez. Aucun paywall séparé à franchir.",
-      cta: "Voir comment fonctionne la boutique",
+      body: "À mesure qu'arrivent des cours, e-books et boîtes à outils plus poussés, quelques-uns seront payants. Ce que nous vendons est dans le catalogue.",
+      cta: "Voir le catalogue",
     },
 
     cta: {
@@ -1494,45 +1466,62 @@ const fr: Dictionary = {
     },
   },
 
-  store: {
-    eyebrow: "Boutique",
-    title: "Le commerce, vendu là où c'est logique.",
-    subtitle:
-      "4TUNHub n'a pas de boutique séparée. Quand quelque chose est en vente — un cours, un e-book, un outil — vous l'achetez là où vous le trouvez. Cette page réunit simplement tout ce qui est achetable en une seule vue.",
-    primaryCta: "Explorer l'écosystème",
-    secondaryCta: "Être prévenu",
-
-    // Étiquette de jauge du panneau vide. Nomme la quantité mesurée, pour que
-    // les zéros de la boutique, du blog et des carrières se lisent comme trois
-    // relevés distincts et non comme un gabarit répété trois fois.
-    emptyReadout: "0 article en vente",
-    emptyEyebrow: "État actuel",
-    emptyTitle: "Rien n'est encore en vente — et c'est volontaire.",
-    emptyBody:
-      "Nous n'afficherons rien ici tant que ce ne sera pas réellement prêt et digne d'être payé. Dès que le premier cours, e-book ou outil sera lancé, il apparaîtra dans son pilier et dans cette vue, automatiquement.",
-
-    contextEyebrow: "Où vit le commerce",
-    contextTitle: "Acheter en contexte.",
-    contextIntro:
-      "Chaque article achetable est vendu au sein du pilier auquel il appartient — pas de silo de paiement séparé.",
-    context: {
-      academy: { title: "Academy", desc: "Cours et ateliers payants — achetés aux côtés des parcours gratuits." },
-      resources: { title: "Ressources", desc: "E-books, modèles et boîtes à outils — certains gratuits, d'autres payants." },
-      products: { title: "Produits", desc: "Licences logicielles et abonnements dès que les outils seront lancés." },
-    } as Record<string, { title: string; desc: string }>,
-    explore: "Explorer",
-
-    // Quand le catalogue se remplira, ces libellés décriront la grille en vente.
-    catalogEyebrow: "En vente maintenant",
-    catalogTitle: "Disponible à l'achat.",
-    priceFrom: "À partir de",
-
-    cta: {
-      title: "Vous voulez savoir dès qu'un article sort ?",
-      subtitle:
-        "Rejoignez la communauté ou écrivez-nous — nous vous préviendrons dès qu'il y aura quelque chose qui vaut la peine d'être acheté.",
-      primary: "Rejoindre la communauté",
-      secondary: "Nous contacter",
+  catalog: {
+    title: "Catalogue",
+    intro: "Les fichiers de nos machines, et nos ebooks à venir.",
+    machines: "Machines",
+    ebooks: "Ebooks",
+    soon: "Bientôt disponible",
+    machineKind: "Pack machine",
+    see3d: "Tourner en 3D",
+    seeProject: "Voir le projet",
+    ebook: {
+      title: "Les ebooks 4TUNHub",
+      body: "Des guides pratiques de CAO, de simulation par éléments finis et de conception pour la fabrication, tirés de notre propre travail.",
+    },
+    product: {
+      back: "Catalogue",
+      onePayment: "Un seul paiement pour tout le pack.",
+      beforePay: "Le prix final, la licence et les conditions de remboursement seront écrits ici avant l'ouverture du paiement.",
+      project: "Voir comment elle a été conçue et construite",
+      filesTitle: "Ce que le pack contiendra",
+      locked: "Dans le pack",
+      sample: "Gratuit, bientôt",
+      programsTitle: "Les logiciels qui ouvrent les fichiers",
+      figuresTitle: "La machine en chiffres",
+      ctaTitle: "Vous la voulez construite, ou adaptée à votre culture ?",
+      ctaBody: "Nous pouvons adapter la conception à vos besoins et suivre la fabrication avec vous.",
+      cta: "Nous écrire",
+      others: "Voir le catalogue",
+    },
+    gallery: {
+      turn3d: "Tourner en 3D",
+      help: "Glissez pour tourner. Cliquez sur la machine pour l'ouvrir.",
+      loading: "Chargement du modèle 3D…",
+      failed: "Le modèle 3D n'a pas pu démarrer sur cet appareil.",
+      open: "Ouvrir", close: "Fermer", stop: "Arrêter", turn: "Tourner", zoomIn: "Agrandir", zoomOut: "Réduire",
+      playFilm: "Lancer l'animation", stopFilm: "Arrêter l'animation",
+      model: "Modèle 3D", film: "Animation : la machine tourne et s'ouvre en ses pièces", views: "Vues de la machine",
+    },
+    items: {
+      "beans-unwrapping-machine": {
+        name: "Machine à décortiquer les haricots",
+        lead: "Le pack complet d'une machine pour petits agriculteurs : les fichiers pour l'étudier, la modifier et la construire.",
+        pictures: ["Modèle 3D : vue de derrière", "Modèle 3D : l'arbre et ses lames", "Modèle 3D : la machine ouverte en ses pièces"],
+        files: [
+          { name: "Tous les plans 2D", format: "PDF, DWG", free: false },
+          { name: "Un plan pour juger notre travail", format: "PDF", free: true },
+          { name: "Le modèle 3D complet", format: "SOLIDWORKS, STEP", free: false },
+          { name: "La liste des pièces", format: "PDF, Excel", free: false },
+          { name: "Comment nous l'avons conçue", format: "Vidéo", free: false },
+        ],
+        programs: [
+          "Le modèle STEP s'ouvre dans la plupart des logiciels de CAO, même gratuits.",
+          "Les fichiers SOLIDWORKS demandent SOLIDWORKS 2021 ou plus récent.",
+          "Les plans PDF s'ouvrent sur tout téléphone ou ordinateur.",
+        ],
+        figures: [{ label: "Dimensions, couvercle ouvert", value: "1,7 × 1,7 × 2,1 m" }],
+      },
     },
   },
 
@@ -2198,6 +2187,13 @@ const fr: Dictionary = {
           why: "Compte le nombre de fois où vous avez refusé la visite vidéo proposée sur la page d'accueil, pour ne plus poser la question après le cinquième refus.",
           kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
           refuse: "Il n'existe qu'à partir de votre premier refus. Effacer les données de votre navigateur le supprime.",
+        },
+        {
+          what: "Votre panier",
+          key: "4tun.cart",
+          why: "Retient les packs de machines mis dans le panier, pour les retrouver à la page suivante.",
+          kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
+          refuse: "Il n'existe qu'une fois un pack ajouté. Effacer les données de votre navigateur le supprime.",
         },
         {
           what: "Votre inscription à la liste",

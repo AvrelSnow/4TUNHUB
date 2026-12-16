@@ -19,7 +19,7 @@
  * hidden:
  *   the page still exists at its URL, but nothing links to it and it is
  *   left out of sitemap.xml. For pillars with nothing real in them yet
- *   (Products, Store, Resources, Blog, Careers): an empty room in the
+ *   (Products, Resources, Blog, Careers): an empty room in the
  *   menu makes the whole organisation read as a plan. Delete the flag
  *   the day a pillar has something real in it.
  * ============================================================
@@ -157,6 +157,16 @@ export const siteTree: SiteNode[] = [
     desc: "Engineering portfolio & case studies — the proof behind the ecosystem.",
   },
   {
+    key: "catalog",
+    label: "Catalog",
+    href: "/catalog",
+    status: "active",
+    // Top bar since 2026-12-16 (owner): it is what we sell, so it is never
+    // inside a menu. It replaces the hidden /store page.
+    placement: "primary",
+    desc: "Our machines as packs of files, with a page, a 3D model and a price each, and our own ebooks to come.",
+  },
+  {
     key: "solutions",
     label: "Solutions",
     href: "/solutions",
@@ -181,8 +191,8 @@ export const siteTree: SiteNode[] = [
     status: "active",
     // Primary since 2026-09-20. The Academy sells; the community is free
     // and live today, and a visitor who cannot tell those apart reads the
-    // whole site as a paid course catalogue. Sixth nav item, which is the
-    // ceiling — nothing else may join without something leaving.
+    // whole site as a paid course catalogue. With the catalog the phone list
+    // holds seven, which is the ceiling.
     placement: "primary",
     desc: "Engineers, students & partners — forums, events, collaboration.",
   },
@@ -194,15 +204,6 @@ export const siteTree: SiteNode[] = [
     hidden: true,
     placement: "footer",
     desc: "Engineering insight, project write-ups & thought leadership.",
-  },
-  {
-    key: "store",
-    label: "Store",
-    href: "/store",
-    status: "active",
-    hidden: true,
-    placement: "footer",
-    desc: "Not a silo — a deferred aggregated view over every item flagged `purchasable` across the pillars. Commerce lives in context (Academy, Resources, Products) until then.",
   },
   {
     key: "careers",

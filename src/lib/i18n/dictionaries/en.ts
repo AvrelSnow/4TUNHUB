@@ -4,6 +4,18 @@
  * missing/renamed key in another language is a compile error.
  */
 
+/** One product of the catalog (src/lib/catalog.ts), in words. */
+type CatalogCopy = {
+  name: string;
+  lead: string;
+  /** What each picture shows, in the order of `pictures`. */
+  pictures: string[];
+  /** What the pack will hold. A draft until the owner fixes the content. */
+  files: { name: string; format: string; free: boolean }[];
+  programs: string[];
+  figures: { label: string; value: string }[];
+};
+
 const en = {
   meta: {
     title: "4TUNHub — Engineering Ecosystem",
@@ -30,7 +42,7 @@ const en = {
     resources: "Resources",
     community: "Community",
     blog: "Blog",
-    store: "Store",
+    catalog: "Catalog",
     careers: "Careers",
     contact: "Contact",
     cohort: "Cohort 0",
@@ -116,14 +128,15 @@ const en = {
     /** Beside the WhatsApp button, so it names where it goes. */
     communityMore: "About the community",
 
-    trust: {
-      label: "The founder's track record",
-      stats: [
-        { value: "7", unit: "", label: "engineering projects" },
-        { value: "300+", unit: "", label: "students taught" },
-        { value: "3,200+", unit: "", label: "readers of The REM newsletter" },
-        { value: "2", unit: "", label: "universities taught at" },
-      ],
+    academyBody: "Free lessons and exercises, one step at a time. Start with forces and moments.",
+    academyCta: "Start the path",
+
+    /** The small section that presents the catalog. No price, no file list here. */
+    catalog: {
+      eyebrow: "Catalog",
+      title: "Our machines, as files you can build from.",
+      body: "See our machines in 3D and what a pack will hold. Our ebooks are on the way.",
+      cta: "See the catalog",
     },
 
     doEyebrow: "What we do",
@@ -157,12 +170,6 @@ const en = {
       viewAll: "See all projects",
     },
 
-    founder: {
-      eyebrow: "The founder",
-      line: "4TUNHub is founded by Donfack Fortune — mechanical engineer, energy specialist and educator, and formerly a senior mechanical engineer at CAMRAIL, Cameroon's national railway.",
-      cta: "Read his story",
-    },
-
     outlook: {
       eyebrow: "On the way",
       title: "The ecosystem keeps growing.",
@@ -171,7 +178,6 @@ const en = {
       items: [
         { key: "resources", title: "Resources", desc: "E-books, templates and engineering references." },
         { key: "community", title: "Community", desc: "A place for engineers and students to build together. The group is already open." },
-        { key: "store", title: "Store", desc: "Paid courses, tools and digital goods — sold in context." },
       ],
     },
 
@@ -194,26 +200,6 @@ const en = {
       "Renewable energy",
       "Design for manufacture",
     ],
-
-    beam: {
-      eyebrow: "Try it",
-      title: "Load the beam. Watch the steel answer.",
-      intro:
-        "The hand calculation behind every FEA check, running in your browser. Drag the load and see bending stress, deflection and the safety margin respond.",
-      load: "Load at the tip",
-      deflection: "Tip deflection",
-      stress: "Stress at the wall",
-      safety: "Safety factor",
-      spec: "Steel cantilever, 1 m span, 30 × 50 mm section, S235 (yield 235 MPa), E = 200 GPa. Euler–Bernoulli beam theory. Colour shows bending stress, highest at the wall.",
-      scale: "Deflection drawn ×10",
-      hint: "Use the slider or drag on the drawing.",
-      states: {
-        ok: "Holds, with margin to spare.",
-        low: "Holds, but below a common 1.5 design margin.",
-        yield: "Yields: the steel would bend for good.",
-      },
-      cta: "Learn this in the Academy",
-    },
 
     conversion: {
       title: "Have an engineering problem worth solving?",
@@ -476,9 +462,9 @@ const en = {
     galleryTitle: "Technical documentation",
     /** Captions of the pictures used in the stories, by file name. */
     captions: {
+      "pedal-11": "3D model: the whole charger on its frame",
       "pedal-12": "3D model: the rear wheel on its support",
       "pedal-13": "3D model: the box where the phones charge",
-      "pedal-9": "Simulation: von Mises stress in the wheel support",
       "banana-2": "Cutting tests at four blade angles",
       "banana-3": "How the power reaches the blade disc",
       "braking-1": "The CC3300-AC brake triangle, after the Douala–Yaoundé route",
@@ -517,7 +503,6 @@ const en = {
         "Simplified CAD model prepared for FEA",
         "Forces on the bicycle with a 100 kg rider (981 N)",
         "Support structure — parts, applied loads and fixed points",
-        "Von Mises stress under 800 N loading",
         "Support structure — alternate perspective",
         "3D model — view 1",
         "3D model — view 2",
@@ -1516,8 +1501,8 @@ const en = {
     commerceNote: {
       eyebrow: "Free and paid",
       title: "Most resources are free. Some will be paid.",
-      body: "As deeper courses, e-books and toolkits arrive, a few will be paid — always sold in context, right where you find them. There's no separate paywall to navigate.",
-      cta: "See how the store works",
+      body: "As deeper courses, e-books and toolkits arrive, a few will be paid. What is ours to sell is in the catalog.",
+      cta: "See the catalog",
     },
 
     cta: {
@@ -1529,46 +1514,64 @@ const en = {
     },
   },
 
-  store: {
-    eyebrow: "Store",
-    title: "Commerce, sold where it makes sense.",
-    subtitle:
-      "4TUNHub has no separate shop. When something's for sale — a course, an e-book, a tool — you buy it right where you find it. This page simply gathers everything purchasable in one view.",
-    primaryCta: "Explore the ecosystem",
-    secondaryCta: "Get notified",
-
-    // The gauge label on the empty panel. Names the quantity being measured,
-    // so the store, blog and careers zeros read as three different readings
-    // rather than one template printed three times.
-    emptyReadout: "0 items listed",
-    emptyEyebrow: "Current status",
-    emptyTitle: "Nothing's on sale yet — and that's deliberate.",
-    emptyBody:
-      "We won't list anything here until it's genuinely ready and worth paying for. The moment the first course, e-book or tool ships, it appears in its pillar and in this view automatically.",
-
-    contextEyebrow: "Where commerce lives",
-    contextTitle: "Buy things in context.",
-    contextIntro:
-      "Each purchasable item is sold inside the pillar it belongs to — no separate checkout silo.",
-    context: {
-      academy: { title: "Academy", desc: "Paid courses and workshops — bought alongside the free tracks." },
-      resources: { title: "Resources", desc: "E-books, templates and toolkits — some free, some paid." },
-      products: { title: "Products", desc: "Software licences and subscriptions when the tools ship." },
-    } as Record<string, { title: string; desc: string }>,
-    explore: "Explore",
-
-    // When the catalog fills, these label the live grid.
-    catalogEyebrow: "For sale now",
-    catalogTitle: "Available to buy.",
-    priceFrom: "From",
-
-    cta: {
-      title: "Want to know when something ships?",
-      subtitle:
-        "Join the community or drop us a line — we'll tell you the moment there's something worth buying.",
-      primary: "Join the community",
-      secondary: "Get in touch",
+  catalog: {
+    title: "Catalog",
+    intro: "The files of our machines, and our ebooks to come.",
+    machines: "Machines",
+    ebooks: "Ebooks",
+    soon: "Coming soon",
+    /** Under a machine with a page of its own; its price is in src/lib/packs.ts. */
+    machineKind: "Machine pack",
+    see3d: "Turn it in 3D",
+    seeProject: "See the project",
+    ebook: {
+      title: "4TUNHub ebooks",
+      body: "Practical guides on CAD, simulation (FEA) and design for manufacture, taken from our own work.",
     },
+    product: {
+      back: "Catalog",
+      onePayment: "One payment for the whole pack.",
+      beforePay: "The final price, the licence and the refund terms will be written here before payment opens.",
+      project: "See how it was designed and built",
+      filesTitle: "What the pack will hold",
+      locked: "In the pack",
+      sample: "Free, soon",
+      programsTitle: "Programs that open the files",
+      figuresTitle: "The machine in figures",
+      ctaTitle: "Want it built, or changed for your crop?",
+      ctaBody: "We can adapt the design to your needs and follow the build with you.",
+      cta: "Write to us",
+      others: "See the catalog",
+    },
+    gallery: {
+      turn3d: "Turn it in 3D",
+      help: "Drag to turn it. Click the machine to open it.",
+      loading: "Loading the 3D model…",
+      failed: "The 3D model could not start on this device.",
+      open: "Open it", close: "Close it", stop: "Stop turning", turn: "Turn", zoomIn: "Zoom in", zoomOut: "Zoom out",
+      playFilm: "Play the animation", stopFilm: "Stop the animation",
+      model: "3D model", film: "Animation: the machine turns and opens into its parts", views: "Views of the machine",
+    },
+    items: {
+      "beans-unwrapping-machine": {
+        name: "Beans unwrapping machine",
+        lead: "The full pack of a machine for small farmers: the files to study it, change it and build it.",
+        pictures: ["3D model: seen from behind", "3D model: the shaft and its blades", "3D model: the machine opened into its parts"],
+        files: [
+          { name: "All the 2D drawings", format: "PDF, DWG", free: false },
+          { name: "One drawing to judge our work", format: "PDF", free: true },
+          { name: "Complete 3D model", format: "SOLIDWORKS, STEP", free: false },
+          { name: "Parts list", format: "PDF, Excel", free: false },
+          { name: "How we designed it", format: "Video", free: false },
+        ],
+        programs: [
+          "The STEP model opens in most CAD programs, free ones included.",
+          "The SOLIDWORKS files need SOLIDWORKS 2021 or newer.",
+          "The PDF drawings open on any phone or computer.",
+        ],
+        figures: [{ label: "Size, cover open", value: "1.7 × 1.7 × 2.1 m" }],
+      },
+    } as Record<string, CatalogCopy>,
   },
 
   blog: {
@@ -2252,6 +2255,13 @@ const en = {
           why: "Counts how many times you said no to the video tour offered on the home page, so the question stops after the fifth.",
           kept: "Your browser, on this device. It is never sent anywhere.",
           refuse: "It only exists once you say no. Clearing your browser data removes it.",
+        },
+        {
+          what: "Your cart",
+          key: "4tun.cart",
+          why: "Remembers which machine packs you put in the cart, so they are still there on the next page.",
+          kept: "Your browser, on this device. It is never sent anywhere.",
+          refuse: "It only exists once you add a pack. Clearing your browser data removes it.",
         },
         {
           what: "That you joined the list",

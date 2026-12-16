@@ -26,7 +26,11 @@ const analyticsOrigin = analytics ? ` ${analytics.origin}` : "";
 // Where the script posts its hits; for some providers not where it loads from.
 const analyticsEndpoint = analytics ? ` ${analytics.endpoint}` : "";
 
-const securityHeaders = [
+/**
+ * `wasm` adds 'wasm-unsafe-eval' for the 3D pages alone: the model's
+ * decompressor is WebAssembly. It does not allow eval of JavaScript.
+ */
+const securityHeaders = (wasm = false) => [
   // Never let browsers guess MIME types.
   { key: "X-Content-Type-Options", value: "nosniff" },
   // The site must never be framed (clickjacking).
@@ -49,7 +53,7 @@ const securityHeaders = [
           key: "Content-Security-Policy",
           value: [
             "default-src 'self'",
-            `script-src 'self' 'unsafe-inline'${analyticsOrigin}`,
+            `script-src 'self' 'unsafe-inline'${wasm ? " 'wasm-unsafe-eval'" : ""}${analyticsOrigin}`,
             "style-src 'self' 'unsafe-inline'",
             "img-src 'self' data:",
             "font-src 'self'",
@@ -89,13 +93,19 @@ const nextConfig: NextConfig = {
       { source: "/academy/ls-dyna/:path*", destination: "/academy/youtube/:path*", permanent: true },
       { source: "/:locale(en|fr)/academy/ls-dyna", destination: "/:locale/academy/youtube", permanent: true },
       { source: "/:locale(en|fr)/academy/ls-dyna/:path*", destination: "/:locale/academy/youtube/:path*", permanent: true },
+      // The catalog replaced the hidden store page on 2026-12-16.
+      { source: "/store", destination: "/catalog", permanent: true },
+      { source: "/:locale(en|fr)/store", destination: "/:locale/catalog", permanent: true },
       // The Engineer's Shelf became the Library on 2026-12-13.
       { source: "/academy/shelf", destination: "/academy/library", permanent: true },
       { source: "/:locale(en|fr)/academy/shelf", destination: "/:locale/academy/library", permanent: true },
     ];
   },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders() },
+      { source: "/:locale/projects/:slug/3d", headers: securityHeaders(true) },
+    ];
   },
 };
 

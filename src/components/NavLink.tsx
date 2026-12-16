@@ -30,7 +30,7 @@ export function NavLink({
       aria-current={active ? "page" : undefined}
       onClick={onNavigate}
       className={cn(
-        "group/nav relative rounded-full px-3.5 py-2 text-sm transition-colors duration-200 hover:bg-foreground/5",
+        "group/nav relative whitespace-nowrap rounded-full px-3.5 py-2 lg:max-xl:px-2 text-sm transition-colors duration-200 hover:bg-foreground/5",
         active ? "font-semibold text-foreground" : "font-medium text-muted hover:text-foreground",
         className,
       )}
