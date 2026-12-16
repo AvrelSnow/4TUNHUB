@@ -6,11 +6,11 @@ import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
 import { Chevron } from "@/components/ui/ArrowLink";
 import { ContactForm } from "@/components/ContactForm";
+import { HUB_LINKEDIN_URL } from "@/lib/cohort";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import {
   CONTACT_EMAIL,
-  LINKEDIN_URL,
   SITE_LOCATION,
   WHATSAPP_COMMUNITY_URL,
 } from "@/lib/site";
@@ -43,7 +43,7 @@ export default async function ContactPage({ params }: Params) {
       href: WHATSAPP_COMMUNITY_URL,
       external: true,
     },
-    { label: c.linkedin, value: "Donfack Fortune", href: LINKEDIN_URL, external: true },
+    { label: c.linkedin, value: "4TUNHub", href: HUB_LINKEDIN_URL, external: true },
   ];
 
   return (

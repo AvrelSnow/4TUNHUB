@@ -12,19 +12,27 @@ import { cn } from "@/lib/cn";
  */
 export function Zoomable({
   src,
+  srcSet,
+  sizes,
   alt,
   label,
   closeLabel,
   fit = "cover",
   position,
+  priority = false,
   className,
 }: {
   src: string;
+  /** Smaller copies for small screens. The zoomed view always shows `src`. */
+  srcSet?: string;
+  sizes?: string;
   alt: string;
   label: string;
   closeLabel: string;
   fit?: "cover" | "contain";
   position?: string;
+  /** The first picture on the page: load it at once. */
+  priority?: boolean;
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -64,8 +72,11 @@ export function Zoomable({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
+          srcSet={srcSet}
+          sizes={srcSet && sizes}
           alt={alt}
-          loading="lazy"
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
           decoding="async"
           style={position ? { objectPosition: position } : undefined}
           className={cn("h-full w-full", fit === "cover" ? "object-cover" : "object-contain p-3")}
@@ -74,7 +85,7 @@ export function Zoomable({
           aria-hidden="true"
           className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-ink-900/70 text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
         >
-          <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+          <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6" />
           </svg>
         </span>
@@ -98,7 +109,7 @@ export function Zoomable({
               onClick={() => setOpen(false)}
               className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25"
             >
-              <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+              <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
                 <path d="M5 5 L15 15 M15 5 L5 15" />
               </svg>
             </button>

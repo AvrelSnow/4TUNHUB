@@ -229,6 +229,35 @@ Services indigo, Academy amber, Research green, Community laterite.
   the thing you click), the header and footer stay neutral, and the closing
   band stays the shared indigo night (`.band-night` resets the accent).
 
+## Project pages (2026-12-14)
+
+Built from references the owner approved. Code: `src/components/project/`,
+order of each page: `story` in `src/lib/projects.ts`, words: the dictionaries.
+
+| Move | Taken from |
+|---|---|
+| Words on the left, the machine to the edges of the screen on the right | Unitree Go2 |
+| A wide dark render behind the words (`stage`) | LAYER, HoloBike |
+| Title, one line on the right, one wide picture (`wide`) | Arup, Kangaroo Point Bridge |
+| A row of figures on the same screen as the machine | Rivian R1T |
+| A picture that runs off one side, then off the other | Boston Dynamics, Spot |
+| A very large sentence with quiet columns under it | Seymourpowell |
+
+- **The headline says what happened.** "The problem", "The approach" and
+  "The result" are small labels above it. Every headline, fact and lead repeats
+  something the body text already states.
+- **No two sections in a row weigh the same**: `statement`, `left`, `right`,
+  `under`, and a full-width `plate`.
+- **Documents lie in one row**, one height, each in its own shape (`Rail`).
+- Motion, CSS only: the machine settles once (1.6 s), headlines ink in with the
+  scroll, plates open to the edges. Reduced motion: all still.
+- **To change a picture**, put the file in `public/images/projects`, its size in
+  `src/lib/project-pictures.ts` and its name in `projects.ts`. A test checks it.
+- **The opening takes a 3D render and an exploded view**: `opening.shot`,
+  `opening.rendered`, `opening.exploded`. The exploded view opens on hover and
+  with a button, and closes again. Tested with stand-in pictures.
+- A render may melt into the dark panel. A photograph is never faded.
+
 ## Link-preview card and home-screen icon
 
 - `src/lib/og-card.tsx`: drafting paper, indigo ink, the claim in Mona Sans

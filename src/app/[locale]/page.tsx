@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
 import { Media } from "@/components/ui/Media";
 import { Rail, RailItem } from "@/components/ui/Rail";
+import { LogoChip } from "@/components/ui/LogoChip";
 import { SectionHeader } from "@/components/ui/Section";
 import { CohortFeature } from "@/components/CohortFeature";
 import { Testimonials } from "@/components/Testimonials";
@@ -17,7 +18,7 @@ import { TourCard } from "@/components/TourCard";
 import { flattenTree } from "@/lib/sitemap";
 import { projects, featuredProjects, projectDetailPath } from "@/lib/projects";
 import { WHATSAPP_COMMUNITY_URL } from "@/lib/site";
-import { founderAffiliations, partners } from "@/lib/trust";
+import { partners } from "@/lib/trust";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
@@ -77,8 +78,7 @@ export default async function Home({
         <div aria-hidden="true" className="atmosphere atmosphere-fade" />
         <Container className="relative">
           <div className="mx-auto max-w-5xl text-center">
-            <p className="eyebrow animate-fade-in">{t.eyebrow}</p>
-            <h1 className="mt-5 text-display-lg text-foreground">
+            <h1 className="text-display-lg text-foreground">
               <HeroTitle text={t.title} />
             </h1>
             <p className="mx-auto mt-7 max-w-2xl animate-fade-up text-lead text-muted [animation-delay:420ms]">
@@ -149,33 +149,20 @@ export default async function Home({
         </div>
       </section>
 
-      {/* 2 · WHERE THE WORK HAS BEEN DONE — a logo strip (after Fapshi),
-          worded for what it is. These are the founder's employers and the
-          schools he taught at, not clients or partners of the Hub, and the
-          label says so; the Hub's own partner sits apart under its own
-          name. Every logo links to the organisation, so it can be checked. */}
-      <section aria-labelledby="strip-label" className="pt-6 pb-16 sm:pb-20">
-        <Container>
-          <p id="strip-label" className="text-center text-sm font-medium text-muted">
-            {t.strip.founder}
-          </p>
-          <ul className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            {founderAffiliations.filter((a) => a.logo).map((a) => (
-              <li key={a.name}>
-                <LogoChip name={a.name} logo={a.logo!} href={a.href} />
-              </li>
-            ))}
-          </ul>
-          {partners.length > 0 && (
-            <p className="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm text-muted">
-              <span>{t.strip.partner}</span>
-              {partners.filter((a) => a.logo).map((a) => (
-                <LogoChip key={a.name} name={a.name} logo={a.logo!} href={a.href} wide />
+      {/* 2 · PARTNERS — the Hub's own, linked to their sites. The founder's
+          employers and schools are on his page, never here. */}
+      {partners.length > 0 && (
+        <section className="pt-6 pb-16 sm:pb-20">
+          <Container>
+            <div className="flex flex-wrap items-center justify-center gap-3 text-sm text-muted">
+              <span>{t.partner}</span>
+              {partners.map((a) => (
+                <LogoChip key={a.name} {...a} wide />
               ))}
-            </p>
-          )}
-        </Container>
-      </section>
+            </div>
+          </Container>
+        </section>
+      )}
 
       {/* COHORT 0, while applications are open. */}
       <CohortFeature locale={locale} dict={dict} />
@@ -238,7 +225,7 @@ export default async function Home({
                   <div className="flex items-center gap-3">
                     <PillarName>{dict.routes.community}</PillarName>
                     <Badge variant="amber">
-                      <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-500" />
+                      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-500" />
                       {dict.community.live}
                     </Badge>
                   </div>
@@ -421,26 +408,6 @@ function PillarTile({
         <Media src={image} alt={alt} doc zoom className="mt-auto aspect-[16/10]" />
       </Link>
     </Reveal>
-  );
-}
-
-/** One organisation's logo on a white chip, linked to its own site. */
-function LogoChip({ name, logo, href, wide = false }: { name: string; logo: string; href?: string; wide?: boolean }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  const art = <img src={logo} alt={name} loading="lazy" />;
-  const cls = cn("chip-logo lift", wide && "chip-logo-wide");
-  return (
-    <span className="lift-zone inline-block">
-      {href ? (
-        <a href={href} target="_blank" rel="noopener noreferrer" title={name} className={cls}>
-          {art}
-        </a>
-      ) : (
-        <span title={name} className={cls}>
-          {art}
-        </span>
-      )}
-    </span>
   );
 }
 

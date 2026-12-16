@@ -99,7 +99,6 @@ const en = {
   },
 
   home: {
-    eyebrow: "Mechanical design, simulation & CAD training · Dschang, Cameroon",
     title: "We design machines. And teach you how.",
     subtitle:
       "Mechanical design, FEA simulation and hands-on CAD training from Dschang, Cameroon. Every lesson comes from a machine that was actually built.",
@@ -120,7 +119,7 @@ const en = {
     trust: {
       label: "The founder's track record",
       stats: [
-        { value: "6", unit: "", label: "engineering projects delivered" },
+        { value: "7", unit: "", label: "engineering projects" },
         { value: "300+", unit: "", label: "students taught" },
         { value: "3,200+", unit: "", label: "readers of The REM newsletter" },
         { value: "2", unit: "", label: "universities taught at" },
@@ -178,11 +177,7 @@ const en = {
 
     heroCaption: "CFD · pressure distribution",
 
-    /** The logo strip under the hero. Worded for what the logos are. */
-    strip: {
-      founder: "Where the founder has worked and taught",
-      partner: "Partner of 4TUNHub",
-    },
+    partner: "Partner of 4TUNHub",
 
     /** The ticker under the hero: the disciplines behind the work. */
     pauseTicker: "Pause the moving text",
@@ -258,16 +253,40 @@ const en = {
       illustrativeNote: "Illustrative reference — the design work is CAD models and FEA/CFD analysis.",
       zoom: "View full size",
       close: "Close",
+      explode: "See the parts",
+      renderedNote: "3D rendering",
       plansTitle: "The drawings",
       plansHint: "A blurred preview. To see the drawings, write to me.",
       plansBadge: "Write to see",
-      portfolio: "See more on the founder's portfolio",
+      engineer: "Engineer",
     },
     items: {
       "fsae-race-car": {
         title: "Formula FSAE car design",
         outcome:
           "A complete Formula SAE vehicle taken from concept to simulation — eight sub-systems, solo, in full compliance with the competition rules.",
+        lead: "A complete Formula SAE vehicle, taken from concept to simulation.",
+        headlines: [
+          "A full race car, designed alone.",
+          "Eight systems, one by one.",
+          "Every major system, checked in simulation.",
+        ],
+        facts: [
+          { label: "Systems", value: "8" },
+          { label: "Team", value: "Solo" },
+          { label: "Checked with", value: "FEA and CFD" },
+          { label: "Status", value: "Not built yet" },
+        ],
+        systems: [
+          "FSAE rules",
+          "Chassis",
+          "Crash analysis",
+          "Aerodynamics",
+          "Suspension",
+          "Powertrain",
+          "Braking",
+          "Steering",
+        ],
         problem:
           "Design a competition-ready Formula SAE car from scratch, meeting the full FSAE rulebook — as an independent solo project, with limited funding that ruled out physical fabrication.",
         approach:
@@ -279,6 +298,18 @@ const en = {
         title: "Banana-pseudostem shredding machine",
         outcome:
           "A belt-driven mono-disc shredder that turns banana-harvest waste into usable biomass — designed for Cameroonian conditions and lab-validated on real pseudostem.",
+        lead: "A belt-driven shredder that turns banana-harvest waste into usable biomass.",
+        headlines: [
+          "After the harvest, the stem is burned or dumped.",
+          "One disc, one belt, little to maintain.",
+          "Tested in the lab on real pseudostem.",
+        ],
+        facts: [
+          { label: "Cutter", value: "1 disc" },
+          { label: "Drive", value: "Belt" },
+          { label: "Tested on", value: "Real pseudostem" },
+          { label: "Where", value: "University of Douala" },
+        ],
         problem:
           "Cameroon is a leading banana producer, yet the fibrous pseudostem left after harvest is routinely burned or dumped — lost biomass and needless waste. The shredding equipment on offer is either imported at high cost or built for conditions that don't match local realities. What was needed was a machine designed from the ground up to be built with locally available materials and tooling.",
         approach:
@@ -290,6 +321,18 @@ const en = {
         title: "Reverse engineering of train braking systems",
         outcome:
           "Brake triangles reproduced locally for CC2200 and CC3300-AC locomotives at CAMRAIL — reverse-engineered from worn originals.",
+        lead: "Brake triangles for CC2200 and CC3300-\u2060AC locomotives, remade locally from worn originals.",
+        headlines: [
+          "The spare parts were no longer sold.",
+          "Measured by hand, drawn to be built.",
+          "Proven on the full Douala\u2060–\u2060Yaoundé route.",
+        ],
+        facts: [
+          { label: "Units reproduced", value: "2" },
+          { label: "Team", value: "4 people" },
+          { label: "Locomotives", value: "CC2200 and CC3300-\u2060AC" },
+          { label: "Run in service", value: "Douala–Yaoundé" },
+        ],
         problem:
           "The CC2200 and CC3300-AC are veteran locomotives in CAMRAIL's fleet, and original spare parts are no longer on the market — every failed brake triangle became a maintenance crisis. A team of four was tasked with reproducing two functional units from locally available materials and tooling, matching the originals closely enough to drop straight into service, while transitioning from SMAW to MIG-MAG welding for higher structural standards.",
         approach:
@@ -300,22 +343,47 @@ const en = {
       "motorised-wheelbarrow": {
         title: "Motorised wheelbarrow",
         outcome:
-          "A motorised wheelbarrow built by hand in three weeks — reconditioned e-scooter drive, comfortable for users from 1.5 m to 1.9 m.",
+          "A motorised wheelbarrow built by hand in three weeks — reconditioned petrol scooter engine, comfortable for users from 1.5 m to 1.9 m.",
+        lead: "Built by hand, with a reconditioned petrol scooter engine.",
+        headlines: [
+          "A manual wheelbarrow tires people fast.",
+          "Weld, cut, try it, correct it.",
+          "Three weeks of work, and less effort for the operator.",
+        ],
+        facts: [
+          { label: "Time to build", value: "3 weeks" },
+          { label: "Fits users from", value: "1.5 to 1.9 m" },
+          { label: "Engine", value: "Reconditioned petrol scooter" },
+          { label: "Made", value: "Entirely by hand" },
+        ],
         problem:
           "On Cameroon's building sites and farms, a manual wheelbarrow demands heavy, sustained effort — it tires workers fast and excludes anyone with less upper-body strength. The brief: a motorised wheelbarrow that's easy and comfortable to use across heights from 1.5 m to 1.9 m, on a tight budget, and with no 3D modelling or simulation tools available.",
         approach:
-          "Purely hands-on engineering — welding, cutting and assembling the frame from measurement and iteration, with no CAD or FEA to fall back on; every decision made physically and corrected in the workshop. A three-week sourcing hunt landed a reconditioned e-scooter motor with a pre-mounted 35–40 cm wheel, ideal for the height range. When a collaborator, Badou, flagged that shorter users were poorly served and an adjustable mechanism blew the budget, the fix was to enlarge the wheel diameter — raising the whole frame just enough. A constraint became a design principle.",
+          "Purely hands-on engineering — welding, cutting and assembling the frame from measurement and iteration, with no CAD or FEA to fall back on; every decision made physically and corrected in the workshop. A three-week sourcing hunt landed a reconditioned petrol scooter engine with a pre-mounted 35–40 cm wheel, ideal for the height range. When a collaborator, Badou, flagged that shorter users were poorly served and an adjustable mechanism blew the budget, the fix was to enlarge the wheel diameter — raising the whole frame just enough. A constraint became a design principle.",
         results:
-          "Completed in three weeks and validated as comfortable for men from 1.75–1.90 m and women from 1.50–1.90 m, the motor cutting operator effort and extending working time well beyond a manual barrow. The real lesson was about tool scope: a CAD-and-simulation route would have added four to six weeks here for no proportional gain. The right tool is the one the job actually needs.",
+          "Completed in three weeks and validated as comfortable for men from 1.75–1.90 m and women from 1.50–1.90 m, the engine cutting operator effort and extending working time well beyond a manual barrow. The real lesson was about tool scope: a CAD-and-simulation route would have added four to six weeks here for no proportional gain. The 3D models and drawings on this page were made after the build, to document it. The right tool is the one the job actually needs.",
       },
       "pedal-power-charger": {
         title: "Pedal-power mobile phone charger",
         outcome:
           "A human-powered charging station for energy-scarce environments — FEA-validated weldment frame, sized for the 5th to 95th anthropometric percentile.",
+        lead: "A human-powered charging station for energy-scarce environments.",
+        facts: [
+          { label: "Time to build", value: "3 weeks" },
+          { label: "Team", value: "3 people" },
+          { label: "Fits riders", value: "5th to 95th percentile" },
+          { label: "Shown at", value: "HTTTC Festival, 2023" },
+        ],
+        mainCaption: "The prototype in the workshop",
+        headlines: [
+          "Power cuts left students unable to charge their phones.",
+          "Most of the effort went into the frame.",
+          "A working prototype, shown at the festival.",
+        ],
         problem:
           "Frequent power cuts at the University of Douala regularly left students unable to charge their phones — part of a wider reality of unreliable electricity across Cameroon. As project leader I set a team of three at HTTTC a hard goal: design and build a human-powered charger in three weeks for the Science & Engineering Festival, on a tight budget, with no prior weldment or FEA experience, and comfortable for users from the 5th to the 95th percentile.",
         approach:
-          "We worked to Design-for-Manufacturing and an Empathize–Define–Ideate–Prototype–Test loop; I taught myself advanced SolidWorks weldment and FEA in a week to hold the deadline. Most of the effort went into the frame — a double-groove pulley transmission and all the electronics packaged inside the structure. When FEA exposed stress concentrations at critical joints above 800 N, I added strategic gusset reinforcements against fatigue, and chose hollow steel tubing for its strength-to-weight ratio.",
+          "We worked to Design-for-Manufacturing and an Empathize–Define–Ideate–Prototype–Test loop; I taught myself advanced SolidWorks weldment and FEA in a week to hold the deadline. Most of the effort went into the frame — a double-groove pulley transmission and all the electronics packaged inside the structure. We sized the stand for a 100 kg rider (981 N) on a 10 kg bicycle: 1,079.1 N in total. When FEA exposed stress concentrations at critical joints above 800 N, I added strategic gusset reinforcements against fatigue, and chose hollow steel tubing for its strength-to-weight ratio.",
         results:
           "A working prototype presented at the HTTTC Festival, proving human-powered charging as a viable answer for energy-scarce settings. The simulation-driven approach caught structural weaknesses before fabrication and cut costly physical iterations. It's also where a principle stuck: designing for anthropometric diversity isn't a constraint — it's the measure of a design's real-world value.",
         videoNote: "The project's own animation. On-screen text is in English.",
@@ -328,6 +396,18 @@ const en = {
         title: "Beans unwrapping machine",
         outcome:
           "An automated double-groove-pulley machine for small farmers — portable, locally maintainable, and built to 85%+ yield with minimal operator effort.",
+        lead: "A portable machine for small farmers that can be maintained locally.",
+        headlines: [
+          "In Maroua, farmers were opening beans by hand.",
+          "Blades tuned to free the beans without breaking them.",
+          "It can be built and maintained where it is needed.",
+        ],
+        facts: [
+          { label: "Yield target", value: "85%+" },
+          { label: "Blade spacing", value: "5 cm" },
+          { label: "Blades set every", value: "120°" },
+          { label: "Made for", value: "Small farmers" },
+        ],
         problem:
           "During a visit to Maroua in northern Cameroon, I watched farmers unwrap beans entirely by hand — slow, punishing work that throttled their output. Machinery to do it was either unavailable locally or unaffordable for small and medium producers. Any real solution had to suit rural Central Africa: limited materials, no specialist maintenance, portability across dispersed communities — while still hitting 85%+ yield, cutting operator effort and meeting health-and-safety requirements on a tight budget.",
         approach:
@@ -344,6 +424,18 @@ const en = {
         title: "Reverse engineering of a helical gear reducer",
         outcome:
           "A freelance project: a two-stage reducer that arrived in pieces, with no drawings, rebuilt in 3D, checked and redesigned.",
+        lead: "A freelance project: a two-stage reducer, rebuilt in 3D, checked and redesigned.",
+        headlines: [
+          "It arrived in pieces, with no drawings.",
+          "We rebuilt it in 3D, then questioned every part.",
+          "The same gears. Now guided, retained, sealed and lubricated.",
+        ],
+        facts: [
+          { label: "Stages", value: "2" },
+          { label: "Drawings received", value: "None" },
+          { label: "Gear ratio", value: "Unchanged" },
+          { label: "Status", value: "Design stage, not built yet" },
+        ],
         problem:
           "A freelance client brought me an industrial speed reducer. It had already been taken apart: no drawings, no record of the assembly order and, at first, not even the motor power. What remained was a set of parts, workshop photos and hand sketches. The unit had to be understood, judged and corrected.",
         approach:
@@ -364,6 +456,15 @@ const en = {
         problem: string;
         approach: string;
         results: string;
+        /** One short line for the opening, when `outcome` is too long for it. */
+        lead?: string;
+        /** What each part says, set large above it: problem, approach, result. */
+        headlines: string[];
+        /** Key facts under the opening. Each one is stated in the story below. */
+        facts: { label: string; value: string }[];
+        /** The approach as a list, when the work is a set of separate systems. */
+        systems?: string[];
+        mainCaption?: string;
         videoNote?: string;
         ctaTitle?: string;
         ctaBody?: string;
@@ -373,6 +474,17 @@ const en = {
 
     videoTitle: "The assembly in motion",
     galleryTitle: "Technical documentation",
+    /** Captions of the pictures used in the stories, by file name. */
+    captions: {
+      "pedal-12": "3D model: the rear wheel on its support",
+      "pedal-13": "3D model: the box where the phones charge",
+      "pedal-9": "Simulation: von Mises stress in the wheel support",
+      "banana-2": "Cutting tests at four blade angles",
+      "banana-3": "How the power reaches the blade disc",
+      "braking-1": "The CC3300-AC brake triangle, after the Douala–Yaoundé route",
+      "beans-8": "3D model: the machine, open",
+      "beans-9": "3D model: the shaft and its blades",
+    } as Record<string, string>,
     galleries: {
       "helical-gear-reducer": [
         "The redesigned reducer, closed",
@@ -382,49 +494,36 @@ const en = {
       ],
       "fsae-race-car": ["CFD pressure field — illustrative"],
       "banana-pseudostem-shredder": [
-        "A2 technical drawing — component dimensions and assembly",
         "Laboratory trial results — shredded pseudostem output",
         "Kinematic scheme of the power transmission",
         "Shredding principle diagram",
         "Pendulum weight test — impact-energy measurement",
         "FAST functional analysis diagram",
-        "Blade locking mechanism — detail view",
-        "Main shaft — dimensioned drawing",
-        "Front plate — component drawing",
-        "Machine frame — structural design",
-        "Shredding blade — geometry and dimensions",
-        "Blade box — folded plate component",
-        "Blade box — back plate component",
-        "Complete bill of materials",
       ],
       "locomotive-braking-analysis": [
         "The assembled brake triangle",
         "Manufactured braking shoes (CC2200)",
-        "Reverse-engineered drawings (CC2200)",
       ],
       "motorised-wheelbarrow": [
-        "Complete 2D assembly drawing",
-        "Wheel, shaft and drive-organ assembly",
-        "Chassis assembly drawing",
-        "Motor assembly — exploded view",
+        "Scooter engine — exploded view",
         "3D model — full assembly",
-        "3D model — detail view",
-        "Motor components — view 2",
-        "Motor components — view 1",
+        "3D model — the engine under the tray",
+        "Scooter engine — carburettor parts",
+        "Scooter engine — transmission parts",
       ],
       "pedal-power-charger": [
         "Power-transmission calculations and gear-ratio optimisation",
         "Electrical circuit diagram and component layout",
         "Simplified CAD model prepared for FEA",
-        "Load conditions applied to the frame in FEA",
-        "Support structure — critical load-bearing components",
+        "Forces on the bicycle with a 100 kg rider (981 N)",
+        "Support structure — parts, applied loads and fixed points",
         "Von Mises stress under 800 N loading",
         "Support structure — alternate perspective",
-        "Built prototype — view 1",
-        "Built prototype — view 2",
-        "Built prototype — view 3",
+        "3D model — view 1",
+        "3D model — view 2",
+        "3D model — view 3",
         "Rear mount assembly",
-        "Force analysis of the pedal mechanism",
+        "Total weight on the stand: 100 kg rider and 10 kg bicycle",
       ],
       "beans-unwrapping-machine": [
         "Explanation drawing — component layout and assembly",
@@ -630,7 +729,7 @@ const en = {
     ],
     founderEyebrow: "The founder",
     founderTitle: "The engineer behind the ecosystem.",
-    founderCta: "See the full portfolio",
+    founderCta: "Read his story",
   },
 
   founderPage: {
@@ -640,13 +739,14 @@ const en = {
     sections: {
       experience: "Experience",
       education: "Education",
-      portfolio: "Portfolio",
       skills: "Skills & tools",
       certifications: "Certifications",
       awards: "Awards & honours",
       connect: "Connect",
     },
-    portfolioIntro: "The engineering projects behind 4TUNHub — each documented as a full case study.",
+    affiliations: "Where he has worked and taught",
+    projectsIntro: "The machines and analyses have their own section, with one page for each project.",
+    projectsCta: "See all projects",
 
     /** Every entry links to the event that proves it — see src/lib/talks.ts. */
     talks: {
@@ -658,7 +758,6 @@ const en = {
       videos: "Watch the sessions",
     },
     skillGroups: { software: "Software", technical: "Technical", workshop: "Workshop" },
-    viewProject: "View case study",
   },
 
   community: {
@@ -690,7 +789,7 @@ const en = {
       },
       linkedin: {
         title: "LinkedIn",
-        desc: "Follow the founder for project write-ups, engineering insight and community updates.",
+        desc: "Follow 4TUNHub for project write-ups, engineering insight and community updates.",
         action: "Follow on LinkedIn",
       },
     } as Record<string, { title: string; desc: string; action: string }>,
@@ -1640,7 +1739,7 @@ const en = {
     metaDescription:
       "A free, eight-session CSWA preparation bootcamp taught live in English by Donfack Fortune and Joseph Celestine Donald, in partnership with MKV Academy. 20 seats by application, and a free exam voucher on finishing. October–November 2026.",
     back: "Academy",
-    eyebrow: "4TUNHub Academy · Cohort 0",
+    eyebrow: "4TUNHub Academy",
     title: "CSWA Bootcamp. Cohort 0.",
     /** Followed by the MKV Academy logo, which links to their site. */
     inPartnership: "In partnership with",
@@ -2293,13 +2392,6 @@ const en = {
   },
 
   footer: {
-    trustEyebrow: "The engineering behind 4TUNHub",
-    founderLine:
-      "Founded by Donfack Fortune — a mechanical engineer who has worked across Cameroon's railway, energy and engineering-education sectors.",
-    meetFounder: "Meet the founder",
-    affiliations: "Affiliations",
-    affiliationsNote: "Founder affiliations — not corporate partnerships.",
-    partners: "Partners",
     partnersNote: "Partners of 4TUNHub.",
     newTab: "opens in a new tab",
     blurb:

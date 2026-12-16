@@ -240,7 +240,6 @@ export const siteTree: SiteNode[] = [
         children: [
           { key: "biography", label: "Biography", href: "/about/founder#biography", status: "active" },
           { key: "experience", label: "Experience", href: "/about/founder#experience", status: "active" },
-          { key: "portfolio", label: "Portfolio", href: "/about/founder#portfolio", status: "active" },
           { key: "certifications", label: "Certifications", href: "/about/founder#certifications", status: "active" },
           { key: "awards", label: "Awards", href: "/about/founder#awards", status: "active" },
           { key: "resume", label: "Résumé", href: "/about/founder#resume", status: "active" },

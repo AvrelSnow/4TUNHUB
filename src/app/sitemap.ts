@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { flattenTree } from "@/lib/sitemap";
 import { SITE_URL } from "@/lib/site";
 import { storefront } from "@/lib/commerce";
+import { projects, projectDetailPath } from "@/lib/projects";
 import { episodePath, episodes } from "@/lib/lsdyna";
 import { lessonIds, lessonPath } from "@/lib/engineering-thinking";
 import { PRACTICE_ROOT, challengeIds, challengePath, warmupPath, warmupUnits } from "@/lib/practice/data";
@@ -32,8 +33,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (withheld.has(node.href)) continue;
     paths.add(node.href === "/" ? "" : node.href);
   }
-  // Each LS-DYNA episode and each lesson of the guided path is a page of
-  // its own, outside the navigation tree.
+  // Each project, each LS-DYNA episode and each lesson of the guided path is
+  // a page of its own, outside the navigation tree.
+  for (const p of projects) paths.add(projectDetailPath(p.slug));
   for (const e of episodes) paths.add(episodePath(e.slug));
   for (const id of lessonIds) paths.add(lessonPath(id));
   paths.add(PRACTICE_ROOT);

@@ -156,7 +156,7 @@ export const pageSpecs: PageSpec[] = [
     sections: [
       "Biography — engineer, energy specialist, educator",
       "Experience — CAMRAIL (Senior Engineer), ENSET Douala & U. Dschang (Lecturer), REM (Energy Analyst)",
-      "Portfolio — links into /projects",
+      "Projects — one link to /projects, never a copy of it",
       "Certifications",
       "Awards",
       "Résumé — downloadable",
@@ -169,7 +169,7 @@ export const pageSpecs: PageSpec[] = [
     acceptance: [
       "Experience entries carry role, organization, and dates",
       "Résumé is downloadable and the download works",
-      "Portfolio links resolve to real project pages",
+      "The projects link opens /projects; no project is shown twice",
       "Framing stays founder-of-org, never 'this website is about me'",
     ],
   },
@@ -383,7 +383,7 @@ export const phases: Phase[] = [
     items: [
       "Payment-readiness gap review ✓ (docs/security/09-payment-readiness.md)",
       "Provider compared and chosen: Fapshi first ✓",
-      "Terms of sale, refunds and privacy update approved ✓ (draft PR #3, EN + FR)",
+      "Terms of sale, refunds and privacy update approved ✓ (live, EN + FR; refunds now follow the 15-day rule of 2026-12-12)",
       "Allow-listed payment link in commerce.ts ✓ (https on fapshi.com only)",
       "Fapshi account opened, 2FA on, test payment and refund (Fortune)",
       "Cohort 1 price, the link and a Pay button with the scam warning on the cohort page",
@@ -401,6 +401,37 @@ export const phases: Phase[] = [
       "Step 2, it remembers ✓: continue where you stopped, stamps, a first-visit question, save and restore progress",
       "Step 3, it feels alive ✓: the bracket assembling, the stamp, the load test",
       "Not carried over: accounts, the STEP file check, the community; lab.4tunhub.com is untouched until Fortune decides",
+    ],
+  },
+  {
+    id: "11",
+    name: "The Academy path",
+    status: "done",
+    goal:
+      "Turn the 13 Engineering Thinking lessons into one path a learner follows on a phone, one step at a time, in English and in French.",
+    items: [
+      "The path ✓: five units, 13 lessons, four warm-ups, then the bracket",
+      "The lesson player ✓: one step per screen, the formula beside its drawing, another try after a wrong answer",
+      "Points and a forgiving daily streak, kept on the visitor's own device ✓",
+      "Every lesson in French ✓, with the numbers filled by the Lab's engine, never typed by hand",
+      "New 76-second tour, English and French ✓",
+      "Live 2026-12-12 (pull request 16)",
+      "Not tested yet: Safari, Firefox, a real screen reader",
+    ],
+  },
+  {
+    id: "12",
+    name: "Site improvements",
+    status: "active",
+    goal:
+      "Make the site clearer and more careful, the cheapest changes first, and release them in batches.",
+    items: [
+      "Steps 1 to 4 ✓: quick fixes, words and order, small behaviour, the Library (pull request 17, live 2026-12-13)",
+      "Project pages redesigned and moved to /projects, five small design details (pull request 18)",
+      "Readable drawings off the project pages, seven projects counted (pull request 18)",
+      "Project texts checked against their own documents (questions with Fortune)",
+      "Home page with fewer choices: five or six proposals from real websites first",
+      "Later: 3D renders of the charger, a photo-to-project transition, an exploded view",
     ],
   },
 ];
@@ -490,9 +521,9 @@ export const decisions: Decision[] = [
   },
   {
     decision:
-      "Canonical project case studies live in the founder portfolio (/about/founder/projects/[slug]). The /projects pillar, home and services proof cards all link INTO them; the founder portfolio never links back out to /projects.",
+      "Each section keeps its own content (2026-12-14). Projects holds the projects, at /projects/[slug]; Community the community; Academy the academy. Everything about the founder is on the About and founder pages. Replaces the earlier decision that project pages live in the founder portfolio.",
     rationale:
-      "Fortune's direction: clicking a project anywhere redirects to the founder-portfolio version in the About section, not vice versa. Old /projects/[slug] route retired; one detail page per project, no duplicates.",
+      "Fortune found that going back from a project led to the founder page. Project pages moved from /about/founder/projects, and the old addresses redirect for good. The founder page links to Projects once instead of repeating the seven cards; his employers' logos left the home page and the footer for his page; the organisation's LinkedIn links open the 4TUNHub page. Kept on purpose, because each proves who leads or teaches: the portrait block on the home page, one line on Research, the teacher on Cohort 0 and one line naming the engineer on each project.",
     status: "locked",
   },
   {
@@ -751,8 +782,29 @@ export const decisions: Decision[] = [
     decision:
       "The video tour is offered, not pushed (2026-11-26): on each visit to the home page, 3 seconds after it opens and once the privacy bar is answered, a small corner card asks, in the page's language, whether the visitor wants a free walkthrough (yes or no). The YouTube player loads only when pressed (moved off Netlify 2026-12-09 to save credits). The question stops after the fifth no, counted on the device (4tun.tour); watching does not stop it (changed 2026-11-27).",
     rationale:
-      "Fortune wanted a walkthrough offered every time someone comes to the home page; asking once, after a scroll, was missed. A video that starts by itself would be silenced by the browser, cost data nobody asked to spend, and cover the page being read. The videos show the pages of PR #7, so they must be recorded again when those pages change.",
-    status: "proposed",
+      "Fortune wanted a walkthrough offered every time someone comes to the home page; asking once, after a scroll, was missed. A video that starts by itself would be silenced by the browser, cost data nobody asked to spend, and cover the page being read. Recorded again 2026-12-12 for the Academy path, one image at a time, because the first version stuttered. The videos show real pages, so they must be recorded again when those pages change.",
+    status: "locked",
+  },
+  {
+    decision:
+      "Engineering Thinking is a path (2026-12-12): five units, 13 short lessons and four warm-ups in a fixed order, ending on the wall bracket. The other practice challenges stay on their own page, open at any time.",
+    rationale:
+      "The lessons were long pages with no clear next step. One step per screen works on a phone, and the learner answers questions along the way. The path scrolls inside its own window because Fortune found the full-length page too long. A locked step only hides its Start button: lesson pages stay public, and nothing a learner has started is ever locked.",
+    status: "locked",
+  },
+  {
+    decision:
+      "Points and the streak reward work, never replays, and forgive one missed day in any seven (2026-12-12). Points never go down. Everything stays on the visitor's device, with no account.",
+    rationale:
+      "A streak that breaks on one bad day punishes the learner who has a job or no network that day. A forgiven day keeps the streak alive but does not add to it. Because the record is on the device it proves nothing to a third party, so no certificate or ranking may rest on it.",
+    status: "locked",
+  },
+  {
+    decision:
+      "Lessons are translated in the Lab and exported in both languages (2026-12-12). No number, formula or answer band is ever typed by hand on the site, and the export stops if a French lesson is missing or older than its English.",
+    rationale:
+      "Two hand-kept copies of the same calculation drift apart, and a wrong number in a lesson costs more trust than a missing translation. Translating also caught a real mistake in the English stress lesson, now corrected in both languages.",
+    status: "locked",
   },
   {
     decision:
@@ -808,6 +860,27 @@ export const decisions: Decision[] = [
       "A learner who finishes a unit can make a picture of it to share (2026-12-13). It says finished and says it is not a certificate. The name is optional, typed on the device, never saved and never sent.",
     rationale:
       "A finished unit is worth showing, and a picture in a WhatsApp status is how people here share. The picture is drawn when the site is built and turned into a PNG in the browser, so there is nothing to store and nothing to protect.",
+    status: "locked",
+  },
+  {
+    decision:
+      "Manufacturing drawings are shown on request only (2026-12-14): blurred previews on the shredder and the wheelbarrow, as on the charger, the beans machine and the reducer. The braking page shows no drawing at all.",
+    rationale:
+      "A readable drawing gives away the work, so a visitor writes to see it. The blur is in the picture file itself and the readable files are gone from the site. Diagrams that explain how a machine works stay open. The braking drawing carried the title block of the railway company, so not even a blurred version is shown.",
+    status: "locked",
+  },
+  {
+    decision:
+      "Project facts confirmed by the owner (2026-12-16): the wheelbarrow runs on a reconditioned petrol scooter engine, and its 3D models and drawings were made after the build. The charger stand carries a 100 kg rider (981 N) on a 10 kg bicycle, 1,079.1 N in total.",
+    rationale:
+      "The texts said e-scooter and no CAD while the pictures showed a carburettor and 3D models. A page whose text and pictures disagree loses an engineer's trust.",
+    status: "locked",
+  },
+  {
+    decision:
+      "The site counts seven engineering projects, and no longer calls them delivered (2026-12-14).",
+    rationale:
+      "Projects shows seven pages while the home and founder pages still said six. The seventh, the gear reducer, is a finished study that has not been manufactured, so delivered would claim too much.",
     status: "locked",
   },
 ];
@@ -1224,10 +1297,10 @@ export const scorecard: Score[] = [
   { aspect: "Craft / art direction", current: 95, target: 97, note: "Redesigned 2026-09-19 (docs/art-direction.md governs): light by day and dark by night on the visitor's clock, one typeface, quiet white and grey surfaces, pill controls, large rounded media, and real photographs shown as taken. Remaining: professional photography of the machines, and vector logo assets for the affiliations row." },
   { aspect: "Responsiveness", current: 98, target: 98, note: "AT TARGET. Verified at 360 / 636 / 768 / 1024 / 1440 / 1920 — no overflow, no wraps; mobile nav panel shipped." },
   { aspect: "Accessibility", current: 97, target: 97, note: "AT TARGET. Re-swept on the light/dark redesign 2026-10-20: 4,068 text runs across 24 routes (EN + FR), each in BOTH themes, colours resolved through a canvas so oklab tokens and alpha layers composite exactly. One failure, the struck-through $99 on the voucher (2.52:1 for large text, now 3.63:1); single h1, no heading skips, no missing alt, no unnamed control anywhere. Earlier: programmatic re-audit after the inversion and the animated backgrounds: 3,891 text runs across 26 page loads (20 EN routes + 6 FR), each measured against the REAL composited background including live canvas pixels, worst-pixel not average. Zero contrast failures; worst passing run 5.35:1. Single h1 and no heading skips on every page; zero images without alt; zero controls without an accessible name. Two genuine failures found and fixed in this pass — see Craft." },
-  { aspect: "Performance", current: 92, target: 98, note: "First Lighthouse run against the redesign, 2026-10-20, production build. Desktop: performance 85-99, accessibility 100 after the inline-link fix, best practices 100, SEO 100, LCP ~1 s. Mobile (simulated slow phone on a busy PC, so pessimistic): performance 57-63, LCP 3.4-4.5 s. Found and fixed: the mobile menu was being sent the WHOLE dictionary, every page — the inline payload halved (/en 134 -> 64 KB). What remains is the framework floor (React + the server-rendered tree); the next gain is fewer client components, not a quick fix. Budget ENFORCED: 209.4 KB of 220 KB gzip, largest chunk 69.1 KB of 90 KB." },
+  { aspect: "Performance", current: 92, target: 98, note: "First Lighthouse run against the redesign, 2026-10-20, production build. Desktop: performance 85-99, accessibility 100 after the inline-link fix, best practices 100, SEO 100, LCP ~1 s. Mobile (simulated slow phone on a busy PC, so pessimistic): performance 57-63, LCP 3.4-4.5 s. Found and fixed: the mobile menu was being sent the WHOLE dictionary, every page — the inline payload halved (/en 134 -> 64 KB). What remains is the framework floor (React + the server-rendered tree); the next gain is fewer client components, not a quick fix. Budget ENFORCED: 239.6 KB of 246 KB gzip across the whole site (2026-12-12, raised for the Academy path), largest chunk capped at 90 KB. Lighthouse has not been re-run since the Academy path." },
   { aspect: "SEO", current: 90, target: 97, note: "B1 closed 2026-09-30: every page carries og:image and twitter:image (an 80 KB JPEG, verified live 2026-10-20). Sitemap (hreflang-paired), robots, schema graph and canonicals verified live; placeholders and the store stay noindex. Still missing: Search Console and Bing verification (DNS TXT, on Fortune), a dedicated cohort preview card, and posts per talk. The final points need inbound signals." },
   { aspect: "Privacy & consent", current: 93, target: 97, note: "NEW 2026-09-20, after Fortune asked where the site told people about cookies \u2014 it did not, beyond a paragraph. Shipped: a one-time bottom bar (Accept and Decline identical in size and weight, neither amber, no X because not answering is not consent), a real gate that renders no analytics script until a yes, a permanent switch at /privacy#storage linked from every footer, a table naming all three stored items, Global Privacy Control honoured as a refusal, and a versioned record so a new category re-asks everyone. Verified end to end with a provider configured locally. Terms of use added 2026-09-20 in both languages: the conditions of a free seat, the recorded sessions, the voucher and what happens if its supply fails, whose work is whose, and the Dassault non-affiliation line a CSWA bootcamp needs before the user group reads it. Remaining: the controller line depends on the open business-entity question, and the published retention promises have to actually happen in February." },
   { aspect: "Security", current: 96, target: 96, note: "AT TARGET. Headers verified live (CSP without unsafe-eval, frame-ancestors none, HSTS, nosniff), leak-free branded 404/500, no secrets in the repo, /.well-known/security.txt shipped 2026-09-20. All four forms: server-side validation, honeypot, per-IP rate limit (in-memory, so per instance on serverless: accepted), generic error codes, framework origin checks, and a loud failure instead of a silent drop." },
   { aspect: "Content depth", current: 94, target: 95, note: "Every primary pillar ships, bilingual, plus Resources, Community and Store. Three named testimonials with photographs on the home page, and twelve public talks on the founder page, each linked to its own event. Remaining: deeper per-item copy, a post per talk (the SEO lever), and Blog and Careers, which are still honest placeholders." },
-  { aspect: "Documentation", current: 99, target: 99, note: "AT TARGET. v1.9 (2026-11-11, payment readiness): phase 9 opened and two payment decisions locked (Fapshi first through a hosted link; the terms of sale and refund rule), with the provider comparison in docs/security/09-payment-readiness.md. Previously v1.8 (2026-09-20, after the Flovet review) \u2014 three of its five points adopted and two rejected with the reasoning kept, so neither half can be quietly re-litigated. Previously v1.7 (after the consent build) \u2014 docs/launch-blueprint.md gained B5 (consent), the seven-item wider sweep (DMARC, account 2FA and domain lock, an application backup, uptime monitoring, testimonial permissions, a link check, security.txt) and a re-weighted scorecard whose change is argued in the document rather than silently applied. Previously v1.6 (after the live launch audit) — docs/launch-blueprint.md is now the permission to go public: five blockers, a frozen scorecard out of 100, the launch-day runbook, the rollback procedure and the deploy budget through mid-November. Previously v1.5 (after the review and the first real testimonials) — current with every locked decision and verified number. Phases 6 and 7 closed out; Cohort 0 opened as phase 8. The launch, the partnership, the ambassador programme and the revised window are in the decision log; the campaign itself is docs/cohort-0-campaign.md, the plan of record docs/launch-plan.md." },
+  { aspect: "Documentation", current: 99, target: 99, note: "AT TARGET. v1.11 (2026-12-16): phase 12 opened, three decisions added, project facts corrected, docs/NEXT-SESSION.md and docs/PROJECT-STATE.md rewritten. Previously v1.10 (2026-12-12, the Academy path): phase 11 recorded as done, three decisions added and the video tour locked; the build log is docs/academy-path-build-log.md. Previously v1.9 (2026-11-11, payment readiness): phase 9 opened and two payment decisions locked (Fapshi first through a hosted link; the terms of sale and refund rule), with the provider comparison in docs/security/09-payment-readiness.md. Previously v1.8 (2026-09-20, after the Flovet review) \u2014 three of its five points adopted and two rejected with the reasoning kept, so neither half can be quietly re-litigated. Previously v1.7 (after the consent build) \u2014 docs/launch-blueprint.md gained B5 (consent), the seven-item wider sweep (DMARC, account 2FA and domain lock, an application backup, uptime monitoring, testimonial permissions, a link check, security.txt) and a re-weighted scorecard whose change is argued in the document rather than silently applied. Previously v1.6 (after the live launch audit) — docs/launch-blueprint.md is now the permission to go public: five blockers, a frozen scorecard out of 100, the launch-day runbook, the rollback procedure and the deploy budget through mid-November. Previously v1.5 (after the review and the first real testimonials) — current with every locked decision and verified number. Phases 6 and 7 closed out; Cohort 0 opened as phase 8. The launch, the partnership, the ambassador programme and the revised window are in the decision log; the campaign itself is docs/cohort-0-campaign.md, the plan of record docs/launch-plan.md." },
 ];

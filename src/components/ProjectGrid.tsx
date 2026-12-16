@@ -24,7 +24,7 @@ export function ProjectGrid({
   items: Record<string, Item>;
   categories: Record<string, string>;
   labels: { all: string; filterLabel: string; illustrative: string };
-  /** e.g. "/en/about/founder/projects" */
+  /** e.g. "/en/projects" */
   basePath: string;
 }) {
   const [active, setActive] = useState<ProjectCategory | "all">("all");
@@ -49,7 +49,7 @@ export function ProjectGrid({
         <div
           role="group"
           aria-label={labels.filterLabel}
-          className="rail inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-surface p-1"
+          className="rail edge-fade inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-surface p-1"
         >
           {options.map((o) => (
             <button
@@ -58,7 +58,7 @@ export function ProjectGrid({
               aria-pressed={active === o.key}
               onClick={() => setActive(o.key)}
               className={cn(
-                "h-9 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors duration-200",
+                "h-11 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors duration-200",
                 active === o.key
                   ? "bg-surface-2 text-foreground shadow-e2"
                   : "text-muted hover:text-foreground",

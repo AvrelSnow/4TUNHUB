@@ -98,7 +98,6 @@ const fr: Dictionary = {
   },
 
   home: {
-    eyebrow: "Conception mécanique, simulation & formation CAO · Dschang, Cameroun",
     title: "Nous concevons des machines. Apprenez à le faire.",
     subtitle:
       "Conception mécanique, simulation par éléments finis et formation pratique en CAO, depuis Dschang au Cameroun. Chaque leçon vient d'une machine réellement construite.",
@@ -118,7 +117,7 @@ const fr: Dictionary = {
     trust: {
       label: "Le parcours du fondateur",
       stats: [
-        { value: "6", unit: "", label: "projets d'ingénierie livrés" },
+        { value: "7", unit: "", label: "projets d'ingénierie" },
         { value: "300+", unit: "", label: "étudiants formés" },
         { value: "3 200+", unit: "", label: "lecteurs de la newsletter The REM" },
         { value: "2", unit: "", label: "universités où il enseigne" },
@@ -176,10 +175,7 @@ const fr: Dictionary = {
 
     heroCaption: "CFD · répartition de pression",
 
-    strip: {
-      founder: "Là où le fondateur a travaillé et enseigné",
-      partner: "Partenaire de 4TUNHub",
-    },
+    partner: "Partenaire de 4TUNHub",
 
     pauseTicker: "Mettre en pause le texte qui défile",
     disciplines: [
@@ -254,16 +250,40 @@ const fr: Dictionary = {
       illustrativeNote: "Illustration de référence — le travail de conception est en CAO et en analyse FEA/CFD.",
       zoom: "Voir en grand",
       close: "Fermer",
+      explode: "Voir les pièces",
+      renderedNote: "Rendu 3D",
       plansTitle: "Les plans",
       plansHint: "Un aperçu flouté. Pour voir les plans, écrivez-moi.",
       plansBadge: "Écrire pour voir",
-      portfolio: "Voir plus sur le portfolio du fondateur",
+      engineer: "Ingénieur",
     },
     items: {
       "fsae-race-car": {
         title: "Conception d'une voiture Formule FSAE",
         outcome:
           "Une voiture Formule SAE complète menée du concept à la simulation — huit sous-systèmes, en solo, en pleine conformité avec le règlement de la compétition.",
+        lead: "Une voiture Formule SAE complète, du concept à la simulation.",
+        headlines: [
+          "Une voiture de course complète, conçue en solo.",
+          "Huit systèmes, un par un.",
+          "Chaque système majeur, vérifié en simulation.",
+        ],
+        facts: [
+          { label: "Systèmes", value: "8" },
+          { label: "Équipe", value: "Solo" },
+          { label: "Vérifié par", value: "FEA et CFD" },
+          { label: "Statut", value: "Pas encore fabriquée" },
+        ],
+        systems: [
+          "Règlement FSAE",
+          "Châssis",
+          "Analyse de crash",
+          "Aérodynamique",
+          "Suspension",
+          "Motopropulseur",
+          "Freinage",
+          "Direction",
+        ],
         problem:
           "Concevoir de A à Z une voiture Formule SAE prête à concourir, respectant l'intégralité du règlement FSAE — en projet solo indépendant, avec un financement limité excluant toute fabrication physique.",
         approach:
@@ -275,6 +295,18 @@ const fr: Dictionary = {
         title: "Broyeur de pseudo-tronc de bananier",
         outcome:
           "Un broyeur mono-disque à entraînement par courroie qui transforme les déchets de récolte du bananier en biomasse utilisable — conçu pour le contexte camerounais et validé en laboratoire sur du pseudo-tronc réel.",
+        lead: "Un broyeur à courroie qui transforme les déchets de récolte du bananier en biomasse utilisable.",
+        headlines: [
+          "Après la récolte, le tronc est brûlé ou jeté.",
+          "Un disque, une courroie, peu d'entretien.",
+          "Testé en laboratoire sur du pseudo-tronc réel.",
+        ],
+        facts: [
+          { label: "Coupe", value: "1 disque" },
+          { label: "Transmission", value: "Courroie" },
+          { label: "Testé sur", value: "Pseudo-tronc réel" },
+          { label: "Lieu", value: "Université de Douala" },
+        ],
         problem:
           "Le Cameroun est un grand producteur de bananes, mais le pseudo-tronc fibreux laissé après récolte est le plus souvent brûlé ou jeté — une biomasse perdue et un gaspillage inutile. Les équipements de broyage disponibles sont soit importés à coût élevé, soit conçus pour des conditions étrangères aux réalités locales. Il fallait une machine pensée dès l'origine pour être construite avec des matériaux et un outillage disponibles sur place.",
         approach:
@@ -286,6 +318,18 @@ const fr: Dictionary = {
         title: "Rétro-ingénierie de systèmes de freinage ferroviaire",
         outcome:
           "Triangles de frein reproduits localement pour les locomotives CC2200 et CC3300-AC chez CAMRAIL — rétro-conçus à partir d'originaux usés.",
+        lead: "Des triangles de frein pour les locomotives CC2200 et CC3300-\u2060AC, refaits localement à partir d'originaux usés.",
+        headlines: [
+          "Les pièces d'origine n'étaient plus vendues.",
+          "Mesuré à la main, dessiné pour être fabriqué.",
+          "Validé sur tout le trajet Douala\u2060–\u2060Yaoundé.",
+        ],
+        facts: [
+          { label: "Unités reproduites", value: "2" },
+          { label: "Équipe", value: "4 personnes" },
+          { label: "Locomotives", value: "CC2200 et CC3300-\u2060AC" },
+          { label: "Essai en service", value: "Douala–Yaoundé" },
+        ],
         problem:
           "Les CC2200 et CC3300-AC sont des locomotives vétérans du parc de CAMRAIL, et leurs pièces d'origine ne sont plus sur le marché — chaque triangle de frein défaillant devenait une crise de maintenance. Une équipe de quatre devait reproduire deux unités fonctionnelles à partir de matériaux et d'outillages disponibles localement, suffisamment fidèles aux originaux pour s'intégrer directement en service, tout en passant du soudage SMAW au soudage MIG-MAG pour des exigences structurelles plus élevées.",
         approach:
@@ -296,22 +340,47 @@ const fr: Dictionary = {
       "motorised-wheelbarrow": {
         title: "Brouette motorisée",
         outcome:
-          "Une brouette motorisée construite à la main en trois semaines — moteur de trottinette électrique reconditionné, confortable pour des utilisateurs de 1,5 m à 1,9 m.",
+          "Une brouette motorisée construite à la main en trois semaines — moteur de scooter à essence reconditionné, confortable pour des utilisateurs de 1,5 m à 1,9 m.",
+        lead: "Construite à la main, avec un moteur de scooter à essence reconditionné.",
+        headlines: [
+          "Une brouette manuelle fatigue vite.",
+          "Souder, couper, essayer, corriger.",
+          "Trois semaines de travail, et moins d'effort pour l'opérateur.",
+        ],
+        facts: [
+          { label: "Construite en", value: "3 semaines" },
+          { label: "Utilisateurs de", value: "1,5 à 1,9 m" },
+          { label: "Moteur", value: "Scooter à essence reconditionné" },
+          { label: "Fabrication", value: "Entièrement à la main" },
+        ],
         problem:
           "Sur les chantiers et dans les exploitations agricoles au Cameroun, une brouette manuelle exige un effort lourd et soutenu — elle fatigue vite et exclut quiconque dispose de moins de force dans le haut du corps. Le cahier des charges : une brouette motorisée facile et confortable pour des tailles de 1,5 m à 1,9 m, à budget serré et sans aucun outil de modélisation 3D ni de simulation.",
         approach:
-          "De l'ingénierie purement manuelle — soudure, découpe et assemblage du châssis à la mesure et par itérations, sans CAO ni FEA en secours ; chaque décision prise physiquement et corrigée à l'atelier. Trois semaines de recherche ont permis de trouver un moteur de trottinette électrique reconditionné avec roue pré-montée de 35–40 cm, idéal pour la plage de tailles. Lorsqu'un collaborateur, Badou, a signalé que les utilisateurs plus petits étaient mal servis et qu'un mécanisme réglable dépassait le budget, la solution a été d'augmenter le diamètre de la roue — rehaussant tout le châssis juste ce qu'il fallait. Une contrainte est devenue un principe de conception.",
+          "De l'ingénierie purement manuelle — soudure, découpe et assemblage du châssis à la mesure et par itérations, sans CAO ni FEA en secours ; chaque décision prise physiquement et corrigée à l'atelier. Trois semaines de recherche ont permis de trouver un moteur de scooter à essence reconditionné avec roue pré-montée de 35–40 cm, idéal pour la plage de tailles. Lorsqu'un collaborateur, Badou, a signalé que les utilisateurs plus petits étaient mal servis et qu'un mécanisme réglable dépassait le budget, la solution a été d'augmenter le diamètre de la roue — rehaussant tout le châssis juste ce qu'il fallait. Une contrainte est devenue un principe de conception.",
         results:
-          "Achevée en trois semaines et validée comme confortable pour des hommes de 1,75–1,90 m et des femmes de 1,50–1,90 m, avec un moteur qui réduit l'effort de l'opérateur et prolonge nettement la durée de travail par rapport à une brouette manuelle. La vraie leçon a porté sur l'échelle des outils : une approche CAO-et-simulation aurait ajouté quatre à six semaines ici, sans gain proportionné. Le bon outil est celui dont le travail a réellement besoin.",
+          "Achevée en trois semaines et validée comme confortable pour des hommes de 1,75–1,90 m et des femmes de 1,50–1,90 m, avec un moteur qui réduit l'effort de l'opérateur et prolonge nettement la durée de travail par rapport à une brouette manuelle. La vraie leçon a porté sur l'échelle des outils : une approche CAO-et-simulation aurait ajouté quatre à six semaines ici, sans gain proportionné. Les modèles 3D et les plans de cette page ont été réalisés après la construction, pour la documenter. Le bon outil est celui dont le travail a réellement besoin.",
       },
       "pedal-power-charger": {
         title: "Chargeur de téléphone à pédales",
         outcome:
           "Une station de recharge à énergie humaine pour les milieux à faible accès à l'électricité — châssis mécano-soudé validé par FEA, dimensionné du 5ᵉ au 95ᵉ percentile anthropométrique.",
+        lead: "Une station de recharge à énergie humaine pour les milieux à faible accès à l'électricité.",
+        facts: [
+          { label: "Construit en", value: "3 semaines" },
+          { label: "Équipe", value: "3 personnes" },
+          { label: "Utilisateurs", value: "du 5ᵉ au 95ᵉ percentile" },
+          { label: "Présenté au", value: "Festival de l'HTTTC, 2023" },
+        ],
+        mainCaption: "Le prototype dans l'atelier",
+        headlines: [
+          "Sans courant, impossible de recharger son téléphone.",
+          "L'essentiel de l'effort a porté sur le châssis.",
+          "Un prototype fonctionnel, présenté au festival.",
+        ],
         problem:
           "Les coupures fréquentes à l'Université de Douala empêchaient régulièrement les étudiants de recharger leur téléphone — le reflet d'une électricité peu fiable partout au Cameroun. En tant que chef de projet, j'ai fixé à une équipe de trois à l'HTTTC un objectif exigeant : concevoir et construire un chargeur à énergie humaine en trois semaines pour le Festival Sciences & Ingénierie, à budget serré, sans expérience préalable en mécano-soudure ni en FEA, et confortable du 5ᵉ au 95ᵉ percentile.",
         approach:
-          "Nous avons travaillé selon le Design-for-Manufacturing et une boucle Empathize–Define–Ideate–Prototype–Test ; j'ai appris seul, en une semaine, la mécano-soudure avancée sous SolidWorks et la FEA pour tenir le délai. L'essentiel de l'effort a porté sur le châssis — une transmission par poulie à double gorge et toute l'électronique intégrée dans la structure. Lorsque la FEA a révélé des concentrations de contraintes aux jonctions critiques au-delà de 800 N, j'ai ajouté des goussets de renfort stratégiques contre la fatigue, et retenu du tube acier creux pour son rapport résistance/poids.",
+          "Nous avons travaillé selon le Design-for-Manufacturing et une boucle Empathize–Define–Ideate–Prototype–Test ; j'ai appris seul, en une semaine, la mécano-soudure avancée sous SolidWorks et la FEA pour tenir le délai. L'essentiel de l'effort a porté sur le châssis — une transmission par poulie à double gorge et toute l'électronique intégrée dans la structure. Le support a été dimensionné pour un cycliste de 100 kg (981 N) sur un vélo de 10 kg : 1 079,1 N au total. Lorsque la FEA a révélé des concentrations de contraintes aux jonctions critiques au-delà de 800 N, j'ai ajouté des goussets de renfort stratégiques contre la fatigue, et retenu du tube acier creux pour son rapport résistance/poids.",
         results:
           "Un prototype fonctionnel présenté au Festival de l'HTTTC, prouvant la recharge à énergie humaine comme réponse viable en milieu à faible accès énergétique. L'approche pilotée par la simulation a détecté les faiblesses structurelles avant fabrication et réduit les itérations physiques coûteuses. C'est aussi là qu'un principe s'est ancré : concevoir pour la diversité anthropométrique n'est pas une contrainte — c'est la mesure de la valeur réelle d'une conception.",
         videoNote: "L'animation d'origine du projet. Les textes à l'écran sont en anglais.",
@@ -324,6 +393,18 @@ const fr: Dictionary = {
         title: "Machine à décortiquer les haricots",
         outcome:
           "Une machine automatisée à poulie double gorge pour petits agriculteurs — portable, entretenable localement et conçue pour un rendement de plus de 85 % avec un effort minimal.",
+        lead: "Une machine portable pour petits agriculteurs, entretenable sur place.",
+        headlines: [
+          "À Maroua, les haricots se décortiquaient à la main.",
+          "Des lames réglées pour décortiquer sans casser les grains.",
+          "Construite et entretenue là où elle est nécessaire.",
+        ],
+        facts: [
+          { label: "Rendement visé", value: "85 %+" },
+          { label: "Espacement des lames", value: "5 cm" },
+          { label: "Une lame tous les", value: "120°" },
+          { label: "Conçue pour", value: "Petits agriculteurs" },
+        ],
         problem:
           "Lors d'une visite à Maroua, dans le nord du Cameroun, j'ai vu des agriculteurs décortiquer les haricots entièrement à la main — un travail lent et éprouvant qui bridait leur production. Les machines pour le faire étaient soit indisponibles localement, soit inabordables pour les petites et moyennes exploitations. Toute vraie solution devait convenir à l'Afrique centrale rurale : matériaux limités, pas de maintenance spécialisée, portabilité entre communautés dispersées — tout en atteignant plus de 85 % de rendement, en réduisant l'effort et en respectant l'hygiène et la sécurité, à budget serré.",
         approach:
@@ -340,6 +421,18 @@ const fr: Dictionary = {
         title: "Rétro-conception d'un réducteur à engrenages hélicoïdaux",
         outcome:
           "Un projet en freelance : un réducteur à deux étages arrivé en pièces, sans plans, reconstruit en 3D, vérifié et reconçu.",
+        lead: "Un projet en freelance : un réducteur à deux étages, reconstruit en 3D, vérifié et reconçu.",
+        headlines: [
+          "Il est arrivé en pièces, sans aucun plan.",
+          "Reconstruit en 3D, puis audité pièce par pièce.",
+          "Les mêmes engrenages. Enfin guidés, arrêtés, étanches et lubrifiés.",
+        ],
+        facts: [
+          { label: "Étages", value: "2" },
+          { label: "Plans reçus", value: "Aucun" },
+          { label: "Rapport global", value: "Inchangé" },
+          { label: "Statut", value: "Étude, pas encore fabriqué" },
+        ],
         problem:
           "En freelance, on m'a confié un réducteur de vitesse industriel. Il était déjà démonté : aucun plan, aucune trace de l'ordre de montage et, au début, même pas la puissance du moteur. Il restait des pièces, des photos d'atelier et des croquis à la main. Il fallait comprendre la machine, la juger et la corriger.",
         approach:
@@ -356,6 +449,17 @@ const fr: Dictionary = {
 
     videoTitle: "L'assemblage en mouvement",
     galleryTitle: "Documentation technique",
+    /** Captions of the pictures used in the stories, by file name. */
+    captions: {
+      "pedal-12": "Modèle 3D : la roue arrière sur son support",
+      "pedal-13": "Modèle 3D : le coffre où les téléphones se rechargent",
+      "pedal-9": "Simulation : contrainte de von Mises dans le support de roue",
+      "banana-2": "Essais de coupe à quatre angles de lame",
+      "banana-3": "Comment la puissance arrive au disque à lames",
+      "braking-1": "Le triangle de frein CC3300-AC, après le trajet Douala–Yaoundé",
+      "beans-8": "Modèle 3D : la machine, ouverte",
+      "beans-9": "Modèle 3D : l'arbre et ses lames",
+    },
     galleries: {
       "helical-gear-reducer": [
         "Le réducteur reconçu, fermé",
@@ -365,49 +469,36 @@ const fr: Dictionary = {
       ],
       "fsae-race-car": ["Champ de pression CFD — illustratif"],
       "banana-pseudostem-shredder": [
-        "Plan technique A2 — cotes et assemblage des composants",
         "Résultats des essais en laboratoire — pseudo-tronc broyé",
         "Schéma cinématique de la transmission de puissance",
         "Diagramme du principe de broyage",
         "Essai au pendule pesant — mesure de l'énergie d'impact",
         "Diagramme d'analyse fonctionnelle FAST",
-        "Mécanisme de verrouillage de la lame — détail",
-        "Arbre principal — plan coté",
-        "Plaque avant — plan de la pièce",
-        "Châssis de la machine — conception structurelle",
-        "Lame de broyage — géométrie et dimensions",
-        "Boîte à lames — tôle pliée",
-        "Boîte à lames — plaque arrière",
-        "Nomenclature complète",
       ],
       "locomotive-braking-analysis": [
         "Le triangle de frein assemblé",
         "Sabots de frein fabriqués (CC2200)",
-        "Plans rétro-conçus (CC2200)",
       ],
       "motorised-wheelbarrow": [
-        "Plan d'assemblage 2D complet",
-        "Ensemble roue, arbre et organe d'entraînement",
-        "Plan d'assemblage du châssis",
-        "Ensemble moteur — vue éclatée",
+        "Moteur de scooter — vue éclatée",
         "Modèle 3D — assemblage complet",
-        "Modèle 3D — vue de détail",
-        "Composants du moteur — vue 2",
-        "Composants du moteur — vue 1",
+        "Modèle 3D — le moteur sous la benne",
+        "Moteur de scooter — pièces du carburateur",
+        "Moteur de scooter — pièces de la transmission",
       ],
       "pedal-power-charger": [
         "Calculs de transmission et optimisation du rapport de démultiplication",
         "Schéma du circuit électrique et implantation des composants",
         "Modèle CAO simplifié préparé pour la FEA",
-        "Conditions de charge appliquées au châssis en FEA",
-        "Structure de support — composants porteurs critiques",
+        "Efforts sur le vélo avec un cycliste de 100 kg (981 N)",
+        "Structure de support — pièces, charges appliquées et points fixes",
         "Contrainte de von Mises sous charge de 800 N",
         "Structure de support — autre perspective",
-        "Prototype construit — vue 1",
-        "Prototype construit — vue 2",
-        "Prototype construit — vue 3",
+        "Modèle 3D — vue 1",
+        "Modèle 3D — vue 2",
+        "Modèle 3D — vue 3",
         "Ensemble de montage arrière",
-        "Analyse des efforts du mécanisme de pédalage",
+        "Poids total sur le support : cycliste de 100 kg et vélo de 10 kg",
       ],
       "beans-unwrapping-machine": [
         "Plan explicatif — implantation et assemblage des composants",
@@ -612,7 +703,7 @@ const fr: Dictionary = {
     ],
     founderEyebrow: "Le fondateur",
     founderTitle: "L'ingénieur derrière l'écosystème.",
-    founderCta: "Voir le portfolio complet",
+    founderCta: "Lire son parcours",
   },
 
   founderPage: {
@@ -622,13 +713,14 @@ const fr: Dictionary = {
     sections: {
       experience: "Expérience",
       education: "Formation",
-      portfolio: "Portfolio",
       skills: "Compétences & outils",
       certifications: "Certifications",
       awards: "Prix & distinctions",
       connect: "Contact",
     },
-    portfolioIntro: "Les projets d'ingénierie derrière 4TUNHub — chacun documenté sous forme d'étude de cas complète.",
+    affiliations: "Là où il a travaillé et enseigné",
+    projectsIntro: "Les machines et les analyses ont leur propre section, avec une page par projet.",
+    projectsCta: "Voir tous les projets",
 
     talks: {
       title: "Conférences & sessions",
@@ -639,7 +731,6 @@ const fr: Dictionary = {
       videos: "Voir les sessions",
     },
     skillGroups: { software: "Logiciels", technical: "Technique", workshop: "Atelier" },
-    viewProject: "Voir l'étude de cas",
   },
 
   community: {
@@ -671,7 +762,7 @@ const fr: Dictionary = {
       },
       linkedin: {
         title: "LinkedIn",
-        desc: "Suivez le fondateur pour des comptes rendus de projets, des analyses d'ingénierie et l'actualité de la communauté.",
+        desc: "Suivez 4TUNHub pour des comptes rendus de projets, des analyses d'ingénierie et l'actualité de la communauté.",
         action: "Suivre sur LinkedIn",
       },
     } as Record<string, { title: string; desc: string; action: string }>,
@@ -1613,7 +1704,7 @@ const fr: Dictionary = {
     metaDescription:
       "Un bootcamp gratuit de huit séances pour préparer le CSWA, en direct et en anglais, animé par Donfack Fortune et Joseph Celestine Donald, en partenariat avec MKV Academy. 20 places sur candidature et un bon d'examen offert à l'arrivée. Octobre–novembre 2026.",
     back: "Académie",
-    eyebrow: "Académie 4TUNHub · Cohorte 0",
+    eyebrow: "Académie 4TUNHub",
     title: "Bootcamp CSWA. Cohorte 0.",
     inPartnership: "En partenariat avec",
     subtitle:
@@ -2247,13 +2338,6 @@ const fr: Dictionary = {
   },
 
   footer: {
-    trustEyebrow: "L'ingénierie derrière 4TUNHub",
-    founderLine:
-      "Fondé par Donfack Fortune — ingénieur mécanicien passé par les secteurs ferroviaire, énergétique et de la formation en ingénierie au Cameroun.",
-    meetFounder: "Découvrir le fondateur",
-    affiliations: "Affiliations",
-    affiliationsNote: "Affiliations du fondateur — et non des partenariats d'entreprise.",
-    partners: "Partenaires",
     partnersNote: "Partenaires de 4TUNHub.",
     newTab: "s'ouvre dans un nouvel onglet",
     blurb:

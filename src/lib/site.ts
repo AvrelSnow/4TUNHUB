@@ -38,7 +38,8 @@ export const SITE_LOCATION = "Dschang, Cameroon";
 export const WHATSAPP_COMMUNITY_URL =
   "https://chat.whatsapp.com/IGhDw4IiqJ0LfM4v8hNXpg?mode=gi_t";
 
-/** Founder LinkedIn — the org's direct professional channel for now. */
+/** The founder's LinkedIn, where The REM newsletter runs. For the organisation's
+ *  own page, use HUB_LINKEDIN_URL in cohort.ts. */
 export const LINKEDIN_URL =
   "https://www.linkedin.com/in/donfack-fortune-476904231";
 
