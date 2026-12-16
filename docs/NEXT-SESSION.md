@@ -4,19 +4,19 @@ _Last updated 2026-12-16. State of the project: `docs/PROJECT-STATE.md`. Plan an
 
 ## Where things stand
 
-- **Live:** `main` = `827b2a0` (PR #17, 2026-12-13).
-- **Draft PR #18**, branch `claude/small-design-details`, not merged. It carries:
+- **Live:** PR #18, released 2026-12-16 with the owner's yes. It carries:
   - five small design details, and fewer repeated lines above headlines;
   - the new project pages, at `/projects/[slug]` (old addresses redirect);
   - drawings on request: blurred previews on the shredder and the wheelbarrow,
     the braking drawing removed;
   - "7 engineering projects" on the home and founder pages;
-  - the blueprint and these two notes brought up to date.
-- Merging costs 15 Netlify credits. Read the balance first; merge only on the owner's word.
+  - project texts corrected, the blueprint and these two notes brought up to date;
+  - `semver` updated for a new advisory (the required OSV scan was failing).
+- The next merge costs 15 Netlify credits. Read the balance first; merge only on the owner's word.
 
 ## Waiting for the owner
 
-1. An opinion on the project pages, then a yes to release PR #18.
+1. An opinion on the project pages.
 2. The charger year: the site says 2023 (festival 2023), one comparison picture says 2024. Kept at 2023.
 
 Project facts confirmed by the owner on 2026-12-16 and corrected in EN and FR:

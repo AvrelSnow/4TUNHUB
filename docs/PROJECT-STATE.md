@@ -5,8 +5,7 @@ _Last updated 2026-12-16._
 _Account security status is deliberately not recorded in this public repo; it lives in the owner's private notes._
 
 - **Identity:** 4TUNHub, https://4tunhub.com (apex canonical, www → apex).
-- **Live:** `main` = `827b2a0` (PR #17, 2026-12-13).
-- **Waiting for the owner:** draft PR #18, branch `claude/small-design-details`. See `docs/NEXT-SESSION.md`.
+- **Live:** PR #18, released 2026-12-16. What it carries: `docs/NEXT-SESSION.md`.
 - **Stack:** Next 16.4.6, React 19.2.4, TypeScript, npm; Node 22 on Netlify.
 - **Repo:** GitHub `AvrelSnow/4TUNHUB` (**public**: never write account status, keys or client files here).
 - **Architecture:** SSR/SSG site with three Server Actions that email through Resend. No database, no accounts, no payments yet. Lesson progress stays on the visitor's device.
@@ -22,7 +21,7 @@ _Account security status is deliberately not recorded in this public repo; it li
 
 ## Netlify credits
 Free plan, 300 per cycle, 19th to 18th, no overage: the site pauses if they run out.
-Last dashboard reading 2026-12-13: 201, before the 15 credits of PR #17, so about 186 (not re-read).
+Last dashboard reading 2026-12-16: 179, before the 15 credits of PR #18, so about 164.
 Unused credits expire on 2026-12-18. Read Usage & billing before every merge.
 
 > The sections below are the security record of November 2026. They were
