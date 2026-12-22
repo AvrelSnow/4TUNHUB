@@ -13,6 +13,7 @@ import { Chapter, Facts, Plate, type Picture } from "@/components/project/Story"
 import { projects, getProject, pictureName, pictureSrc, projectDetailPath } from "@/lib/projects";
 import { pictureSizes } from "@/lib/project-pictures";
 import { founder } from "@/lib/founder";
+import { machines3d, path3d, words3d } from "@/lib/machines-3d";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
@@ -84,6 +85,7 @@ export default async function ProjectDetail({ params }: Params) {
   const sheets = gallery.map(pictureName).filter((name) => !told.has(name)).map(picture);
 
   const { opening } = project;
+  const machine = machines3d[slug];
 
   const back = (
     <Link
@@ -132,6 +134,24 @@ export default async function ProjectDetail({ params }: Params) {
         />
         <Facts facts={copy.facts} dark={opening.dark} />
       </div>
+
+      {/* THE 3D MODEL. A full page load: the 3D page has its own security rules. */}
+      {machine && (
+        <section className="pt-20 sm:pt-28">
+          <Container size="wide">
+            <a href={localizeHref(locale, path3d(slug))} className="group grid items-center gap-x-12 gap-y-6 overflow-hidden rounded-3xl border border-border bg-white p-6 sm:p-10 lg:grid-cols-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={machine.poster} alt="" width={640} height={640} loading="lazy" decoding="async" className="mx-auto w-full max-w-md" />
+              <span className="block">
+                <span className="inline-flex h-11 items-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors group-hover:bg-primary-hover">
+                  {words3d[locale].open3d}
+                </span>
+                {machine.note && <span className="mt-4 block text-base text-ink-900/75">{machine.note[locale]}</span>}
+              </span>
+            </a>
+          </Container>
+        </section>
+      )}
 
       {/* THE STORY. Each project sets its own order in src/lib/projects.ts. */}
       {project.story.map((block) =>

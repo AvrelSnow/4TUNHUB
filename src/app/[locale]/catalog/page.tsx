@@ -6,7 +6,8 @@ import { Media } from "@/components/ui/Media";
 import { PageHero } from "@/components/ui/PageHero";
 import { Chevron } from "@/components/ui/ArrowLink";
 import { CATALOG, machines, products } from "@/lib/catalog";
-import { cartWords, packs, priceText } from "@/lib/packs";
+import { cartWords, packs } from "@/lib/packs";
+import { Price } from "@/components/cart/Price";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
@@ -45,7 +46,12 @@ export default async function CatalogPage({ params }: Params) {
                     <Media src={m.image} alt="" responsive sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="aspect-[4/3] bg-transparent" imgClassName="object-contain p-4" />
                     <div className="flex flex-1 flex-col p-7 pt-3">
                       <h3 className="text-headline text-foreground">{dict.projects.items[m.project].title}</h3>
-                      <p className="mt-2 text-muted">{product ? `${t.machineKind} · ${priceText(packs[product.sku], locale, cartWords[locale])}` : t.soon}</p>
+                      <p className="mt-2 text-muted">{product ? t.machineKind : t.soon}</p>
+                      {product && (
+                        <p className="figure mt-2 text-lead">
+                          <Price pack={packs[product.sku]} locale={locale} t={cartWords[locale]} />
+                        </p>
+                      )}
                       <span className="mt-auto inline-flex items-center gap-1 self-start pt-5 font-semibold text-foreground underline decoration-brand-500 decoration-2 underline-offset-4">
                         {product ? dict.home.learnMore : m.document ? t.see3d : t.seeProject}
                         <Chevron />

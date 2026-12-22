@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/i18n/config";
-import { path3d } from "@/lib/machines-3d";
+import { machines3d } from "@/lib/machines-3d";
 import { projectDetailPath } from "@/lib/projects";
+import chargerExplode from "../components/machine3d/charger-explode.json" with { type: "json" };
 
 /**
  * The catalog (owner, 2026-12-16): our machines as packs of files, and our own
@@ -25,19 +26,22 @@ type StudioView = {
   key: [number, number, number];
 };
 
-export type ProductModel = { glb: string; megabytes: number; poster: string; explode: Explode; view: StudioView };
+export type ProductModel = { glb: string; wood?: string; megabytes: number; poster: string; explode: Explode; view: StudioView };
 export type Product = {
   /** Its line in src/lib/packs.ts: name in the cart, and price. */
   sku: string;
   /** Its page in Projects, which tells how it was designed. */
   project: string;
+  /** The pack is a later design than the project page tells, so its facts are not repeated. */
+  newDesign?: boolean;
   model: ProductModel;
-  film: { src: string; poster: string };
+  film?: { src: string; poster: string };
   /** 3D pictures only; their descriptions are in the dictionary, in order. */
   pictures: string[];
 };
 
 const BEANS = "/3d/beans-unwrapping-machine";
+const CHARGER = "/3d/pedal-power-charger";
 
 /** Items with a page of their own, by slug. */
 export const products: Record<string, Product> = {
@@ -64,6 +68,20 @@ export const products: Record<string, Product> = {
     film: { src: `${BEANS}/turn.mp4`, poster: `${BEANS}/front.webp` },
     pictures: [`${BEANS}/back.webp`, `${BEANS}/inside.webp`, `${BEANS}/open.webp`],
   },
+  "pedal-power-charger": {
+    sku: "charger-machine-pack",
+    project: "pedal-power-charger",
+    newDesign: true,
+    model: {
+      glb: `${CHARGER}/model.bin`,
+      wood: `${CHARGER}/wood.jpg`,
+      megabytes: 3.4,
+      poster: `${CHARGER}/front.webp`,
+      explode: chargerExplode as unknown as Explode,
+      view: { at: [-0.704, 0.014, -0.176], scale: 0.704, half: [1.02, 0.7], grow: [0.2, 0.2], look: [0.4, 0.1], side: -0.62, tilt: 1.28, key: [-2.6, 3.6, 2.4] },
+    },
+    pictures: [],
+  },
 };
 
 /**
@@ -78,7 +96,12 @@ export const machines: { project: string; image: string; product?: string; href:
     product: "beans-unwrapping-machine",
     href: productPath("beans-unwrapping-machine"),
   },
-  { project: "pedal-power-charger", image: "/images/projects/pedal-11.webp", href: path3d("pedal-power-charger"), document: true },
+  {
+    project: "pedal-power-charger",
+    image: `${CHARGER}/front.webp`,
+    product: "pedal-power-charger",
+    href: productPath("pedal-power-charger"),
+  },
   { project: "motorised-wheelbarrow", image: "/images/projects/wheelbarrow-5.webp", href: projectDetailPath("motorised-wheelbarrow") },
 ];
 
@@ -95,3 +118,4 @@ export const partNames: Record<string, Record<Locale, Record<string, string>>> =
     },
   },
 };
+partNames["pedal-power-charger"] = machines3d["pedal-power-charger"].names;

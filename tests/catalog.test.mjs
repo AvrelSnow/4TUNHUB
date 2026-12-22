@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import nextConfig from "../next.config.ts";
 import sitemap from "../src/app/sitemap.ts";
 import { machines, partNames, productPath, products } from "../src/lib/catalog.ts";
@@ -16,7 +17,7 @@ const small = (src) => src.replace(/\.webp$/, "-sm.webp");
 test("every product has its files, its cart line, and words in both languages", () => {
   for (const [slug, p] of Object.entries(products)) {
     assert.ok(packs[p.sku], p.sku);
-    for (const src of [p.model.poster, p.film.poster, ...p.pictures, p.model.glb, p.film.src]) assert.ok(existsSync(file(src)), src);
+    for (const src of [p.model.poster, ...(p.film ? [p.film.poster] : []), ...p.pictures, p.model.glb, ...(p.film ? [p.film.src] : [])]) assert.ok(existsSync(file(src)), src);
     for (const src of [p.model.poster, ...p.pictures]) assert.ok(existsSync(file(small(src))), small(src));
     for (const dict of [en, fr]) {
       const copy = dict.catalog.items[slug];
@@ -28,7 +29,8 @@ test("every product has its files, its cart line, and words in both languages", 
 
 test("every part of a 3D model has a way to open and a name in both languages", () => {
   for (const [slug, p] of Object.entries(products)) {
-    const b = readFileSync(file(p.model.glb));
+    const raw = readFileSync(file(p.model.glb));
+    const b = p.model.glb.endsWith(".bin") ? gunzipSync(raw) : raw;
     const gltf = JSON.parse(b.toString("utf8", 20, 20 + b.readUInt32LE(12)));
     const parts = gltf.scenes[0].nodes.map((n) => gltf.nodes[n].name).sort();
     assert.deepEqual(Object.keys(p.model.explode).sort(), parts);

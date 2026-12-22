@@ -6,7 +6,8 @@ import { CtaPanel } from "@/components/ui/CtaPanel";
 import { AddToCart } from "@/components/cart/AddToCart";
 import { ProductGallery } from "@/components/catalog/ProductGallery";
 import { CATALOG, partNames, productPath, products } from "@/lib/catalog";
-import { cartWords, packs, priceText } from "@/lib/packs";
+import { cartWords, packs } from "@/lib/packs";
+import { Price } from "@/components/cart/Price";
 import { projectDetailPath } from "@/lib/projects";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -36,7 +37,7 @@ export default async function ProductPage({ params }: Params) {
   const dict = await getDictionary(locale);
   const t = dict.catalog.product;
   const copy = dict.catalog.items[slug];
-  const figures = [...dict.projects.items[product.project].facts, ...copy.figures];
+  const figures = [...(product.newDesign ? [] : dict.projects.items[product.project].facts), ...copy.figures];
 
   return (
     <>
@@ -55,7 +56,10 @@ export default async function ProductPage({ params }: Params) {
             <div className="lg:sticky lg:top-28 lg:self-start">
               <h1 className="text-display-sm text-foreground">{copy.name}</h1>
               <p className="mt-4 text-lead text-muted">{copy.lead}</p>
-              <p className="figure mt-8 text-headline text-foreground">{priceText(packs[product.sku], locale, cartWords[locale])}</p>
+              {copy.note && <p className="mt-4 text-foreground">{copy.note}</p>}
+              <p className="figure mt-8 text-headline">
+                <Price pack={packs[product.sku]} locale={locale} t={cartWords[locale]} />
+              </p>
               <p className="mt-1 text-muted">{t.onePayment}</p>
               <AddToCart sku={product.sku} t={cartWords[locale]} />
               <p className="mt-5 border-t border-border pt-5 text-sm text-muted">{t.beforePay}</p>

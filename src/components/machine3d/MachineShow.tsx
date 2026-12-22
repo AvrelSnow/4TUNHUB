@@ -22,7 +22,7 @@ export type ShownMachine = {
   film?: string;
   note?: string;
   /** Only for a machine that has its 3D model. */
-  model?: { href: string; glb: string; usdz: string };
+  model?: { href: string; ar?: { glb: string; usdz: string } };
 };
 
 /**
@@ -88,9 +88,9 @@ export function MachineShow({
               <a href={m.model.href} className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover">
                 {words.open3d}
               </a>
-              <ArLink glb={m.model.glb} usdz={m.model.usdz} title={m.name} fallback={`${m.model.href}#room`} className={cn("inline-flex h-11 items-center gap-2 rounded-full border px-5 text-sm font-semibold transition-colors", line)}>
+              {m.model.ar && <ArLink glb={m.model.ar.glb} usdz={m.model.ar.usdz} title={m.name} fallback={`${m.model.href}#room`} className={cn("inline-flex h-11 items-center gap-2 rounded-full border px-5 text-sm font-semibold transition-colors", line)}>
                 {words.ar}
-              </ArLink>
+              </ArLink>}
             </>
           )}
           <Link href={m.href} className="group inline-flex min-h-11 items-center gap-1 px-1 font-semibold underline decoration-brand-500 decoration-2 underline-offset-4">

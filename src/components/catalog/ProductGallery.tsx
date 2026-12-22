@@ -17,12 +17,12 @@ const light = "inline-flex h-11 min-w-11 items-center justify-center rounded-ful
  * then the film, then the pictures. The model is loaded only when someone asks
  * for it, so the page stays light on mobile data.
  */
-export function ProductGallery({ title, model, film, pictures, names, words }: { title: string; model: ProductModel; film: { src: string; poster: string }; pictures: Picture[]; names: Record<string, string>; words: Words }) {
+export function ProductGallery({ title, model, film, pictures, names, words }: { title: string; model: ProductModel; film?: { src: string; poster: string }; pictures: Picture[]; names: Record<string, string>; words: Words }) {
   const [at, setAt] = useState(0);
   const [live, setLive] = useState(false);
   const views = [
     { src: model.poster, label: words.model, mark: "3D" },
-    { src: film.poster, label: words.film, mark: "play" },
+    ...(film ? [{ src: film.poster, label: words.film, mark: "play" }] : []),
     ...pictures.map((p) => ({ src: p.src, label: p.alt, mark: "" })),
   ];
 
@@ -40,8 +40,8 @@ export function ProductGallery({ title, model, film, pictures, names, words }: {
             </button>
           </>
         )}
-        {at === 1 && <TurnFilm src={film.src} poster={film.poster} alt={words.film} play={words.playFilm} pause={words.stopFilm} className="absolute inset-0 [&>video]:object-contain" />}
-        {at > 1 && (
+        {views[at].mark === "play" && film && <TurnFilm src={film.src} poster={film.poster} alt={words.film} play={words.playFilm} pause={words.stopFilm} className="absolute inset-0 [&>video]:object-contain" />}
+        {views[at].mark === "" && (
           // eslint-disable-next-line @next/next/no-img-element
           <img key={at} src={views[at].src} srcSet={`${small(views[at].src)} 720w, ${views[at].src} 1600w`} sizes="(min-width: 1024px) 58vw, 100vw" alt={views[at].label} className="absolute inset-0 h-full w-full object-contain" />
         )}
@@ -78,7 +78,7 @@ export function ProductGallery({ title, model, film, pictures, names, words }: {
 /** The live model. Its buttons are found by the viewer through `data-*`. */
 function Model({ title, model, names, words }: { title: string; model: ProductModel; names: Record<string, string>; words: Words }) {
   const root = useRef<HTMLDivElement>(null);
-  const options = useMemo(() => ({ glb: model.glb, view: model.view, explode: model.explode, light: true, wheel: false, names, words }), [model, names, words]);
+  const options = useMemo(() => ({ glb: model.glb, wood: model.wood, view: model.view, explode: model.explode, light: true, wheel: false, names, words }), [model, names, words]);
   const state = useViewer(root, options);
   const ready = state === "ready";
 

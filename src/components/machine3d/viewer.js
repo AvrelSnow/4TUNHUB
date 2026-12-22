@@ -7,7 +7,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 // name: [colour, metal, roughness, uneven gloss, clear coat]
-const MAT = { black:[0x202226,0,.44,.035], satin:[0x161719,0,.30,.08], yellow:[0xf2b200,0,.34,.06,1], tyre:[0x1d1d1d,0,.82,.12], grip:[0x191919,0,.62,.1], rubber:[0x191919,0,.62,.1], vinyl:[0x1b1b1c,0,.46,.1], alu:[0xd9dadb,1,.27,.12], hub:[0xd6d7d8,1,.28,.1], cast:[0xb4b5b7,1,.46,.1], zinc:[0xc4c7ca,1,.32,.12], steel:[0xaaa8a4,1,.32,.12], spoke:[0xc9c7c3,1,.24,.06], chain:[0x77736d,1,.36,.14], knurl:[0xcfd0d1,1,.42,.2], beech:[0xd8cfc4,0,.62,.06,.08], glass:[0x050506,0,.06,.03], pblack:[0x1b1b1c,0,.36,.08], pwhite:[0xe6e5e0,0,.36,.05], pgrey:[0x7d7f82,0,.4,.05], orange:[0xf06a0c,0,.18,.03], pred:[0xc01c18,0,.3,.03], wred:[0xb81d18,0,.4,.03], wblack:[0x1a1a1b,0,.42,.05], pcbg:[0x1a4f92,0,.42,.05], pcbb:[0x202225,0,.42,.05], perf:[0xb98a4c,0,.5,.05], cell:[0x3f9b5b,0,.32,.03], nylon:[0xd8d5ca,0,.46,.05], tnylon:[0x2c7a3c,0,.36,.04], copper:[0xe0a088,1,.28,.1], gold:[0xe8c56a,1,.28,.1], frame:[0x7c7f82,1,.28,.05], clear:[0xe8f2f2,0,.06,.02],
+const MAT = { rim:[0xc9cbce,1,.36,.04], black:[0x202226,0,.44,.035], satin:[0x161719,0,.30,.08], yellow:[0xf2b200,0,.34,.06,1], tyre:[0x1d1d1d,0,.82,.12], grip:[0x191919,0,.62,.1], rubber:[0x191919,0,.62,.1], vinyl:[0x1b1b1c,0,.46,.1], alu:[0xd9dadb,1,.27,.12], hub:[0xd6d7d8,1,.28,.1], cast:[0xb4b5b7,1,.46,.1], zinc:[0xc4c7ca,1,.32,.12], steel:[0xaaa8a4,1,.32,.12], spoke:[0xc9c7c3,1,.24,.06], chain:[0x77736d,1,.36,.14], knurl:[0xcfd0d1,1,.42,.2], beech:[0xd8cfc4,0,.62,.06,.08], glass:[0x050506,0,.06,.03], pblack:[0x1b1b1c,0,.36,.08], pwhite:[0xe6e5e0,0,.36,.05], pgrey:[0x7d7f82,0,.4,.05], orange:[0xf06a0c,0,.18,.03], pred:[0xc01c18,0,.3,.03], wred:[0xb81d18,0,.4,.03], wblack:[0x1a1a1b,0,.42,.05], pcbg:[0x1a4f92,0,.42,.05], pcbb:[0x202225,0,.42,.05], perf:[0xb98a4c,0,.5,.05], cell:[0x3f9b5b,0,.32,.03], nylon:[0xd8d5ca,0,.46,.05], tnylon:[0x2c7a3c,0,.36,.04], copper:[0xe0a088,1,.28,.1], gold:[0xe8c56a,1,.28,.1], frame:[0x7c7f82,1,.28,.05], clear:[0xe8f2f2,0,.06,.02],
   // beans machine
   blue:[0x1b1fb4,0,.34,.06,.8], sheet:[0x9a9c9e,1,.42,.12], shaft:[0xb9bbbd,1,.34,.1], dark:[0x2a2c2f,1,.5,.1], pulley:[0x3a3c40,1,.44,.1], belt:[0x161616,0,.7,.1], motor:[0x55616e,0,.45,.06], fanw:[0xe3e3df,0,.42,.05] };
 
@@ -16,7 +16,8 @@ const MAT = { black:[0x202226,0,.44,.035], satin:[0x161719,0,.30,.08], yellow:[0
  * needs closed and open, how high the camera looks, from which side, and
  * where the main light hangs.
  */
-const CHARGER = { at: [-.75, .02, -.25], scale: 1, half: [1.02, .70], grow: [.20, .20], look: [.40, .10], side: -.62, tilt: 1.28, lamp: [1.32, .84, .25], key: [-2.6, 3.6, 2.4] };
+// cad_v3, the adult machine: shown 1.42 times smaller, so the studio fits it.
+const CHARGER = { at: [-1 / 1.42, .0202 / 1.42, -.25 / 1.42], scale: 1 / 1.42, half: [1.02, .70], grow: [.20, .20], look: [.40, .10], side: -.62, tilt: 1.28, lamp: [1.82, .86, .25], key: [-2.6, 3.6, 2.4] };
 
 /**
  * `packed`: the model was compressed with meshopt, whose decompressor is
@@ -43,7 +44,9 @@ export async function mount(root, { glb, wood, packed = false, view = CHARGER, l
 
   const loader = new GLTFLoader();
   if (packed) loader.setMeshoptDecoder((await import('three/examples/jsm/libs/meshopt_decoder.module.js')).MeshoptDecoder);
-  const [gltf, tex] = await Promise.all([loader.loadAsync(glb), wood ? new T.TextureLoader().loadAsync(wood) : null]);
+  // A .bin model is a gzipped GLB, unpacked here: less data, and no decoder to load.
+  const model = async url => { if (!url.endsWith('.bin')) return loader.loadAsync(url); const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`); return loader.parseAsync(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), ''); };
+  const [gltf, tex] = await Promise.all([model(glb), wood ? new T.TextureLoader().loadAsync(wood) : null]);
   if (tex) { tex.colorSpace = T.SRGBColorSpace; tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.anisotropy = 8; }
   const mats = {}; const mk = n => mats[n] ??= (() => {
     const [c, m, r, v, cc] = MAT[n] ?? (console.warn('no material', n), MAT.pgrey); const P = new T.MeshPhysicalMaterial({ color: c, metalness: m, roughness: r, clearcoat: cc ?? 0, clearcoatRoughness: n === 'beech' ? .2 : .06 });
@@ -100,6 +103,11 @@ float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h
       const d = cam.rotation; scene.environmentRotation.set(0, az, 0); rig.rotation.y = az; rim.position.set(.8, 2.0, -3.4); gl.render(scene, cam); dirty--; }
     if (!run && (go || dirty > 0 || open !== goal || dn || spin || zg !== null || aim)) run = requestAnimationFrame(tick); else if (q < top) { gl.setPixelRatio(top); size(); gl.render(scene, cam); q = top; }
   }
+  // With the wheel on, a plain scroll still moves the page; Ctrl + scroll or a pinch zooms.
+  if (wheel) root.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) e.stopPropagation(); }, { capture: true, signal: off.signal });
+  // Pale studio on demand: a brighter room, so the black steel keeps its shape.
+  const lb = root.querySelector('[data-light]'), hemi = new T.HemisphereLight(0xffffff, 0xdfe3e8, 0); scene.add(hemi);
+  lb?.addEventListener('click', () => { const on = root.toggleAttribute('data-lit'); lb.textContent = on ? words.dark : words.light; hemi.intensity = on ? 2.6 : 0; key.intensity = on ? 2.4 : 1.15; rim.intensity = on ? 1.6 : .7; scene.environmentIntensity = on ? 1.25 : .95; fl.material.opacity = on ? .22 : .42; wake(); }, { signal: off.signal });
   label(); wake(); root.dataset.ready = '1';
   // Leaving the page gives the graphics memory back.
   const dispose = () => { vis = false; cancelAnimationFrame(run); off.abort(); ro.disconnect(); io.disconnect(); oc.dispose(); pm.dispose(); gl.dispose(); gl.forceContextLoss(); cv.remove(); delete root.dataset.ready; };

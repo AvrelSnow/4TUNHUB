@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { OPEN_CART, removeFromCart, useCart } from "@/lib/cart";
-import { packs, priceText, type CartWords } from "@/lib/packs";
+import { packs, type CartWords } from "@/lib/packs";
+import { Price } from "@/components/cart/Price";
 import { localizeHref } from "@/lib/i18n/routing";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -69,7 +70,7 @@ export function CartButton({ locale, t }: { locale: Locale; t: CartWords }) {
                     <img src={packs[sku].image} alt="" className="h-16 w-20 rounded-xl border border-border bg-background object-contain" />
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold">{packs[sku].name[locale]}</p>
-                      <p className="text-sm text-muted">{priceText(packs[sku], locale, t)}</p>
+                      <p className="text-sm"><Price pack={packs[sku]} locale={locale} t={t} /></p>
                     </div>
                     <button type="button" onClick={() => removeFromCart(sku)} className="h-11 px-2 text-sm font-semibold underline decoration-brand-500 decoration-2 underline-offset-4">
                       {t.remove}

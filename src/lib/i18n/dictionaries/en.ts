@@ -8,6 +8,8 @@
 type CatalogCopy = {
   name: string;
   lead: string;
+  /** A warning or status that must be read with the price. */
+  note?: string;
   /** What each picture shows, in the order of `pictures`. */
   pictures: string[];
   /** What the pack will hold. A draft until the owner fixes the content. */
@@ -1527,7 +1529,7 @@ const en = {
     product: {
       back: "Catalog",
       onePayment: "One payment for the whole pack.",
-      beforePay: "The final price, the licence and the refund terms will be written here before payment opens.",
+      beforePay: "The licence and the refund terms will be written here before payment opens.",
       project: "See how it was designed and built",
       filesTitle: "What the pack will hold",
       locked: "In the pack",
@@ -1566,6 +1568,30 @@ const en = {
           "The PDF drawings open on any phone or computer.",
         ],
         figures: [{ label: "Size, cover open", value: "1.7 × 1.7 × 2.1 m" }],
+      },
+      "pedal-power-charger": {
+        name: "Pedal-power phone charger",
+        lead: "The full pack of a stationary bicycle that charges two phones: the files to study it, change it and build it.",
+        note: "Designed and calculated for an adult bicycle. This version has not been built yet. The roller and the chain have no guard.",
+        pictures: [],
+        files: [
+          { name: "34 drawing sheets", format: "PDF, DWG", free: false },
+          { name: "Complete 3D model", format: "SOLIDWORKS", free: false },
+          { name: "Build and user manual", format: "PDF", free: false },
+          { name: "Calculations", format: "Word", free: false },
+          { name: "Parts list", format: "CSV", free: false },
+        ],
+        programs: [
+          "The SOLIDWORKS files need SOLIDWORKS 2023 or newer.",
+          "The DWG drawings open in AutoCAD and most CAD programs.",
+          "The PDF drawings and manual open on any phone or computer.",
+        ],
+        figures: [
+          { label: "Charges", value: "2 phones" },
+          { label: "Electrical output", value: "5 V, 10 W" },
+          { label: "Base length", value: "2.29 m" },
+          { label: "Mass", value: "95 kg" },
+        ],
       },
     } as Record<string, CatalogCopy>,
   },

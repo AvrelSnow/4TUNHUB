@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const copy = (await getDictionary(locale)).projects.items[slug];
   return {
     title: `${copy?.title} · 3D`,
-    description: words3d[locale].roomTitle,
+    description: machines3d[slug]?.note?.[locale] ?? words3d[locale].help,
     alternates: { canonical: `/${locale}${path3d(slug)}` },
   };
 }
@@ -39,7 +39,8 @@ export default async function Machine3DPage({ params }: Params) {
 
   return (
     <>
-      <Turntable title={title} glb={machine.glb} wood={machine.wood} names={machine.names[locale]} words={w}>
+      <Turntable title={title} glb={machine.glb} wood={machine.wood} names={machine.names[locale]} words={w} note={machine.note?.[locale]}>
+        {machine.ar && (
         <ArLink
           glb={machine.ar.glb}
           usdz={machine.ar.usdz}
@@ -49,20 +50,24 @@ export default async function Machine3DPage({ params }: Params) {
         >
           {w.ar}
         </ArLink>
+        )}
       </Turntable>
 
       <section id="room" className="scroll-mt-20 py-20 sm:py-28">
         <Container>
-          <div className="flex flex-col items-start gap-10 sm:flex-row sm:items-center sm:justify-between">
-            <div className="max-w-xl">
-              <h2 className="text-display-sm text-foreground">{w.roomTitle}</h2>
-              <p className="mt-4 text-lead text-muted">{w.roomBody}</p>
-              {machine.note && <p className="mt-4 text-muted">{machine.note[locale]}</p>}
-              <ArrowLink href={localizeHref(locale, projectDetailPath(slug))} className="mt-7">{w.back}</ArrowLink>
+          {machine.ar ? (
+            <div className="flex flex-col items-start gap-10 sm:flex-row sm:items-center sm:justify-between">
+              <div className="max-w-xl">
+                <h2 className="text-display-sm text-foreground">{w.roomTitle}</h2>
+                <p className="mt-4 text-lead text-muted">{w.roomBody}</p>
+                <ArrowLink href={localizeHref(locale, projectDetailPath(slug))} className="mt-7">{w.back}</ArrowLink>
+              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={machine.ar.qr} alt={w.qrAlt} width={208} height={208} className="h-52 w-52 shrink-0" />
             </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={machine.ar.qr} alt={w.qrAlt} width={208} height={208} className="h-52 w-52 shrink-0" />
-          </div>
+          ) : (
+            <ArrowLink href={localizeHref(locale, projectDetailPath(slug))}>{w.back}</ArrowLink>
+          )}
         </Container>
       </section>
     </>

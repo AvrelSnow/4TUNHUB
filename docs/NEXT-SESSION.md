@@ -1,6 +1,6 @@
 # Next session: start here
 
-_Last updated 2026-12-16. State of the project: `docs/PROJECT-STATE.md`. Plan and decisions: `/blueprint`._
+_Last updated 2026-12-22. State of the project: `docs/PROJECT-STATE.md`. Plan and decisions: `/blueprint`._
 
 ## Where things stand
 
@@ -13,6 +13,21 @@ _Last updated 2026-12-16. State of the project: `docs/PROJECT-STATE.md`. Plan an
   - project texts corrected, the blueprint and these two notes brought up to date;
   - `semver` updated for a new advisory (the required OSV scan was failing).
 - The next merge costs 15 Netlify credits. Read the balance first; merge only on the owner's word.
+
+## Done 2026-12-22, on the preview branch (not live)
+
+- Charger 3D: the adult-bicycle version (model `public/3d/pedal-power-charger/model.bin`,
+  a gzipped GLB, 3.4 MB), with a Light / Dark button. A plain scroll moves the page;
+  Ctrl + scroll or a pinch zooms. The project page links to it.
+- Catalog: the charger has its own page, `/catalog/pedal-power-charger`.
+- Both packs: 99 999 FCFA, initial price 150 000 FCFA struck through, -33 %.
+- Still open:
+  - AR is hidden for the charger: new AR files are needed.
+  - Only one final picture of the new charger is in; add the others when rendered.
+  - The charger's project page photos and text still describe the 2023 machine.
+  - Before payment opens: licence and refund terms, the pack files themselves, and
+    permission for every third-party model in the pack.
+  - `performance-budgets.json`: client JS is at 246.0 of 246 KB; the next addition fails.
 
 ## Waiting for the owner
 

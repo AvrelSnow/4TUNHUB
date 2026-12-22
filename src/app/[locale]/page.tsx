@@ -54,7 +54,7 @@ const DOTS = ["bg-dot-red", "bg-dot-blue", "bg-dot-green", "bg-brand-500", "bg-d
  * with a finished 3D model (owner, 2026-12-16); add the next one here.
  */
 const SHOWN = [
-  { slug: "pedal-power-charger", src: "/3d/pedal-power-charger/turn.webp", film: "/3d/pedal-power-charger/turn.mp4", ground: "#14181d", dark: true },
+  { slug: "pedal-power-charger", src: "/3d/pedal-power-charger/front.webp", ground: "#ffffff", dark: false, whole: true },
 ];
 
 export default async function Home({
@@ -74,7 +74,7 @@ export default async function Home({
     name: dict.projects.items[m.slug].title,
     note: machines3d[m.slug]?.note?.[locale],
     href: localizeHref(locale, projectDetailPath(m.slug)),
-    model: machines3d[m.slug] && { href: localizeHref(locale, path3d(m.slug)), glb: machines3d[m.slug].ar.glb, usdz: machines3d[m.slug].ar.usdz },
+    model: machines3d[m.slug] && { href: localizeHref(locale, path3d(m.slug)), ar: machines3d[m.slug].ar },
   }));
 
   // Featured work first, then the rest. Reference photos (a project with no
