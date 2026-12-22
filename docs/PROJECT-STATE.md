@@ -1,12 +1,12 @@
 # Project state — security and payment-readiness programme
 
-_Last updated 2026-12-16._
+_Last updated 2026-12-22._
 
 _Account security status is deliberately not recorded in this public repo; it lives in the owner's private notes._
 
 - **Identity:** 4TUNHub, https://4tunhub.com (apex canonical, www → apex).
-- **Live:** PR #18, released 2026-12-16. What it carries: `docs/NEXT-SESSION.md`.
-- **Stack:** Next 16.4.6, React 19.2.4, TypeScript, npm; Node 22 on Netlify.
+- **Live:** PR #19, released 2026-12-22. What it carries: `docs/NEXT-SESSION.md`.
+- **Stack:** Next 16.5.3, React 19.2.4, TypeScript, npm; Node 22 on Netlify.
 - **Repo:** GitHub `AvrelSnow/4TUNHUB` (**public**: never write account status, keys or client files here).
 - **Architecture:** SSR/SSG site with three Server Actions that email through Resend. No database, no accounts, no payments yet. Lesson progress stays on the visitor's device.
 - **Plan and decisions:** `/blueprint` (`src/lib/blueprint.ts`).
@@ -18,6 +18,8 @@ _Account security status is deliberately not recorded in this public repo; it li
 | 2026-12-09 | #13, #15 | Dependency patches; security audit fixes; tour on YouTube |
 | 2026-12-12 | #16 | Academy path, English and French |
 | 2026-12-13 | #17 | Design steps 1 to 4, the Library, 15-day refund rule |
+| 2026-12-16 | #18 | Project pages, drawings on request |
+| 2026-12-22 | #19 | Catalog, charger 3D, home page, forms bot check, Next 16.5.3 |
 
 ## Netlify credits
 Free plan, 300 per cycle, 19th to 18th, no overage: the site pauses if they run out.

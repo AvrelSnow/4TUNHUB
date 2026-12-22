@@ -1905,6 +1905,13 @@ const fr: Dictionary = {
           refuse: "Il n'existe qu'une fois un pack ajouté. Effacer les données de votre navigateur le supprime.",
         },
         {
+          what: "La machine affichée sur la page d'accueil",
+          key: "4tun.machine",
+          why: "Permet à la page d'accueil de montrer une autre machine quand vous y revenez.",
+          kept: "Votre navigateur, sur cet appareil, jusqu'à la fermeture de l'onglet. Rien n'est transmis.",
+          refuse: "Il ne contient qu'un nombre. Fermer l'onglet le supprime.",
+        },
+        {
           what: "Votre inscription à la liste",
           key: "4tun.joined",
           why: "Retient que vous avez laissé votre adresse, pour que les encadrés d'inscription ne vous la redemandent plus. Il contient un oui, pas l'adresse.",
