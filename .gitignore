@@ -49,3 +49,6 @@ next-env.d.ts
 # Python bytecode
 __pycache__/
 *.pyc
+
+# raw stand-in frames (scripts/stand-ins)
+/.stand-ins/

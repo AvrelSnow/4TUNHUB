@@ -7,6 +7,8 @@ import { NavMenu } from "./NavMenu";
 import { MobileNav } from "./MobileNav";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { SoundToggle } from "./SoundToggle";
+import { cartWords } from "@/lib/packs";
+import { CartButton } from "./cart/CartButton";
 import { primaryNav } from "@/lib/sitemap";
 import { projectDetailPath } from "@/lib/projects";
 import { MEDIUM_URL, WHATSAPP_COMMUNITY_URL, YOUTUBE_URL } from "@/lib/site";
@@ -19,11 +21,12 @@ import { cn } from "@/lib/cn";
  * The bar floats: a glass pill held 12px off the top and sides. As the page
  * scrolls it gains its shadow (scroll-driven CSS, `.nav-pill`).
  *
- * Four entries, grouped the way a visitor asks (after Fapshi and Bonsai):
+ * Five entries, grouped the way a visitor asks (after Fapshi and Bonsai):
  *   What we do ▾  — for companies (Services, Research) and for learners
  *                   (Academy, the YouTube tutorials, The REM), with one
  *                   real project as the featured story
  *   Projects      — the proof, one click away
+ *   Catalog       — our machines and ebooks for sale, never inside a menu
  *   Community     — live and free, so it never hides in a menu
  *   About ▾       — the organisation, the founder, the CAMRAIL record,
  *                   contact; the WhatsApp community as the featured card
@@ -47,8 +50,15 @@ export function Navbar({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
   return (
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
-      <div className="glass nav-pill relative mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full border border-border pl-5 pr-2 sm:pl-6">
-        <Logo href={L("/")} size="sm" />
+      <div className="glass nav-pill relative mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full lg:max-xl:gap-2 border border-border pl-5 pr-2 sm:pl-6">
+        {/* The round mark where the bar is tight: phones, and 1024 to 1279px,
+            where the five entries need the room. The full logo elsewhere. */}
+        <span className="contents min-[440px]:max-lg:hidden xl:hidden">
+          <Logo href={L("/")} size="sm" variant="mark" className="shrink-0" />
+        </span>
+        <span className="hidden min-[440px]:max-lg:contents xl:contents">
+          <Logo href={L("/")} size="sm" className="shrink-0" />
+        </span>
 
         <nav aria-label={dict.nav.primary} className="hidden items-center gap-0.5 lg:flex">
           <NavMenu label={m.work}>
@@ -86,6 +96,7 @@ export function Navbar({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </NavMenu>
 
           <NavLink href={L("/projects")}>{dict.routes.projects}</NavLink>
+          <NavLink href={L("/catalog")}>{dict.routes.catalog}</NavLink>
           <NavLink href={L("/community")}>
             {dict.routes.community}
           </NavLink>
@@ -132,10 +143,11 @@ export function Navbar({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             href={L("/contact")}
             size="md"
             variant="ink"
-            className="ml-1 hidden sm:inline-flex"
+            className="ml-1 max-sm:px-4! max-[374px]:hidden! lg:max-xl:px-4!"
           >
             {dict.nav.workWithUs}
           </Button>
+          <CartButton locale={locale} t={cartWords[locale]} />
           <MobileNav items={items} nav={dict.nav} ctaHref={L("/contact")} locale={locale} />
         </div>
 

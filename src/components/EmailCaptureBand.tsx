@@ -21,7 +21,7 @@ export function EmailCaptureBand({
   className,
 }: {
   t: Dictionary["waitlist"];
-  /** Which heading to use: `academy`, `cohort` or `rem`. */
+  /** Which heading to use: `academy`, `lsdyna` or `rem`. */
   band: keyof Dictionary["waitlist"]["inline"]["bands"];
   track: TrackValue;
   privacyHref: string;

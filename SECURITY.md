@@ -14,7 +14,7 @@ before you talk about it publicly. We reply to every report.
 
 ## What the site collects
 
-The site has no accounts, no database and no cookies. Three forms post to
+The site has no accounts, no database and no cookies. Two forms post to
 server actions, and their content is emailed through Resend to the 4TUNHub
 inbox (and a backup inbox when `MAIL_TO` names one). Nothing is stored on the
 web host.
@@ -23,13 +23,15 @@ web host.
 | --- | --- |
 | Contact (`src/lib/contact-action.ts`) | name, email, topic, message |
 | Waitlist (`src/lib/waitlist-action.ts`) | name, email, tracks of interest |
-| Cohort application (`src/lib/apply-action.ts`) | name, email, WhatsApp number, LinkedIn URL, organisation, SOLIDWORKS version, motivation, consent, up to four screenshots (JPEG/PNG/WebP, 1.2 MB each) |
 
 Every action is treated as a public endpoint (`src/lib/form-guard.ts`): a
 honeypot field, a per-IP rate limit (5 submissions per 10 minutes across all
-forms), length limits on every field, an allow-list for select values, file
-type and size checks on uploads, and generic error messages. Server Action
-bodies are capped at 5 MB in `next.config.ts`.
+forms), length limits on every field, an allow-list for select values and
+generic error messages. When its two keys are set on the host, Cloudflare
+Turnstile checks both forms (`src/lib/bot-check.ts`); a form it cannot clear
+is still accepted, up to a small daily allowance, so a blocked script or a
+Cloudflare outage does not close the forms. Server Action bodies keep Next's default 1 MB cap; no
+form accepts a file.
 
 Analytics is off unless the host configures a cookieless provider (Umami or
 Plausible) and the visitor opts in; see `src/lib/analytics.ts` and
@@ -43,6 +45,14 @@ Set for every route in `next.config.ts`: `X-Content-Type-Options`,
 `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`,
 `Strict-Transport-Security` (2 years, preload) and, in production, a
 Content-Security-Policy. `poweredByHeader` is off.
+
+## Batch of 2026-12-22
+
+- **Next.js 16.4.6 → 16.5.3**, for the eight advisories of 15 December 2026
+  (fixed in 16.5.2). `npm audit` did not list them that day.
+- **Download limit on `/3d/*`** in `netlify.toml`, as `/videos/*` already had.
+- **The security gate**, `docs/security/10-security-gate.md`: what is checked
+  before each release and each big step.
 
 ## Batch of 2026-11-10 (supersedes the unshipped 2026-10-24 batch)
 

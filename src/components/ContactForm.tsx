@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { InputField, SelectField, TextareaField } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
+import { BotCheck } from "@/components/BotCheck";
 import { SubmitButton, Thanks, useFormAnswer } from "@/components/ui/FormParts";
 import { submitContact } from "@/lib/contact-action";
 import { initialContactState, TOPIC_VALUES, type ContactState } from "@/lib/contact";
@@ -139,6 +140,7 @@ function ContactFormFields({ t, onReset }: { t: ContactCopy; onReset: () => void
         ))}
 
       <div>
+        <BotCheck action="contact" answer={state} />
         <SubmitButton pending={pending} label={f.submit} busy={f.submitting} className="w-full sm:w-auto" />
       </div>
     </form>

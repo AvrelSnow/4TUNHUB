@@ -12,9 +12,7 @@ import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { Analytics } from "@/components/Analytics";
 import { PointerFX } from "@/components/PointerFX";
-import { CohortRibbon } from "@/components/CohortRibbon";
 import { ConsentBanner } from "@/components/ConsentBanner";
-import { COHORT_PATH, applicationsOpen } from "@/lib/cohort";
 import { CONSENT_ANCHOR } from "@/lib/consent";
 import { localizeHref } from "@/lib/i18n/routing";
 import { SITE_URL, SITE_NAME, SITE_KEYWORDS, OG_IMAGE, organizationJsonLd } from "@/lib/site";
@@ -95,14 +93,6 @@ export default async function LocaleLayout({
         >
           {dict.a11y.skipToContent}
         </a>
-        {applicationsOpen() && (
-          <CohortRibbon
-            href={localizeHref(typedLocale, COHORT_PATH)}
-            text={dict.ribbon.text}
-            short={dict.ribbon.short}
-            cta={dict.ribbon.cta}
-          />
-        )}
         <Navbar locale={typedLocale} dict={dict} />
         <main id="main" className="flex flex-1 flex-col">
           {children}

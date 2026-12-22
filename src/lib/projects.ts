@@ -172,7 +172,7 @@ export const projects: Project[] = [
     tools: ["SolidWorks weldment", "FEA", "Electronics"],
     image: `${IMG}/pedal-hero.webp`,
     /** Sheets 3–5 were readable drawings: now offered on request. */
-    gallery: [1, 2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map((n) => `${IMG}/pedal-${n}.webp`),
+    gallery: [1, 2, 6, 7, 8, 10, 11, 12, 13, 14, 15].map((n) => `${IMG}/pedal-${n}.webp`),
     video: { src: "/videos/pedal-power-charger.mp4", poster: `${IMG}/pedal-poster.webp` },
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/pedal-plan-${i + 1}.webp`),
     /**
@@ -184,7 +184,7 @@ export const projects: Project[] = [
     story: [
       { kind: "chapter", part: "problem", layout: "right", shot: "pedal-13", whole: true },
       { kind: "plate", shot: "pedal-12" },
-      { kind: "chapter", part: "approach", layout: "left", shot: "pedal-9", paper: true },
+      { kind: "chapter", part: "approach", layout: "left", shot: "pedal-11", whole: true },
       { kind: "chapter", part: "results", layout: "statement" },
     ],
   },
@@ -198,28 +198,37 @@ export const projects: Project[] = [
     gallery: [1, 2, 3, 4, 7, 8, 9, 10].map((n) => `${IMG}/beans-${n}.webp`),
     video: { src: "/videos/beans-unwrapping-machine.mp4", poster: `${IMG}/beans-poster.webp` },
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/beans-plan-${i + 1}.webp`),
-    opening: { layout: "cover" },
+    /**
+     * Laid out like the pedal charger. beans-11 to beans-15 are STAND-INS taken
+     * from the web model, painted like the machine as built: the final renders
+     * replace them file for file, from the same cameras
+     * (scripts/stand-ins/shots.json, brief in docs/renders/beans-render-brief.md).
+     * The result keeps the workshop photo: the proof is the real machine.
+     */
+    opening: { layout: "cover", shot: "beans-11", exploded: "beans-12", rendered: true },
     story: [
-      { kind: "chapter", part: "problem", layout: "statement" },
-      { kind: "chapter", part: "approach", layout: "right", shot: "beans-9", whole: true },
-      { kind: "chapter", part: "results", layout: "left", shot: "beans-8", whole: true },
+      { kind: "chapter", part: "problem", layout: "right", shot: "beans-13", whole: true },
+      { kind: "plate", shot: "beans-14" },
+      { kind: "chapter", part: "approach", layout: "left", shot: "beans-15", whole: true },
+      { kind: "chapter", part: "results", layout: "right", shot: "beans-hero" },
     ],
   },
   {
     /**
-     * A freelance project. Only the 3D assembly is shown: no readable 2D
+     * A student project the owner mentored. Only the 3D assembly is shown: no readable 2D
      * drawing (the previews are blurred in the file itself), no sizing study,
-     * no CAD downloads, no client name or workshop photos.
+     * no CAD downloads, no names. The one workshop photo is the display image
+     * (the dismantled unit, owner's choice); the opening keeps the render.
      */
     slug: "helical-gear-reducer",
     category: "mechanical",
     year: "2026",
-    tools: ["Reverse engineering", "SolidWorks", "AutoCAD", "Blender", "Claude"],
-    image: `${IMG}/reducer-hero.webp`,
+    tools: ["Reverse engineering", "SolidWorks", "AutoCAD", "Blender"],
+    image: `${IMG}/reducer-photo.webp`,
     gallery: Array.from({ length: 4 }, (_, i) => `${IMG}/reducer-${i + 1}.webp`),
     video: { src: "/videos/helical-gear-reducer.mp4", poster: `${IMG}/reducer-poster.webp` },
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/reducer-plan-${i + 1}.webp`),
-    opening: { layout: "stage", dark: true },
+    opening: { layout: "stage", dark: true, shot: "reducer-hero" },
     story: [
       { kind: "chapter", part: "problem", layout: "statement" },
       { kind: "plate", shot: "reducer-3", focus: "100% 100%" },

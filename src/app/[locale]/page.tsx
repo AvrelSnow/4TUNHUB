@@ -11,13 +11,16 @@ import { Media } from "@/components/ui/Media";
 import { Rail, RailItem } from "@/components/ui/Rail";
 import { LogoChip } from "@/components/ui/LogoChip";
 import { SectionHeader } from "@/components/ui/Section";
-import { CohortFeature } from "@/components/CohortFeature";
 import { Testimonials } from "@/components/Testimonials";
-import { BeamLab } from "@/components/BeamLab";
+import { MachineShow, type ShownMachine } from "@/components/machine3d/MachineShow";
+import { TrailPreview } from "@/components/trail/TrailPreview";
 import { TourCard } from "@/components/TourCard";
 import { flattenTree } from "@/lib/sitemap";
 import { projects, featuredProjects, projectDetailPath } from "@/lib/projects";
 import { WHATSAPP_COMMUNITY_URL } from "@/lib/site";
+import { CATALOG, machines } from "@/lib/catalog";
+import { machines3d, path3d, words3d } from "@/lib/machines-3d";
+import { PATH_ROOT } from "@/lib/engineering-thinking";
 import { partners } from "@/lib/trust";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -28,16 +31,12 @@ import { cn } from "@/lib/cn";
  * The home page is one continuous experience (docs/visual-experience.md):
  *
  *   workshop light → the claim → the evidence fanned out → the disciplines
- *   ticking past → the four pillars → the machines that shipped → a beam
- *   you can load yourself → what people say → the
- *   person behind it all, with his record → the closing band and footer
- *   where every page ends.
+ *   ticking past → what we do, with a machine turning and the Academy path →
+ *   the machines that shipped → the catalog → what people say →
+ *   the closing band and footer where every page ends.
  *
- * The hero is a fan of five real photographs — machines that were
- * designed, simulated and built. No render, no stock: the first thing a
- * visitor sees is evidence. The founder appears once, below, as the proof
- * behind the work, never as the work itself (positioning: an ecosystem,
- * not a portfolio).
+ * The hero is a fan of five real photographs: machines that were designed,
+ * simulated and built. The founder is on his own page only (owner, 2026-12-16).
  */
 const HERO_SHOTS = [
   { src: "/images/projects/banana-hero.webp", key: "banana-pseudostem-shredder", offset: "lg:mt-20", mobile: false },
@@ -50,6 +49,14 @@ const HERO_SHOTS = [
 /** The marquee's dots alternate the logo's amber and black. */
 const DOTS = ["bg-dot-red", "bg-dot-blue", "bg-dot-green", "bg-brand-500", "bg-dot-violet"] as const;
 
+/**
+ * The machines that take turns beside Services, one per visit. Only those
+ * with a finished 3D model (owner, 2026-12-16); add the next one here.
+ */
+const SHOWN = [
+  { slug: "pedal-power-charger", src: "/3d/pedal-power-charger/front.webp", ground: "#ffffff", dark: false, whole: true },
+];
+
 export default async function Home({
   params,
 }: {
@@ -61,6 +68,14 @@ export default async function Home({
   const t = dict.home;
   const byKey = new Map(flattenTree().map((n) => [n.key, n]));
   const href = (key: string) => localizeHref(locale, byKey.get(key)?.href ?? "/");
+
+  const shown: ShownMachine[] = SHOWN.map((m) => ({
+    ...m,
+    name: dict.projects.items[m.slug].title,
+    note: machines3d[m.slug]?.note?.[locale],
+    href: localizeHref(locale, projectDetailPath(m.slug)),
+    model: machines3d[m.slug] && { href: localizeHref(locale, path3d(m.slug)), ar: machines3d[m.slug].ar },
+  }));
 
   // Featured work first, then the rest. Reference photos (a project with no
   // photograph of its own) and designs not manufactured yet stay on their case
@@ -164,9 +179,6 @@ export default async function Home({
         </section>
       )}
 
-      {/* COHORT 0, while applications are open. */}
-      <CohortFeature locale={locale} dict={dict} />
-
       {/* 3 · WHAT WE DO — four tiles, four hues. Each tile answers the
           pointer with light in its pillar's colour and carries its own
           evidence. */}
@@ -176,38 +188,32 @@ export default async function Home({
 
           <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
             <Reveal className="lift-zone lg:col-span-2">
-              <Link
-                href={href("services")}
-                className="spotlight lift group grid h-full grid-cols-1 overflow-hidden rounded-3xl bg-surface-2 lg:grid-cols-2"
-              >
+              <div className="spotlight grid h-full grid-cols-1 overflow-hidden rounded-3xl bg-surface-2 lg:grid-cols-2">
                 <div className="flex flex-col justify-center p-8 sm:p-12">
                   <PillarName>{dict.routes.services}</PillarName>
                   <h3 className="mt-3 text-display-sm text-foreground">{dict.services.title}</h3>
                   <p className="mt-4 max-w-md text-muted">{t.pillars.services}</p>
-                  <span className="text-hue mt-6 inline-flex items-center gap-1 font-semibold underline decoration-brand-500 decoration-2 underline-offset-4">
-                    {t.learnMore}
+                  <ArrowLink href={href("services")} className="mt-6 self-start">{t.secondaryCta}</ArrowLink>
+                </div>
+                <MachineShow machines={shown} words={words3d[locale]} />
+              </div>
+            </Reveal>
+
+            <Reveal className="lift-zone">
+              <Link href={`${localizeHref(locale, PATH_ROOT)}#trail`} className="spotlight lift group flex h-full flex-col overflow-hidden rounded-3xl bg-surface-2">
+                <div className="p-8 sm:p-12 sm:pb-8">
+                  <PillarName>{dict.routes.academy}</PillarName>
+                  <h3 className="mt-3 text-headline text-foreground">{dict.academy.title}</h3>
+                  <p className="mt-3 text-muted">{t.academyBody}</p>
+                  <span className="text-hue mt-5 inline-flex items-center gap-1 font-semibold underline decoration-brand-500 decoration-2 underline-offset-4">
+                    {t.academyCta}
                     <Chevron />
                   </span>
                 </div>
-                <Media
-                  src="/images/projects/pedal-9.webp"
-                  alt={dict.projects.galleries["pedal-power-charger"]?.[5] ?? ""}
-                  doc
-                  zoom
-                  className="aspect-[4/3] lg:aspect-auto lg:h-full"
-                />
+                {/* The path itself, cut where the tile ends. */}
+                <TrailPreview locale={locale} t={dict.path.trail} className="relative mt-auto h-[26rem] overflow-hidden px-2 pt-2" />
               </Link>
             </Reveal>
-
-            <PillarTile
-              href={href("academy")}
-              eyebrow={dict.routes.academy}
-              title={dict.academy.title}
-              body={t.pillars.academy}
-              cta={t.learnMore}
-              image="/images/projects/beans-8.webp"
-              alt={dict.projects.galleries["beans-unwrapping-machine"]?.[5] ?? ""}
-            />
             <PillarTile
               href={href("research")}
               eyebrow={dict.routes.research}
@@ -252,8 +258,7 @@ export default async function Home({
         </Container>
       </section>
 
-      {/* 5 · PROOF — a rail of real projects, before the beam: the work comes
-          first, the exercise after. */}
+      {/* 5 · PROOF — a rail of real projects. */}
       <section className="py-24 sm:py-32">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
@@ -292,19 +297,24 @@ export default async function Home({
         </Rail>
       </section>
 
-      {/* 6 · TRY IT — the page's one interactive engineering graphic. A
-          visitor does what a student does on day one, and sees the numbers
-          answer. */}
-      <section className="pb-24 sm:pb-32">
+      {/* 6 · THE CATALOG — one short band that leads to it. The 3D picture,
+          never the workshop photo; prices and files are on the product page. */}
+      <section className="bg-surface py-12 sm:py-16">
         <Container>
-          <Reveal>
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <SectionHeader eyebrow={t.beam.eyebrow} title={t.beam.title} intro={t.beam.intro} />
-              <ArrowLink href={href("academy")}>{t.beam.cta}</ArrowLink>
+          <div className="grid items-center overflow-hidden rounded-3xl bg-surface-2 sm:grid-cols-2">
+            <div className="p-8 sm:p-12">
+              <SectionHeader eyebrow={t.catalog.eyebrow} title={t.catalog.title} />
+              <p className="mt-4 max-w-md text-muted">{t.catalog.body}</p>
+              <Button as="a" href={localizeHref(locale, CATALOG)} variant="ink" className="mt-7">{t.catalog.cta}</Button>
             </div>
-          </Reveal>
-          <div className="mt-12">
-            <BeamLab t={t.beam} locale={locale} />
+            <Media
+              src={machines[0].image}
+              alt={dict.projects.items[machines[0].project].title}
+              responsive
+              sizes="(min-width: 640px) 50vw, 100vw"
+              className="aspect-[4/3] bg-transparent max-sm:-mt-6 sm:aspect-[3/2]"
+              imgClassName="object-contain"
+            />
           </div>
         </Container>
       </section>
@@ -313,53 +323,7 @@ export default async function Home({
           named quotes to print. */}
       <Testimonials t={t.testimonials} />
 
-      {/* 8 · FOUNDER — org first, the person second, but a real person.
-          His track record sits with him, because it is his: the Hub is
-          young, and the page says so by putting the numbers here rather
-          than under the hero. */}
-      <section className="py-24 sm:py-32">
-        <Container>
-          <Reveal>
-            <div className="grid grid-cols-1 items-stretch overflow-hidden rounded-3xl bg-surface lg:grid-cols-[5fr_7fr]">
-              <Media
-                src="/images/founder-portrait.webp"
-                alt="Donfack Fortune"
-                responsive
-                sizes="(min-width: 1024px) 42vw, 100vw"
-                position="50% 20%"
-                className="aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[34rem]"
-              />
-              <div className="flex flex-col justify-center px-8 py-10 sm:px-12 lg:py-16">
-                <p className="eyebrow">{t.founder.eyebrow}</p>
-                <p className="mt-4 text-2xl leading-snug font-medium tracking-tight text-foreground">{t.founder.line}</p>
-                <ArrowLink href={localizeHref(locale, "/about/founder")} className="mt-7">
-                  {t.founder.cta}
-                </ArrowLink>
-
-                <dl
-                  aria-label={t.trust.label}
-                  className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-hairline pt-8 sm:grid-cols-4"
-                >
-                  {t.trust.stats.map((s) => (
-                    <div key={s.label}>
-                      <dt className="sr-only">{s.label}</dt>
-                      <dd>
-                        <span className="figure block text-3xl font-extrabold tracking-tight text-foreground [font-stretch:118%]">
-                          {s.value}
-                          {s.unit}
-                        </span>
-                        <span className="mt-1.5 block text-2xs leading-4 text-muted">{s.label}</span>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* 9 · CONVERSION — the night band every page ends on. */}
+      {/* 8 · CONVERSION — the night band every page ends on. */}
       <CtaPanel
         title={t.conversion.title}
         subtitle={t.conversion.subtitle}

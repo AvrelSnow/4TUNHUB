@@ -26,3 +26,9 @@ So:
 
 `netlify.toml` cancels the deploy for commits that only touch `docs/` or
 markdown. Everything else builds.
+
+# Security gate
+
+Every big step (accounts, payments, uploads, an AI feature) and every merge to
+`main` passes the matching gate in `docs/security/10-security-gate.md` before it
+is called done. This repo is public: never write findings or account status in it.

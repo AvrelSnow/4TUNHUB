@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import { analyticsConfig } from "./src/lib/analytics";
+import { BOT_CHECK_ORIGIN, SITE_KEY } from "./src/lib/bot-check";
 
 const isProd = process.env.NODE_ENV === "production";
 
@@ -17,16 +18,21 @@ const bundleAnalyzer = withBundleAnalyzer({
  * inline scripts Next and the theme resolver emit. SECURITY.md has the
  * trade-off and what would change it.
  *
- * Analytics is the one third party allowed anywhere near the page, and only
- * when the host has configured it: `analytics` is null otherwise and the
- * policy below stays first-party. See src/lib/analytics.ts.
+ * Two third-party scripts are allowed, and only when the host has configured
+ * them: analytics (src/lib/analytics.ts) and the forms' bot check
+ * (src/lib/bot-check.ts). Otherwise the policy below stays first-party.
  */
 const analytics = analyticsConfig();
+const botCheck = SITE_KEY ? ` ${BOT_CHECK_ORIGIN}` : "";
 const analyticsOrigin = analytics ? ` ${analytics.origin}` : "";
 // Where the script posts its hits; for some providers not where it loads from.
 const analyticsEndpoint = analytics ? ` ${analytics.endpoint}` : "";
 
-const securityHeaders = [
+/**
+ * `wasm` adds 'wasm-unsafe-eval' for the 3D pages alone: the model's
+ * decompressor is WebAssembly. It does not allow eval of JavaScript.
+ */
+const securityHeaders = (wasm = false) => [
   // Never let browsers guess MIME types.
   { key: "X-Content-Type-Options", value: "nosniff" },
   // The site must never be framed (clickjacking).
@@ -49,7 +55,7 @@ const securityHeaders = [
           key: "Content-Security-Policy",
           value: [
             "default-src 'self'",
-            `script-src 'self' 'unsafe-inline'${analyticsOrigin}`,
+            `script-src 'self' 'unsafe-inline'${wasm ? " 'wasm-unsafe-eval'" : ""}${analyticsOrigin}${botCheck}`,
             "style-src 'self' 'unsafe-inline'",
             "img-src 'self' data:",
             "font-src 'self'",
@@ -57,7 +63,7 @@ const securityHeaders = [
             // The LS-DYNA library's player, loaded only when someone presses
             // play (src/components/VideoPlayer.tsx), from YouTube's
             // no-cookie domain.
-            "frame-src https://www.youtube-nocookie.com",
+            `frame-src https://www.youtube-nocookie.com${botCheck}`,
             "frame-ancestors 'none'",
             "base-uri 'self'",
             "form-action 'self'",
@@ -71,12 +77,6 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false, // don't advertise the framework
-  // The cohort application carries four screenshots (src/lib/cohort.ts,
-  // PROOF_LIMITS). 5 MB holds four at the per-file cap and stays under the
-  // host's 6 MB request ceiling; every other form is a few kilobytes.
-  experimental: {
-    serverActions: { bodySizeLimit: "5mb" },
-  },
   // The library moved from /academy/ls-dyna to /academy/youtube when it
   // stopped being only about LS-DYNA. Links already shared (video
   // descriptions, posts) keep working, with or without a language prefix.
@@ -89,13 +89,23 @@ const nextConfig: NextConfig = {
       { source: "/academy/ls-dyna/:path*", destination: "/academy/youtube/:path*", permanent: true },
       { source: "/:locale(en|fr)/academy/ls-dyna", destination: "/:locale/academy/youtube", permanent: true },
       { source: "/:locale(en|fr)/academy/ls-dyna/:path*", destination: "/:locale/academy/youtube/:path*", permanent: true },
+      // Cohort 0 left the site on 2026-12-16. Temporary, so the address can be
+      // used again if a new bootcamp opens.
+      { source: "/academy/cohort-0/:path*", destination: "/academy", permanent: false },
+      { source: "/:locale(en|fr)/academy/cohort-0/:path*", destination: "/:locale/academy", permanent: false },
+      // The catalog replaced the hidden store page on 2026-12-16.
+      { source: "/store", destination: "/catalog", permanent: true },
+      { source: "/:locale(en|fr)/store", destination: "/:locale/catalog", permanent: true },
       // The Engineer's Shelf became the Library on 2026-12-13.
       { source: "/academy/shelf", destination: "/academy/library", permanent: true },
       { source: "/:locale(en|fr)/academy/shelf", destination: "/:locale/academy/library", permanent: true },
     ];
   },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders() },
+      { source: "/:locale/projects/:slug/3d", headers: securityHeaders(true) },
+    ];
   },
 };
 
