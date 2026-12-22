@@ -21,8 +21,8 @@ export const machines3d: Record<string, Machine3D> = {
     wood: `${CHARGER}/wood.jpg`,
     poster: `${CHARGER}/front.webp`,
     note: {
-      en: "3D model of version 2, made for an adult bicycle. Not built yet. Version 1 was built in 2023.",
-      fr: "Modèle 3D de la version 2, pour un vélo d'adulte. Pas encore construite. La version 1 a été construite en 2023.",
+      en: "3D model of the adult version. It has not been built. The first machine was built in 2023.",
+      fr: "Modèle 3D de la version adulte. Elle n'a pas été construite. La première machine a été construite en 2023.",
     },
     names: {
       en: {

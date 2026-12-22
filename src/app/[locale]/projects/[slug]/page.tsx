@@ -122,7 +122,7 @@ export default async function ProjectDetail({ params }: Params) {
               : `${project.image.replace(".webp", "-sm.webp")} 720w, ${project.image} ${pictureSizes[pictureName(project.image)][0]}w`
           }
           explodedSrc={opening.exploded && pictureSrc(opening.exploded)}
-          alt={opening.shot ? copy.title : (copy.mainCaption ?? copy.title)}
+          alt={opening.shot ? (t.captions[opening.shot] ?? copy.title) : (copy.mainCaption ?? copy.title)}
           note={
             project.imageIllustrative
               ? t.detail.illustrativeNote
@@ -165,6 +165,7 @@ export default async function ProjectDetail({ params }: Params) {
             picture={"shot" in block ? picture(block.shot) : undefined}
             paper={"shot" in block && block.paper}
             whole={"shot" in block && block.whole}
+            framed={"shot" in block && block.framed}
             labels={labels}
           />
         ),
