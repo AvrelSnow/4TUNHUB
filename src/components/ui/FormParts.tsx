@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useSyncExternalStore } from "react";
+import { addToken } from "@/components/BotCheck";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 
@@ -40,6 +41,7 @@ export function useFormAnswer<S extends Answer>(
   const [answered, send, pending] = useActionState<S, FormData>(async (prev, data) => {
     sent.current = data;
     try {
+      await addToken(form.current, data);
       return await action(prev, data);
     } catch {
       return lost(data);

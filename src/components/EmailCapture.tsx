@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId } from "react";
+import { BotCheck } from "@/components/BotCheck";
 import { SubmitButton, Tick, useFormAnswer } from "@/components/ui/FormParts";
 import { markJoined } from "@/components/joined-store";
 import { submitWaitlist } from "@/lib/waitlist-action";
@@ -117,6 +118,8 @@ export function EmailCapture({
           <input type="text" name="company_website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
+
+      <BotCheck action="waitlist" answer={state} />
 
       {(fieldError || formError) && (
         <p id={`${id}-error`} role="alert" className="mt-3 text-sm font-medium text-danger">

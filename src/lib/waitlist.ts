@@ -32,6 +32,8 @@ export type WaitlistError =
   | "emailInvalid"
   | "tracksRequired"
   | "rateLimited"
+  /** The bot check did not pass: try again, or write by email. */
+  | "botCheck"
   | "failed"
   /** The connection dropped before an answer came back. */
   | "offline"

@@ -7,7 +7,7 @@ import {
   type FieldName,
   type TopicValue,
 } from "./contact";
-import { rateLimited, clientIp, str, text, EMAIL_RE } from "./form-guard";
+import { blockedAsBot, rateLimited, clientIp, str, text, EMAIL_RE } from "./form-guard";
 import { sendMail, MailNotConfigured } from "./mailer";
 
 /**
@@ -50,7 +50,12 @@ export async function submitContact(
     return { status: "error", fieldErrors, values };
   }
 
-  // 4) Deliver. Any failure is a generic code, and the values come back so
+  // 4) Bot check, once everything else is right.
+  if (await blockedAsBot(formData, "contact")) {
+    return { status: "error", formError: "botCheck", values };
+  }
+
+  // 5) Deliver. Any failure is a generic code, and the values come back so
   //    the visitor can resend by email without retyping.
   try {
     await sendMail({

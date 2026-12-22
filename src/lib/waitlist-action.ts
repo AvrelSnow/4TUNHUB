@@ -5,7 +5,7 @@ import {
   WAITLIST_LIMITS,
   type WaitlistState,
 } from "./waitlist";
-import { rateLimited, clientIp, str, csvCell, EMAIL_RE } from "./form-guard";
+import { blockedAsBot, rateLimited, clientIp, str, csvCell, EMAIL_RE } from "./form-guard";
 import { sendMail, MailNotConfigured } from "./mailer";
 
 /**
@@ -46,6 +46,10 @@ export async function submitWaitlist(
 
   if (Object.keys(fieldErrors).length > 0) {
     return { status: "error", fieldErrors, values };
+  }
+
+  if (await blockedAsBot(formData, "waitlist")) {
+    return { status: "error", formError: "botCheck", values };
   }
 
   const list = tracks.join(", ");

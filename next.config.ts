@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import { analyticsConfig } from "./src/lib/analytics";
+import { BOT_CHECK_ORIGIN, SITE_KEY } from "./src/lib/bot-check";
 
 const isProd = process.env.NODE_ENV === "production";
 
@@ -17,11 +18,12 @@ const bundleAnalyzer = withBundleAnalyzer({
  * inline scripts Next and the theme resolver emit. SECURITY.md has the
  * trade-off and what would change it.
  *
- * Analytics is the one third party allowed anywhere near the page, and only
- * when the host has configured it: `analytics` is null otherwise and the
- * policy below stays first-party. See src/lib/analytics.ts.
+ * Two third-party scripts are allowed, and only when the host has configured
+ * them: analytics (src/lib/analytics.ts) and the forms' bot check
+ * (src/lib/bot-check.ts). Otherwise the policy below stays first-party.
  */
 const analytics = analyticsConfig();
+const botCheck = SITE_KEY ? ` ${BOT_CHECK_ORIGIN}` : "";
 const analyticsOrigin = analytics ? ` ${analytics.origin}` : "";
 // Where the script posts its hits; for some providers not where it loads from.
 const analyticsEndpoint = analytics ? ` ${analytics.endpoint}` : "";
@@ -53,7 +55,7 @@ const securityHeaders = (wasm = false) => [
           key: "Content-Security-Policy",
           value: [
             "default-src 'self'",
-            `script-src 'self' 'unsafe-inline'${wasm ? " 'wasm-unsafe-eval'" : ""}${analyticsOrigin}`,
+            `script-src 'self' 'unsafe-inline'${wasm ? " 'wasm-unsafe-eval'" : ""}${analyticsOrigin}${botCheck}`,
             "style-src 'self' 'unsafe-inline'",
             "img-src 'self' data:",
             "font-src 'self'",
@@ -61,7 +63,7 @@ const securityHeaders = (wasm = false) => [
             // The LS-DYNA library's player, loaded only when someone presses
             // play (src/components/VideoPlayer.tsx), from YouTube's
             // no-cookie domain.
-            "frame-src https://www.youtube-nocookie.com",
+            `frame-src https://www.youtube-nocookie.com${botCheck}`,
             "frame-ancestors 'none'",
             "base-uri 'self'",
             "form-action 'self'",

@@ -666,6 +666,7 @@ const en = {
         topicRequired: "Please choose a topic.",
         messageTooShort: "Please add a little more detail.",
         messageTooLong: "That's a bit too long — please shorten it.",
+        botCheck: "We could not confirm that you are not a robot, so this was not sent. Your text is kept: wait a few seconds and send it again, or send it by email.",
         rateLimited: "Too many messages from this connection. Please wait a moment and try again.",
         offline: "The connection dropped, so your message may not have been sent. Your text is still here: check your connection and send it again.",
         failed: "Something went wrong sending your message. Please try again, or email us directly.",
@@ -1814,6 +1815,7 @@ const en = {
         required: "This field is required.",
         emailInvalid: "Enter a valid email address.",
         tracksRequired: "Choose at least one thing to hear about.",
+        botCheck: "We could not confirm that you are not a robot, so you are not on the list yet. Wait a few seconds and try again, or email us.",
         rateLimited: "Too many attempts. Please try again in a few minutes.",
         offline: "The connection dropped, so you may not be on the list yet. Check your connection and try again.",
         failed: "Something went wrong adding you to the list. Please try again, or email us directly.",
@@ -1900,6 +1902,11 @@ const en = {
         body: "Some of what we teach is taught to secondary-school students. If you are under 18, ask a parent or guardian before sending us your name, email or WhatsApp number — and if something was sent without that, tell us and we will delete it.",
       },
     ],
+    /** Shown after "Where it goes" when the bot check is on (src/lib/bot-check.ts). */
+    botCheck: {
+      title: "Robot check",
+      body: "When you start filling in a form, a tool from Cloudflare, an American company, checks that you are a person and not a robot. It reads your internet address and technical details about your browser, and also uses them to improve its detection of robots. It does not receive what you write in the form. If you would rather avoid it, write to us by email instead.",
+    },
     storage: {
       title: "Cookies and storage",
       intro:

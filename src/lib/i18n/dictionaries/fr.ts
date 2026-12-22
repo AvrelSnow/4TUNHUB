@@ -625,6 +625,7 @@ const fr: Dictionary = {
         topicRequired: "Veuillez choisir un sujet.",
         messageTooShort: "Veuillez ajouter un peu plus de détails.",
         messageTooLong: "C'est un peu trop long — veuillez raccourcir.",
+        botCheck: "Nous n'avons pas pu confirmer que vous n'êtes pas un robot : le message n'est pas parti. Votre texte est conservé ; patientez quelques secondes et renvoyez-le, ou envoyez-le par e-mail.",
         rateLimited: "Trop de messages depuis cette connexion. Patientez un instant et réessayez.",
         offline: "La connexion a été coupée : votre message n'est peut-être pas parti. Votre texte est toujours là ; vérifiez votre connexion et renvoyez-le.",
         failed: "L'envoi de votre message a échoué. Réessayez, ou écrivez-nous directement.",
@@ -1764,6 +1765,7 @@ const fr: Dictionary = {
         required: "Ce champ est obligatoire.",
         emailInvalid: "Saisissez une adresse e-mail valide.",
         tracksRequired: "Choisissez au moins un sujet.",
+        botCheck: "Nous n'avons pas pu confirmer que vous n'êtes pas un robot : vous n'êtes pas encore inscrit. Patientez quelques secondes et réessayez, ou écrivez-nous.",
         rateLimited: "Trop de tentatives. Réessayez dans quelques minutes.",
         offline: "La connexion a été coupée : vous n'êtes peut-être pas encore inscrit. Vérifiez votre connexion et réessayez.",
         failed:
@@ -1846,6 +1848,10 @@ const fr: Dictionary = {
         body: "Une partie de ce que nous enseignons s'adresse à des élèves du secondaire. Si vous avez moins de 18 ans, demandez l'accord d'un parent ou d'un tuteur avant de nous transmettre votre nom, votre e-mail ou votre numéro WhatsApp — et si quelque chose a été envoyé sans cet accord, dites-le-nous : nous l'effacerons.",
       },
     ],
+    botCheck: {
+      title: "Contrôle anti-robot",
+      body: "Quand vous commencez à remplir un formulaire, un outil de Cloudflare, une entreprise américaine, vérifie que vous êtes une personne et non un robot. Il lit votre adresse internet et des informations techniques sur votre navigateur, et s'en sert aussi pour mieux détecter les robots. Il ne reçoit pas ce que vous écrivez dans le formulaire. Si vous préférez l'éviter, écrivez-nous plutôt par e-mail.",
+    },
     storage: {
       title: "Cookies et stockage",
       intro:
