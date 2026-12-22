@@ -198,11 +198,19 @@ export const projects: Project[] = [
     gallery: [1, 2, 3, 4, 7, 8, 9, 10].map((n) => `${IMG}/beans-${n}.webp`),
     video: { src: "/videos/beans-unwrapping-machine.mp4", poster: `${IMG}/beans-poster.webp` },
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/beans-plan-${i + 1}.webp`),
-    opening: { layout: "cover" },
+    /**
+     * Laid out like the pedal charger. beans-11 to beans-15 are STAND-INS taken
+     * from the web model, painted like the machine as built: the final renders
+     * replace them file for file, from the same cameras
+     * (scripts/stand-ins/shots.json, brief in docs/renders/beans-render-brief.md).
+     * The result keeps the workshop photo: the proof is the real machine.
+     */
+    opening: { layout: "cover", shot: "beans-11", exploded: "beans-12", rendered: true },
     story: [
-      { kind: "chapter", part: "problem", layout: "statement" },
-      { kind: "chapter", part: "approach", layout: "right", shot: "beans-9", whole: true },
-      { kind: "chapter", part: "results", layout: "left", shot: "beans-8", whole: true },
+      { kind: "chapter", part: "problem", layout: "right", shot: "beans-13", whole: true },
+      { kind: "plate", shot: "beans-14" },
+      { kind: "chapter", part: "approach", layout: "left", shot: "beans-15", whole: true },
+      { kind: "chapter", part: "results", layout: "right", shot: "beans-hero" },
     ],
   },
   {

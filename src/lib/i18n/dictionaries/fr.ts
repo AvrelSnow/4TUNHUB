@@ -424,6 +424,10 @@ const fr: Dictionary = {
       "braking-1": "Le triangle de frein CC3300-AC, après le trajet Douala–Yaoundé",
       "beans-8": "Modèle 3D : la machine, ouverte",
       "beans-9": "Modèle 3D : l'arbre et ses lames",
+      "beans-13": "Modèle 3D : la machine vue de face, couvercle ouvert",
+      "beans-14": "Modèle 3D : dans le tambour, l'arbre et ses lames",
+      "beans-15": "Modèle 3D : le côté de l'entraînement, poulies, courroies et moteur",
+      "beans-hero": "La machine construite",
     },
     galleries: {
       "helical-gear-reducer": [

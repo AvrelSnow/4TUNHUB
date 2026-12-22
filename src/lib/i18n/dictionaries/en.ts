@@ -462,6 +462,10 @@ const en = {
       "braking-1": "The CC3300-AC brake triangle, after the Douala–Yaoundé route",
       "beans-8": "3D model: the machine, open",
       "beans-9": "3D model: the shaft and its blades",
+      "beans-13": "3D model: the machine from the front, lid open",
+      "beans-14": "3D model: inside the drum, the shaft and its blades",
+      "beans-15": "3D model: the drive end, its pulleys, belts and motor",
+      "beans-hero": "The machine as built",
     } as Record<string, string>,
     galleries: {
       "helical-gear-reducer": [
