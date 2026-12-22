@@ -30,10 +30,9 @@ const fr: Dictionary = {
     resources: "Ressources",
     community: "Communauté",
     blog: "Blog",
-    store: "Boutique",
+    catalog: "Catalogue",
     careers: "Carrières",
     contact: "Contact",
-    cohort: "Cohorte 0",
     lsdyna: "Vidéos YouTube",
     path: "Raisonner en ingénieur",
     waitlist: "Liste d'attente",
@@ -102,26 +101,19 @@ const fr: Dictionary = {
     subtitle:
       "Conception mécanique, simulation par éléments finis et formation pratique en CAO, depuis Dschang au Cameroun. Chaque leçon vient d'une machine réellement construite.",
 
-    cohort: {
-      eyebrow: "Candidatures ouvertes",
-      title: "Bootcamp CSWA · Cohorte 0",
-      body: "Huit soirées en direct à partir du 21 octobre pour se préparer à l'examen Certified SolidWorks Associate, en partenariat avec MKV Academy. Gratuit pour 20 personnes sélectionnées, et un bon d'examen offert à qui va au bout. Cours en anglais.",
-      cta: "Postuler avant le 11 octobre",
-      more: "Voir le programme",
-    },
     primaryCta: "Travailler avec nous",
     secondaryCta: "Découvrir les services",
     learnMore: "En savoir plus",
     communityMore: "À propos de la communauté",
 
-    trust: {
-      label: "Le parcours du fondateur",
-      stats: [
-        { value: "7", unit: "", label: "projets d'ingénierie" },
-        { value: "300+", unit: "", label: "étudiants formés" },
-        { value: "3 200+", unit: "", label: "lecteurs de la newsletter The REM" },
-        { value: "2", unit: "", label: "universités où il enseigne" },
-      ],
+    academyBody: "Des leçons et des exercices gratuits, une étape à la fois. Commencez par les forces et les moments.",
+    academyCta: "Commencer le parcours",
+
+    catalog: {
+      eyebrow: "Catalogue",
+      title: "Nos machines, en fichiers prêts à construire.",
+      body: "Voyez nos machines en 3D et ce qu'un pack contiendra. Nos ebooks arrivent.",
+      cta: "Voir le catalogue",
     },
 
     doEyebrow: "Ce que nous faisons",
@@ -155,12 +147,6 @@ const fr: Dictionary = {
       viewAll: "Voir tous les projets",
     },
 
-    founder: {
-      eyebrow: "Le fondateur",
-      line: "4TUNHub est fondé par Donfack Fortune — ingénieur mécanicien, spécialiste de l'énergie et enseignant, ancien ingénieur mécanicien senior chez CAMRAIL, le chemin de fer national du Cameroun.",
-      cta: "Lire son parcours",
-    },
-
     outlook: {
       eyebrow: "À venir",
       title: "L'écosystème ne cesse de grandir.",
@@ -169,7 +155,6 @@ const fr: Dictionary = {
       items: [
         { key: "resources", title: "Ressources", desc: "E-books, modèles et références d'ingénierie." },
         { key: "community", title: "Communauté", desc: "Un espace où ingénieurs et étudiants construisent ensemble. Le groupe est déjà ouvert." },
-        { key: "store", title: "Boutique", desc: "Cours, outils et produits numériques payants — vendus en contexte." },
       ],
     },
 
@@ -191,26 +176,6 @@ const fr: Dictionary = {
       "Énergies renouvelables",
       "Conception pour la fabrication",
     ],
-
-    beam: {
-      eyebrow: "Essayez",
-      title: "Chargez la poutre. Regardez l'acier répondre.",
-      intro:
-        "Le calcul à la main derrière chaque vérification par éléments finis, dans votre navigateur. Faites varier la charge : contrainte, flèche et marge de sécurité réagissent.",
-      load: "Charge en bout",
-      deflection: "Flèche en bout",
-      stress: "Contrainte à l'encastrement",
-      safety: "Coefficient de sécurité",
-      spec: "Poutre console en acier, portée 1 m, section 30 × 50 mm, S235 (limite élastique 235 MPa), E = 200 GPa. Théorie des poutres d'Euler–Bernoulli. La couleur montre la contrainte de flexion, maximale à l'encastrement.",
-      scale: "Flèche dessinée ×10",
-      hint: "Utilisez le curseur ou faites glisser sur le dessin.",
-      states: {
-        ok: "Elle tient, avec de la marge.",
-        low: "Elle tient, mais sous une marge de calcul courante de 1,5.",
-        yield: "Elle plastifie : l'acier resterait déformé.",
-      },
-      cta: "Apprenez-le à l'Académie",
-    },
 
     conversion: {
       title: "Un problème d'ingénierie qui mérite d'être résolu ?",
@@ -392,7 +357,7 @@ const fr: Dictionary = {
       "beans-unwrapping-machine": {
         title: "Machine à décortiquer les haricots",
         outcome:
-          "Une machine automatisée à poulie double gorge pour petits agriculteurs — portable, entretenable localement et conçue pour un rendement de plus de 85 % avec un effort minimal.",
+          "Une machine automatisée à poulie double gorge pour petits agriculteurs — portable, entretenable localement et conçue pour un rendement de plus de 70 % avec un effort minimal.",
         lead: "Une machine portable pour petits agriculteurs, entretenable sur place.",
         headlines: [
           "À Maroua, les haricots se décortiquaient à la main.",
@@ -400,13 +365,13 @@ const fr: Dictionary = {
           "Construite et entretenue là où elle est nécessaire.",
         ],
         facts: [
-          { label: "Rendement visé", value: "85 %+" },
+          { label: "Rendement visé", value: "70 %+" },
           { label: "Espacement des lames", value: "5 cm" },
           { label: "Une lame tous les", value: "120°" },
           { label: "Conçue pour", value: "Petits agriculteurs" },
         ],
         problem:
-          "Lors d'une visite à Maroua, dans le nord du Cameroun, j'ai vu des agriculteurs décortiquer les haricots entièrement à la main — un travail lent et éprouvant qui bridait leur production. Les machines pour le faire étaient soit indisponibles localement, soit inabordables pour les petites et moyennes exploitations. Toute vraie solution devait convenir à l'Afrique centrale rurale : matériaux limités, pas de maintenance spécialisée, portabilité entre communautés dispersées — tout en atteignant plus de 85 % de rendement, en réduisant l'effort et en respectant l'hygiène et la sécurité, à budget serré.",
+          "Lors d'une visite à Maroua, dans le nord du Cameroun, j'ai vu des agriculteurs décortiquer les haricots entièrement à la main — un travail lent et éprouvant qui bridait leur production. Les machines pour le faire étaient soit indisponibles localement, soit inabordables pour les petites et moyennes exploitations. Toute vraie solution devait convenir à l'Afrique centrale rurale : matériaux limités, pas de maintenance spécialisée, portabilité entre communautés dispersées — tout en atteignant plus de 70 % de rendement, en réduisant l'effort et en respectant l'hygiène et la sécurité, à budget serré.",
         approach:
           "J'ai construit des configurations de prototype concurrentes avant de trancher, en choisissant la conception finale selon la disponibilité des matériaux et la fabricabilité. Des lames à dimensions variables à intervalles de 120° et 5 cm d'espacement ont été réglées — vitesse de rotation contre couple moteur — pour décortiquer sans casser les grains, avec une poulie double gorge répartissant l'entraînement entre moteur, arbre et ventilateur. Le moteur de 1,1 kW prévu étant indisponible, j'ai adapté la conception à un modèle alternatif sans céder sur les objectifs, et équilibré l'épaisseur d'acier face au poids pour la portabilité.",
         results:
@@ -451,14 +416,18 @@ const fr: Dictionary = {
     galleryTitle: "Documentation technique",
     /** Captions of the pictures used in the stories, by file name. */
     captions: {
+      "pedal-11": "Modèle 3D : le chargeur complet sur son châssis",
       "pedal-12": "Modèle 3D : la roue arrière sur son support",
       "pedal-13": "Modèle 3D : le coffre où les téléphones se rechargent",
-      "pedal-9": "Simulation : contrainte de von Mises dans le support de roue",
       "banana-2": "Essais de coupe à quatre angles de lame",
       "banana-3": "Comment la puissance arrive au disque à lames",
       "braking-1": "Le triangle de frein CC3300-AC, après le trajet Douala–Yaoundé",
       "beans-8": "Modèle 3D : la machine, ouverte",
       "beans-9": "Modèle 3D : l'arbre et ses lames",
+      "beans-13": "Modèle 3D : la machine vue de face, couvercle ouvert",
+      "beans-14": "Modèle 3D : dans le tambour, l'arbre et ses lames",
+      "beans-15": "Modèle 3D : le côté de l'entraînement, poulies, courroies et moteur",
+      "beans-hero": "La machine construite",
     },
     galleries: {
       "helical-gear-reducer": [
@@ -492,7 +461,6 @@ const fr: Dictionary = {
         "Modèle CAO simplifié préparé pour la FEA",
         "Efforts sur le vélo avec un cycliste de 100 kg (981 N)",
         "Structure de support — pièces, charges appliquées et points fixes",
-        "Contrainte de von Mises sous charge de 800 N",
         "Structure de support — autre perspective",
         "Modèle 3D — vue 1",
         "Modèle 3D — vue 2",
@@ -1481,8 +1449,8 @@ const fr: Dictionary = {
     commerceNote: {
       eyebrow: "Gratuit et payant",
       title: "La plupart des ressources sont gratuites. Certaines seront payantes.",
-      body: "À mesure qu'arrivent des cours, e-books et boîtes à outils plus poussés, quelques-uns seront payants — toujours vendus en contexte, là où vous les trouvez. Aucun paywall séparé à franchir.",
-      cta: "Voir comment fonctionne la boutique",
+      body: "À mesure qu'arrivent des cours, e-books et boîtes à outils plus poussés, quelques-uns seront payants. Ce que nous vendons est dans le catalogue.",
+      cta: "Voir le catalogue",
     },
 
     cta: {
@@ -1494,45 +1462,86 @@ const fr: Dictionary = {
     },
   },
 
-  store: {
-    eyebrow: "Boutique",
-    title: "Le commerce, vendu là où c'est logique.",
-    subtitle:
-      "4TUNHub n'a pas de boutique séparée. Quand quelque chose est en vente — un cours, un e-book, un outil — vous l'achetez là où vous le trouvez. Cette page réunit simplement tout ce qui est achetable en une seule vue.",
-    primaryCta: "Explorer l'écosystème",
-    secondaryCta: "Être prévenu",
-
-    // Étiquette de jauge du panneau vide. Nomme la quantité mesurée, pour que
-    // les zéros de la boutique, du blog et des carrières se lisent comme trois
-    // relevés distincts et non comme un gabarit répété trois fois.
-    emptyReadout: "0 article en vente",
-    emptyEyebrow: "État actuel",
-    emptyTitle: "Rien n'est encore en vente — et c'est volontaire.",
-    emptyBody:
-      "Nous n'afficherons rien ici tant que ce ne sera pas réellement prêt et digne d'être payé. Dès que le premier cours, e-book ou outil sera lancé, il apparaîtra dans son pilier et dans cette vue, automatiquement.",
-
-    contextEyebrow: "Où vit le commerce",
-    contextTitle: "Acheter en contexte.",
-    contextIntro:
-      "Chaque article achetable est vendu au sein du pilier auquel il appartient — pas de silo de paiement séparé.",
-    context: {
-      academy: { title: "Academy", desc: "Cours et ateliers payants — achetés aux côtés des parcours gratuits." },
-      resources: { title: "Ressources", desc: "E-books, modèles et boîtes à outils — certains gratuits, d'autres payants." },
-      products: { title: "Produits", desc: "Licences logicielles et abonnements dès que les outils seront lancés." },
-    } as Record<string, { title: string; desc: string }>,
-    explore: "Explorer",
-
-    // Quand le catalogue se remplira, ces libellés décriront la grille en vente.
-    catalogEyebrow: "En vente maintenant",
-    catalogTitle: "Disponible à l'achat.",
-    priceFrom: "À partir de",
-
-    cta: {
-      title: "Vous voulez savoir dès qu'un article sort ?",
-      subtitle:
-        "Rejoignez la communauté ou écrivez-nous — nous vous préviendrons dès qu'il y aura quelque chose qui vaut la peine d'être acheté.",
-      primary: "Rejoindre la communauté",
-      secondary: "Nous contacter",
+  catalog: {
+    title: "Catalogue",
+    intro: "Les fichiers de nos machines, et nos ebooks à venir.",
+    machines: "Machines",
+    ebooks: "Ebooks",
+    soon: "Bientôt disponible",
+    machineKind: "Pack machine",
+    see3d: "Tourner en 3D",
+    seeProject: "Voir le projet",
+    ebook: {
+      title: "Les ebooks 4TUNHub",
+      body: "Des guides pratiques de CAO, de simulation par éléments finis et de conception pour la fabrication, tirés de notre propre travail.",
+    },
+    product: {
+      back: "Catalogue",
+      onePayment: "Un seul paiement pour tout le pack.",
+      beforePay: "La licence et les conditions de remboursement seront écrites ici avant l'ouverture du paiement.",
+      project: "Voir comment elle a été conçue et construite",
+      filesTitle: "Ce que le pack contiendra",
+      locked: "Dans le pack",
+      sample: "Gratuit, bientôt",
+      programsTitle: "Les logiciels qui ouvrent les fichiers",
+      figuresTitle: "La machine en chiffres",
+      ctaTitle: "Vous la voulez construite, ou adaptée à vos besoins ?",
+      ctaBody: "Nous pouvons adapter la conception et suivre la fabrication avec vous.",
+      cta: "Nous écrire",
+      others: "Voir le catalogue",
+    },
+    gallery: {
+      turn3d: "Tourner en 3D",
+      help: "Glissez pour tourner. Cliquez sur la machine pour l'ouvrir.",
+      loading: "Chargement du modèle 3D…",
+      failed: "Le modèle 3D n'a pas pu démarrer sur cet appareil.",
+      open: "Ouvrir", close: "Fermer", stop: "Arrêter", turn: "Tourner", zoomIn: "Agrandir", zoomOut: "Réduire",
+      playFilm: "Lancer l'animation", stopFilm: "Arrêter l'animation",
+      model: "Modèle 3D", film: "Animation : la machine tourne et s'ouvre en ses pièces", views: "Vues de la machine",
+    },
+    items: {
+      "beans-unwrapping-machine": {
+        name: "Machine à décortiquer les haricots",
+        lead: "Le pack complet d'une machine pour petits agriculteurs : les fichiers pour l'étudier, la modifier et la construire.",
+        pictures: ["Modèle 3D : vue de derrière", "Modèle 3D : l'arbre et ses lames", "Modèle 3D : la machine ouverte en ses pièces"],
+        files: [
+          { name: "Tous les plans 2D", format: "PDF, DWG", free: false },
+          { name: "Un plan pour juger notre travail", format: "PDF", free: true },
+          { name: "Le modèle 3D complet", format: "SOLIDWORKS, STEP", free: false },
+          { name: "La liste des pièces", format: "PDF, Excel", free: false },
+          { name: "Comment nous l'avons conçue", format: "Vidéo", free: false },
+        ],
+        programs: [
+          "Le modèle STEP s'ouvre dans la plupart des logiciels de CAO, même gratuits.",
+          "Les fichiers SOLIDWORKS demandent SOLIDWORKS 2021 ou plus récent.",
+          "Les plans PDF s'ouvrent sur tout téléphone ou ordinateur.",
+        ],
+        figures: [{ label: "Dimensions, couvercle ouvert", value: "1,7 × 1,7 × 2,1 m" }],
+      },
+      "pedal-power-charger": {
+        name: "Chargeur de téléphone à pédales",
+        lead: "Le pack complet d'un vélo fixe qui recharge deux téléphones : les fichiers pour l'étudier, le modifier et le construire.",
+        note: "Conçu et calculé pour un vélo d'adulte. Cette version n'est pas encore construite. Le galet et la chaîne n'ont pas de protection.",
+        pictures: [],
+        files: [
+          { name: "34 feuilles de plans (en anglais)", format: "PDF, DWG", free: false },
+          { name: "Le modèle 3D complet", format: "SOLIDWORKS", free: false },
+          { name: "Le manuel de fabrication et d'utilisation (en anglais)", format: "PDF", free: false },
+          { name: "Les calculs (en anglais)", format: "Word", free: false },
+          { name: "La liste des pièces", format: "CSV", free: false },
+        ],
+        programs: [
+          "Les fichiers SOLIDWORKS demandent SOLIDWORKS 2023 ou plus récent.",
+          "Les plans DWG s'ouvrent dans AutoCAD et la plupart des logiciels de CAO.",
+          "Les plans et le manuel PDF s'ouvrent sur tout téléphone ou ordinateur.",
+        ],
+        figures: [
+          { label: "Recharge", value: "2 téléphones" },
+          { label: "Sortie électrique", value: "5 V, 10 W" },
+          { label: "Longueur de la base", value: "2,29 m" },
+          { label: "Masse", value: "95 kg" },
+        ],
+      },
     },
   },
 
@@ -1692,313 +1701,7 @@ const fr: Dictionary = {
     },
   },
 
-  /** Le bandeau d'annonce au-dessus de l'en-tête, tant que les candidatures sont ouvertes. */
-  ribbon: {
-    text: "Bootcamp CSWA · Cohorte 0 : gratuit, 20 places. Candidatures jusqu'au 11 octobre.",
-    short: "Bootcamp CSWA gratuit · Cohorte 0",
-    cta: "Postuler",
-  },
 
-  cohort: {
-    metaTitle: "Bootcamp CSWA · Cohorte 0",
-    metaDescription:
-      "Un bootcamp gratuit de huit séances pour préparer le CSWA, en direct et en anglais, animé par Donfack Fortune et Joseph Celestine Donald, en partenariat avec MKV Academy. 20 places sur candidature et un bon d'examen offert à l'arrivée. Octobre–novembre 2026.",
-    back: "Académie",
-    eyebrow: "Académie 4TUNHub",
-    title: "Bootcamp CSWA. Cohorte 0.",
-    inPartnership: "En partenariat avec",
-    subtitle:
-      "Huit soirées en direct pour vous préparer à l'examen Certified SolidWorks Associate. Gratuit pour les 20 personnes que nous sélectionnerons — et qui va au bout repart avec un bon d'examen offert.",
-    apply: "Postuler",
-    closesOn: "Candidatures jusqu'au dimanche 11 octobre. Les places sont attribuées au fil des candidatures.",
-    closed:
-      "Les candidatures ont fermé le 11 octobre et la Cohorte 0 est en cours. Laissez votre adresse pour être prévenu en premier de la suite.",
-    closedCta: "Me tenir au courant",
-    running: {
-      eyebrow: "En cours",
-      title: "Les dates.",
-      heading: "Qui enseigne la Cohorte 0.",
-      intro:
-        "Vingt ingénieurs, huit soirées, deux formateurs. Les résultats sont publiés la semaine du 16 novembre.",
-    },
-    facts: [
-      { label: "Prix", value: "Gratuit" },
-      { label: "Places", value: "20, sur candidature" },
-      { label: "Dates", value: "Du 21 oct. au 13 nov. 2026" },
-      { label: "Horaires", value: "Mer. et ven., 19 h 30 – 20 h 30" },
-      { label: "Où", value: "En ligne, lien envoyé" },
-      { label: "Langue", value: "Anglais" },
-    ],
-    outcome: {
-      eyebrow: "Ce que vous en retirez",
-      title: "Prêt à passer le CSWA.",
-      body: "Au dernier vendredi, vous aurez modélisé des pièces au format de l'examen, construit un assemblage, répondu aux questions de propriétés de masse dans le format que l'examen vérifie, et réussi deux examens blancs chronométrés. Entre les séances, un exercice par semaine dans un petit groupe WhatsApp. Qui termine la cohorte repart aussi avec un bon d'examen CSWA offert.",
-    },
-    syllabus: {
-      eyebrow: "Le programme",
-      title: "Quatre semaines, calées sur ce que l'examen évalue.",
-      wednesday: "Mercredi",
-      friday: "Vendredi",
-      exercise: "Exercice",
-      weeks: [
-        {
-          label: "Semaine 1",
-          dates: "21–23 oct.",
-          wed: "Esquisses, relations et esquisses entièrement contraintes",
-          fri: "Extrusion, révolution et enlèvement : une première pièce type examen",
-          ex: "Deux pièces à partir de mises en plan",
-        },
-        {
-          label: "Semaine 2",
-          dates: "28–30 oct.",
-          wed: "Congés, répétitions, coques et nervures",
-          fri: "Matériaux et propriétés de masse, au format de réponse que vérifie le CSWA",
-          ex: "Trois pièces de propriétés de masse",
-        },
-        {
-          label: "Semaine 3",
-          dates: "4–6 nov.",
-          wed: "Assemblages et contraintes",
-          fri: "Systèmes de coordonnées et centre de masse d'un assemblage",
-          ex: "Un assemblage, trois questions",
-        },
-        {
-          label: "Semaine 4",
-          dates: "11–13 nov.",
-          wed: "Mises en plan, puis stratégie et gestion du temps d'examen",
-          fri: "Un examen blanc chronométré, corrigé en direct",
-          ex: "Examen blanc n° 2, à la maison",
-        },
-      ],
-    },
-    deal: {
-      eyebrow: "Le contrat",
-      title: "Gratuit, mais pas en dilettante.",
-      intro:
-        "La place est gratuite parce que nous voulons que les premiers résultats soient réels. En retour, nous demandons trois choses.",
-      items: [
-        { title: "Être présent", desc: "Assister à au moins 6 des 8 séances." },
-        { title: "Faire le travail", desc: "Rendre l'exercice de chaque semaine." },
-        {
-          title: "Partager le résultat",
-          desc: "Passez l'examen blanc final, partagez votre score et enregistrez une courte vidéo — une demi-minute, vos propres mots, sur ce que vous savez faire aujourd'hui et que vous ne saviez pas faire en octobre.",
-        },
-      ],
-      note: "Si l'engagement n'est pas tenu, la place revient à la personne suivante sur la liste d'attente.",
-    },
-    /**
-     * Les conditions d'une place : suivre les deux organisations qui
-     * enseignent la cohorte, et le prouver par des captures. Les mots sont
-     * ici, les URL dans src/lib/cohort.ts.
-     */
-    requirements: {
-      eyebrow: "Comment obtenir une place",
-      title: "Trois étapes, et aucune ne coûte d'argent.",
-      intro:
-        "La Cohorte 0 est enseignée par 4TUNHub et MKV Academy, et suivre les deux est une condition pour obtenir une place. Nous vérifions chaque abonnement : une place revient à quelqu'un qui l'a fait et peut le montrer.",
-      steps: {
-        hub: {
-          title: "Suivre 4TUNHub",
-          desc: "Sur LinkedIn et sur YouTube. Les résultats de la Cohorte 0 y sont annoncés en premier.",
-        },
-        mkv: {
-          title: "Suivre MKV Academy",
-          desc: "Sur LinkedIn et sur YouTube. MKV Academy enseigne la Cohorte 0 avec nous.",
-        },
-        proof: {
-          title: "Postuler, avec quatre captures d'écran",
-          desc: "Une par abonnement : 4TUNHub sur LinkedIn, 4TUNHub sur YouTube, MKV Academy sur LinkedIn, MKV Academy sur YouTube. Vous les joignez à la candidature elle-même.",
-        },
-      },
-      links: {
-        hubLinkedin: "4TUNHub sur LinkedIn",
-        youtube: "4TUNHub sur YouTube",
-        mkvLinkedin: "MKV Academy sur LinkedIn",
-        mkvYoutube: "MKV Academy sur YouTube",
-        proof: "Ce qui compte comme capture",
-      },
-      warning: {
-        title: "Pas de captures, pas de place.",
-        body: "La candidature ne peut pas être envoyée sans les quatre captures. Suivre sans le montrer ne compte pas, et trois captures sur quatre non plus.",
-      },
-    },
-
-    before: {
-      eyebrow: "Avant de postuler",
-      title: "Ce qu'il vous faut.",
-      items: [
-        {
-          title: "SolidWorks sur votre ordinateur",
-          desc: "Toute version récente. L'édition étudiante convient.",
-        },
-        {
-          title: "Une heure, deux fois par semaine",
-          desc: "Le mercredi et le vendredi soir, avec une connexion suffisante pour un appel vidéo. Les rediffusions couvrent une séance manquée.",
-        },
-      ],
-    },
-
-    voucher: {
-      eyebrow: "Le meilleur",
-      title: "L'examen, payé.",
-      body: "Passer le CSWA coûte 99 $, et ce seul chiffre explique pourquoi la plupart des ingénieurs capables de le réussir ne le passent jamais. Toute personne qui termine la Cohorte 0 reçoit un bon d'examen offert, à la fin des quatre semaines.",
-      note: "Passer l'examen, et quand, reste votre choix — le bon vous appartient dans tous les cas.",
-      figure: { from: "99 $", to: "0 $" },
-    },
-    timeline: {
-      eyebrow: "Dates clés",
-      items: [
-        { date: "Dim. 11 oct.", label: "Clôture des candidatures" },
-        { date: "Ven. 16 oct.", label: "Réponse à chaque candidat" },
-        { date: "Mer. 21 oct.", label: "Première séance" },
-        { date: "Ven. 13 nov.", label: "Examen blanc chronométré" },
-      ],
-    },
-    form: {
-      heading: "Postuler à la Cohorte 0.",
-      intro: "Cinq minutes. Suivez d'abord les deux organisations, puis joignez les quatre captures à ce formulaire : nous vérifions chacune. Nous lisons chaque candidature dès son arrivée et répondons à tous avant le vendredi 16 octobre.",
-      name: { label: "Nom complet", placeholder: "Jeanne Dupont" },
-      email: { label: "E-mail", placeholder: "vous@exemple.com" },
-      whatsapp: {
-        label: "Numéro WhatsApp",
-        placeholder: "+237 6XX XX XX XX",
-        hint: "Avec l'indicatif du pays. Les exercices de la cohorte se font dans un groupe WhatsApp.",
-      },
-      sw: {
-        label: "Votre version de SolidWorks",
-        placeholder: "Choisissez",
-        options: {
-          "2025": "SolidWorks 2025",
-          "2024": "SolidWorks 2024",
-          "2023": "SolidWorks 2023",
-          older: "2022 ou antérieure",
-          student: "Édition étudiante",
-          none: "Pas encore installé",
-        } as Record<string, string>,
-      },
-      why: {
-        label: "Pourquoi voulez-vous une place ?",
-        placeholder: "Où vous en êtes avec SolidWorks aujourd'hui, et ce que le CSWA changerait pour vous.",
-        hint: "Deux ou trois phrases suffisent.",
-      },
-      proof: {
-        legend: "Vos quatre captures d'écran",
-        hint: "Une par abonnement, montrant « Abonné » ou « Suivi » avec votre propre compte visible. Une capture faite sur votre téléphone convient parfaitement ; nous la réduisons avant l'envoi.",
-        add: "Ajouter la capture",
-        replace: "Remplacer",
-        preparing: "Préparation…",
-        added: "Ajoutée",
-        guide: "Ce qui compte comme capture",
-      },
-      draft: {
-        kept: "Vos réponses sont gardées sur cet appareil jusqu'à l'envoi. Les captures ne le sont pas.",
-        restored: "Vos réponses de la dernière fois sont revenues. Ajoutez de nouveau les captures.",
-        erase: "Effacer mes réponses",
-      },
-      consent: "J'accepte que 4TUNHub et MKV Academy, qui organisent ensemble la Cohorte 0, conservent ces informations pour étudier ma candidature et puissent m'informer de leurs prochaines sessions.",
-      privacy: "Lire la note de confidentialité",
-      submit: "Envoyer ma candidature",
-      submitting: "Envoi…",
-      emailInstead: "L'envoyer par e-mail",
-      errors: {
-        required: "Ce champ est obligatoire.",
-        emailInvalid: "Saisissez une adresse e-mail valide.",
-        whatsappInvalid: "Saisissez un numéro WhatsApp avec l'indicatif, par ex. +237 6XX XX XX XX.",
-        choose: "Veuillez choisir une option.",
-        tooShort: "Ajoutez un peu plus de détails : deux ou trois phrases.",
-        tooLong: "C'est un peu long. Merci de raccourcir.",
-        consent: "Cochez la case pour continuer.",
-        proofMissing: "Ajoutez cette capture.",
-        proofType: "Utilisez une image JPG, PNG ou WebP.",
-        proofTooLarge: "Cette image est trop lourde. Une capture d'écran convient mieux qu'une photo de l'écran.",
-        proofUnreadable: "Cette image n'a pas pu être lue. Essayez une capture en JPG ou PNG.",
-        closed: "Les candidatures pour la Cohorte 0 sont closes.",
-        rateLimited: "Trop d'envois depuis cette connexion. Patientez un instant puis réessayez.",
-        offline: "La connexion a été coupée : votre candidature n'est peut-être pas partie. Vos réponses sont toujours là ; vérifiez votre connexion et renvoyez-la.",
-        failed: "L'envoi de votre candidature a échoué. Réessayez, ou envoyez-la par e-mail.",
-        unavailable:
-          "Notre service de candidatures n'est pas encore activé : l'envoi n'a pas eu lieu. Vos réponses sont conservées ; envoyez-les plutôt par e-mail.",
-      } as Record<string, string>,
-    },
-    screenshots: {
-      back: "Cohorte 0",
-      eyebrow: "Une étape reste",
-      title: "Envoyez vos quatre captures d'écran.",
-      intro:
-        "Votre candidature est enregistrée. Elle ne peut pas être retenue tant que nous ne voyons pas que vous suivez 4TUNHub et MKV Academy, sur LinkedIn et sur YouTube. Quatre captures, environ deux minutes.",
-      shots: {
-        hubLinkedin: {
-          title: "4TUNHub sur LinkedIn",
-          desc: "La page entreprise de 4TUNHub affichant Abonné et non S'abonner. Votre photo ou votre nom dans le coin est ce qui en fait la vôtre.",
-          cta: "Ouvrir 4TUNHub sur LinkedIn",
-        },
-        hubYoutube: {
-          title: "4TUNHub sur YouTube",
-          desc: "La chaîne 4TUNHUB affichant Abonné, connecté, avec votre compte visible.",
-          cta: "Ouvrir 4TUNHub sur YouTube",
-        },
-        mkvLinkedin: {
-          title: "MKV Academy sur LinkedIn",
-          desc: "La page de MKV Academy affichant Abonné et non S'abonner, avec votre profil visible.",
-          cta: "Ouvrir MKV Academy sur LinkedIn",
-        },
-        mkvYoutube: {
-          title: "MKV Academy sur YouTube",
-          desc: "La chaîne de MKV Academy affichant Abonné, connecté, avec votre compte visible.",
-          cta: "Ouvrir MKV Academy sur YouTube",
-        },
-      },
-      send: {
-        title: "Les quatre à une seule adresse.",
-        body:
-          "Joignez les quatre images et envoyez. L'objet et le texte sont déjà écrits — indiquez le nom avec lequel vous avez postulé, rien de plus n'est nécessaire.",
-        cta: "Rédiger l'e-mail",
-      },
-      mailSubject: "Captures d'écran",
-      mailBody:
-        "Nom avec lequel j'ai postulé :\n\nEn pièces jointes :\n1. Mon abonnement LinkedIn à 4TUNHub\n2. Mon abonnement YouTube à 4TUNHUB\n3. Mon abonnement LinkedIn à MKV Academy\n4. Mon abonnement YouTube à MKV Academy\n",
-      notes: [
-        {
-          title: "Les quatre, ou rien ne compte",
-          body: "La sélection ne regarde que les candidatures dont les quatre captures sont arrivées. En manquer une revient à les manquer toutes.",
-        },
-        {
-          title: "Avant le 11 octobre",
-          body: "La même date que la candidature. Des captures arrivées après ne peuvent pas être prises en compte : la sélection sera déjà en cours.",
-        },
-        {
-          title: "Sous votre nom",
-          body: "Envoyez-les sous le nom avec lequel vous avez postulé. Nous rapprochons chaque capture d'une candidature à la main, et une adresse inconnue est une capture que nous ne pouvons pas rattacher.",
-        },
-        {
-          title: "Si vous ne pouvez pas",
-          body: "Écrivez-nous quand même en expliquant pourquoi. Nous préférons trouver une solution que perdre quelqu'un pour une capture d'écran.",
-        },
-      ],
-      notApplied: "Pas encore candidaté ? Commencez par là",
-    },
-
-    success: {
-      title: "Candidature reçue.",
-      body: "Merci : vos informations et vos quatre captures nous sont parvenues. Les places sont attribuées au fil des candidatures, et nous répondons à chaque candidat avant le vendredi 16 octobre, par e-mail et sur WhatsApp.",
-      reference: "Votre référence",
-      receipt: "Une copie arrive dans votre boîte mail. Si vous nous écrivez, gardez cette référence dans l'objet.",
-      noReceipt: "Gardez cette référence. Si vous nous écrivez, indiquez-la dans l'objet.",
-    },
-    receipt: {
-      subject: "Votre candidature à la Cohorte 0 de 4TUNHub · {ref}",
-      body: "Bonjour {name},\n\nMerci pour votre candidature à la Cohorte 0 de 4TUNHub. Nous avons bien reçu vos informations et vos quatre captures d'écran.\n\nVotre référence est {ref}. Si vous devez nous écrire, répondez simplement à cet e-mail pour qu'il reste rattaché à votre candidature.\n\nNous répondons à chaque candidat avant le vendredi 16 octobre.\n\nBien cordialement,\nDonfack Fortune\n4TUNHub",
-    },
-    instructor: {
-      eyebrow: "Qui enseigne",
-      coEyebrow: "Co-formateur · MKV Academy",
-      coBody: "Certified SOLIDWORKS Expert et cofondateur de MKV Academy, qui publie des e-books techniques et des cours pour ingénieurs. Il partage l'enseignement de la Cohorte 0 et l'encadrement de ses travaux pratiques.",
-      coCta: "Découvrir MKV Academy",
-      title: "Donfack Fortune",
-      body: "Ingénieur mécanicien et enseignant agréé par l'État : certifié CSWP et candidat CSWE. Il a formé plus de 300 étudiants.",
-      cta: "Lire son parcours",
-    },
-  },
 
   waitlist: {
     eyebrow: "Liste d'attente",
@@ -2006,12 +1709,6 @@ const fr: Dictionary = {
     subtitle:
       "L'essentiel de l'écosystème 4TUNHub est encore en construction. Choisissez ce qui vous intéresse et nous écrirons quand ce sera prêt — pas avant.",
 
-    openNow: {
-      badge: "Ouvert maintenant",
-      title: "Bootcamp CSWA · Cohorte 0 reçoit les candidatures.",
-      body: "Gratuit, 20 places, huit soirées en direct à partir du 21 octobre. N'attendez pas une liste — candidatez.",
-      cta: "Candidater pour une place",
-    },
 
     insteadCta: "Vous préférez parler à quelqu'un ? Écrivez-nous",
 
@@ -2032,7 +1729,7 @@ const fr: Dictionary = {
         },
         academy: {
           title: "Cours de l'Académie",
-          desc: "Le bootcamp CSWA, et le cours de GD&T et dessin technique. Les dates sont annoncées une fois fixées.",
+          desc: "Le cours de GD&T et dessin technique, et la suite. Les dates sont annoncées une fois fixées.",
           when: "Dates à venir",
         },
         lsdyna: {
@@ -2088,15 +1785,11 @@ const fr: Dictionary = {
       bands: {
         academy: {
           title: "Soyez prévenu à l'ouverture d'un cours.",
-          body: "Laissez une adresse et vous saurez le jour où un cours ouvre — le bootcamp CSWA, ou le cours de GD&T. Un e-mail, rien entre-temps.",
+          body: "Laissez une adresse et vous saurez le jour où un cours ouvre, comme le cours de GD&T. Un e-mail, rien entre-temps.",
         },
         lsdyna: {
           title: "Le prochain épisode, avec ses fichiers.",
           body: "Un e-mail quand un nouveau tutoriel LS-DYNA est en ligne, avec le lien vers ses fichiers. Rien d'autre.",
-        },
-        cohort: {
-          title: "Vingt places. Si vous n'en obtenez pas une, ne disparaissez pas.",
-          body: "Laissez votre adresse : cette liste est prévenue la première de la suite. Un e-mail, rien entre-temps.",
         },
         rem: {
           title: "La REM, le jour où un épisode paraît.",
@@ -2105,36 +1798,36 @@ const fr: Dictionary = {
       },
       footer: {
         title: "Être prévenu à l'ouverture.",
-        body: "Dates des cours et ouvertures de cohortes — un e-mail quand une place se libère.",
+        body: "Dates des cours et nouveautés. Un e-mail à chaque ouverture.",
       },
     },
   },
 
   privacy: {
     title: "Confidentialité",
-    updated: "Dernière mise à jour : 12 décembre 2026",
+    updated: "Dernière mise à jour : 22 décembre 2026",
     intro:
       "Ce site ne recueille de données personnelles que lorsque vous les transmettez par un formulaire, et n'enregistre presque rien dans votre navigateur. Cette note indique ce que nous conservons, pourquoi, combien de temps, et comment le faire effacer.",
     sections: [
       {
         title: "Ce que nous recueillons",
-        body: "Le formulaire de contact demande votre nom, votre adresse e-mail et votre message. Une candidature à une cohorte demande en outre votre numéro WhatsApp, votre version de SolidWorks, les raisons de votre candidature et quatre captures de vos abonnements. Les candidats de la Cohorte 0 nous ont aussi donné leur profil LinkedIn et leur école ou leur employeur. La liste d'attente demande une adresse e-mail, un nom si vous souhaitez le donner, et les sujets qui vous intéressent. La bibliothèque YouTube demande une adresse e-mail avant le téléchargement de ses fichiers : elle rejoint la même liste, pour les nouveaux épisodes seulement. Si vous payez une place, Fapshi traite le paiement : nous voyons votre nom, le numéro Mobile Money qui a payé, le montant, la date et la référence du paiement, jamais votre code secret.",
+        body: "Le formulaire de contact demande votre nom, votre adresse e-mail et votre message. Les personnes qui ont candidaté à notre bootcamp gratuit de 2026 nous ont aussi donné leur numéro WhatsApp, leur version de SolidWorks, les raisons de leur candidature, des captures de leurs abonnements, leur profil LinkedIn et leur école ou leur employeur. Ce formulaire est fermé. La liste d'attente demande une adresse e-mail, un nom si vous souhaitez le donner, et les sujets qui vous intéressent. La bibliothèque YouTube demande une adresse e-mail avant le téléchargement de ses fichiers : elle rejoint la même liste, pour les nouveaux épisodes seulement.",
       },
       {
         title: "Pourquoi",
-        body: "Pour vous répondre. Pour les candidatures, également pour sélectionner la cohorte et la conduire : les exercices hebdomadaires se déroulent dans un groupe WhatsApp réservé aux personnes retenues. Pour la liste d'attente, pour vous écrire lorsque ce que vous attendez ouvre — et pour rien d'autre. Pour quitter la liste, répondez « stop » à n'importe lequel de nos e-mails, ou écrivez à l'adresse ci-dessous : nous vous retirons le jour où nous vous lisons.",
+        body: "Pour vous répondre. Les informations du bootcamp ont servi à choisir les participants et à conduire la formation avec eux. Pour la liste d'attente, pour vous écrire lorsque ce que vous attendez ouvre — et pour rien d'autre. Pour quitter la liste, répondez « stop » à n'importe lequel de nos e-mails, ou écrivez à l'adresse ci-dessous : nous vous retirons le jour où nous vous lisons.",
       },
       {
         title: "Où elles vont",
-        body: "Cinq prestataires y ont accès, et uniquement pour la tâche que nous leur avons confiée : Resend achemine les formulaires vers notre boîte de réception, un compte Gmail géré par Google, Netlify héberge le site et conserve des journaux de serveur ordinaires, Fapshi traite les paiements des places payantes selon ses propres conditions de confidentialité, et — seulement si vous l'autorisez — Umami compte les visites anonymes. Les vidéos de la bibliothèque YouTube, et les séances enregistrées de la page Académie, sont lues depuis YouTube, qui n'est contacté que lorsque vous appuyez sur lecture ou ouvrez une séance. Une candidature à la Cohorte 0 est aussi vue par MKV Academy, qui organise la cohorte avec nous ; l'un comme l'autre peut vous écrire au sujet de sessions et d'ateliers ultérieurs, et cesse sur simple demande. Au-delà, nous ne vendons ni ne partageons vos coordonnées, et nous ne vous inscrivons à aucune liste de diffusion sans vous le demander.",
+        body: "Quatre prestataires y ont accès, et uniquement pour la tâche que nous leur avons confiée : Resend achemine les formulaires vers notre boîte de réception, un compte Gmail géré par Google, Netlify héberge le site et conserve des journaux de serveur ordinaires, et — seulement si vous l'autorisez — Umami compte les visites anonymes. Les vidéos de la bibliothèque YouTube, et les séances enregistrées de la page Académie, sont lues depuis YouTube, qui n'est contacté que lorsque vous appuyez sur lecture ou ouvrez une séance. Les candidatures au bootcamp de 2026 ont aussi été vues par MKV Academy, qui l'a organisé avec nous ; l'un comme l'autre peut vous écrire au sujet de sessions et d'ateliers ultérieurs, et cesse sur simple demande. Au-delà, nous ne vendons ni ne partageons vos coordonnées, et nous ne vous inscrivons à aucune liste de diffusion sans vous le demander.",
       },
       {
         title: "Hors du Cameroun",
-        body: "Fapshi est camerounais. Resend, Google, Netlify et Umami ne le sont pas : ce qu'ils traitent est conservé hors du Cameroun, aux États-Unis pour Resend. Quand vous nous envoyez un formulaire, vos données quittent donc le pays. Au Cameroun, les données personnelles sont protégées par la loi n° 2024/017 du 23 décembre 2024.",
+        body: "Resend, Google, Netlify et Umami ne sont pas des entreprises camerounaises : ce qu'ils traitent est conservé hors du Cameroun, aux États-Unis pour Resend. Quand vous nous envoyez un formulaire, vos données quittent donc le pays. Au Cameroun, les données personnelles sont protégées par la loi n° 2024/017 du 23 décembre 2024.",
       },
       {
         title: "Durée de conservation",
-        body: "Les candidatures non retenues sont supprimées sous trois mois. Les coordonnées des participants sont conservées pendant la cohorte et douze mois après, sauf demande de suppression anticipée de votre part. Les traces de paiement font exception : nous les conservons dix ans, comme l'exigent les règles comptables OHADA, et ne nous en servons pour rien d'autre.",
+        body: "Les messages envoyés par le formulaire de contact sont supprimés douze mois après notre dernier échange avec vous. Vos informations de liste d'attente sont conservées jusqu'à ce que vous quittiez la liste, puis supprimées. Les candidatures au bootcamp non retenues sont supprimées sous trois mois. Les coordonnées des participants sont conservées douze mois après le bootcamp, sauf demande de suppression anticipée de votre part.",
       },
       {
         title: "Cookies",
@@ -2200,18 +1893,18 @@ const fr: Dictionary = {
           refuse: "Il n'existe qu'à partir de votre premier refus. Effacer les données de votre navigateur le supprime.",
         },
         {
+          what: "Votre panier",
+          key: "4tun.cart",
+          why: "Retient les packs de machines mis dans le panier, pour les retrouver à la page suivante.",
+          kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
+          refuse: "Il n'existe qu'une fois un pack ajouté. Effacer les données de votre navigateur le supprime.",
+        },
+        {
           what: "Votre inscription à la liste",
           key: "4tun.joined",
           why: "Retient que vous avez laissé votre adresse, pour que les encadrés d'inscription ne vous la redemandent plus. Il contient un oui, pas l'adresse.",
           kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
           refuse: "Il n'existe qu'une fois inscrit. Effacer les données de votre navigateur le supprime.",
-        },
-        {
-          what: "Une candidature commencée",
-          key: "4tun.apply",
-          why: "Garde votre nom, votre e-mail, votre numéro WhatsApp, votre version de SolidWorks et vos raisons de postuler, pour qu'une connexion coupée ne vous fasse pas perdre vos réponses. Les captures ne sont pas gardées.",
-          kept: "Votre navigateur, sur cet appareil, jusqu'à l'envoi de la candidature. Après 14 jours, elle est supprimée à la prochaine ouverture du formulaire.",
-          refuse: "Appuyez sur « Effacer mes réponses » dans le formulaire. Faites-le sur un ordinateur partagé.",
         },
         {
           what: "Les sons de l'interface",
@@ -2223,7 +1916,7 @@ const fr: Dictionary = {
         {
           what: "Comptage anonyme des visites",
           key: "Umami — aucun cookie, rien sur votre appareil",
-          why: "Quelles pages sont lues, depuis quel pays, sur quel type d'appareil et depuis quel site — ainsi que quatre événements : une inscription à la liste, une candidature, un message envoyé, un fichier de la bibliothèque téléchargé.",
+          why: "Quelles pages sont lues, depuis quel pays, sur quel type d'appareil et depuis quel site — ainsi que trois événements : une inscription à la liste, un message envoyé, un fichier de la bibliothèque téléchargé.",
           kept: "Sur les serveurs du prestataire de mesure, sous forme de comptages. Ni nom, ni adresse, rien qui identifie une personne.",
           refuse: "Oui. Rien ne se déclenche tant que vous n'avez pas accepté, et vous pouvez le désactiver ici à tout moment.",
         },
@@ -2252,65 +1945,41 @@ const fr: Dictionary = {
 
   terms: {
     title: "Conditions d'utilisation",
-    updated: "Dernière mise à jour : 12 décembre 2026",
+    updated: "Dernière mise à jour : 16 décembre 2026",
     intro:
       "Les r\u00e8gles de ce site et des formations que nous conduisons. \u00c9crites simplement, car des conditions que personne ne lit ne prot\u00e8gent personne.",
     sections: [
       {
         title: "Qui nous sommes",
-        body: "4TUNHub est une organisation d'ing\u00e9nierie \u00e9tablie \u00e0 Dschang, au Cameroun, fond\u00e9e et dirig\u00e9e par Donfack Fortune. \u00c9crire \u00e0 l'adresse indiqu\u00e9e en bas de page, c'est atteindre une personne, pas un guichet.",
+        body: "4TUNHub est une organisation d'ingénierie établie à Dschang, au Cameroun, fondée et dirigée par Donfack Fortune. Écrire à l'adresse indiquée en bas de page, c'est atteindre une personne, pas un guichet.",
       },
       {
         title: "Ce qu'est ce site",
-        body: "Des informations sur nos services d'ing\u00e9nierie, nos formations et nos projets, ainsi que des formulaires pour nous \u00e9crire, candidater \u00e0 une cohorte et rejoindre une liste d'attente. Rien ici ne constitue un conseil d'ing\u00e9nierie sur lequel construire sans mission : les projets d\u00e9crivent des travaux men\u00e9s dans des conditions qui \u00e9taient les n\u00f4tres, pas les v\u00f4tres.",
-      },
-      {
-        title: "Une place en Cohorte 0",
-        body: "Les places sont gratuites et attribu\u00e9es sur s\u00e9lection, non par ordre d'arriv\u00e9e. Une place demande trois choses en retour : assister \u00e0 au moins 6 des 8 s\u00e9ances, rendre l'exercice hebdomadaire, puis passer l'examen blanc final, partager son r\u00e9sultat et enregistrer une courte vid\u00e9o. \u00c0 d\u00e9faut, la place revient \u00e0 la liste d'attente \u2014 c'est tout, et il n'y a rien \u00e0 payer \u00e0 aucun moment.",
-      },
-      {
-        title: "Payer une place",
-        body: "Aucune formation payante n'est encore en vente. Quand ce sera le cas, elle sera vendue au prix affiché sur sa page au moment du paiement, en francs CFA. Le paiement se fera par MTN Mobile Money ou Orange Money via Fapshi, un prestataire de paiement camerounais ; nous n'acceptons pas encore les cartes. Le vendeur est Donfack Fortune, qui exerce sous le nom 4TUNHub à titre personnel : 4TUNHub n'est pas encore une société immatriculée. Votre place est confirmée lorsque nous avons rapproché votre paiement de votre candidature et vous avons écrit, en général sous deux jours ouvrés.",
-      },
-      {
-        title: "Remboursements",
-        body: "Vous avez 15 jours à compter de votre paiement pour changer d'avis, sans donner de raison : nous remboursons la totalité. Une seule limite : dès que vous avez assisté à deux séances en direct, le remboursement intégral ne s'applique plus, même pendant ces 15 jours. Passé les 15 jours, nous remboursons la moitié jusqu'à la deuxième séance en direct, puis plus rien à partir de celle-ci. Pour le demander, écrivez à l'adresse indiquée en bas de page. Si nous annulons ou reportons une cohorte, vous choisissez : le remboursement intégral, ou une place dans la suivante. Les remboursements sont versés par Mobile Money au numéro qui a payé, sous 7 jours après votre demande.",
-      },
-      {
-        title: "Ne payez que par ce site",
-        body: "Quand des places payantes ouvriront, nous n'encaisserons que par le lien de paiement de ce site, qui ouvre une page Fapshi. Nous ne vous demandons jamais d'envoyer de l'argent à un numéro Mobile Money personnel, par message WhatsApp, ni à quelqu'un qui vous contacte en se présentant comme nous. Si cela arrive, ne payez pas, et prévenez-nous.",
-      },
-      {
-        title: "Les s\u00e9ances sont enregistr\u00e9es",
-        body: "Chaque s\u00e9ance en direct est enregistr\u00e9e afin que les absents puissent rattraper. Votre nom, votre voix et ce que vous partagez \u00e0 l'\u00e9cran peuvent y figurer, et ces enregistrements peuvent \u00eatre publi\u00e9s ou r\u00e9utilis\u00e9s dans nos enseignements. Si vous pr\u00e9f\u00e9rez ne pas appara\u00eetre, gardez la cam\u00e9ra \u00e9teinte et dites-le dans le groupe : nous n'insisterons pas, et cela ne vous co\u00fbte rien dans la cohorte.",
-      },
-      {
-        title: "Le bon d'examen",
-        body: "Toute personne qui termine la cohorte dans les conditions ci-dessus re\u00e7oit un bon d'examen CSWA sans frais. Si notre approvisionnement en bons change ou fait d\u00e9faut pour des raisons ind\u00e9pendantes de notre volont\u00e9, nous le dirons publiquement et imm\u00e9diatement \u2014 et nous n'aurons pris votre argent pour rien. Passer l'examen, et le r\u00e9ussir, reste votre affaire : nous vous y pr\u00e9parons et ne promettons rien quant au r\u00e9sultat.",
+        body: "Des informations sur nos services d'ingénierie, nos formations et nos projets, ainsi que des formulaires pour nous écrire et rejoindre une liste d'attente. Rien ici ne constitue un conseil d'ingénierie sur lequel construire sans mission : les projets décrivent des travaux menés dans des conditions qui étaient les nôtres, pas les vôtres.",
       },
       {
         title: "Ce que vous nous envoyez",
-        body: "N'envoyez que ce qui vous appartient : ni le travail d'un employeur, ni celui d'un client ou d'un camarade, sans son accord. En nous adressant un t\u00e9moignage, vous nous autorisez \u00e0 le publier avec votre nom, votre fonction et, si vous en donnez une, votre photographie ou votre vid\u00e9o. Demandez-nous de le retirer \u00e0 tout moment : nous le ferons, y compris des pages d\u00e9j\u00e0 publi\u00e9es.",
+        body: "N'envoyez que ce qui vous appartient : ni le travail d'un employeur, ni celui d'un client ou d'un camarade, sans son accord. En nous adressant un témoignage, vous nous autorisez à le publier avec votre nom, votre fonction et, si vous en donnez une, votre photographie ou votre vidéo. Demandez-nous de le retirer à tout moment : nous le ferons, y compris des pages déjà publiées.",
       },
       {
         title: "Ce qui est \u00e0 nous",
-        body: "Les textes, images, comptes rendus de projets, supports de cours et exercices de ce site appartiennent \u00e0 4TUNHub ou aux personnes cr\u00e9dit\u00e9es. Lisez-les, citez-les avec un lien, partagez-les avec un coll\u00e8gue. Ne les revendez pas, ne les republiez pas comme les v\u00f4tres et n'enseignez pas un cours payant \u00e0 partir d'eux sans nous le demander \u2014 la r\u00e9ponse est souvent oui.",
+        body: "Les textes, images, comptes rendus de projets, supports de cours et exercices de ce site appartiennent à 4TUNHub ou aux personnes créditées. Lisez-les, citez-les avec un lien, partagez-les avec un collègue. Ne les revendez pas, ne les republiez pas comme les vôtres et n'enseignez pas un cours payant à partir d'eux sans nous le demander — la réponse est souvent oui.",
       },
       {
         title: "Aucune affiliation, et un mot sur les noms",
-        body: "SOLIDWORKS et CSWA sont des marques de Dassault Syst\u00e8mes. 4TUNHub ne fait pas partie de Dassault Syst\u00e8mes, n'est pas approuv\u00e9 par eux et ne d\u00e9livre pas leurs certifications : nous pr\u00e9parons \u00e0 l'examen, que le candidat passe aupr\u00e8s de l'organisme certificateur. La Cohorte 0 est enseignée en partenariat avec MKV Academy.",
+        body: "SOLIDWORKS et CSWA sont des marques de Dassault Systèmes. 4TUNHub ne fait pas partie de Dassault Systèmes, n'est pas approuvé par eux et ne délivre pas leurs certifications.",
       },
       {
         title: "Les sites des autres",
-        body: "Des liens m\u00e8nent notamment vers LinkedIn, YouTube, WhatsApp, Bevy, GrabCAD et Medium. Ce qui s'y passe rel\u00e8ve de leurs conditions, pas des n\u00f4tres.",
+        body: "Des liens mènent notamment vers LinkedIn, YouTube, WhatsApp, Bevy, GrabCAD et Medium. Ce qui s'y passe relève de leurs conditions, pas des nôtres.",
       },
       {
         title: "Ce que nous ne promettons pas",
-        body: "Le site est fourni tel quel. Nous l'entretenons et corrigeons ce que nous trouvons, mais nous ne promettons ni une disponibilit\u00e9 de tous les instants ni l'absence de toute erreur. La formation gratuite est donnée de bonne foi et sans garantie. Les formations payantes suivent les sections sur le paiement et les remboursements ci-dessus ; les autres prestations payantes relèvent du contrat signé pour elles, non de cette page.",
+        body: "Le site est fourni tel quel. Nous l'entretenons et corrigeons ce que nous trouvons, mais nous ne promettons ni une disponibilité de tous les instants ni l'absence de toute erreur. La formation gratuite est donnée de bonne foi et sans garantie. Les prestations payantes relèvent du contrat signé pour elles, non de cette page.",
       },
       {
         title: "Modifications, et le droit applicable",
-        body: "Ces conditions peuvent \u00e9voluer avec l'\u00e9cosyst\u00e8me. La date ci-dessus indique la derni\u00e8re fois, et un changement ne s'applique jamais r\u00e9troactivement \u00e0 une cohorte en cours. Le droit camerounais s'applique, et nous pr\u00e9f\u00e9rons de loin r\u00e9gler toute difficult\u00e9 en nous \u00e9crivant d'abord.",
+        body: "Ces conditions peuvent évoluer avec l'écosystème. La date ci-dessus indique la dernière fois, et un changement ne s'applique jamais rétroactivement à une formation déjà donnée ou en cours. Le droit camerounais s'applique, et nous préférons de loin régler toute difficulté en nous écrivant d'abord.",
       },
     ],
     contact: "Une question sur tout ceci \u2014 \u00e9crivez \u00e0",

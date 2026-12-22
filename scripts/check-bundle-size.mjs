@@ -8,6 +8,10 @@
  * total + largest-chunk gzipped size — stable and tool-agnostic — rather
  * than fragile per-route mapping.
  *
+ * The 3D viewer (three.js and its model decoder) has a budget of its own: it
+ * downloads only when someone opens a 3D view. The gate also fails if a page
+ * asks for it in its HTML, because then every visitor would pay for it.
+ *
  *   node scripts/check-bundle-size.mjs
  */
 import { readFileSync, readdirSync } from "node:fs";
@@ -40,22 +44,43 @@ try {
 
 const kb = (bytes) => bytes / 1024;
 let total = 0;
+let total3D = 0;
 let largest = { name: "", gz: 0 };
+const names3D = [];
 
 for (const file of files) {
-  const gz = gzipSync(readFileSync(file)).length;
+  const source = readFileSync(file);
+  const gz = gzipSync(source).length;
+  const name = file.split(/[\\/]/).pop();
+  if (/WebGLRenderer|MeshoptDecoder/.test(source.toString("utf8"))) {
+    total3D += gz;
+    names3D.push(name);
+    continue;
+  }
   total += gz;
-  if (gz > largest.gz) largest = { name: file.split(/[\\/]/).pop(), gz };
+  if (gz > largest.gz) largest = { name, gz };
 }
+
+const PAGES_DIR = join(ROOT, ".next", "server", "app");
+const pages = readdirSync(PAGES_DIR, { recursive: true }).map(String).filter((f) => f.endsWith(".html"));
+const eager = pages.filter((f) => {
+  const html = readFileSync(join(PAGES_DIR, f), "utf8");
+  return names3D.some((name) => html.includes(name));
+});
 
 const totalKB = kb(total);
 const largestKB = kb(largest.gz);
 
 const rows = [
   {
-    metric: "Total client JS (gzip)",
+    metric: "Client JS without 3D (gzip)",
     value: totalKB,
     budget: budgets.totalGzipKB,
+  },
+  {
+    metric: "3D viewer, on demand (gzip)",
+    value: kb(total3D),
+    budget: budgets.viewer3dGzipKB,
   },
   {
     metric: "Largest chunk (gzip)",
@@ -71,10 +96,16 @@ for (const r of rows) {
   if (!ok) failed = true;
   const pct = ((r.value / r.budget) * 100).toFixed(0);
   console.log(
-    `  ${ok ? "✓" : "✗"} ${r.metric.padEnd(26)} ${r.value.toFixed(1).padStart(7)} KB / ${String(r.budget).padStart(3)} KB budget  (${pct}%)`,
+    `  ${ok ? "✓" : "✗"} ${r.metric.padEnd(28)} ${r.value.toFixed(1).padStart(7)} KB / ${String(r.budget).padStart(3)} KB budget  (${pct}%)`,
   );
 }
 console.log(`\n  ${files.length} chunks · largest: ${largest.name}\n`);
+
+if (eager.length) {
+  console.error(`✗ The 3D viewer is in the HTML of ${eager.length} page(s), e.g. ${eager[0]}. Load it with import() on demand.\n`);
+  process.exit(1);
+}
+console.log(`  ✓ None of the ${pages.length} prebuilt pages asks for the 3D viewer up front.\n`);
 
 if (failed) {
   console.error("✗ Bundle exceeds budget. Trim JS or justify a budget bump in performance-budgets.json.\n");

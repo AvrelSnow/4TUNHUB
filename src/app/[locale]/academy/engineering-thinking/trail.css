@@ -76,7 +76,7 @@
 }
 .trail-banner.is-dark { background: var(--color-ink-800); color: #fff; box-shadow: 0 5px 0 var(--color-ink-975); }
 .trail-banner small { display: block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; opacity: 0.8; }
-.trail-banner h2 { margin-top: 0.1rem; font-size: 1.05rem; font-weight: 800; line-height: 1.25; }
+.trail-banner h2, .trail-title { margin-top: 0.1rem; font-size: 1.05rem; font-weight: 800; line-height: 1.25; }
 .trail-meter { display: block; height: 0.375rem; margin-top: 0.5rem; border-radius: 9999px; background: rgb(20 24 29 / 0.15); overflow: hidden; }
 .trail-banner.is-dark .trail-meter { background: rgb(255 255 255 / 0.18); }
 .trail-meter i { display: block; height: 100%; border-radius: inherit; background: var(--color-ink-900); }

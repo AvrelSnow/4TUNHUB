@@ -12,7 +12,7 @@ import {
   YOUTUBE_URL,
   MEDIUM_URL,
 } from "@/lib/site";
-import { HUB_LINKEDIN_URL } from "@/lib/cohort";
+import { HUB_LINKEDIN_URL } from "@/lib/site";
 import { LogoChip } from "./ui/LogoChip";
 import { Glyph, type GlyphName } from "./ui/Glyph";
 import {

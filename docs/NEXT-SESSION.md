@@ -1,6 +1,6 @@
 # Next session: start here
 
-_Last updated 2026-12-16. State of the project: `docs/PROJECT-STATE.md`. Plan and decisions: `/blueprint`._
+_Last updated 2026-12-22. State of the project: `docs/PROJECT-STATE.md`. Plan and decisions: `/blueprint`._
 
 ## Where things stand
 
@@ -14,6 +14,21 @@ _Last updated 2026-12-16. State of the project: `docs/PROJECT-STATE.md`. Plan an
   - `semver` updated for a new advisory (the required OSV scan was failing).
 - The next merge costs 15 Netlify credits. Read the balance first; merge only on the owner's word.
 
+## Done 2026-12-22, on the preview branch (not live)
+
+- Charger 3D: the adult-bicycle version (model `public/3d/pedal-power-charger/model.bin`,
+  a gzipped GLB, 3.4 MB), with a Light / Dark button. A plain scroll moves the page;
+  Ctrl + scroll or a pinch zooms. The project page links to it.
+- Catalog: the charger has its own page, `/catalog/pedal-power-charger`.
+- Both packs: 99 999 FCFA, shown alone. The struck-through 150 000 FCFA was removed: it was never charged.
+- Still open:
+  - AR is hidden for the charger: new AR files are needed.
+  - Only one final picture of the new charger is in; add the others when rendered.
+  - The charger's project page photos and text still describe the 2023 machine.
+  - Before payment opens: licence and refund terms, the pack files themselves, and
+    permission for every third-party model in the pack.
+  - `performance-budgets.json`: client JS is at 246.0 of 246 KB; the next addition fails.
+
 ## Waiting for the owner
 
 1. An opinion on the project pages.
@@ -25,10 +40,43 @@ Project facts confirmed by the owner on 2026-12-16 and corrected in EN and FR:
 - wheelbarrow: built without CAD; the owner made the 3D models and drawings after the build;
 - charger: 981 N is a 100 kg rider, 1079.1 N adds a 10 kg bicycle, 800 N is where FEA showed stress concentrations.
 
-## Next
+## Built, not released (2026-12-16)
 
-1. Home page with fewer choices: show five or six proposals from real websites before building.
-2. Paid Cohort 1: see "Open for payments" in `docs/PROJECT-STATE.md`.
+Branch `claude/nostalgic-wozniak-d9373e`:
+
+- Home page: the pedal charger turns in the Services tile, the Academy tile
+  shows the real path and opens it, the beam and the founder block are gone.
+- `/projects/pedal-power-charger/3d`: 3D model, opens into its parts, AR.
+- Cart in the top bar, nothing can be paid for yet.
+- The von Mises picture is removed from the whole site.
+- `/catalog`: the beans machine pack, the charger and the wheelbarrow as
+  "Coming soon", and one ebooks card. In the menu between Projects and Community.
+- `/catalog/beans-unwrapping-machine`: 3D model made from the owner's CAD,
+  animation, pictures, pack contents, figures, add to cart.
+- The large pack section on the home page is now a small catalog section.
+- `/store` redirects to `/catalog`.
+- The cohorts are gone: pages, application form, banners, seat and refund terms.
+  `/academy/cohort-0` redirects to `/academy`. The last version with them is `19d7064`.
+- The bar shows the round mark on phones and from 1024 to 1279 px, where the
+  full logo no longer fits beside the cart and the Catalog link.
+
+Add a product: one entry in `src/lib/catalog.ts` and `src/lib/packs.ts`, its
+words in both dictionaries, its files in `public/3d/<slug>/`, then
+`node scripts/make-thumbnails.mjs`. `tests/catalog.test.mjs` says what is missing.
+
+Before release:
+
+- The JS budget passes. The owner accepted the 3D viewer on 2026-12-16: it has
+  its own limit (170 KB) because it loads only when a visitor opens a 3D view.
+  Everything else keeps 246 KB and is almost full: trim before adding code.
+- AR is untested on a phone; Safari is untested.
+
+## The owner decides, before anything is sold
+
+1. The price. The page says "Price coming soon" until `price` is set in `src/lib/packs.ts`.
+2. What the pack really holds; the page says "will hold".
+3. The rights on the maker parts inside the CAD (fan, motor, bearing).
+4. Licence, refund terms, payment link.
 
 ## Rules
 

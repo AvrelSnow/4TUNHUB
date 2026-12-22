@@ -56,7 +56,7 @@
   --color-glow-cream: #fff4d6;
 
   /* The classic FEA (von Mises) contour scale, blue = no stress, red =
-     yield. Used by the beam lab only. */
+     yield. Used by the practice load test only. */
   --color-fea-0: #0000ff;
   --color-fea-1: #00ffff;
   --color-fea-2: #00ff00;
@@ -533,50 +533,6 @@
     .text-display-sm {
       font-stretch: 116%;
     }
-  }
-
-  /* The beam lab's slider: the track is the von Mises scale, blue to red. */
-  .beam-range {
-    appearance: none;
-    height: 28px;
-    background: transparent;
-    cursor: grab;
-  }
-
-  .beam-range::-webkit-slider-runnable-track {
-    height: 6px;
-    border-radius: 99px;
-    background: linear-gradient(90deg, var(--color-fea-0), var(--color-fea-1), var(--color-fea-2), var(--color-fea-3), var(--color-fea-4));
-  }
-
-  .beam-range::-moz-range-track {
-    height: 6px;
-    border-radius: 99px;
-    background: linear-gradient(90deg, var(--color-fea-0), var(--color-fea-1), var(--color-fea-2), var(--color-fea-3), var(--color-fea-4));
-  }
-
-  .beam-range::-webkit-slider-thumb {
-    appearance: none;
-    width: 28px;
-    height: 28px;
-    margin-top: -11px;
-    border-radius: 50%;
-    background: var(--color-surface-2);
-    border: 3px solid var(--color-foreground);
-    box-shadow: var(--shadow-e2);
-    transition: transform 0.2s var(--ease-spring);
-  }
-
-  .beam-range::-moz-range-thumb {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--color-surface-2);
-    border: 3px solid var(--color-foreground);
-  }
-
-  .beam-range:active::-webkit-slider-thumb {
-    transform: scale(1.12);
   }
 
   /* ---------- Floating nav ----------

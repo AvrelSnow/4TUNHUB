@@ -154,19 +154,25 @@ is now a server component with no client code.
 Off by default; a speaker toggle in the bar turns it on and the choice is
 remembered. Everything is synthesised with the Web Audio API when it plays, so
 **no audio files are downloaded**. Sound marks only moments that carry
-information: a ratchet detent every 250 N as the beam is loaded (pitch rises
-with load), a low two-tone when the steel would yield, and a click on toggles.
+information: a low two-tone for a wrong result, and a click on toggles.
 Nothing plays on hover, scroll or page load (`src/lib/sound.ts`).
 
-## The interactive engineering graphic
+## The machine turning on the home page
 
-"Load the beam" (`src/components/BeamLab.tsx`): a steel cantilever, 1 m span,
-30 × 50 mm section, S235, E = 200 GPa, Euler–Bernoulli theory. The real control
-is a range input (keyboard, screen reader, touch); dragging on the drawing moves
-the same value. Colour along the beam is the local bending stress on a scale
-made from the four pillar hues, so the hot zone grows from the wall as the load
-rises. The deflection is drawn ×10, and the drawing says so. Every value and
-formula is stated on screen; nothing is a claim about a project.
+"Load the beam" was removed on 2026-12-16 (owner's decision). In its place the
+Services tile shows a finished machine turning, opening into its parts and
+closing (`src/components/machine3d/TurnFilm.tsx`, a silent film made from the
+real 3D model). It plays only on screen, can be stopped, and waits for a press
+under reduced motion. The live model is on `/projects/<slug>/3d`. The Academy
+tile draws the start of the real path (`src/components/trail/TrailPreview.tsx`).
+
+## The catalog (2026-12-16)
+
+Machines are shown as 3D pictures on plain white, never as workshop photos.
+The product gallery puts the 3D model, the animation and the pictures in one
+row, with a play mark on the animation; the model loads only on a press.
+`src/components/machine3d/viewer.js` runs both machines: the charger on its
+night stage, the beans machine on white.
 
 ## Structure
 
@@ -174,10 +180,8 @@ formula is stated on screen; nothing is a claim about a project.
   with a real project as the featured story) · Projects · Community · About ▾
   (with the live WhatsApp community as the featured card). Then sound, EN | FR,
   and one indigo action. Only live pages and real channels appear.
-- **Home**: hero → honest logo strip ("where the founder has worked and taught";
-  the Hub's partner listed apart) → four pillar tiles → the beam lab → projects
-  rail → testimonials → founder, *with his track record* (moved out from under the
-  hero: they are his numbers, and the Hub is young) → closing band.
+- **Home**: hero → honest logo strip (the Hub's partner listed apart) → four
+  pillar tiles → projects rail → first machine pack → testimonials → closing band.
 - **Closing band + footer**: one continuous indigo night in both themes. The band
   has the question on the left and, on the right, an atmosphere-lit action card
   above a real, named testimonial (picked per page; off on home, which prints all

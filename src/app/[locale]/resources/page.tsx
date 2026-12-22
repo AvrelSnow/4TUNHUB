@@ -199,7 +199,7 @@ export default async function ResourcesPage({ params }: Params) {
             <p className="eyebrow">{t.commerceNote.eyebrow}</p>
             <h2 className="mt-3 text-display-sm text-foreground">{t.commerceNote.title}</h2>
             <p className="mt-6 text-lead text-muted">{t.commerceNote.body}</p>
-            <ArrowLink href={localizeHref(locale, "/store")} className="mt-7">
+            <ArrowLink href={localizeHref(locale, "/catalog")} className="mt-7">
               {t.commerceNote.cta}
             </ArrowLink>
           </Reveal>

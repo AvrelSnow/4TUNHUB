@@ -52,7 +52,7 @@ export const pageSpecs: PageSpec[] = [
       "What we do — 4 pillar cards (Services, Academy, Research, Products)",
       "Proof — 2–3 featured engineering projects with outcomes",
       "Founder teaser — org-first, one line, links into /about (never the headline)",
-      "Ecosystem outlook — what's coming (Resources, Community, Store)",
+      "Ecosystem outlook — what's coming (Resources, Community, Catalog)",
       "Conversion band — 'Work with us' CTA",
     ],
     primaryCTA: "Work with us → /contact (secondary: Explore services → /services)",
@@ -361,7 +361,7 @@ export const phases: Phase[] = [
   {
     id: "8",
     name: "Cohort 0",
-    status: "active",
+    status: "done",
     goal:
       "Turn the launch into twenty seated students and, by mid-November, the first real evidence 4TUNHub has ever had: a pass rate and testimonials.",
     items: [
@@ -371,23 +371,7 @@ export const phases: Phase[] = [
       "Partner: MKV Academy under a written agreement (1 Oct); Joseph Celestine Donald, CSWE, co-teaches ✓",
       "Applications closed 11 October ✓ · selections sent by 11 October ✓",
       "Eight sessions, 21 Oct – 13 Nov",
-      "Results, testimonials, then Cohort 1 on evidence",
-    ],
-  },
-  {
-    id: "9",
-    name: "Paid Cohort 1 — taking payments",
-    status: "next",
-    goal:
-      "Take the first payment safely: a provider-hosted Mobile Money link, honest terms of sale, and nothing on 4tunhub.com that ever holds a buyer's money or PIN.",
-    items: [
-      "Payment-readiness gap review ✓ (docs/security/09-payment-readiness.md)",
-      "Provider compared and chosen: Fapshi first ✓",
-      "Terms of sale, refunds and privacy update approved ✓ (live, EN + FR; refunds now follow the 15-day rule of 2026-12-12)",
-      "Allow-listed payment link in commerce.ts ✓ (https on fapshi.com only)",
-      "Fapshi account opened, 2FA on, test payment and refund (Fortune)",
-      "Cohort 1 price, the link and a Pay button with the scam warning on the cohort page",
-      "Register an établissement, then move to CinetPay or Notch Pay for cards and lower fees",
+      "Pages removed from the site on 2026-12-16 ✓",
     ],
   },
   {
@@ -432,6 +416,7 @@ export const phases: Phase[] = [
       "Project texts checked against their own documents (questions with Fortune)",
       "Home page with fewer choices: five or six proposals from real websites first",
       "Later: 3D renders of the charger, a photo-to-project transition, an exploded view",
+      "2026-12-22, on the preview branch: the adult-size charger in 3D, and both machine packs priced on the catalog",
     ],
   },
 ];
@@ -445,6 +430,20 @@ export type Decision = {
 };
 
 export const decisions: Decision[] = [
+  {
+    decision:
+      "The 3D viewer has its own weight limit (owner, 2026-12-16): 170 KB, next to the 246 KB for all the other code, which does not move.",
+    rationale:
+      "Turning the machine is what makes the catalog worth opening, and the library downloads only when a visitor asks for a 3D view. The build gate now measures the two apart, and fails if any prebuilt page asks for the viewer up front.",
+    status: "locked",
+  },
+  {
+    decision:
+      "The cohorts are off the platform (owner, 2026-12-16). Cohort 1: no paid-seat terms, no refund rules for seats, and phase 9 is gone from the plan. Cohort 0: its pages, application form, banners and terms are removed, and its address leads to the Academy.",
+    rationale:
+      "The owner's decision. The site should not describe a sale that is not coming, nor a bootcamp whose applications closed in October. The privacy page still says what is held about the 2026 applicants, because the data is still held. What was promised to the participants still stands. The removed pages stay in git history. Selling a machine pack will need its own sale and refund terms, written for digital files. Older entries in this log that mention the cohorts are kept as history.",
+    status: "locked",
+  },
   {
     decision:
       "Redesign (2026-09-19): light by day, dark by night, Apple-grade restraint. Supersedes the dark instrument panel.",
@@ -470,9 +469,9 @@ export const decisions: Decision[] = [
   },
   {
     decision:
-      "Commerce is a cross-cutting CAPABILITY, not a 'Store' page. A `purchasable` flag (+ price/format) can sit on any item in any pillar.",
+      "One Catalog page holds what 4TUNHub sells: machine packs now, our own ebooks later (owner, 2026-12-16). It replaces the earlier rule that commerce is a capability and never a page of its own.",
     rationale:
-      "Better than folding Store into one pillar: a paid e-book lives in Resources, a paid course in Academy, a product licence in Products — each sold in context. Nothing is empty at launch, you can sell the moment one item exists anywhere, and a future 'Store' is just an auto-generated view over everything flagged purchasable — zero redesign. Mirrors our data-driven model.",
+      "The owner has real things to sell, and a buyer looks for one place to find them. The catalog sits in the menu between Projects and Community. Each item gets its own page: price, 3D model, pictures, animation, what the pack holds, add to cart. Project pages stay the proof and carry no price. Other authors' free books stay in the Library. The hidden /store page is gone and its address leads to /catalog.",
     status: "locked",
   },
   {
@@ -883,6 +882,20 @@ export const decisions: Decision[] = [
       "Projects shows seven pages while the home and founder pages still said six. The seventh, the gear reducer, is a finished study that has not been manufactured, so delivered would claim too much.",
     status: "locked",
   },
+  {
+    decision:
+      "Both machine packs, beans and pedal charger, cost 99 999 FCFA, shown alone (owner, 2026-12-22). Payment is not open yet.",
+    rationale:
+      "Fortune set the price. A first version showed 150 000 FCFA struck through; it was removed the same day, because no buyer was ever charged it.",
+    status: "locked",
+  },
+  {
+    decision:
+      "The charger on the site is the adult-bicycle version in 3D, always labelled as not built yet; the 2023 photos stay as the record of what was built (2026-12-22).",
+    rationale:
+      "The first 3D model carried a child's bicycle. The new one is a design: designed and calculated, never built, and its roller and chain have no guard, which the catalog page says.",
+    status: "locked",
+  },
 ];
 
 /* ============================================================
@@ -1287,7 +1300,7 @@ export type Score = {
 };
 
 export const scorecard: Score[] = [
-  { aspect: "Information architecture", current: 98, target: 98, note: "AT TARGET. Data-driven, layered, all decisions locked. Commerce encoded as a capability (lib/commerce.ts) — Store is a deferred view, not a silo." },
+  { aspect: "Information architecture", current: 98, target: 98, note: "AT TARGET. Data-driven, layered, all decisions locked. Since 2026-12-16 what is sold has one home, /catalog (lib/catalog.ts, lib/packs.ts)." },
   { aspect: "Brand & logo", current: 96, target: 96, note: "AT TARGET, re-stated 2026-10-20 for the light/dark redesign. Two drawn SVG lockups, one per theme (wordmark #14181D by day, #A8B0B8 by night), both in the markup and chosen by CSS so the logo never arrives a frame late. Official artwork, transparent, favicon and apple-icon shipped. One spelling everywhere: 4TUNHub." },
   { aspect: "Color system", current: 97, target: 97, note: "AT TARGET, re-measured 2026-10-20 in both themes (docs/art-direction.md holds the table). Day: foreground 16.8:1, muted 5.1:1, accent #b25000 5.2:1. Night: foreground 19.3:1, muted 8.2:1, accent #ffb340 11.8:1. Amber keeps three roles only: the logo, links and eyebrows, small live indicators; buttons are black by day and white by night. Third-party mark colours stay confined to their own icons." },
   { aspect: "Typography", current: 95, target: 95, note: "AT TARGET. Fluid display scale shipped sitewide: display-lg 52-136px held for short statements, display 44-88px for page H1, display-sm 36-52px for section H2, tracking tightening as size grows. Weight and tracking live in the tokens, so no utility fights them. Balanced headlines, orphan-free body, tabular numerals." },
@@ -1298,9 +1311,9 @@ export const scorecard: Score[] = [
   { aspect: "Responsiveness", current: 98, target: 98, note: "AT TARGET. Verified at 360 / 636 / 768 / 1024 / 1440 / 1920 — no overflow, no wraps; mobile nav panel shipped." },
   { aspect: "Accessibility", current: 97, target: 97, note: "AT TARGET. Re-swept on the light/dark redesign 2026-10-20: 4,068 text runs across 24 routes (EN + FR), each in BOTH themes, colours resolved through a canvas so oklab tokens and alpha layers composite exactly. One failure, the struck-through $99 on the voucher (2.52:1 for large text, now 3.63:1); single h1, no heading skips, no missing alt, no unnamed control anywhere. Earlier: programmatic re-audit after the inversion and the animated backgrounds: 3,891 text runs across 26 page loads (20 EN routes + 6 FR), each measured against the REAL composited background including live canvas pixels, worst-pixel not average. Zero contrast failures; worst passing run 5.35:1. Single h1 and no heading skips on every page; zero images without alt; zero controls without an accessible name. Two genuine failures found and fixed in this pass — see Craft." },
   { aspect: "Performance", current: 92, target: 98, note: "First Lighthouse run against the redesign, 2026-10-20, production build. Desktop: performance 85-99, accessibility 100 after the inline-link fix, best practices 100, SEO 100, LCP ~1 s. Mobile (simulated slow phone on a busy PC, so pessimistic): performance 57-63, LCP 3.4-4.5 s. Found and fixed: the mobile menu was being sent the WHOLE dictionary, every page — the inline payload halved (/en 134 -> 64 KB). What remains is the framework floor (React + the server-rendered tree); the next gain is fewer client components, not a quick fix. Budget ENFORCED: 239.6 KB of 246 KB gzip across the whole site (2026-12-12, raised for the Academy path), largest chunk capped at 90 KB. Lighthouse has not been re-run since the Academy path." },
-  { aspect: "SEO", current: 90, target: 97, note: "B1 closed 2026-09-30: every page carries og:image and twitter:image (an 80 KB JPEG, verified live 2026-10-20). Sitemap (hreflang-paired), robots, schema graph and canonicals verified live; placeholders and the store stay noindex. Still missing: Search Console and Bing verification (DNS TXT, on Fortune), a dedicated cohort preview card, and posts per talk. The final points need inbound signals." },
+  { aspect: "SEO", current: 90, target: 97, note: "B1 closed 2026-09-30: every page carries og:image and twitter:image (an 80 KB JPEG, verified live 2026-10-20). Sitemap (hreflang-paired), robots, schema graph and canonicals verified live; placeholders stay noindex. Still missing: Search Console and Bing verification (DNS TXT, on Fortune), a dedicated cohort preview card, and posts per talk. The final points need inbound signals." },
   { aspect: "Privacy & consent", current: 93, target: 97, note: "NEW 2026-09-20, after Fortune asked where the site told people about cookies \u2014 it did not, beyond a paragraph. Shipped: a one-time bottom bar (Accept and Decline identical in size and weight, neither amber, no X because not answering is not consent), a real gate that renders no analytics script until a yes, a permanent switch at /privacy#storage linked from every footer, a table naming all three stored items, Global Privacy Control honoured as a refusal, and a versioned record so a new category re-asks everyone. Verified end to end with a provider configured locally. Terms of use added 2026-09-20 in both languages: the conditions of a free seat, the recorded sessions, the voucher and what happens if its supply fails, whose work is whose, and the Dassault non-affiliation line a CSWA bootcamp needs before the user group reads it. Remaining: the controller line depends on the open business-entity question, and the published retention promises have to actually happen in February." },
   { aspect: "Security", current: 96, target: 96, note: "AT TARGET. Headers verified live (CSP without unsafe-eval, frame-ancestors none, HSTS, nosniff), leak-free branded 404/500, no secrets in the repo, /.well-known/security.txt shipped 2026-09-20. All four forms: server-side validation, honeypot, per-IP rate limit (in-memory, so per instance on serverless: accepted), generic error codes, framework origin checks, and a loud failure instead of a silent drop." },
   { aspect: "Content depth", current: 94, target: 95, note: "Every primary pillar ships, bilingual, plus Resources, Community and Store. Three named testimonials with photographs on the home page, and twelve public talks on the founder page, each linked to its own event. Remaining: deeper per-item copy, a post per talk (the SEO lever), and Blog and Careers, which are still honest placeholders." },
-  { aspect: "Documentation", current: 99, target: 99, note: "AT TARGET. v1.11 (2026-12-16): phase 12 opened, three decisions added, project facts corrected, docs/NEXT-SESSION.md and docs/PROJECT-STATE.md rewritten. Previously v1.10 (2026-12-12, the Academy path): phase 11 recorded as done, three decisions added and the video tour locked; the build log is docs/academy-path-build-log.md. Previously v1.9 (2026-11-11, payment readiness): phase 9 opened and two payment decisions locked (Fapshi first through a hosted link; the terms of sale and refund rule), with the provider comparison in docs/security/09-payment-readiness.md. Previously v1.8 (2026-09-20, after the Flovet review) \u2014 three of its five points adopted and two rejected with the reasoning kept, so neither half can be quietly re-litigated. Previously v1.7 (after the consent build) \u2014 docs/launch-blueprint.md gained B5 (consent), the seven-item wider sweep (DMARC, account 2FA and domain lock, an application backup, uptime monitoring, testimonial permissions, a link check, security.txt) and a re-weighted scorecard whose change is argued in the document rather than silently applied. Previously v1.6 (after the live launch audit) — docs/launch-blueprint.md is now the permission to go public: five blockers, a frozen scorecard out of 100, the launch-day runbook, the rollback procedure and the deploy budget through mid-November. Previously v1.5 (after the review and the first real testimonials) — current with every locked decision and verified number. Phases 6 and 7 closed out; Cohort 0 opened as phase 8. The launch, the partnership, the ambassador programme and the revised window are in the decision log; the campaign itself is docs/cohort-0-campaign.md, the plan of record docs/launch-plan.md." },
+  { aspect: "Documentation", current: 99, target: 99, note: "AT TARGET. v1.12 (2026-12-22): two decisions added (machine pack prices; the charger shown as the adult-size version). Before it, v1.11 (2026-12-16): phase 12 opened, three decisions added, project facts corrected, docs/NEXT-SESSION.md and docs/PROJECT-STATE.md rewritten. Previously v1.10 (2026-12-12, the Academy path): phase 11 recorded as done, three decisions added and the video tour locked; the build log is docs/academy-path-build-log.md. Previously v1.9 (2026-11-11, payment readiness): phase 9 opened and two payment decisions locked (Fapshi first through a hosted link; the terms of sale and refund rule), with the provider comparison in docs/security/09-payment-readiness.md. Previously v1.8 (2026-09-20, after the Flovet review) \u2014 three of its five points adopted and two rejected with the reasoning kept, so neither half can be quietly re-litigated. Previously v1.7 (after the consent build) \u2014 docs/launch-blueprint.md gained B5 (consent), the seven-item wider sweep (DMARC, account 2FA and domain lock, an application backup, uptime monitoring, testimonial permissions, a link check, security.txt) and a re-weighted scorecard whose change is argued in the document rather than silently applied. Previously v1.6 (after the live launch audit) — docs/launch-blueprint.md is now the permission to go public: five blockers, a frozen scorecard out of 100, the launch-day runbook, the rollback procedure and the deploy budget through mid-November. Previously v1.5 (after the review and the first real testimonials) — current with every locked decision and verified number. Phases 6 and 7 closed out; Cohort 0 opened as phase 8. The launch, the partnership, the ambassador programme and the revised window are in the decision log; the campaign itself is docs/cohort-0-campaign.md, the plan of record docs/launch-plan.md." },
 ];

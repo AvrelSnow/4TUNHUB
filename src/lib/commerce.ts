@@ -1,12 +1,10 @@
 /**
  * ============================================================
- * COMMERCE — a cross-cutting CAPABILITY, not a "Store" page.
- * (Locked decision, blueprint §10.)
+ * COMMERCE — what a thing for sale looks like, and who is paid.
  * ============================================================
- * Any item in any pillar can carry a Purchasable record: a paid
- * e-book lives in Resources, a paid course in Academy, a product
- * licence in Products — each sold in context. A future /store is
- * just an auto-generated view over `catalog` — zero redesign.
+ * The catalog (src/lib/catalog.ts) holds our machines and our own ebooks
+ * since 2026-12-16; courses stay in the Academy and books by other authors in
+ * the Library. Every one of them is paid through a link checked here.
  *
  * Payments (when live) go through a hosted provider; card data
  * never touches our servers (security contract §7).
@@ -71,16 +69,4 @@ export function paymentUrl(item: Purchasable): string | null {
   const host = url.hostname.toLowerCase();
   const allowed = PAYMENT_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
   return url.protocol === "https:" && allowed ? url.href : null;
-}
-
-/**
- * The catalog. Empty by design until the first real item ships —
- * placeholder products never go on sale (craft contract §6).
- * The moment one item lands here, it is sellable in its pillar.
- */
-export const catalog: Purchasable[] = [];
-
-/** The future /store page is exactly this view — nothing more. */
-export function storefront(): Purchasable[] {
-  return catalog.filter((p) => p.status !== "draft");
 }

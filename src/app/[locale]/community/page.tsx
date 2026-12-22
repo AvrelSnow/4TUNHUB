@@ -9,7 +9,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { CtaPanel } from "@/components/ui/CtaPanel";
 import { communityChannels } from "@/lib/community";
 import { WHATSAPP_COMMUNITY_URL } from "@/lib/site";
-import { HUB_LINKEDIN_URL } from "@/lib/cohort";
+import { HUB_LINKEDIN_URL } from "@/lib/site";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";

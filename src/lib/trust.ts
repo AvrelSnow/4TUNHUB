@@ -11,7 +11,6 @@
  *    genuine, correctly-attributed item exists.
  */
 
-import { MKV } from "@/lib/cohort";
 import { MEDIUM_URL } from "@/lib/site";
 
 /**
@@ -70,12 +69,12 @@ export const founderAffiliations: Affiliation[] = [
 
 /**
  * Org-level credibility slots — empty until genuinely earned.
- * MKV Academy: a signed agreement with 4TUNHub (1 Oct 2026) to deliver
- * Cohort 0 together. A partnership of the Hub, so it is listed here and
+ * MKV Academy: a signed agreement with 4TUNHub (1 Oct 2026).
+ * A partnership of the Hub, so it is listed here and
  * never among the founder's affiliations.
  */
 export const partners: Affiliation[] = [
-  { name: MKV.name, role: "Cohort 0 partner", logo: MKV.logo, href: MKV.url },
+  { name: "MKV Academy", role: "Training partner", logo: "/images/logos/mkv-academy.webp", href: "https://www.mkvacademy.online" },
 ];
 export const awards: Affiliation[] = [];
 export const memberships: Affiliation[] = [];
