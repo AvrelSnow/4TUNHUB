@@ -1530,7 +1530,6 @@ const en = {
     product: {
       back: "Catalog",
       onePayment: "One payment for the whole pack.",
-      beforePay: "The licence and the refund terms will be written here before payment opens.",
       project: "See how it was designed and built",
       filesTitle: "What the pack will hold",
       locked: "In the pack",

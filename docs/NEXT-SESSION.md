@@ -25,9 +25,10 @@ _Last updated 2026-12-22. State of the project: `docs/PROJECT-STATE.md`. Plan an
   - AR is hidden for the charger: new AR files are needed.
   - Only one final picture of the new charger is in; add the others when rendered.
   - The charger's project page photos and text still describe the 2023 machine.
-  - Before payment opens: licence and refund terms, the pack files themselves, and
-    permission for every third-party model in the pack.
-  - `performance-budgets.json`: client JS is at 246.0 of 246 KB; the next addition fails.
+  - Payment is not open. The pack files are not yet delivered by the site.
+  - Client JS is 249.1 KB, over the 246 KB budget (`npm run perf:budget` fails).
+- Owner, 2026-12-22: all the GrabCAD designers agreed; no guard drawings; no lawyer review of
+  terms; no terms note on the catalog pages. SOLIDWORKS licence is commercial.
 
 ## Waiting for the owner
 

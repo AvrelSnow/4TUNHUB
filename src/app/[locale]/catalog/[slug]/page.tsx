@@ -62,7 +62,6 @@ export default async function ProductPage({ params }: Params) {
               </p>
               <p className="mt-1 text-muted">{t.onePayment}</p>
               <AddToCart sku={product.sku} t={cartWords[locale]} />
-              <p className="mt-5 border-t border-border pt-5 text-sm text-muted">{t.beforePay}</p>
               <ArrowLink href={localizeHref(locale, projectDetailPath(product.project))} className="mt-5">{t.project}</ArrowLink>
             </div>
           </div>

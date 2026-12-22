@@ -896,6 +896,13 @@ export const decisions: Decision[] = [
       "The first 3D model carried a child's bicycle. The new one is a design: designed and calculated, never built, and its roller and chain have no guard, which the catalog page says.",
     status: "locked",
   },
+  {
+    decision:
+      "The catalog pages carry no note about terms still to be written (owner, 2026-12-22). Payment stays closed.",
+    rationale:
+      "Fortune's direction: nothing can be bought yet, so the page should not talk about what comes later. It still says the charger is not built and its roller and chain have no guard.",
+    status: "locked",
+  },
 ];
 
 /* ============================================================

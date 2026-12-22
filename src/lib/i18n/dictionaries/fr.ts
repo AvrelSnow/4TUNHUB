@@ -1479,7 +1479,6 @@ const fr: Dictionary = {
     product: {
       back: "Catalogue",
       onePayment: "Un seul paiement pour tout le pack.",
-      beforePay: "La licence et les conditions de remboursement seront écrites ici avant l'ouverture du paiement.",
       project: "Voir comment elle a été conçue et construite",
       filesTitle: "Ce que le pack contiendra",
       locked: "Dans le pack",
