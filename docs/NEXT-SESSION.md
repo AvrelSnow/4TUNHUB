@@ -4,17 +4,13 @@ _Last updated 2026-12-22. State of the project: `docs/PROJECT-STATE.md`. Plan an
 
 ## Where things stand
 
-- **Live:** PR #18, released 2026-12-16 with the owner's yes. It carries:
-  - five small design details, and fewer repeated lines above headlines;
-  - the new project pages, at `/projects/[slug]` (old addresses redirect);
-  - drawings on request: blurred previews on the shredder and the wheelbarrow,
-    the braking drawing removed;
-  - "7 engineering projects" on the home and founder pages;
-  - project texts corrected, the blueprint and these two notes brought up to date;
-  - `semver` updated for a new advisory (the required OSV scan was failing).
+- **Live:** PR #19, merged 2026-12-22 with the owner's yes (`main` = 15502f5): catalog,
+  beans machine page, adult-bicycle charger in 3D, rebuilt home page, reducer mentoring
+  page, forms bot check. Cohort 0 and Cohort 1 are gone. Payment is closed.
+  The contact form was tested on the live site and delivers; the waitlist form was not.
 - The next merge costs 15 Netlify credits. Read the balance first; merge only on the owner's word.
 
-## Done 2026-12-22, on the preview branch (not live)
+## Done 2026-12-22 (live, except the last block)
 
 - Charger 3D: the adult-bicycle version (model `public/3d/pedal-power-charger/model.bin`,
   a gzipped GLB, 3.4 MB), with a Light / Dark button. A plain scroll moves the page;
