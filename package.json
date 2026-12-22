@@ -19,20 +19,20 @@
     "@fontsource-variable/mona-sans": "^5.3.0",
     "@fontsource/instrument-sans": "^5.3.0",
     "@netlify/blobs": "11.1.9",
-    "next": "16.4.6",
+    "next": "16.5.3",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "three": "0.187.0"
   },
   "devDependencies": {
-    "@next/bundle-analyzer": "^16.4.6",
+    "@next/bundle-analyzer": "^16.5.3",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "cross-env": "^10.1.0",
     "eslint": "^9",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.5.3",
     "sharp": "^0.35.5",
     "tailwindcss": "^4",
     "typescript": "^5"

@@ -61,3 +61,18 @@
     window_limit = 20
     window_size = 180
     aggregate_by = ["ip", "domain"]
+
+# The 3D models and turning films: about 9 MB in all, up to 3.4 MB each.
+# A machine page asks for fewer than ten of them; 60 leaves room for several
+# people behind one phone network or campus address. The Free plan allows two
+# of these rules, so this is the last one: new heavy files go under /3d or
+# /videos.
+[[redirects]]
+  from = "/3d/*"
+  to = "/3d/:splat"
+  status = 200
+  force = true
+  [redirects.rate_limit]
+    window_limit = 60
+    window_size = 180
+    aggregate_by = ["ip", "domain"]
