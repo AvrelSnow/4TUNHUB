@@ -93,7 +93,7 @@ export function Chapter({
             </ol>
           )}
           <Reveal className="mt-10 sm:mt-14 lg:ml-[33.4%]">
-            <p className="text-lg leading-relaxed text-muted lg:columns-2 lg:gap-12">{body}</p>
+            <p className="text-lg whitespace-pre-line leading-relaxed text-muted lg:columns-2 lg:gap-12">{body}</p>
           </Reveal>
         </Container>
       </section>
@@ -126,7 +126,7 @@ export function Chapter({
           </figure>
           <div className="mt-14 grid gap-x-16 gap-y-8 sm:mt-20 lg:grid-cols-2">
             <Head part={part} headline={headline} />
-            <p className="text-lg leading-relaxed text-muted lg:pt-10">{body}</p>
+            <p className="text-lg whitespace-pre-line leading-relaxed text-muted lg:pt-10">{body}</p>
           </div>
         </Container>
       </section>
@@ -139,7 +139,7 @@ export function Chapter({
     <section className={cn("grid items-center gap-y-10 py-20 sm:py-28", right ? "lg:grid-cols-[1fr_1.25fr]" : "lg:grid-cols-[1.25fr_1fr]")}>
       <div className={cn(right ? "column-start pr-5 sm:pr-8 lg:pr-16" : "column-end pl-5 sm:pl-8 lg:order-last lg:pl-16")}>
         <Head part={part} headline={headline} />
-        <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">{body}</p>
+        <p className="mt-7 max-w-xl text-lg whitespace-pre-line leading-relaxed text-muted">{body}</p>
       </div>
       <figure className={cn(paper && (right ? "column-end pl-5 sm:pl-8 lg:pl-0" : "column-start pr-5 sm:pr-8 lg:pr-0"))}>
         {paper ? (
