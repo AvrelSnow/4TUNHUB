@@ -49,6 +49,7 @@ export const pictureSizes: Record<string, [width: number, height: number]> = {
   "pedal-8": [491, 384],
   "pedal-hero": [995, 1238],
   "pedal-film": [1280, 720],
+  "pedal-workshop-2023": [800, 997],
   "reducer-1": [1600, 900],
   "reducer-11": [1120, 1120],
   "reducer-12": [1600, 1600],

@@ -168,6 +168,7 @@ export default async function ProjectDetail({ params }: Params) {
             picture={"shot" in block ? picture(block.shot) : undefined}
             paper={"shot" in block && block.paper}
             whole={"shot" in block && block.whole}
+            framed={"shot" in block && block.framed}
             labels={labels}
           />
         ),
