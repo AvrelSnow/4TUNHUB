@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { PageHero } from "@/components/ui/PageHero";
@@ -114,13 +113,16 @@ export default async function ResourcesPage({ params }: Params) {
             <div className="grid gap-10 p-8 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:p-12">
               <div className="flex flex-col">
                 <div className="mb-10 flex items-start gap-1">
-                  <Image
+                  {/* A plain img: next/image would add 5.5 KB of script for this one logo. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
                     src="/images/logos/solidworks-3ds-red.png"
                     alt="SOLIDWORKS, a Dassault Systèmes brand"
                     width={790}
                     height={147}
+                    loading="lazy"
+                    decoding="async"
                     className="h-auto w-56"
-                    unoptimized
                   />
                   <span aria-hidden className="text-lg leading-none font-semibold text-foreground">
                     *

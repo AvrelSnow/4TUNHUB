@@ -898,6 +898,13 @@ export const decisions: Decision[] = [
   },
   {
     decision:
+      "The charger's project page tells both machines, each under its own name: the 2023 machine, built, and the adult version, a 3D model (owner, 2026-12-22).",
+    rationale:
+      "New pictures beside the old text would have given the 2023 results to a machine that was never built. Every caption now says which machine it shows, and the workshop photo stands beside the result.",
+    status: "locked",
+  },
+  {
+    decision:
       "The catalog pages carry no note about terms still to be written (owner, 2026-12-22). Payment stays closed.",
     rationale:
       "Fortune's direction: nothing can be bought yet, so the page should not talk about what comes later. It still says the charger is not built and its roller and chain have no guard.",

@@ -80,7 +80,7 @@ export const products: Record<string, Product> = {
       explode: chargerExplode as unknown as Explode,
       view: { at: [-0.704, 0.014, -0.176], scale: 0.704, half: [1.02, 0.7], grow: [0.2, 0.2], look: [0.4, 0.1], side: -0.62, tilt: 1.28, key: [-2.6, 3.6, 2.4] },
     },
-    pictures: [],
+    pictures: ["exploded", "station", "drive", "electronics"].map((n) => `/images/projects/charger-white-${n}.webp`),
   },
 };
 

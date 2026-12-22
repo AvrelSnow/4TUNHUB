@@ -122,7 +122,7 @@ export default async function ProjectDetail({ params }: Params) {
               : `${project.image.replace(".webp", "-sm.webp")} 720w, ${project.image} ${pictureSizes[pictureName(project.image)][0]}w`
           }
           explodedSrc={opening.exploded && pictureSrc(opening.exploded)}
-          alt={opening.shot ? copy.title : (copy.mainCaption ?? copy.title)}
+          alt={opening.shot ? (t.captions[opening.shot] ?? copy.title) : (copy.mainCaption ?? copy.title)}
           note={
             project.imageIllustrative
               ? t.detail.illustrativeNote

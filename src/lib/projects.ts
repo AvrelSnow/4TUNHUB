@@ -172,20 +172,23 @@ export const projects: Project[] = [
     tools: ["SolidWorks weldment", "FEA", "Electronics"],
     image: `${IMG}/pedal-hero.webp`,
     /** Sheets 3–5 were readable drawings: now offered on request. */
-    gallery: [1, 2, 6, 7, 8, 10, 11, 12, 13, 14, 15].map((n) => `${IMG}/pedal-${n}.webp`),
+    /** The first eleven show the 2023 machine; the last three, the adult version (3D model). */
+    gallery: [
+      ...[1, 2, 6, 7, 8, 10, 11, 12, 13, 14, 15].map((n) => `${IMG}/pedal-${n}.webp`),
+      ...["whole", "phones", "electronics"].map((n) => `${IMG}/charger-white-${n}.webp`),
+    ],
     video: { src: "/videos/pedal-power-charger.mp4", poster: `${IMG}/pedal-poster.webp` },
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/pedal-plan-${i + 1}.webp`),
     /**
-     * When the 3D rendering is ready: opening → add shot: "<file>", rendered: true
-     * and exploded: "<file>"; then give "results" layout "left" and shot "pedal-hero",
-     * so the workshop photo stands beside the result.
+     * Two machines, never mixed. charger-white-*: the adult version, a 3D model,
+     * not built. pedal-hero: the photo of the machine built in 2023, beside the result.
      */
-    opening: { layout: "cover", dark: true },
+    opening: { layout: "cover", shot: "charger-white-opening", exploded: "charger-white-exploded", rendered: true },
     story: [
-      { kind: "chapter", part: "problem", layout: "right", shot: "pedal-13", whole: true },
-      { kind: "plate", shot: "pedal-12" },
-      { kind: "chapter", part: "approach", layout: "left", shot: "pedal-11", whole: true },
-      { kind: "chapter", part: "results", layout: "statement" },
+      { kind: "chapter", part: "problem", layout: "right", shot: "charger-white-station", whole: true },
+      { kind: "plate", shot: "charger-white-plate" },
+      { kind: "chapter", part: "approach", layout: "left", shot: "charger-white-drive", whole: true },
+      { kind: "chapter", part: "results", layout: "right", shot: "pedal-hero", whole: true },
     ],
   },
   {

@@ -23,10 +23,17 @@ _Last updated 2026-12-22. State of the project: `docs/PROJECT-STATE.md`. Plan an
 - Both packs: 99 999 FCFA, shown alone. The struck-through 150 000 FCFA was removed: it was never charged.
 - Still open:
   - AR is hidden for the charger: new AR files are needed.
-  - Only one final picture of the new charger is in; add the others when rendered.
-  - The charger's project page photos and text still describe the 2023 machine.
   - Payment is not open. The pack files are not yet delivered by the site.
-  - Client JS is 249.1 KB, over the 246 KB budget (`npm run perf:budget` fails).
+    Proposed, not chosen: a private Cloudflare R2 bucket and a personal link that
+    expires (7 days at most). A Netlify function stops at 20 MB, Supabase Free at 50 MB.
+- Done later the same day, text approved by the owner:
+  - The charger's project page tells two machines apart: the 2023 one (built; photo
+    `pedal-hero`, captions "2023 machine") and the adult version (3D model, not built;
+    pictures `charger-white-*`). Never give a result of one to the other.
+  - The catalog page has four new pictures and the exact content of the pack.
+  - Client JS is 243.6 KB of 246: the Resources page no longer loads `next/image`.
+  - The two dark charger pictures are not used: the page has no dark place now.
+  - Open: the four blurred drawing previews on the project page are the older ones.
 - Owner, 2026-12-22: all the GrabCAD designers agreed; no guard drawings; no lawyer review of
   terms; no terms note on the catalog pages. SOLIDWORKS licence is commercial.
 
