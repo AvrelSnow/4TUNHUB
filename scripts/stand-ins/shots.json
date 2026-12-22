@@ -1,0 +1,232 @@
+{
+  "glb": "/3d/beans-unwrapping-machine/model.glb",
+  "explode": {
+    "cover": {
+      "o": [
+        -0.42,
+        0.5,
+        0
+      ],
+      "a": 0,
+      "b": 0.66
+    },
+    "concave": {
+      "o": [
+        -0.12,
+        0.36,
+        0
+      ],
+      "a": 0.06,
+      "b": 0.72
+    },
+    "shaft": {
+      "o": [
+        0.1,
+        0.62,
+        0
+      ],
+      "a": 0.14,
+      "b": 0.8
+    },
+    "bearing_a": {
+      "o": [
+        0,
+        0.16,
+        -0.16
+      ],
+      "a": 0.2,
+      "b": 0.84
+    },
+    "bearing_b": {
+      "o": [
+        0,
+        0.16,
+        0.3
+      ],
+      "a": 0.2,
+      "b": 0.84
+    },
+    "drive": {
+      "o": [
+        0.06,
+        0,
+        -0.55
+      ],
+      "a": 0.24,
+      "b": 0.9
+    },
+    "fan": {
+      "o": [
+        -0.62,
+        0,
+        -0.1
+      ],
+      "a": 0.28,
+      "b": 0.94
+    },
+    "motor": {
+      "o": [
+        0.85,
+        0,
+        -0.1
+      ],
+      "a": 0.32,
+      "b": 1
+    },
+    "frame": {
+      "o": [
+        0,
+        0,
+        0
+      ],
+      "a": 0,
+      "b": 1
+    }
+  },
+  "paint": {
+    "blue": [
+      "#22406a",
+      0,
+      0.6,
+      0.12
+    ],
+    "sheet": [
+      "#b7babc",
+      1,
+      0.4,
+      0.2
+    ],
+    "shaft": [
+      "#c3c5c7",
+      1,
+      0.3,
+      0.1
+    ],
+    "dark": [
+      "#a9acae",
+      1,
+      0.44,
+      0.2
+    ],
+    "cast": [
+      "#8f9294",
+      1,
+      0.5,
+      0.12
+    ],
+    "zinc": [
+      "#c4c7ca",
+      1,
+      0.32,
+      0.12
+    ],
+    "pulley": [
+      "#3a3c40",
+      1,
+      0.44,
+      0.1
+    ],
+    "belt": [
+      "#161616",
+      0,
+      0.7,
+      0.1
+    ],
+    "motor": [
+      "#55616e",
+      0,
+      0.45,
+      0.06
+    ],
+    "black": [
+      "#202226",
+      0,
+      0.44,
+      0.04
+    ],
+    "fanw": [
+      "#e3e3df",
+      0,
+      0.42,
+      0.05
+    ]
+  },
+  "shots": [
+    {
+      "name": "beans-11",
+      "use": "Opening, right half of the first screen. Cropped to 4:5 on phones, 4:3 on tablets, about 1:1 on computers: keep the machine inside the middle 70%.",
+      "w": 1600,
+      "h": 1600,
+      "az": 2.2,
+      "pol": 1.2,
+      "dist": 2.2,
+      "target": [
+        0.5,
+        0.64,
+        0.5
+      ]
+    },
+    {
+      "name": "beans-12",
+      "use": "Opening, the same camera with the parts apart (shown on hover or by the button).",
+      "w": 1600,
+      "h": 1600,
+      "az": 2.2,
+      "pol": 1.2,
+      "dist": 2.2,
+      "target": [
+        0.5,
+        0.64,
+        0.5
+      ],
+      "open": 1
+    },
+    {
+      "name": "beans-13",
+      "use": "Problem, beside the words. Whole machine from the front, lid open: the machine a farmer would stand at. Shown whole, never cropped.",
+      "w": 1400,
+      "h": 788,
+      "az": 1.95,
+      "pol": 1.3,
+      "dist": 1.75,
+      "target": [
+        0.5,
+        0.47,
+        0.5
+      ]
+    },
+    {
+      "name": "beans-14",
+      "use": "Full-width plate between problem and approach: inside the drum, the shaft and its blades. Cropped to 2:1, and 4:3 on phones: keep the shaft in the middle.",
+      "w": 1600,
+      "h": 800,
+      "az": 1.9,
+      "pol": 1.0,
+      "dist": 0.72,
+      "target": [
+        0.5,
+        0.66,
+        0.5
+      ],
+      "hide": [
+        "cover",
+        "concave"
+      ]
+    },
+    {
+      "name": "beans-15",
+      "use": "Approach, beside the words: the drive end, double-groove pulley, belts and motor. Shown whole.",
+      "w": 1400,
+      "h": 788,
+      "az": 2.95,
+      "pol": 1.22,
+      "dist": 1.62,
+      "target": [
+        0.6,
+        0.47,
+        0.5
+      ]
+    }
+  ],
+  "scale": 2
+}

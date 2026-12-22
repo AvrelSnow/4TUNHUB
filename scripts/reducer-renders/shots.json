@@ -1,0 +1,469 @@
+{
+ "about": "Cameras and explode moves for the helical reducer stills. Metres, Z up, shaft axis X; input side -X, output +X. az 0 = camera in front (-Y), positive turns to the right; pol = angle from straight down the Z axis. Sizes match src/lib/project-pictures.ts.",
+ "samples": 384,
+ "world": 0.2,
+ "lights": {
+  "key": 300,
+  "fill": 70,
+  "rim": 180,
+  "top": 40
+ },
+ "paint": {
+  "Acier_moule_graphite": {
+   "color": [
+    0.032,
+    0.034,
+    0.038
+   ],
+   "metallic": 0,
+   "roughness": 0.42,
+   "coat": 0.25
+  }
+ },
+ "shots": {
+  "reducer-11": {
+   "frame": 1,
+   "use": "Opening: the redesigned reducer, closed. Same camera as reducer-12.",
+   "az": -32,
+   "pol": 66,
+   "dist": 3.6,
+   "at": [
+    0.0,
+    0.03,
+    0.12
+   ],
+   "lens": 56,
+   "size": [
+    1600,
+    1600
+   ],
+   "light_scale": 1.3
+  },
+  "reducer-12": {
+   "frame": 1,
+   "use": "Opening hover: the same view, main groups apart.",
+   "move": {
+    "Couvercle_1": [
+     -0.2,
+     0,
+     0
+    ],
+    "Joint_50x80x8": [
+     -0.25,
+     0,
+     0
+    ],
+    "Vis_M8*": [
+     -0.29,
+     0,
+     0
+    ],
+    "Arbre_pignon_entree": [
+     -0.44,
+     0,
+     0
+    ],
+    "Roulement_7210B": [
+     -0.44,
+     0,
+     0
+    ],
+    "Roulement_7210B.001": [
+     -0.49,
+     0,
+     0
+    ],
+    "Circlip_alesage_90": [
+     -0.4,
+     0,
+     0
+    ],
+    "Circlip_alesage_90.001": [
+     -0.4,
+     0,
+     0
+    ],
+    "Clavette_14x9x50": [
+     -0.44,
+     0,
+     0.04
+    ],
+    "Couvercle_2": [
+     0.2,
+     0,
+     0
+    ],
+    "Joint_60x80x8": [
+     0.25,
+     0,
+     0
+    ],
+    "Vis_M16*": [
+     0.3,
+     0,
+     0
+    ],
+    "Arbre_sortie": [
+     0.44,
+     0,
+     0
+    ],
+    "Roue_Z57": [
+     0.44,
+     0,
+     0
+    ],
+    "Clavette_20x12x90": [
+     0.44,
+     0,
+     0.14
+    ],
+    "Clavette_18x11x70": [
+     0.44,
+     0,
+     0.04
+    ],
+    "Roulement_7214B": [
+     0.44,
+     0,
+     0
+    ],
+    "Entretoise_7214B": [
+     0.44,
+     0,
+     0
+    ],
+    "Circlip_alesage_125": [
+     0.38,
+     0,
+     0
+    ],
+    "Circlip_arbre_70": [
+     0.44,
+     0,
+     0
+    ],
+    "Circlip_arbre_70.001": [
+     0.44,
+     0,
+     0
+    ],
+    "Entretoise_7212B": [
+     0.44,
+     0,
+     0
+    ],
+    "Roulement_7212B": [
+     0.49,
+     0,
+     0
+    ],
+    "Circlip_alesage_110": [
+     0.42,
+     0,
+     0
+    ],
+    "Arbre_intermediaire_Z17": [
+     0,
+     0,
+     0.47
+    ],
+    "Roue_Z47": [
+     -0.06,
+     0,
+     0.47
+    ],
+    "Clavette_16x10x36": [
+     0,
+     0,
+     0.57
+    ],
+    "Roulement_7211B": [
+     -0.1,
+     0,
+     0.47
+    ],
+    "Cale_7211B": [
+     -0.12,
+     0,
+     0.47
+    ],
+    "Entretoise_G2": [
+     -0.08,
+     0,
+     0.47
+    ],
+    "Douille_G3": [
+     0.06,
+     0,
+     0.47
+    ],
+    "Roulement_7211B.001": [
+     0.09,
+     0,
+     0.47
+    ],
+    "Cale_7211B.001": [
+     0.11,
+     0,
+     0.47
+    ],
+    "Couvercle_remplissage": [
+     0,
+     0,
+     0.07
+    ],
+    "Reniflard": [
+     0,
+     0,
+     0.12
+    ],
+    "Bouchon_vidange": [
+     0,
+     0.07,
+     0
+    ],
+    "Voyant_huile": [
+     0,
+     0.07,
+     0
+    ]
+   },
+   "az": -32,
+   "pol": 66,
+   "dist": 3.6,
+   "at": [
+    0.0,
+    0.03,
+    0.12
+   ],
+   "lens": 56,
+   "size": [
+    1600,
+    1600
+   ],
+   "light_scale": 1.3
+  },
+  "reducer-13": {
+   "frame": 1,
+   "use": "Problem: every part on its own, in the drawing's order, as it arrived: a set of parts.",
+   "az": -18,
+   "pol": 74,
+   "dist": 3.15,
+   "at": [
+    0.3,
+    0.0,
+    0.06
+   ],
+   "lens": 56,
+   "size": [
+    1400,
+    788
+   ],
+   "move": {
+    "Arbre_intermediaire_Z17": [
+     0,
+     0,
+     0.42
+    ],
+    "Couvercle_remplissage": [
+     0,
+     0,
+     0.08
+    ],
+    "Reniflard": [
+     0,
+     0,
+     0.14
+    ],
+    "Bouchon_vidange": [
+     0,
+     -0.0,
+     -0.0
+    ],
+    "Voyant_huile": [
+     0,
+     0,
+     0
+    ]
+   },
+   "seq": [
+    {
+     "start": -0.25,
+     "dir": -1,
+     "gap": 0.035,
+     "items": [
+      [
+       "Couvercle_1"
+      ],
+      [
+       "Vis_M8*"
+      ],
+      [
+       "Circlip_alesage_90"
+      ],
+      [
+       "Roulement_7210B"
+      ],
+      [
+       "Circlip_alesage_90.001"
+      ],
+      [
+       "Arbre_pignon_entree"
+      ],
+      {
+       "names": [
+        "Clavette_14x9x50"
+       ],
+       "lift": 0.07
+      },
+      [
+       "Roulement_7210B.001"
+      ],
+      [
+       "Joint_50x80x8"
+      ]
+     ]
+    },
+    {
+     "start": 0.25,
+     "dir": 1,
+     "gap": 0.035,
+     "items": [
+      [
+       "Couvercle_2"
+      ],
+      [
+       "Vis_M16*"
+      ],
+      [
+       "Roulement_7214B"
+      ],
+      [
+       "Circlip_alesage_125"
+      ],
+      [
+       "Entretoise_7214B"
+      ],
+      [
+       "Roue_Z57"
+      ],
+      {
+       "names": [
+        "Clavette_20x12x90"
+       ],
+       "lift": 0.15
+      },
+      [
+       "Circlip_arbre_70.001"
+      ],
+      [
+       "Arbre_sortie"
+      ],
+      {
+       "names": [
+        "Clavette_18x11x70"
+       ],
+       "lift": 0.07
+      },
+      [
+       "Entretoise_7212B"
+      ],
+      [
+       "Circlip_alesage_110"
+      ],
+      [
+       "Roulement_7212B"
+      ],
+      [
+       "Circlip_arbre_70"
+      ],
+      [
+       "Joint_60x80x8"
+      ]
+     ]
+    },
+    {
+     "start": -0.14,
+     "dir": -1,
+     "gap": 0.03,
+     "dz": 0.42,
+     "items": [
+      [
+       "Roue_Z47"
+      ],
+      {
+       "names": [
+        "Clavette_16x10x36"
+       ],
+       "lift": 0.1
+      },
+      [
+       "Entretoise_G2"
+      ],
+      [
+       "Roulement_7211B"
+      ],
+      [
+       "Cale_7211B"
+      ]
+     ]
+    },
+    {
+     "start": 0.23,
+     "dir": 1,
+     "gap": 0.03,
+     "dz": 0.42,
+     "items": [
+      [
+       "Douille_G3"
+      ],
+      [
+       "Roulement_7211B.001"
+      ],
+      [
+       "Cale_7211B.001"
+      ]
+     ]
+    }
+   ],
+   "light_scale": 1.8
+  },
+  "reducer-14": {
+   "frame": 541,
+   "use": "Plate: inside the cutaway, the two helical stages meshing.",
+   "az": -76,
+   "pol": 70,
+   "dist": 1.0,
+   "target": [
+    0.4,
+    0.45,
+    0.46
+   ],
+   "lens": 56,
+   "size": [
+    1600,
+    800
+   ]
+  },
+  "reducer-15": {
+   "frame": 541,
+   "use": "Approach: the cutaway, every shaft guided, held, sealed.",
+   "az": -62,
+   "pol": 66,
+   "dist": 1.65,
+   "target": [
+    0.5,
+    0.5,
+    0.45
+   ],
+   "lens": 56,
+   "size": [
+    1400,
+    788
+   ]
+  }
+ },
+ "exposure": -1.5,
+ "look": "AgX - High Contrast"
+}

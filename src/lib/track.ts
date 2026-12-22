@@ -10,7 +10,6 @@ import { useEffect } from "react";
  */
 export const ANALYTICS_EVENTS = {
   waitlist: "Waitlist signup",
-  application: "Cohort 0 application",
   contact: "Contact message",
   download: "Library download",
 } as const;

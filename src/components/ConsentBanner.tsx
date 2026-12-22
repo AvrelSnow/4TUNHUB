@@ -23,7 +23,7 @@ export type ConsentStrings = {
  * FOUR RULES IT KEEPS, AND WHY EACH ONE
  *
  * 1. It never blocks the page. No overlay, no focus trap, nothing over
- *    the Cohort 0 call to action on the one day traffic spikes. A bar at
+ *    the main call to action on the one day traffic spikes. A bar at
  *    the bottom is read by anyone who wants to read it and steps in front
  *    of nobody.
  * 2. Refusing is exactly as easy as accepting: same size, same weight,
@@ -51,8 +51,8 @@ export function ConsentBanner({
   const { answered, ready } = useConsent();
   const pathname = usePathname();
 
-  // Never on the privacy page itself. The same rule the cohort ribbon
-  // follows: the page says it better, and here the bar would sit on top
+  // Never on the privacy page itself: the page says it better, and here
+  // the bar would sit on top
   // of the very table that answers the question it is asking.
   const onPrivacyPage = pathname === privacyHref.split("#")[0];
 

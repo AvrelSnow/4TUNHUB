@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
 import { Chevron } from "@/components/ui/ArrowLink";
 import { ContactForm } from "@/components/ContactForm";
-import { HUB_LINKEDIN_URL } from "@/lib/cohort";
+import { HUB_LINKEDIN_URL } from "@/lib/site";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import {

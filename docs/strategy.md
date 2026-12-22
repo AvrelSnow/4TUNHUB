@@ -71,6 +71,8 @@ this order. Do not start the next rung until the one before has sold.**
 > **Changed 2026-09-18:** Fortune decided the first cohort is **free**, and
 > it launches next week. See `docs/launch-plan.md`. The paid cohort below
 > becomes Cohort 1, sold on Cohort 0's results.
+>
+> **Changed 2026-12-16:** Cohorts 0 and 1 are off the platform (owner's decision).
 
 **A. CSWA preparation cohort, in French.** *(first product)*
 - Why first: he holds the CSWP and is sitting the CSWE, so he is overqualified to teach

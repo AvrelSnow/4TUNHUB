@@ -59,10 +59,15 @@ Unused credits expire on 2026-12-18. Read Usage & billing before every merge.
 Details: `docs/security/07-remediation-log.md`.
 
 ## Open for payments
-**Not ready to take money.** Gap review: `docs/security/09-payment-readiness.md`.
-The refund rule there is replaced by the 15-day rule of 2026-12-12 (see `/terms` and `/blueprint`).
+**Cohort 0 and Cohort 1 were taken off the platform on 2026-12-16 (owner).**
+`/academy/cohort-0` redirects to `/academy`. The terms for
+paid seats and their refunds are gone from `/terms` and `/privacy`. The first
+sale would now be a machine pack, and it needs its own terms.
 
-1. Owner: Fapshi verification, its limits, a test payment and a refund, the Cohort 1 price.
+**Not ready to take money.** Gap review: `docs/security/09-payment-readiness.md`.
+The refund rule there was written for seats, not for digital files.
+
+1. Owner: Fapshi verification, its limits, a test payment and a refund, the pack's price.
 2. Owner: the seller's identity, address and phone; a lawyer on refunds and on data sent abroad.
-3. Then: the payment link, a Pay button and the scam warning on the cohort page, EN and FR.
+3. Then: sale and refund terms for digital files, the payment link and the scam warning, EN and FR.
 4. Before any payment or account goes live: a security check of the whole site.

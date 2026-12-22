@@ -1,0 +1,64 @@
+"use client";
+
+import { useMemo, useRef } from "react";
+import explode from "./charger-explode.json";
+import { useViewer } from "./useViewer";
+
+type Words = Record<"help" | "loading" | "failed" | "open" | "close" | "stop" | "turn" | "zoomIn" | "zoomOut" | "reset", string>;
+
+const round =
+  "inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-white/30 bg-ink-900/80 text-sm font-semibold text-white transition-colors hover:bg-white/10";
+const pill = `${round} px-5`;
+
+/**
+ * The machine on a turntable: it turns by itself, follows a finger, and opens
+ * into its parts. The 3D engine loads on this page only, after the page shows.
+ */
+export function Turntable({
+  title,
+  glb,
+  wood,
+  names,
+  words,
+  children,
+}: {
+  title: string;
+  glb: string;
+  wood: string;
+  names: Record<string, string>;
+  words: Words;
+  children?: React.ReactNode;
+}) {
+  const root = useRef<HTMLElement>(null);
+  const options = useMemo(() => ({ glb, wood, packed: true, explode, names, words }), [glb, wood, names, words]);
+  const state = useViewer(root, options);
+
+  return (
+    <section
+      ref={root}
+      aria-label={title}
+      className="relative -mt-[4.25rem] h-[100svh] min-h-[34rem] overflow-hidden bg-ink-900 text-white"
+    >
+      <div className="pointer-events-none absolute inset-x-5 top-24 max-w-md sm:left-10 sm:top-28">
+        <h1 className="text-display-sm">{title}</h1>
+        <p role="status" className="mt-3 text-white/75">
+          {state === "ready" ? words.help : words[state]}
+        </p>
+      </div>
+
+      <div className="absolute inset-x-5 bottom-6 flex flex-wrap items-center gap-2.5 sm:inset-x-10 sm:bottom-10">
+        <button type="button" data-open="" disabled={state !== "ready"} className="inline-flex h-11 items-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover disabled:opacity-50">
+          {words.open}
+        </button>
+        <button type="button" data-turn="" disabled={state !== "ready"} className={pill}>{words.stop}</button>
+        {children}
+        <div className="flex gap-2.5 sm:ml-auto">
+          <button type="button" data-zin="" aria-label={words.zoomIn} className={round}>+</button>
+          <button type="button" data-zout="" aria-label={words.zoomOut} className={round}>−</button>
+          <button type="button" data-home="" className={pill}>{words.reset}</button>
+        </div>
+      </div>
+      <div data-tip="" hidden className="pointer-events-none absolute left-0 top-0 whitespace-nowrap rounded-lg bg-white px-2.5 py-1 text-sm text-ink-900" />
+    </section>
+  );
+}

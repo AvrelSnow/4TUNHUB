@@ -22,7 +22,7 @@ type Params = { params: Promise<{ locale: string }> };
  */
 const OFFERING_MEDIA: Record<string, { src: string; doc?: boolean; position?: string }> = {
   "mechanical-design": { src: "/images/projects/banana-hero.webp", position: "50% 40%" },
-  simulation: { src: "/images/projects/pedal-9.webp", doc: true },
+  simulation: { src: "/images/services-simulation.webp" },
   "reverse-engineering": { src: "/images/projects/braking-hero.webp", position: "50% 45%" },
   "energy-consulting": { src: "/images/projects/pedal-hero.webp", position: "50% 55%" },
 };

@@ -5,7 +5,7 @@
  */
 
 import { WHATSAPP_COMMUNITY_URL, MEDIUM_URL } from "@/lib/site";
-import { HUB_LINKEDIN_URL } from "@/lib/cohort";
+import { HUB_LINKEDIN_URL } from "@/lib/site";
 
 export type CommunityChannel = {
   key: string;
