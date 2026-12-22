@@ -42,6 +42,7 @@ export const pictureSizes: Record<string, [width: number, height: number]> = {
   "reducer-3": [1600, 900],
   "reducer-4": [1600, 900],
   "reducer-hero": [1600, 920],
+  "reducer-photo": [1092, 819],
   "reducer-poster": [1280, 720],
   "wheelbarrow-4": [1400, 901],
   "wheelbarrow-5": [800, 647],

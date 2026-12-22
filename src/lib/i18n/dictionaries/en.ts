@@ -423,29 +423,29 @@ const en = {
       "helical-gear-reducer": {
         title: "Reverse engineering of a helical gear reducer",
         outcome:
-          "A freelance project: a two-stage reducer that arrived in pieces, with no drawings, rebuilt in 3D, checked and redesigned.",
-        lead: "A freelance project: a two-stage reducer, rebuilt in 3D, checked and redesigned.",
+          "A student project I mentored: a two-stage reducer that arrived in pieces, with no drawings, rebuilt in 3D, checked and redesigned.",
+        lead: "A student project I mentored: a two-stage reducer, rebuilt in 3D, checked and redesigned.",
         headlines: [
           "It arrived in pieces, with no drawings.",
           "We rebuilt it in 3D, then questioned every part.",
-          "The same gears. Now guided, retained, sealed and lubricated.",
+          "Every shaft now guided, retained, sealed and lubricated.",
         ],
         facts: [
           { label: "Stages", value: "2" },
           { label: "Drawings received", value: "None" },
-          { label: "Gear ratio", value: "Unchanged" },
+          { label: "Overall ratio", value: "5.84" },
           { label: "Status", value: "Design stage, not built yet" },
         ],
         problem:
-          "A freelance client brought me an industrial speed reducer. It had already been taken apart: no drawings, no record of the assembly order and, at first, not even the motor power. What remained was a set of parts, workshop photos and hand sketches. The unit had to be understood, judged and corrected.",
+          "During an internship, a student was asked to study an industrial speed reducer. It had already been taken apart, and nobody had shown how it came apart or how it went back together: no drawings, no record of the assembly order and, at first, not even the motor power. What remained was a set of parts, workshop photos and hand sketches. The internship ended with the problem still open. My job was to mentor the student towards a better version.",
         approach:
-          "I took on the mechanical engineering. We modelled every part, rebuilt the assembly and audited it piece by piece: how each shaft is guided, how every part is held, how the unit is sealed and lubricated. Claude, an AI assistant, ran the CAD and calculation tools under my direction; the engineering decisions stayed mine. We recorded the existing version with its defects before changing anything, so the comparison stays honest.",
+          "I guided the work as mentor, and the design is ours. We worked in steps. First, we measured the parts and modelled each one in 3D. Next, we rebuilt the assembly and worked out how each part fits. Then we audited it piece by piece: how each shaft is guided, how every part is held, how the unit is sealed and lubricated, and we recorded the defects before changing anything. After that came the sizing: gears, shafts, bearings, efficiency and oil heating. Last, we redesigned what the checks showed was weak, and drew the complete set of drawings.",
         results:
-          "A redesigned reducer with the same gear teeth and overall ratio, where every shaft is properly guided, retained, sealed and lubricated, documented with a complete drawing set, a sizing study and an animation. It is a design-stage result: the improved version has not yet been manufactured or tested. The real lesson: you can keep the gears and still change everything that decides whether a machine survives.",
+          "A redesigned two-stage reducer where every shaft is properly guided, retained, sealed and lubricated, documented with a complete drawing set, a sizing study and an animation. It is a design-stage result: the improved version has not yet been manufactured or tested. The real lesson: strong gears are not enough. How the shafts are held, sealed and lubricated decides whether a machine survives.",
         videoNote: "Animation of the redesigned assembly. On-screen labels are in French.",
-        ctaTitle: "Want the drawings?",
+        ctaTitle: "Questions about the drawings?",
         ctaBody:
-          "This was a freelance project, so the 2D drawings and the sizing study are not disclosed here. If you want them, write to me directly and we will agree on the payment.",
+          "This was a student project I mentored, so the 2D drawings and the sizing study are not disclosed here. If you have a question about them, write to me directly.",
         cta: "Write to me",
       },
     } as Record<

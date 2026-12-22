@@ -207,19 +207,20 @@ export const projects: Project[] = [
   },
   {
     /**
-     * A freelance project. Only the 3D assembly is shown: no readable 2D
+     * A student project the owner mentored. Only the 3D assembly is shown: no readable 2D
      * drawing (the previews are blurred in the file itself), no sizing study,
-     * no CAD downloads, no client name or workshop photos.
+     * no CAD downloads, no names. The one workshop photo is the display image
+     * (the dismantled unit, owner's choice); the opening keeps the render.
      */
     slug: "helical-gear-reducer",
     category: "mechanical",
     year: "2026",
-    tools: ["Reverse engineering", "SolidWorks", "AutoCAD", "Blender", "Claude"],
-    image: `${IMG}/reducer-hero.webp`,
+    tools: ["Reverse engineering", "SolidWorks", "AutoCAD", "Blender"],
+    image: `${IMG}/reducer-photo.webp`,
     gallery: Array.from({ length: 4 }, (_, i) => `${IMG}/reducer-${i + 1}.webp`),
     video: { src: "/videos/helical-gear-reducer.mp4", poster: `${IMG}/reducer-poster.webp` },
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/reducer-plan-${i + 1}.webp`),
-    opening: { layout: "stage", dark: true },
+    opening: { layout: "stage", dark: true, shot: "reducer-hero" },
     story: [
       { kind: "chapter", part: "problem", layout: "statement" },
       { kind: "plate", shot: "reducer-3", focus: "100% 100%" },

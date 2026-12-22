@@ -420,29 +420,29 @@ const fr: Dictionary = {
       "helical-gear-reducer": {
         title: "Rétro-conception d'un réducteur à engrenages hélicoïdaux",
         outcome:
-          "Un projet en freelance : un réducteur à deux étages arrivé en pièces, sans plans, reconstruit en 3D, vérifié et reconçu.",
-        lead: "Un projet en freelance : un réducteur à deux étages, reconstruit en 3D, vérifié et reconçu.",
+          "Un projet étudiant que j'ai encadré : un réducteur à deux étages arrivé en pièces, sans plans, reconstruit en 3D, vérifié et reconçu.",
+        lead: "Un projet étudiant que j'ai encadré : un réducteur à deux étages, reconstruit en 3D, vérifié et reconçu.",
         headlines: [
           "Il est arrivé en pièces, sans aucun plan.",
           "Reconstruit en 3D, puis audité pièce par pièce.",
-          "Les mêmes engrenages. Enfin guidés, arrêtés, étanches et lubrifiés.",
+          "Chaque arbre est enfin guidé, arrêté, étanche et lubrifié.",
         ],
         facts: [
           { label: "Étages", value: "2" },
           { label: "Plans reçus", value: "Aucun" },
-          { label: "Rapport global", value: "Inchangé" },
+          { label: "Rapport global", value: "5,84" },
           { label: "Statut", value: "Étude, pas encore fabriqué" },
         ],
         problem:
-          "En freelance, on m'a confié un réducteur de vitesse industriel. Il était déjà démonté : aucun plan, aucune trace de l'ordre de montage et, au début, même pas la puissance du moteur. Il restait des pièces, des photos d'atelier et des croquis à la main. Il fallait comprendre la machine, la juger et la corriger.",
+          "Pendant un stage, on a confié à une étudiante l'étude d'un réducteur de vitesse industriel. Il était déjà démonté, et personne n'avait montré comment il se démontait ni comment le remonter : aucun plan, aucune trace de l'ordre de montage et, au début, même pas la puissance du moteur. Il restait des pièces, des photos d'atelier et des croquis à la main. Le stage s'est terminé sans solution. Mon rôle : encadrer cette étudiante pour arriver à une meilleure version.",
         approach:
-          "J'ai pris en charge la partie mécanique. Nous avons modélisé chaque pièce, reconstitué l'assemblage et l'avons audité élément par élément : comment chaque arbre est guidé, comment chaque pièce est maintenue, comment l'ensemble est étanche et lubrifié. Claude, un assistant d'IA, a piloté les outils de CAO et de calcul sous ma direction ; les décisions d'ingénierie sont restées les miennes. La version existante a été consignée avec ses défauts avant toute modification, pour que la comparaison reste honnête.",
+          "J'ai encadré le travail, et la conception est la nôtre. Nous avons avancé par étapes. D'abord, nous avons relevé les cotes des pièces et modélisé chacune en 3D. Ensuite, nous avons reconstitué l'assemblage et compris comment les pièces se montent. Puis nous l'avons audité élément par élément : comment chaque arbre est guidé, comment chaque pièce est maintenue, comment l'ensemble est étanche et lubrifié, en notant les défauts avant toute modification. Est venu alors le dimensionnement : engrenages, arbres, roulements, rendement et échauffement de l'huile. Enfin, nous avons reconçu ce que les vérifications montraient trop faible et établi le jeu de plans complet.",
         results:
-          "Un réducteur reconçu, avec les mêmes dentures et le même rapport global, où chaque arbre est correctement guidé, arrêté, étanche et lubrifié, documenté par un jeu de plans complet, une note de dimensionnement et une animation. C'est un résultat d'étude : la version améliorée n'a pas encore été fabriquée ni essayée. La vraie leçon : on peut garder les engrenages et changer tout ce qui décide de la survie d'une machine.",
+          "Un réducteur à deux étages reconçu, où chaque arbre est correctement guidé, arrêté, étanche et lubrifié, documenté par un jeu de plans complet, une note de dimensionnement et une animation. C'est un résultat d'étude : la version améliorée n'a pas encore été fabriquée ni essayée. La vraie leçon : des engrenages solides ne suffisent pas. C'est la façon dont les arbres sont maintenus, protégés et lubrifiés qui décide de la survie d'une machine.",
         videoNote: "Animation de l'assemblage reconçu.",
-        ctaTitle: "Vous voulez les plans ?",
+        ctaTitle: "Une question sur les plans ?",
         ctaBody:
-          "C'est un projet réalisé en freelance : les plans 2D et le dimensionnement ne sont pas divulgués ici. Si vous les voulez, écrivez-moi directement et nous conviendrons du paiement.",
+          "C'est un projet étudiant que j'ai encadré : les plans 2D et le dimensionnement ne sont pas divulgués ici. Si vous avez une question à leur sujet, écrivez-moi directement.",
         cta: "M'écrire",
       },
     },
