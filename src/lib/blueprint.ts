@@ -884,9 +884,9 @@ export const decisions: Decision[] = [
   },
   {
     decision:
-      "Both machine packs, beans and pedal charger, cost 99 999 FCFA, shown as reduced from 150 000 FCFA (owner, 2026-12-22). Payment is not open yet.",
+      "Both machine packs, beans and pedal charger, cost 99 999 FCFA, shown alone (owner, 2026-12-22). Payment is not open yet.",
     rationale:
-      "Fortune set both figures. A struck-through price is read as a price that was really asked, so 150 000 FCFA should be the price charged once the offer ends.",
+      "Fortune set the price. A first version showed 150 000 FCFA struck through; it was removed the same day, because no buyer was ever charged it.",
     status: "locked",
   },
   {

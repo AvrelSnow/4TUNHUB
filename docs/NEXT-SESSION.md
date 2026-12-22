@@ -20,7 +20,7 @@ _Last updated 2026-12-22. State of the project: `docs/PROJECT-STATE.md`. Plan an
   a gzipped GLB, 3.4 MB), with a Light / Dark button. A plain scroll moves the page;
   Ctrl + scroll or a pinch zooms. The project page links to it.
 - Catalog: the charger has its own page, `/catalog/pedal-power-charger`.
-- Both packs: 99 999 FCFA, initial price 150 000 FCFA struck through, -33 %.
+- Both packs: 99 999 FCFA, shown alone. The struck-through 150 000 FCFA was removed: it was never charged.
 - Still open:
   - AR is hidden for the charger: new AR files are needed.
   - Only one final picture of the new charger is in; add the others when rendered.

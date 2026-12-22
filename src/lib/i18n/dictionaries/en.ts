@@ -1536,8 +1536,8 @@ const en = {
       sample: "Free, soon",
       programsTitle: "Programs that open the files",
       figuresTitle: "The machine in figures",
-      ctaTitle: "Want it built, or changed for your crop?",
-      ctaBody: "We can adapt the design to your needs and follow the build with you.",
+      ctaTitle: "Want it built, or changed for your needs?",
+      ctaBody: "We can adapt the design and follow the build with you.",
       cta: "Write to us",
       others: "See the catalog",
     },
@@ -1859,7 +1859,7 @@ const en = {
 
   privacy: {
     title: "Privacy",
-    updated: "Last updated 16 December 2026",
+    updated: "Last updated 22 December 2026",
     intro:
       "This site collects personal details only when you send them through a form, and stores almost nothing in your browser. This note says what we keep, why, for how long, and how to have it removed.",
     sections: [
@@ -1881,7 +1881,7 @@ const en = {
       },
       {
         title: "How long we keep it",
-        body: "Bootcamp applications that were not selected are deleted within three months. Participants' details are kept for twelve months after the bootcamp, unless you ask us to delete them sooner.",
+        body: "Messages sent through the contact form are deleted twelve months after our last exchange with you. Your waitlist details are kept until you leave the list, then deleted. Bootcamp applications that were not selected are deleted within three months. Participants' details are kept for twelve months after the bootcamp, unless you ask us to delete them sooner.",
       },
       {
         title: "Cookies",

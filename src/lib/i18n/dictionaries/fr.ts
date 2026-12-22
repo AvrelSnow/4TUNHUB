@@ -1485,8 +1485,8 @@ const fr: Dictionary = {
       sample: "Gratuit, bientôt",
       programsTitle: "Les logiciels qui ouvrent les fichiers",
       figuresTitle: "La machine en chiffres",
-      ctaTitle: "Vous la voulez construite, ou adaptée à votre culture ?",
-      ctaBody: "Nous pouvons adapter la conception à vos besoins et suivre la fabrication avec vous.",
+      ctaTitle: "Vous la voulez construite, ou adaptée à vos besoins ?",
+      ctaBody: "Nous pouvons adapter la conception et suivre la fabrication avec vous.",
       cta: "Nous écrire",
       others: "Voir le catalogue",
     },
@@ -1805,7 +1805,7 @@ const fr: Dictionary = {
 
   privacy: {
     title: "Confidentialité",
-    updated: "Dernière mise à jour : 16 décembre 2026",
+    updated: "Dernière mise à jour : 22 décembre 2026",
     intro:
       "Ce site ne recueille de données personnelles que lorsque vous les transmettez par un formulaire, et n'enregistre presque rien dans votre navigateur. Cette note indique ce que nous conservons, pourquoi, combien de temps, et comment le faire effacer.",
     sections: [
@@ -1827,7 +1827,7 @@ const fr: Dictionary = {
       },
       {
         title: "Durée de conservation",
-        body: "Les candidatures au bootcamp non retenues sont supprimées sous trois mois. Les coordonnées des participants sont conservées douze mois après le bootcamp, sauf demande de suppression anticipée de votre part.",
+        body: "Les messages envoyés par le formulaire de contact sont supprimés douze mois après notre dernier échange avec vous. Vos informations de liste d'attente sont conservées jusqu'à ce que vous quittiez la liste, puis supprimées. Les candidatures au bootcamp non retenues sont supprimées sous trois mois. Les coordonnées des participants sont conservées douze mois après le bootcamp, sauf demande de suppression anticipée de votre part.",
       },
       {
         title: "Cookies",
