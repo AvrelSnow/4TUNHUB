@@ -27,7 +27,10 @@ web host.
 Every action is treated as a public endpoint (`src/lib/form-guard.ts`): a
 honeypot field, a per-IP rate limit (5 submissions per 10 minutes across all
 forms), length limits on every field, an allow-list for select values and
-generic error messages. Server Action bodies keep Next's default 1 MB cap; no
+generic error messages. When its two keys are set on the host, Cloudflare
+Turnstile checks both forms (`src/lib/bot-check.ts`); a form it cannot clear
+is still accepted, up to a small daily allowance, so a blocked script or a
+Cloudflare outage does not close the forms. Server Action bodies keep Next's default 1 MB cap; no
 form accepts a file.
 
 Analytics is off unless the host configures a cookieless provider (Umami or

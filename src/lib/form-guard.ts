@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { getStore, type Store } from "@netlify/blobs";
+import { botCheckOn, TOKEN_FIELD, verifyToken, type FormAction } from "./bot-check";
 
 /**
  * Shared server-side guards for every form (R12 security contract):
@@ -28,6 +29,10 @@ const RATE_MAX = 5; // submissions per window per IP, across all forms
 // the quota the Lab's sign-in emails share.
 const MAIL_DAY_MS = 24 * 60 * 60_000;
 const MAIL_DAY_MAX = 60;
+// Of those, how many may come from forms the bot check could not clear: the
+// script blocked, no JavaScript, Cloudflare down. Real people land here, so it
+// is not zero; a robot can only ever spend this part.
+const UNCHECKED_DAY_MAX = 10;
 const STORE_NAME = "form-rate-limit";
 const WRITE_ATTEMPTS = 4;
 const SWEEP_CHANCE = 0.05;
@@ -41,6 +46,17 @@ export const rateLimited = (ip: string): Promise<boolean> =>
 /** Counts one email; true when the day's allowance is already spent. */
 export const mailCapReached = (): Promise<boolean> =>
   limited("all-mail", { max: MAIL_DAY_MAX, windowMs: MAIL_DAY_MS });
+
+/**
+ * True when the form must be refused: no valid bot check, and the day's small
+ * allowance for unchecked forms is spent. Call it last, just before sending:
+ * a token works once, so a form sent back for a typo must not use it up.
+ */
+export async function blockedAsBot(formData: FormData, action: FormAction): Promise<boolean> {
+  if (!botCheckOn()) return false;
+  if (await verifyToken(formData.get(TOKEN_FIELD), action)) return false;
+  return limited("unchecked-mail", { max: UNCHECKED_DAY_MAX, windowMs: MAIL_DAY_MS });
+}
 
 /**
  * What one visitor controls: an IPv4 address, or a whole IPv6 /64. A home or

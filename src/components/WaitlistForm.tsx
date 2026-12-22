@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId } from "react";
 import { InputField } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
+import { BotCheck } from "@/components/BotCheck";
 import { SubmitButton, Thanks, useFormAnswer } from "@/components/ui/FormParts";
 import { markJoined } from "@/components/joined-store";
 import { submitWaitlist } from "@/lib/waitlist-action";
@@ -160,6 +161,7 @@ export function WaitlistForm({
       {/* A block, not a flex column: a stretched flex child would widen the
           pill to the whole form. */}
       <div>
+        <BotCheck action="waitlist" answer={state} />
         <SubmitButton pending={pending} label={f.submit} busy={f.submitting} className="w-full sm:w-auto" />
         <p className="mt-5 max-w-lg text-2xs leading-5 text-muted">
           {f.promise}{" "}

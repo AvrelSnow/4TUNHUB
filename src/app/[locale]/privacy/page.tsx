@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { ConsentControl } from "@/components/ConsentControl";
+import { SITE_KEY } from "@/lib/bot-check";
 import { CONSENT_ANCHOR } from "@/lib/consent";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { isLocale } from "@/lib/i18n/config";
@@ -36,6 +37,8 @@ export default async function PrivacyPage({ params }: Params) {
   const dict = await getDictionary(locale);
   const t = dict.privacy;
   const s = t.storage;
+  // Said only where it is true: the check is off until the host has its keys.
+  const sections = SITE_KEY ? t.sections.toSpliced(3, 0, t.botCheck) : t.sections;
 
   return (
     <section className="pt-16 pb-24 sm:pt-24 sm:pb-32">
@@ -45,7 +48,7 @@ export default async function PrivacyPage({ params }: Params) {
         <p className="mt-6 text-lead text-muted">{t.intro}</p>
 
         <div className="mt-12 divide-y divide-border border-y border-border">
-          {t.sections.map((section) => (
+          {sections.map((section) => (
             <div
               key={section.title}
               className="grid gap-3 py-8 sm:grid-cols-[12rem_1fr] sm:gap-10"
