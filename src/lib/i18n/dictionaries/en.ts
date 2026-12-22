@@ -462,6 +462,7 @@ const en = {
       "charger-white-station": "3D model, adult version: the cabinet where two phones charge",
       "charger-white-plate": "3D model, adult version: the rear wheel, the generator and the base",
       "charger-white-drive": "3D model, adult version: the pedals, the chain and the roller on the tyre",
+      "pedal-workshop-2023": "Photo: the 2023 prototype in the workshop",
       "charger-white-whole": "3D model, adult version: the machine from the side",
       "charger-white-phones": "3D model, adult version: two phones on the wooden shelf",
       "charger-white-electronics": "3D model, adult version: the electronics, seen from above without the shelf",

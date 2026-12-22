@@ -421,6 +421,7 @@ const fr: Dictionary = {
       "charger-white-station": "Modèle 3D, version adulte : le coffret où deux téléphones se rechargent",
       "charger-white-plate": "Modèle 3D, version adulte : la roue arrière, la génératrice et la base",
       "charger-white-drive": "Modèle 3D, version adulte : les pédales, la chaîne et le galet sur le pneu",
+      "pedal-workshop-2023": "Photo : le prototype de 2023 dans l'atelier",
       "charger-white-whole": "Modèle 3D, version adulte : la machine vue de côté",
       "charger-white-phones": "Modèle 3D, version adulte : deux téléphones sur la tablette en bois",
       "charger-white-electronics": "Modèle 3D, version adulte : l'électronique, vue de dessus sans la tablette",

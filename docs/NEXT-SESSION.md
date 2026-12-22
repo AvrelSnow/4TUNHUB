@@ -26,9 +26,10 @@ _Last updated 2026-12-22. State of the project: `docs/PROJECT-STATE.md`. Plan an
   - Payment is not open. The pack files are not yet delivered by the site.
     Proposed, not chosen: a private Cloudflare R2 bucket and a personal link that
     expires (7 days at most). A Netlify function stops at 20 MB, Supabase Free at 50 MB.
-- Done later the same day, text approved by the owner:
+- Done later the same day, text approved by the owner.
+  NOT on `main`: PR #19 was merged before these commits; they need a new PR:
   - The charger's project page tells two machines apart: the 2023 one (built; photo
-    `pedal-hero`, captions "2023 machine") and the adult version (3D model, not built;
+    `pedal-workshop-2023`, captions "2023 machine") and the adult version (3D model, not built;
     pictures `charger-white-*`). Never give a result of one to the other.
   - The catalog page has four new pictures and the exact content of the pack.
   - Client JS is 243.6 KB of 246: the Resources page no longer loads `next/image`.

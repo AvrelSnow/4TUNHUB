@@ -30,11 +30,12 @@ export type StoryPart = "problem" | "approach" | "results";
  *           "under"         a wide picture, then the words
  *   paper   a plot or a sheet: shown whole on the page, never cropped
  *   whole   a photo or a render that must not lose its edges
+ *   framed  a small photo, shown whole at a size where it stays sharp
  * plate   · one picture across the whole screen; `focus` is its object-position.
  */
 export type StoryBlock =
   | { kind: "chapter"; part: StoryPart; layout: "statement" }
-  | { kind: "chapter"; part: StoryPart; layout: "right" | "left" | "under"; shot: string; paper?: boolean; whole?: boolean }
+  | { kind: "chapter"; part: StoryPart; layout: "right" | "left" | "under"; shot: string; paper?: boolean; whole?: boolean; framed?: boolean }
   | { kind: "plate"; shot: string; focus?: string };
 
 /**
@@ -181,14 +182,14 @@ export const projects: Project[] = [
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/pedal-plan-${i + 1}.webp`),
     /**
      * Two machines, never mixed. charger-white-*: the adult version, a 3D model,
-     * not built. pedal-hero: the photo of the machine built in 2023, beside the result.
+     * not built. pedal-workshop-2023: the photo of the machine built in 2023, beside the result.
      */
     opening: { layout: "cover", shot: "charger-white-opening", exploded: "charger-white-exploded", rendered: true },
     story: [
       { kind: "chapter", part: "problem", layout: "right", shot: "charger-white-station", whole: true },
       { kind: "plate", shot: "charger-white-plate" },
       { kind: "chapter", part: "approach", layout: "left", shot: "charger-white-drive", whole: true },
-      { kind: "chapter", part: "results", layout: "right", shot: "pedal-hero", whole: true },
+      { kind: "chapter", part: "results", layout: "right", shot: "pedal-workshop-2023", framed: true },
     ],
   },
   {
