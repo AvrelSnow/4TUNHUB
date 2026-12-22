@@ -1,0 +1,73 @@
+diff --git a/src/lib/i18n/dictionaries/en.ts b/src/lib/i18n/dictionaries/en.ts
+index 05a80b9..5e53306 100644
+--- a/src/lib/i18n/dictionaries/en.ts
++++ b/src/lib/i18n/dictionaries/en.ts
+@@ -466,6 +466,9 @@ const en = {
+       "beans-14": "3D model: inside the drum, the shaft and its blades",
+       "beans-15": "3D model: the drive end, its pulleys, belts and motor",
+       "beans-hero": "The machine as built",
++      "reducer-13": "3D model: every part, laid out along its shaft",
++      "reducer-14": "3D model, cut open: the two helical stages in mesh",
++      "reducer-15": "3D model, cut open: the redesigned unit, with its shafts, bearings and seals in place",
+     } as Record<string, string>,
+     galleries: {
+       "helical-gear-reducer": [
+diff --git a/src/lib/i18n/dictionaries/fr.ts b/src/lib/i18n/dictionaries/fr.ts
+index 469e99c..2988e86 100644
+--- a/src/lib/i18n/dictionaries/fr.ts
++++ b/src/lib/i18n/dictionaries/fr.ts
+@@ -428,6 +428,9 @@ const fr: Dictionary = {
+       "beans-14": "Modèle 3D : dans le tambour, l'arbre et ses lames",
+       "beans-15": "Modèle 3D : le côté de l'entraînement, poulies, courroies et moteur",
+       "beans-hero": "La machine construite",
++      "reducer-13": "Modèle 3D : chaque pièce, rangée le long de son arbre",
++      "reducer-14": "Modèle 3D en coupe : les deux étages hélicoïdaux en prise",
++      "reducer-15": "Modèle 3D en coupe : le réducteur reconçu, avec ses arbres, roulements et joints en place",
+     },
+     galleries: {
+       "helical-gear-reducer": [
+diff --git a/src/lib/project-pictures.ts b/src/lib/project-pictures.ts
+index ecd73a4..64ee9de 100644
+--- a/src/lib/project-pictures.ts
++++ b/src/lib/project-pictures.ts
+@@ -45,6 +45,11 @@ export const pictureSizes: Record<string, [width: number, height: number]> = {
+   "reducer-2": [1600, 900],
+   "reducer-3": [1600, 900],
+   "reducer-4": [1600, 900],
++  "reducer-11": [1600, 1600],
++  "reducer-12": [1600, 1600],
++  "reducer-13": [1400, 788],
++  "reducer-14": [1600, 800],
++  "reducer-15": [1400, 788],
+   "reducer-hero": [1600, 920],
+   "reducer-poster": [1280, 720],
+   "wheelbarrow-4": [1400, 901],
+diff --git a/src/lib/projects.ts b/src/lib/projects.ts
+index 6d7f420..1d9b9bc 100644
+--- a/src/lib/projects.ts
++++ b/src/lib/projects.ts
+@@ -227,13 +227,18 @@ export const projects: Project[] = [
+     gallery: Array.from({ length: 4 }, (_, i) => `${IMG}/reducer-${i + 1}.webp`),
+     video: { src: "/videos/helical-gear-reducer.mp4", poster: `${IMG}/reducer-poster.webp` },
+     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/reducer-plan-${i + 1}.webp`),
+-    opening: { layout: "stage", dark: true },
++    /**
++     * Laid out like the pedal charger. reducer-11 to reducer-15 are Cycles renders
++     * of the REV A Blender scene on a white studio (scripts/reducer-renders:
++     * render.py + shots.json, notes in docs/renders/reducer-render-notes.md).
++     * Not built yet, so the result stays a statement, with no picture.
++     */
++    opening: { layout: "cover", shot: "reducer-11", exploded: "reducer-12", rendered: true },
+     story: [
+-      { kind: "chapter", part: "problem", layout: "statement" },
+-      { kind: "plate", shot: "reducer-3", focus: "100% 100%" },
+-      { kind: "chapter", part: "approach", layout: "left", shot: "reducer-2" },
+-      { kind: "plate", shot: "reducer-4" },
+-      { kind: "chapter", part: "results", layout: "right", shot: "reducer-1" },
++      { kind: "chapter", part: "problem", layout: "right", shot: "reducer-13", whole: true },
++      { kind: "plate", shot: "reducer-14" },
++      { kind: "chapter", part: "approach", layout: "left", shot: "reducer-15", whole: true },
++      { kind: "chapter", part: "results", layout: "statement" },
+     ],
+     onPaper: true,
+   },
