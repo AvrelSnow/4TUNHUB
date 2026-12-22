@@ -4,27 +4,38 @@ _Last updated 2026-12-22. State of the project: `docs/PROJECT-STATE.md`. Plan an
 
 ## Where things stand
 
-- **Live:** PR #19, released 2026-12-22 (`main` = `15502f5`). It carries:
-  - `/catalog`, with pages for the beans machine pack and the pedal charger pack
-    (99 999 FCFA each, shown alone); payment is not open;
-  - the charger 3D model of the adult-bicycle version, and a cart;
-  - the home page rebuild, the reducer told as mentoring, and the cohorts removed;
-  - Next 16.5.3, a download limit on `/3d`, and a forms bot check (Cloudflare Turnstile).
+- **Live:** PR #19, merged 2026-12-22 with the owner's yes (`main` = 15502f5): catalog,
+  beans machine page, adult-bicycle charger in 3D, rebuilt home page, reducer mentoring
+  page, forms bot check. Cohort 0 and Cohort 1 are gone. Payment is closed.
+  The contact form was tested on the live site and delivers; the waitlist form was not.
 - The next merge costs 15 Netlify credits. Read the balance first; merge only on the owner's word.
 
-## On branch `claude/site-tasks-list-1ccfa3`, not released
+## Done 2026-12-22
 
-- `/privacy` (EN, FR) now lists `4tun.machine`.
-- CI: actions pinned to a commit, and the Gitleaks download checked against its SHA-256.
-- Client JS limit raised from 246 to 252 KB (owner, 2026-12-22). The build measures 249.1 KB.
-
-## Still open
-
-- Payment: provider, payment link, scam warning, private delivery of pack files,
-  seller contact and sale conditions shown before paying, gate C in
-  `docs/security/10-security-gate.md`.
-- Charger: AR files, remaining renders, and the project page still describes the 2023 machine.
-- Beans: final renders (the ones on the page are stand-ins).
+- Charger 3D: the adult-bicycle version (model `public/3d/pedal-power-charger/model.bin`,
+  a gzipped GLB, 3.4 MB), with a Light / Dark button. A plain scroll moves the page;
+  Ctrl + scroll or a pinch zooms. The project page links to it.
+- Catalog: the charger has its own page, `/catalog/pedal-power-charger`.
+- Both packs: 99 999 FCFA, shown alone. The struck-through 150 000 FCFA was removed: it was never charged.
+- Still open:
+  - AR is hidden for the charger: new AR files are needed.
+  - Payment is not open. The pack files are not yet delivered by the site.
+    Proposed, not chosen: a private Cloudflare R2 bucket and a personal link that
+    expires (7 days at most). A Netlify function stops at 20 MB, Supabase Free at 50 MB.
+- Done later the same day, text approved by the owner.
+  Released after PR #19, in the next pull request:
+  - The charger's project page tells two machines apart: the 2023 one (built; photo
+    `pedal-workshop-2023`, captions "2023 machine") and the adult version (3D model, not built;
+    pictures `charger-white-*`). Never give a result of one to the other.
+  - The catalog page has four new pictures and the exact content of the pack.
+  - The Resources page no longer loads `next/image`.
+  - The two dark charger pictures are not used: the page has no dark place now.
+  - Open: the four blurred drawing previews on the project page are the older ones.
+- Owner, 2026-12-22: all the GrabCAD designers agreed; no guard drawings; no lawyer review of
+  terms; no terms note on the catalog pages. SOLIDWORKS licence is commercial.
+- Also released with it: `/privacy` (EN, FR) lists `4tun.machine`; CI actions pinned and the
+  Gitleaks download checked; client JS limit 252 KB (owner, 2026-12-22); dependency updates
+  (React 19.3.1 and others).
 
 ## Waiting for the owner
 
