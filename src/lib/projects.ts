@@ -218,23 +218,27 @@ export const projects: Project[] = [
      * A student project the owner mentored. Only the 3D assembly is shown: no readable 2D
      * drawing (the previews are blurred in the file itself), no sizing study,
      * no CAD downloads, no names. The one workshop photo is the display image
-     * (the dismantled unit, owner's choice); the opening keeps the render.
+     * (the dismantled unit, owner's choice); the page opens on the render.
      */
     slug: "helical-gear-reducer",
     category: "mechanical",
     year: "2026",
     tools: ["Reverse engineering", "SolidWorks", "AutoCAD", "Blender"],
     image: `${IMG}/reducer-photo.webp`,
-    gallery: Array.from({ length: 4 }, (_, i) => `${IMG}/reducer-${i + 1}.webp`),
+    gallery: [`${IMG}/reducer-photo.webp`, `${IMG}/reducer-12.webp`],
     video: { src: "/videos/helical-gear-reducer.mp4", poster: `${IMG}/reducer-poster.webp` },
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/reducer-plan-${i + 1}.webp`),
-    opening: { layout: "stage", dark: true, shot: "reducer-hero" },
+    /**
+     * Laid out like the pedal charger. reducer-11 to reducer-15 are renders of
+     * the redesigned unit on a white studio. Not built yet, so the result stays
+     * a statement, with no picture.
+     */
+    opening: { layout: "cover", shot: "reducer-11", rendered: true },
     story: [
-      { kind: "chapter", part: "problem", layout: "statement" },
-      { kind: "plate", shot: "reducer-3", focus: "100% 100%" },
-      { kind: "chapter", part: "approach", layout: "left", shot: "reducer-2" },
-      { kind: "plate", shot: "reducer-4" },
-      { kind: "chapter", part: "results", layout: "right", shot: "reducer-1" },
+      { kind: "chapter", part: "problem", layout: "right", shot: "reducer-13", whole: true },
+      { kind: "plate", shot: "reducer-14" },
+      { kind: "chapter", part: "approach", layout: "left", shot: "reducer-15", whole: true },
+      { kind: "chapter", part: "results", layout: "statement" },
     ],
     onPaper: true,
   },

@@ -428,14 +428,13 @@ const fr: Dictionary = {
       "beans-14": "Modèle 3D : dans le tambour, l'arbre et ses lames",
       "beans-15": "Modèle 3D : le côté de l'entraînement, poulies, courroies et moteur",
       "beans-hero": "La machine construite",
+      "reducer-photo": "Les pièces telles qu'elles sont arrivées à l'atelier",
+      "reducer-12": "Modèle 3D : le réducteur ouvert, avec ses deux lignes d'arbres",
+      "reducer-13": "Modèle 3D : chaque pièce, rangée le long de son arbre",
+      "reducer-14": "Modèle 3D en coupe : les deux étages hélicoïdaux en prise",
+      "reducer-15": "Modèle 3D en coupe : le réducteur reconçu, avec ses arbres et ses roulements en place",
     },
     galleries: {
-      "helical-gear-reducer": [
-        "Le réducteur reconçu, fermé",
-        "Coupe de l'assemblage : deux étages hélicoïdaux, entrée et sortie sur le même axe",
-        "L'engrènement du premier étage",
-        "Deuxième étage : le pignon intermédiaire et la roue de sortie",
-      ],
       "fsae-race-car": ["Champ de pression CFD — illustratif"],
       "banana-pseudostem-shredder": [
         "Résultats des essais en laboratoire — pseudo-tronc broyé",

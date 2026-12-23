@@ -468,14 +468,13 @@ const en = {
       "beans-14": "3D model: inside the drum, the shaft and its blades",
       "beans-15": "3D model: the drive end, its pulleys, belts and motor",
       "beans-hero": "The machine as built",
+      "reducer-photo": "The parts as they arrived in the workshop",
+      "reducer-12": "3D model: the unit open, with its two shaft lines",
+      "reducer-13": "3D model: every part, laid out along its shaft",
+      "reducer-14": "3D model, cut open: the two helical stages in mesh",
+      "reducer-15": "3D model, cut open: the redesigned unit, with its shafts and bearings in place",
     } as Record<string, string>,
     galleries: {
-      "helical-gear-reducer": [
-        "The redesigned reducer, closed",
-        "Cutaway of the assembly: two helical stages, input and output on one axis",
-        "First stage in mesh",
-        "Second stage: the intermediate pinion and the output wheel",
-      ],
       "fsae-race-car": ["CFD pressure field — illustrative"],
       "banana-pseudostem-shredder": [
         "Laboratory trial results — shredded pseudostem output",
