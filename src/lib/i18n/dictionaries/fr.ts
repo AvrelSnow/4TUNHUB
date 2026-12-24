@@ -348,7 +348,7 @@ const fr: Dictionary = {
           "Nous avons travaillé selon le Design-for-Manufacturing et une boucle Empathize–Define–Ideate–Prototype–Test ; j'ai appris seul, en une semaine, la mécano-soudure avancée sous SolidWorks et la FEA pour tenir le délai. L'essentiel de l'effort a porté sur le châssis — une transmission par poulie à double gorge et toute l'électronique intégrée dans la structure. Le support a été dimensionné pour un cycliste de 100 kg (981 N) sur un vélo de 10 kg : 1 079,1 N au total. Lorsque la FEA a révélé des concentrations de contraintes aux jonctions critiques au-delà de 800 N, j'ai ajouté des goussets de renfort stratégiques contre la fatigue, et retenu du tube acier creux pour son rapport résistance/poids.",
         results:
           "Un prototype fonctionnel présenté au Festival de l'HTTTC, prouvant la recharge à énergie humaine comme réponse viable en milieu à faible accès énergétique. L'approche pilotée par la simulation a détecté les faiblesses structurelles avant fabrication et réduit les itérations physiques coûteuses. C'est aussi là qu'un principe s'est ancré : concevoir pour la diversité anthropométrique n'est pas une contrainte — c'est la mesure de la valeur réelle d'une conception.",
-        videoNote: "L'animation d'origine du projet. Les textes à l'écran sont en anglais.",
+        videoNote: "Modèle 3D de la version actuelle, avec des valeurs calculées. Musique : « Inspired », Kevin MacLeod (incompetech.com), CC BY 4.0, raccourcie.",
         ctaTitle: "Vous voulez les plans ?",
         ctaBody:
           "Les plans 2D ne sont pas publiés ici. Si vous les voulez, écrivez-moi directement et nous conviendrons du paiement.",
@@ -404,7 +404,7 @@ const fr: Dictionary = {
           "J'ai encadré le travail, et la conception est la nôtre. Nous avons avancé par étapes. D'abord, nous avons relevé les cotes des pièces et modélisé chacune en 3D. Ensuite, nous avons reconstitué l'assemblage et compris comment les pièces se montent. Puis nous l'avons audité élément par élément : comment chaque arbre est guidé, comment chaque pièce est maintenue, comment l'ensemble est étanche et lubrifié, en notant les défauts avant toute modification. Est venu alors le dimensionnement : engrenages, arbres, roulements, rendement et échauffement de l'huile. Enfin, nous avons reconçu ce que les vérifications montraient trop faible et établi le jeu de plans complet.",
         results:
           "Un réducteur à deux étages reconçu, où chaque arbre est correctement guidé, arrêté, étanche et lubrifié, documenté par un jeu de plans complet, une note de dimensionnement et une animation. C'est un résultat d'étude : la version améliorée n'a pas encore été fabriquée ni essayée. La vraie leçon : des engrenages solides ne suffisent pas. C'est la façon dont les arbres sont maintenus, protégés et lubrifiés qui décide de la survie d'une machine.",
-        videoNote: "Animation de l'assemblage reconçu.",
+        videoNote: "Modèle 3D du réducteur reconçu. Musique : « Impact Moderato », Kevin MacLeod (incompetech.com), CC BY 4.0, raccourcie.",
         ctaTitle: "Une question sur les plans ?",
         ctaBody:
           "C'est un projet étudiant que j'ai encadré : les plans 2D et le dimensionnement ne sont pas divulgués ici. Si vous avez une question à leur sujet, écrivez-moi directement.",

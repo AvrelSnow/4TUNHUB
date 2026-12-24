@@ -52,6 +52,9 @@ export default async function ProjectDetail({ params }: Params) {
   const copy = t.items[slug];
   if (!copy) notFound();
 
+  const film = project.video?.src;
+  const videoSrc = typeof film === "object" ? film[locale] : film;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -197,7 +200,7 @@ export default async function ProjectDetail({ params }: Params) {
       </section>
 
       {/* ANIMATION — self-hosted, nothing is downloaded until play. */}
-      {project.video && (
+      {project.video && videoSrc && (
         <section className="pb-24 sm:pb-32">
           <Container size="wide">
             <h2 className="text-display-sm text-foreground">{t.videoTitle}</h2>
@@ -209,7 +212,7 @@ export default async function ProjectDetail({ params }: Params) {
               aria-label={copy.title}
               className="mt-12 aspect-video w-full rounded-3xl bg-surface"
             >
-              <source src={project.video.src} type="video/mp4" />
+              <source src={videoSrc} type="video/mp4" />
             </video>
             {copy.videoNote && <p className="mt-4 text-base text-muted">{copy.videoNote}</p>}
           </Container>

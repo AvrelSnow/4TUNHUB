@@ -11,6 +11,8 @@
  * standing in for real work).
  */
 
+import type { Locale } from "@/lib/i18n/config";
+
 export type ProjectCategory =
   | "simulation"
   | "sustainability"
@@ -69,8 +71,9 @@ export type Project = {
   story: StoryBlock[];
   /** True when `image` illustrates the subject but isn't the engineer's own output. */
   imageIllustrative?: boolean;
-  /** Self-hosted animation (public/videos/…) and the still shown before it plays. */
-  video?: { src: string; poster: string };
+  /** Self-hosted animation (public/videos/…), one file per language when it has
+      text on screen, and the still shown before it plays. */
+  video?: { src: string | Record<Locale, string>; poster: string };
   /** Drawings that are not published: only blurred stills, offered on request. */
   lockedPlans?: string[];
   /** Design work not manufactured yet: stays off the home page's "built" rail. */
@@ -173,7 +176,10 @@ export const projects: Project[] = [
     image: `${IMG}/pedal-hero.webp`,
     /** Sheets 3–5 were readable drawings: now offered on request. */
     gallery: [1, 2, 6, 7, 8, 10, 11, 12, 13, 14, 15].map((n) => `${IMG}/pedal-${n}.webp`),
-    video: { src: "/videos/pedal-power-charger.mp4", poster: `${IMG}/pedal-poster.webp` },
+    video: {
+      src: { en: "/videos/pedal-power-walkthrough-en.mp4", fr: "/videos/pedal-power-walkthrough-fr.mp4" },
+      poster: `${IMG}/pedal-film.webp`,
+    },
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/pedal-plan-${i + 1}.webp`),
     /**
      * When the 3D rendering is ready: opening → add shot: "<file>", rendered: true
@@ -226,7 +232,10 @@ export const projects: Project[] = [
     tools: ["Reverse engineering", "SolidWorks", "AutoCAD", "Blender"],
     image: `${IMG}/reducer-photo.webp`,
     gallery: [`${IMG}/reducer-photo.webp`, `${IMG}/reducer-12.webp`],
-    video: { src: "/videos/helical-gear-reducer.mp4", poster: `${IMG}/reducer-poster.webp` },
+    video: {
+      src: { en: "/videos/gear-reducer-walkthrough-en.mp4", fr: "/videos/gear-reducer-walkthrough-fr.mp4" },
+      poster: `${IMG}/reducer-film.webp`,
+    },
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/reducer-plan-${i + 1}.webp`),
     /**
      * Laid out like the pedal charger. reducer-11 to reducer-15 are renders of

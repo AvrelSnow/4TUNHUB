@@ -366,7 +366,7 @@ const en = {
           "We worked to Design-for-Manufacturing and an Empathize–Define–Ideate–Prototype–Test loop; I taught myself advanced SolidWorks weldment and FEA in a week to hold the deadline. Most of the effort went into the frame — a double-groove pulley transmission and all the electronics packaged inside the structure. We sized the stand for a 100 kg rider (981 N) on a 10 kg bicycle: 1,079.1 N in total. When FEA exposed stress concentrations at critical joints above 800 N, I added strategic gusset reinforcements against fatigue, and chose hollow steel tubing for its strength-to-weight ratio.",
         results:
           "A working prototype presented at the HTTTC Festival, proving human-powered charging as a viable answer for energy-scarce settings. The simulation-driven approach caught structural weaknesses before fabrication and cut costly physical iterations. It's also where a principle stuck: designing for anthropometric diversity isn't a constraint — it's the measure of a design's real-world value.",
-        videoNote: "The project's own animation. On-screen text is in English.",
+        videoNote: "3D model of the current version, with calculated values. Music: “Inspired”, Kevin MacLeod (incompetech.com), CC BY 4.0, shortened.",
         ctaTitle: "Want the drawings?",
         ctaBody:
           "The 2D drawings are not published here. If you want them, write to me directly and we will agree on the payment.",
@@ -422,7 +422,7 @@ const en = {
           "I guided the work as mentor, and the design is ours. We worked in steps. First, we measured the parts and modelled each one in 3D. Next, we rebuilt the assembly and worked out how each part fits. Then we audited it piece by piece: how each shaft is guided, how every part is held, how the unit is sealed and lubricated, and we recorded the defects before changing anything. After that came the sizing: gears, shafts, bearings, efficiency and oil heating. Last, we redesigned what the checks showed was weak, and drew the complete set of drawings.",
         results:
           "A redesigned two-stage reducer where every shaft is properly guided, retained, sealed and lubricated, documented with a complete drawing set, a sizing study and an animation. It is a design-stage result: the improved version has not yet been manufactured or tested. The real lesson: strong gears are not enough. How the shafts are held, sealed and lubricated decides whether a machine survives.",
-        videoNote: "Animation of the redesigned assembly. On-screen labels are in French.",
+        videoNote: "3D model of the redesigned reducer. Music: “Impact Moderato”, Kevin MacLeod (incompetech.com), CC BY 4.0, shortened.",
         ctaTitle: "Questions about the drawings?",
         ctaBody:
           "This was a student project I mentored, so the 2D drawings and the sizing study are not disclosed here. If you have a question about them, write to me directly.",
