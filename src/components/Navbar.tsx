@@ -51,14 +51,9 @@ export function Navbar({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
       <div className="glass nav-pill relative mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full lg:max-xl:gap-2 border border-border pl-5 pr-2 sm:pl-6">
-        {/* The round mark where the bar is tight: phones, and 1024 to 1279px,
-            where the five entries need the room. The full logo elsewhere. */}
-        <span className="contents min-[440px]:max-lg:hidden xl:hidden">
-          <Logo href={L("/")} size="sm" variant="mark" className="shrink-0" />
-        </span>
-        <span className="hidden min-[440px]:max-lg:contents xl:contents">
-          <Logo href={L("/")} size="sm" className="shrink-0" />
-        </span>
+        {/* The round mark at every width (owner, 2026-12-24); the full logo is
+            in the footer. */}
+        <Logo href={L("/")} size="md" variant="mark" className="shrink-0" />
 
         <nav aria-label={dict.nav.primary} className="hidden items-center gap-0.5 lg:flex">
           <NavMenu label={m.work}>

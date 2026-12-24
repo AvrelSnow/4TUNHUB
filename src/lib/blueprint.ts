@@ -910,6 +910,20 @@ export const decisions: Decision[] = [
       "Fortune's direction: nothing can be bought yet, so the page should not talk about what comes later. It still says the charger is not built and its roller and chain have no guard.",
     status: "locked",
   },
+  {
+    decision:
+      "Five projects share one format, the machine page: charger, reducer, beans machine, shredder and wheelbarrow. The race car and the train brakes keep their page, and the project list stays as it is for now (owner, 2026-12-24).",
+    rationale:
+      "Chosen from HTML mockups. The film and the 3D model were too far down, large pictures did not name the parts, and nothing showed how far each project got. The format puts them first, names the parts, and shows the same five steps on every machine. Missing renders have fixed places, held by older renders and workshop photos until the final pictures arrive. Rules: docs/visual-experience.md, The machine page.",
+    status: "locked",
+  },
+  {
+    decision:
+      "The catalog shows the packs with a price as two large cards, machines to come as quieter wide ones, then the ebooks to come. The same ebooks block follows the catalog band on the home page, whose layout stays as it is (owner, 2026-12-24).",
+    rationale:
+      "Three equal cards did not tell what has a price from what is coming. The ebook covers carry subjects, not titles, because no book is announced yet. Rules: docs/visual-experience.md, The catalog and the ebooks.",
+    status: "locked",
+  },
 ];
 
 /* ============================================================

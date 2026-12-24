@@ -176,12 +176,13 @@ night stage, the beans machine on white.
 
 ## Structure
 
-- **Header**: a floating glass pill. What we do ▾ (for companies / for learners,
+- **Header**: a floating glass pill, with the round 4 mark at every width (owner,
+  2026-12-24; the full logo is in the footer). What we do ▾ (for companies / for learners,
   with a real project as the featured story) · Projects · Community · About ▾
   (with the live WhatsApp community as the featured card). Then sound, EN | FR,
   and one indigo action. Only live pages and real channels appear.
 - **Home**: hero → honest logo strip (the Hub's partner listed apart) → four
-  pillar tiles → projects rail → first machine pack → testimonials → closing band.
+  pillar tiles → projects rail → catalog → ebooks to come → testimonials → closing band.
 - **Closing band + footer**: one continuous indigo night in both themes. The band
   has the question on the left and, on the right, an atmosphere-lit action card
   above a real, named testimonial (picked per page; off on home, which prints all
@@ -260,7 +261,66 @@ order of each page: `story` in `src/lib/projects.ts`, words: the dictionaries.
 - **The opening takes a 3D render and an exploded view**: `opening.shot`,
   `opening.rendered`, `opening.exploded`. The exploded view opens on hover and
   with a button, and closes again. Tested with stand-in pictures.
-- A render may melt into the dark panel. A photograph is never faded.
+- A render may melt into the dark panel, or into a white page (`.melt`). A
+  photograph is never faded.
+
+### The machine page (owner, 2026-12-24)
+
+The format of the five machines: charger, reducer, beans machine, shredder,
+wheelbarrow. The race car and the train brakes have no `machine` in
+`src/lib/projects.ts` and keep the page above (owner, 2026-12-24). Code:
+`src/components/project/MachinePage.tsx`. The project list is unchanged.
+
+1. Opening: words left, machine right, where it stands in two short sentences,
+   "Turn it in 3D" and "Watch the film", and a switch that shows the parts.
+2. Four facts, under a line that says which machine they describe.
+3. A section bar that stays under the site's bar, with an amber way to the files.
+4. The problem; the parts named on one picture; the approach; the film.
+5. The result, then the same five steps on every project: 3D model,
+   calculations, drawings, built, tested. Done, partly done or not yet is said
+   by the shape of the line, by the words, and to a screen reader.
+6. The documents worth showing (`machine.docs`), never enlarged. `gallery`
+   stays the full record. No blurred drawings: the files band names the drawings.
+7. The files, with links to the pack and to the contact page; the next project.
+
+To move a project to it: add `machine` in `projects.ts`, `state` and `machine`
+in both dictionaries, and a part picture on white. A test checks that the words
+match in both languages and that every link exists.
+
+Without a pack in the catalog (`machine.product`), the way to the files becomes
+"Ask about it". Without a film or a 3D model, the page says it is coming soon.
+
+**Pictures still to come.** The renders of the beans machine, the shredder and
+the wheelbarrow have fixed names: `<machine>-white-opening`, `-exploded`,
+`-problem`, `-whole`, `-approach`, `-film`. `studio` in `projects.ts` shows each
+one as soon as it is listed in `project-pictures.ts`; until then a stand-in (an
+older render or a workshop photo) holds its place, with its own caption.
+`node scripts/machine-pictures/import.mjs <machine> <folder>` checks finished
+renders, converts them and lists them. `whole` comes with `points.json`: where
+the five named parts are. The render prompts are kept on the owner's computer,
+not here: they come with private drawings.
+
+### The catalog and the ebooks (owner, 2026-12-24)
+
+Chosen from two searches of real shops. Kept: large light cards for few
+products, a quieter shape for what is not ready, one cover template for a
+series of books. Left out: one band per machine (it repeats the product pages)
+and equal tiles (nothing tells what is for sale from what is coming).
+
+- Catalog: the packs with a price are two large cards; a machine without a
+  `product` in `src/lib/catalog.ts` is one wide quiet card, and moves up on its
+  own when it gets one. A card shows three lines of the pack's own file list
+  (`holds`), never words of its own. "Payment is not open yet" is said once,
+  at the top; take `catalog.payment` out when it opens.
+- Pointing at a card shows the machine with its parts apart (`open`). A touch
+  screen neither shows nor downloads that second picture. 3D pictures only.
+- Ebooks: one block, `src/components/catalog/Ebooks.tsx`, on the home page and
+  in the catalog. The covers are drawn in code and carry subjects, never
+  titles, dates or reader numbers: no book is announced before it exists. Its
+  link goes to the sign-up form of the footer (`KEEP_POSTED`).
+- Home page: same layout and order. The five photographs lead to their
+  projects and say which one on hover; photographs have a fine edge; white
+  bands hand over to grey ones without a line; the catalog machine opens.
 
 ## Link-preview card and home-screen icon
 

@@ -17,6 +17,7 @@ type Machine3D = {
 
 const CHARGER = "/3d/pedal-power-charger";
 const REDUCER = "/3d/helical-gear-reducer";
+const BEANS = "/3d/beans-unwrapping-machine";
 
 /** Gives the same name to every part of one kind: brg-1, brg-2... */
 const each = (kind: string, count: number, name: string) => Object.fromEntries(Array.from({ length: count }, (_, i) => [`${kind}-${i + 1}`, name]));
@@ -64,6 +65,21 @@ export const machines3d: Record<string, Machine3D> = {
         "housing-1": "Carter", "cover_input-1": "Couvercle d'entrée", "cover_output-1": "Couvercle de sortie", "filler_cover-1": "Couvercle de remplissage", "breather-1": "Reniflard", "drain-1": "Bouchon de vidange", "sight-1": "Voyant d'huile", cut: "Carter en coupe",
         "gear_57-1": "Roue de sortie, 57 dents", "gear_47-1": "Roue intermédiaire, 47 dents", "pinion_shaft_17-1": "Arbre intermédiaire, pignon de 17 dents", "input_pinion_shaft-1": "Arbre d'entrée, pignon de 27 dents", "output_shaft-1": "Arbre de sortie",
         ...each("brg", 18, "Roulement à billes à contact oblique"), ...each("clip", 12, "Circlip"), ...each("ring", 6, "Bague entretoise"), ...each("key", 3, "Clavette"), ...each("seal", 2, "Joint d'arbre"), "bolt_M8-1": "Vis M8", "bolt_M16-1": "Vis M16",
+      },
+    },
+  },
+  "beans-unwrapping-machine": {
+    glb: `${BEANS}/model.glb`,
+    megabytes: 3.3,
+    poster: `${BEANS}/front.webp`,
+    names: {
+      en: {
+        cover: "Cover with the hopper", concave: "Inner part of the cover", shaft: "Main shaft and its blades", bearing_a: "Flange bearing", bearing_b: "Flange bearing",
+        drive: "Pulleys and belts", fan: "Fan", motor: "Motor", frame: "Frame and cylinder",
+      },
+      fr: {
+        cover: "Couvercle avec la trémie", concave: "Pièce intérieure du couvercle", shaft: "Arbre principal et ses lames", bearing_a: "Palier à bride", bearing_b: "Palier à bride",
+        drive: "Poulies et courroies", fan: "Ventilateur", motor: "Moteur", frame: "Châssis et cylindre",
       },
     },
   },

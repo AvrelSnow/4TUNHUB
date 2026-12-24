@@ -1,6 +1,36 @@
 # Next session: start here
 
-_Last updated 2026-12-22. State of the project: `docs/PROJECT-STATE.md`. Plan and decisions: `/blueprint`._
+_Last updated 2026-12-24. State of the project: `docs/PROJECT-STATE.md`. Plan and decisions: `/blueprint`._
+
+## Section redesign, 2026-12-24 (on the preview branch, NOT live)
+
+Order set by the owner: Projects, home page, catalog, then About and the rest, Academy last.
+Branch: `claude/pedal-power-walkthrough-video-ad06df` (PR #23). `main` is untouched.
+
+Done, English and French:
+
+- **Machine page** on five projects: charger, reducer, beans machine, shredder, wheelbarrow.
+  The race car and the train brakes keep their page. Missing renders have fixed places, held by
+  older pictures and workshop photos; `scripts/machine-pictures/import.mjs` brings the final ones in.
+- **Catalog**: two large cards for the packs with a price, one wide card for the wheelbarrow,
+  then the ebooks to come. Payment is still closed.
+- **Home page**: same layout; photographs lead to their projects; "Our ebooks, coming soon"
+  after the catalog band.
+- **Top bar**: the round 4 mark at every width; the full logo stays in the footer.
+- Rules: `docs/visual-experience.md`, "The machine page" and "The catalog and the ebooks".
+
+Next, asked by the owner on 2026-12-24:
+
+1. **Community page** (`src/app/[locale]/community/page.tsx`): redesign, same method (audit,
+   mockups, his choice, then code).
+2. **Cart page**: a page of its own that lists what was added. Today the cart is a side panel
+   (`src/components/cart/CartButton.tsx`, store in `src/lib/cart.ts`).
+3. **Cart counter in red**: 1 pack shows 1, 2 packs show 2. The counter exists, in amber.
+   A pack is in the cart once or not at all, so it counts different packs.
+
+Then: project list (three mockups shown, not chosen), About pages, Academy last.
+
+The open questions for the owner are in his private notes, not here.
 
 ## Where things stand
 

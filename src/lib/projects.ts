@@ -12,6 +12,8 @@
  */
 
 import type { Locale } from "@/lib/i18n/config";
+import { pictureSizes } from "@/lib/project-pictures";
+import machinePoints from "./machine-points.json" with { type: "json" };
 
 export type ProjectCategory =
   | "simulation"
@@ -33,11 +35,12 @@ export type StoryPart = "problem" | "approach" | "results";
  *   paper   a plot or a sheet: shown whole on the page, never cropped
  *   whole   a photo or a render that must not lose its edges
  *   framed  a small photo, shown whole at a size where it stays sharp
+ *   tint    a render on white, set on Ghost White so its edges show
  * plate   · one picture across the whole screen; `focus` is its object-position.
  */
 export type StoryBlock =
   | { kind: "chapter"; part: StoryPart; layout: "statement" }
-  | { kind: "chapter"; part: StoryPart; layout: "right" | "left" | "under"; shot: string; paper?: boolean; whole?: boolean; framed?: boolean }
+  | { kind: "chapter"; part: StoryPart; layout: "right" | "left" | "under"; shot: string; paper?: boolean; whole?: boolean; framed?: boolean; tint?: boolean }
   | { kind: "plate"; shot: string; focus?: string };
 
 /**
@@ -58,6 +61,31 @@ export type Opening = {
   rendered?: boolean;
 };
 
+type Point = { at: [x: number, y: number]; label: [x: number, y: number] };
+
+/** How far the work got at one step: done, partly done, not yet. */
+export type Step = "yes" | "part" | "no";
+
+/**
+ * The machine page (owner, 2026-12-24): one format for every machine. The race
+ * car and the train brakes have no `machine`: they keep the earlier page.
+ * Its words are under `machine` in the dictionaries, in the same order.
+ */
+export type Machine = {
+  /** One picture with its parts named. Positions are % of the picture: `at` the
+      point on the machine, `label` the middle of its name (outside a narrow
+      picture: below 0 or above 100). `photo`: not a render on white. */
+  parts: { shot: string; points: Point[]; photo?: boolean };
+  /** 3D model, calculations, drawings, built, tested. */
+  steps: [Step, Step, Step, Step, Step];
+  /** The sheets worth showing, by file name. `gallery` stays the full record. */
+  docs: string[];
+  /** Its page in the catalog. Without one, the files are a question by message. */
+  product?: string;
+  /** The project offered at the bottom of the page. */
+  next: string;
+};
+
 export type Project = {
   slug: string;
   category: ProjectCategory;
@@ -70,6 +98,7 @@ export type Project = {
   gallery?: string[];
   opening: Opening;
   story: StoryBlock[];
+  machine?: Machine;
   /** True when `image` illustrates the subject but isn't the engineer's own output. */
   imageIllustrative?: boolean;
   /** Self-hosted animation (public/videos/…), one file per language when it has
@@ -103,6 +132,40 @@ export const projectDetailPath = (slug: string) => `${PROJECT_DETAIL_BASE}/${slu
 export const pictureSrc = (name: string) => `${IMG}/${name}.webp`;
 export const pictureName = (src: string) => src.slice(IMG.length + 1, -".webp".length);
 
+const has = (name: string) => name in pictureSizes;
+
+/**
+ * The studio renders of a machine, by file name: `beans-white-opening`,
+ * `-exploded`, `-problem`, `-whole`, `-approach`, `-film`. Each one takes its
+ * place on the page as soon as it is there; until then, `until` stands in.
+ * scripts/machine-pictures/import.mjs brings them in.
+ */
+const studio = (name: string) => ({
+  /** The closed and the opened view share one camera, so they change together. */
+  opening: (until: Opening): Opening =>
+    has(`${name}-opening`)
+      ? { layout: "cover", shot: `${name}-opening`, exploded: has(`${name}-exploded`) ? `${name}-exploded` : undefined, rendered: true }
+      : until,
+  chapter: (part: "problem" | "approach", until: string, photo?: boolean): StoryBlock => ({
+    kind: "chapter",
+    part,
+    layout: part === "problem" ? "right" : "left",
+    whole: true,
+    ...(has(`${name}-${part}`) ? { shot: `${name}-${part}`, tint: true } : { shot: until, tint: !photo }),
+  }),
+  parts: (until: Machine["parts"]): Machine["parts"] =>
+    has(`${name}-whole`) ? { shot: `${name}-whole`, points: (machinePoints as unknown as Record<string, Point[]>)[name] } : until,
+  /** One film per language, and its still. */
+  film: (until?: Project["video"]): Project["video"] =>
+    has(`${name}-film`)
+      ? { src: { en: `/videos/${name}-film-en.mp4`, fr: `/videos/${name}-film-fr.mp4` }, poster: `${IMG}/${name}-film.webp` }
+      : until,
+});
+
+const shredder = studio("shredder-white");
+const wheelbarrow = studio("wheelbarrow-white");
+const beans = studio("beans-white");
+
 export const projects: Project[] = [
   {
     slug: "fsae-race-car",
@@ -129,12 +192,33 @@ export const projects: Project[] = [
     /** Sheets 1 and 7 to 14 were readable drawings: now offered on request. */
     gallery: [2, 3, 4, 5, 6].map((n) => `${IMG}/banana-${n}.webp`),
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/banana-plan-${i + 1}.webp`),
-    opening: { layout: "cover" },
+    /**
+     * Workshop photos stand in for the renders. shredder-photo is banana-hero
+     * with the names on the banner blurred.
+     */
+    video: shredder.film(),
+    opening: shredder.opening({ layout: "cover", shot: "shredder-photo" }),
     story: [
-      { kind: "chapter", part: "problem", layout: "statement" },
-      { kind: "chapter", part: "approach", layout: "left", shot: "banana-3", paper: true },
-      { kind: "chapter", part: "results", layout: "under", shot: "banana-2", paper: true },
+      shredder.chapter("problem", "shredder-chamber", true),
+      shredder.chapter("approach", "shredder-drive", true),
+      { kind: "chapter", part: "results", layout: "right", shot: "shredder-workshop", framed: true },
     ],
+    machine: {
+      parts: shredder.parts({
+        shot: "shredder-photo",
+        photo: true,
+        points: [
+          { at: [38, 22], label: [-38, 14] },
+          { at: [63.7, 30.7], label: [138, 20] },
+          { at: [67.7, 50], label: [138, 48] },
+          { at: [77, 77], label: [138, 80] },
+          { at: [43.5, 71], label: [-38, 70] },
+        ],
+      }),
+      steps: ["yes", "yes", "yes", "yes", "yes"],
+      docs: ["banana-2", "banana-5", "banana-3", "banana-4"],
+      next: "motorised-wheelbarrow",
+    },
     featured: true,
   },
   {
@@ -162,12 +246,29 @@ export const projects: Project[] = [
     /** Sheets 1 to 3 were readable drawings: now offered on request. */
     gallery: [4, 5, 6, 7, 8].map((n) => `${IMG}/wheelbarrow-${n}.webp`),
     lockedPlans: Array.from({ length: 3 }, (_, i) => `${IMG}/wheelbarrow-plan-${i + 1}.webp`),
-    opening: { layout: "wide" },
+    /** Two small renders of the 3D model and a workshop photo stand in for the studio renders. */
+    video: wheelbarrow.film(),
+    opening: wheelbarrow.opening({ layout: "cover", shot: "wheelbarrow-5", rendered: true }),
     story: [
-      { kind: "chapter", part: "problem", layout: "statement" },
-      { kind: "chapter", part: "approach", layout: "statement" },
-      { kind: "chapter", part: "results", layout: "statement" },
+      wheelbarrow.chapter("problem", "wheelbarrow-6"),
+      wheelbarrow.chapter("approach", "wheelbarrow-tray", true),
+      { kind: "chapter", part: "results", layout: "right", shot: "wheelbarrow-hero", framed: true },
     ],
+    machine: {
+      parts: wheelbarrow.parts({
+        shot: "wheelbarrow-5",
+        points: [
+          { at: [88, 9], label: [107, 5] },
+          { at: [38, 24], label: [-5, 12] },
+          { at: [33, 73], label: [-4, 68] },
+          { at: [50.5, 61], label: [66, 92] },
+          { at: [90, 50], label: [106, 70] },
+        ],
+      }),
+      steps: ["yes", "no", "yes", "yes", "yes"],
+      docs: ["wheelbarrow-4", "wheelbarrow-8", "wheelbarrow-7"],
+      next: "pedal-power-charger",
+    },
   },
   {
     slug: "pedal-power-charger",
@@ -192,11 +293,26 @@ export const projects: Project[] = [
      */
     opening: { layout: "cover", shot: "charger-white-opening", exploded: "charger-white-exploded", rendered: true },
     story: [
-      { kind: "chapter", part: "problem", layout: "right", shot: "charger-white-station", whole: true },
-      { kind: "plate", shot: "charger-white-plate" },
-      { kind: "chapter", part: "approach", layout: "left", shot: "charger-white-drive", whole: true },
+      { kind: "chapter", part: "problem", layout: "right", shot: "charger-white-station", whole: true, tint: true },
+      { kind: "chapter", part: "approach", layout: "left", shot: "charger-white-drive", whole: true, tint: true },
       { kind: "chapter", part: "results", layout: "right", shot: "pedal-workshop-2023", framed: true },
     ],
+    machine: {
+      parts: {
+        shot: "charger-white-whole",
+        points: [
+          { at: [26.8, 74.6], label: [9, 50] },
+          { at: [34, 41], label: [14, 17] },
+          { at: [80, 20], label: [91, 42] },
+          { at: [43, 61.5], label: [63, 95] },
+          { at: [61.5, 68.1], label: [86, 81] },
+        ],
+      },
+      steps: ["yes", "yes", "yes", "part", "no"],
+      docs: ["pedal-7", "pedal-8", "pedal-6", "charger-white-phones"],
+      product: "pedal-power-charger",
+      next: "helical-gear-reducer",
+    },
   },
   {
     slug: "beans-unwrapping-machine",
@@ -206,22 +322,36 @@ export const projects: Project[] = [
     image: `${IMG}/beans-hero.webp`,
     /** Sheets 5 and 6 were readable drawings: now offered on request. */
     gallery: [1, 2, 3, 4, 7, 8, 9, 10].map((n) => `${IMG}/beans-${n}.webp`),
-    video: { src: "/videos/beans-unwrapping-machine.mp4", poster: `${IMG}/beans-poster.webp` },
+    /** The still is a render: the film of 2023 has a working note written on it. */
+    video: beans.film({ src: "/videos/beans-unwrapping-machine.mp4", poster: `${IMG}/beans-13.webp` }),
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/beans-plan-${i + 1}.webp`),
     /**
-     * Laid out like the pedal charger. beans-11 to beans-15 are STAND-INS taken
-     * from the web model, painted like the machine as built: the final renders
-     * replace them file for file, from the same cameras
-     * (scripts/stand-ins/shots.json, brief in docs/renders/beans-render-brief.md).
+     * beans-11 to beans-15 are STAND-INS taken from the web model, painted like
+     * the machine as built (cameras in scripts/stand-ins/shots.json).
      * The result keeps the workshop photo: the proof is the real machine.
      */
-    opening: { layout: "cover", shot: "beans-11", exploded: "beans-12", rendered: true },
+    opening: beans.opening({ layout: "cover", shot: "beans-11", exploded: "beans-12", rendered: true }),
     story: [
-      { kind: "chapter", part: "problem", layout: "right", shot: "beans-13", whole: true },
-      { kind: "plate", shot: "beans-14" },
-      { kind: "chapter", part: "approach", layout: "left", shot: "beans-15", whole: true },
-      { kind: "chapter", part: "results", layout: "right", shot: "beans-hero" },
+      beans.chapter("problem", "beans-14"),
+      beans.chapter("approach", "beans-15"),
+      { kind: "chapter", part: "results", layout: "right", shot: "beans-hero", framed: true },
     ],
+    machine: {
+      parts: beans.parts({
+        shot: "beans-13",
+        points: [
+          { at: [41, 34], label: [11, 24] },
+          { at: [71, 14], label: [89, 11] },
+          { at: [69, 41], label: [89, 42] },
+          { at: [65, 81], label: [87, 80] },
+          { at: [30, 52], label: [11, 60] },
+        ],
+      }),
+      steps: ["yes", "yes", "yes", "yes", "part"],
+      docs: ["beans-10", "beans-3", "beans-2", "beans-1"],
+      product: "beans-unwrapping-machine",
+      next: "banana-pseudostem-shredder",
+    },
   },
   {
     /**
@@ -235,24 +365,38 @@ export const projects: Project[] = [
     year: "2026",
     tools: ["Reverse engineering", "SolidWorks", "AutoCAD", "Blender"],
     image: `${IMG}/reducer-photo.webp`,
-    gallery: [`${IMG}/reducer-photo.webp`, `${IMG}/reducer-12.webp`],
+    gallery: ["photo", 1, 2, 4].map((n) => `${IMG}/reducer-${n}.webp`),
     video: {
       src: { en: "/videos/gear-reducer-walkthrough-en.mp4", fr: "/videos/gear-reducer-walkthrough-fr.mp4" },
       poster: `${IMG}/reducer-film.webp`,
     },
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/reducer-plan-${i + 1}.webp`),
     /**
-     * Laid out like the pedal charger. reducer-11 to reducer-15 are renders of
-     * the redesigned unit on a white studio. Not built yet, so the result stays
-     * a statement, with no picture.
+     * reducer-11 to reducer-15 are the final renders of the redesigned unit on
+     * a white studio; 11 and 12 share one camera. Not built yet, so the photo
+     * beside the result is the unit as it arrived, and its caption says so.
      */
-    opening: { layout: "cover", shot: "reducer-11", rendered: true },
+    opening: { layout: "cover", shot: "reducer-11", exploded: "reducer-12", rendered: true },
     story: [
-      { kind: "chapter", part: "problem", layout: "right", shot: "reducer-13", whole: true },
-      { kind: "plate", shot: "reducer-14" },
-      { kind: "chapter", part: "approach", layout: "left", shot: "reducer-15", whole: true },
-      { kind: "chapter", part: "results", layout: "statement" },
+      { kind: "chapter", part: "problem", layout: "right", shot: "reducer-13", whole: true, tint: true },
+      { kind: "chapter", part: "approach", layout: "left", shot: "reducer-15", whole: true, tint: true },
+      { kind: "chapter", part: "results", layout: "right", shot: "reducer-photo", framed: true },
     ],
+    machine: {
+      parts: {
+        shot: "reducer-14",
+        points: [
+          { at: [45, 37], label: [15, 20] },
+          { at: [33.6, 52], label: [11, 62] },
+          { at: [45, 71], label: [18, 90] },
+          { at: [71, 47], label: [87, 28] },
+          { at: [60.5, 76], label: [86, 84] },
+        ],
+      },
+      steps: ["yes", "yes", "yes", "no", "no"],
+      docs: ["reducer-1", "reducer-2", "reducer-4"],
+      next: "beans-unwrapping-machine",
+    },
     onPaper: true,
   },
 ];

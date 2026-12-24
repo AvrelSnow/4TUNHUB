@@ -129,7 +129,7 @@ const en = {
     catalog: {
       eyebrow: "Catalog",
       title: "Our machines, as files you can build from.",
-      body: "See our machines in 3D and what a pack will hold. Our ebooks are on the way.",
+      body: "See our machines in 3D and what a pack will hold.",
       cta: "See the catalog",
     },
 
@@ -240,6 +240,23 @@ const en = {
       plansBadge: "Write to see",
       engineer: "Engineer",
     },
+    /** The machine page. */
+    machine: {
+      nav: "Sections of this page",
+      sections: { problem: "Problem", parts: "Parts", approach: "Approach", film: "Film", result: "Result", documents: "Documents" },
+      getFiles: "Get the files",
+      /** No pack in the catalog: the files are a question, by message. */
+      ask: "Ask about it",
+      modelSoon: "3D model: coming soon",
+      filmSoon: "The film is coming soon.",
+      watchFilm: "Watch the film",
+      partsTitle: "Part by part",
+      stepsTitle: "How far it got",
+      steps: ["3D model", "Calculations", "Drawings", "Built", "Tested"],
+      stepStates: { yes: "done", part: "partly done", no: "not done" },
+      seePack: "See the pack",
+      next: "Next project",
+    },
     items: {
       "fsae-race-car": {
         title: "Formula FSAE car design",
@@ -284,18 +301,39 @@ const en = {
           "One disc, one belt, little to maintain.",
           "Tested in the lab on real pseudostem.",
         ],
+        state: ["Built in 2025.", "Tested in the laboratory."],
         facts: [
           { label: "Cutter", value: "1 disc" },
           { label: "Drive", value: "Belt" },
           { label: "Tested on", value: "Real pseudostem" },
           { label: "Where", value: "University of Douala" },
         ],
+        machine: {
+          factsTitle: "The prototype",
+          parts: [
+            { name: "Shredding chamber", value: "It holds the blade disc" },
+            { name: "Driven pulley", value: "It turns the disc shaft" },
+            { name: "Belt", value: "Flexible drive, little maintenance" },
+            { name: "Electric motor", value: "At the foot of the frame" },
+            { name: "Collecting box", value: "The shredded stem falls here" },
+          ],
+          steps: ["Made in SolidWorks", "Shaft, blades, bearings, frame", "A2 sheets and parts list", "One prototype", "In the laboratory, on real stem"],
+          files: [
+            { name: "Drawings", value: "A2 sheets" },
+            { name: "Parts list", value: "Complete" },
+            { name: "Kinematic scheme", value: "On this page" },
+          ],
+        },
         problem:
           "Cameroon is a leading banana producer, yet the fibrous pseudostem left after harvest is routinely burned or dumped — lost biomass and needless waste. The shredding equipment on offer is either imported at high cost or built for conditions that don't match local realities. What was needed was a machine designed from the ground up to be built with locally available materials and tooling.",
         approach:
           "I supervised the project alongside Dr. Betene Achille at the University of Douala, guiding students from constraint analysis to prototype. We chose a mono-disc, belt-driven architecture for simplified construction, flexible power transmission, a compact footprint and low maintenance, then sized it rigorously — shaft dimensioning, blade geometry, bearing selection and frame rigidity — to handle real pseudostem.",
         results:
           "The machine was validated in laboratory trials that confirmed its shredding effectiveness on actual pseudostem, and fully documented — bill of materials, A2 drawings and kinematic scheme — for local manufacture and replication. It proved that high-impact agricultural machinery doesn't need industrial tools or imported parts, only rigorous engineering applied to accessible means.",
+        ctaTitle: "Want the drawings?",
+        ctaBody:
+          "The 2D drawings are not published here. If you want them, write to me directly and we will agree on the payment.",
+        cta: "Write to me",
       },
       "locomotive-braking-analysis": {
         title: "Reverse engineering of train braking systems",
@@ -330,30 +368,69 @@ const en = {
           "Weld, cut, try it, correct it.",
           "Three weeks of work, and less effort for the operator.",
         ],
+        state: ["Built in 2024.", "Tried by its users."],
         facts: [
           { label: "Time to build", value: "3 weeks" },
           { label: "Fits users from", value: "1.5 to 1.9 m" },
           { label: "Engine", value: "Reconditioned petrol scooter" },
           { label: "Made", value: "Entirely by hand" },
         ],
+        machine: {
+          factsTitle: "The wheelbarrow as built",
+          parts: [
+            { name: "Handles", value: "For users from 1.5 to 1.9 m" },
+            { name: "Tray", value: "Welded by hand" },
+            { name: "Scooter engine", value: "Petrol, reconditioned" },
+            { name: "Engine wheel", value: "35 to 40 cm, it came with the engine" },
+            { name: "Rolling support", value: "Two wheels behind the frame" },
+          ],
+          steps: ["Made after the build", "None: sized by trial", "Made after the build", "By hand, in three weeks", "By users from 1.50 to 1.90 m"],
+          files: [
+            { name: "Drawings", value: "Assembly, frame, wheels" },
+            { name: "3D model", value: "Made after the build" },
+          ],
+        },
         problem:
           "On Cameroon's building sites and farms, a manual wheelbarrow demands heavy, sustained effort — it tires workers fast and excludes anyone with less upper-body strength. The brief: a motorised wheelbarrow that's easy and comfortable to use across heights from 1.5 m to 1.9 m, on a tight budget, and with no 3D modelling or simulation tools available.",
         approach:
           "Purely hands-on engineering — welding, cutting and assembling the frame from measurement and iteration, with no CAD or FEA to fall back on; every decision made physically and corrected in the workshop. A three-week sourcing hunt landed a reconditioned petrol scooter engine with a pre-mounted 35–40 cm wheel, ideal for the height range. When a collaborator, Badou, flagged that shorter users were poorly served and an adjustable mechanism blew the budget, the fix was to enlarge the wheel diameter — raising the whole frame just enough. A constraint became a design principle.",
         results:
           "Completed in three weeks and validated as comfortable for men from 1.75–1.90 m and women from 1.50–1.90 m, the engine cutting operator effort and extending working time well beyond a manual barrow. The real lesson was about tool scope: a CAD-and-simulation route would have added four to six weeks here for no proportional gain. The 3D models and drawings on this page were made after the build, to document it. The right tool is the one the job actually needs.",
+        mainCaption: "Photo: the wheelbarrow as built",
+        ctaTitle: "Want the drawings?",
+        ctaBody:
+          "The 2D drawings are not published here. If you want them, write to me directly and we will agree on the payment.",
+        cta: "Write to me",
       },
       "pedal-power-charger": {
         title: "Pedal-power mobile phone charger",
         outcome:
           "A bicycle that charges phones where power is unreliable: a prototype built in 2023, then a new 3D design for a normal adult bicycle.",
-        lead: "Built in 2023, then redesigned as a 3D model for a normal adult bicycle.",
+        lead: "A bicycle that charges phones when the power is out.",
+        state: ["Built in 2023.", "New version in 3D, not built yet."],
         facts: [
-          { label: "2023 machine built in", value: "3 weeks" },
-          { label: "2023 machine shown at", value: "HTTTC Festival" },
-          { label: "New 3D design, wheels", value: "26-inch" },
-          { label: "New 3D design, base", value: "2.29 m" },
+          { label: "Charges", value: "2 phones" },
+          { label: "Electrical output", value: "10 W" },
+          { label: "Bicycle wheels", value: "26 inches" },
+          { label: "Length of the base", value: "2.29", unit: "m" },
         ],
+        machine: {
+          factsTitle: "New 3D version, design values",
+          parts: [
+            { name: "Generator", value: "24 V, 100 W. The rear tyre turns it." },
+            { name: "Adult bicycle", value: "26-inch wheels" },
+            { name: "Cabinet", value: "Two phones charge here" },
+            { name: "Chain", value: "96 links, on 38 and 14 teeth" },
+            { name: "Steel base", value: "2,290 mm long" },
+          ],
+          steps: ["Adult version, 330 components", "Done for the adult size", "34 sheets for the adult version", "The 2023 version only", "Adult version: not yet"],
+          files: [
+            { name: "Drawings", value: "34 sheets, PDF and DWG" },
+            { name: "3D model", value: "SOLIDWORKS 2023" },
+            { name: "Build and user manual", value: "64 pages, PDF" },
+            { name: "Calculations", value: "Word, Python, text" },
+          ],
+        },
         mainCaption: "Photo: the 2023 prototype in the workshop",
         headlines: [
           "Power cuts left students unable to charge their phones.",
@@ -364,13 +441,13 @@ const en = {
           "Frequent power cuts at the University of Douala regularly left students unable to charge their phones. In 2023, I led a team of three at HTTTC with a hard goal: design and build a human-powered charger in three weeks for the Science & Engineering Festival, on a tight budget.",
         /** Two machines, never mixed: the 2023 one was built, the adult one is a 3D model. */
         approach:
-          "The 2023 machine. Most of the effort went into the welded frame, with the electronics inside the structure. We sized the stand for a 100 kg rider on a 10 kg bicycle: 1,079.1 N in total. FEA showed stress concentrations at critical joints above 800 N, so I added gussets there.\n\nThe adult version. I then redesigned the machine around a normal adult bicycle with 26-inch wheels. The base is now 2,290 mm long, and the chain has 96 links on 38 and 14 teeth. The calculations and the 34 drawing sheets were done for this size. The 3D model weighs 95.3 kg.",
+          "The 2023 machine. We sized the stand for a 100 kg rider on a 10 kg bicycle: 1,079.1 N in total. FEA showed stress concentrations at critical joints above 800 N, so I added gussets there.\n\nThe adult version. I then redesigned the whole machine around a normal adult bicycle. From the 3D model, its mass is 95.3 kg.",
         results:
-          "The photo shows the 2023 prototype, presented at the HTTTC Festival. The adult version is a 3D model for two phones, with its calculations, drawings and manual. It has not been built, so its figures are design values, not measurements.",
+          "The photo shows the 2023 prototype, presented at the HTTTC Festival. The adult version has not been built, so its figures are design values, not measurements.",
         videoNote: "3D model of the adult version, with calculated values. Music: “Inspired”, Kevin MacLeod (incompetech.com), CC BY 4.0, shortened.",
-        ctaTitle: "Want the drawings?",
+        ctaTitle: "The complete files are in the catalog.",
         ctaBody:
-          "The files of the adult version are in the catalog. Payment is not open yet. Write to me if you have a question.",
+          "The files of the adult version: study it, change it, build it. Payment is not open yet.",
         cta: "Write to me",
       },
       "beans-unwrapping-machine": {
@@ -383,12 +460,30 @@ const en = {
           "Blades tuned to free the beans without breaking them.",
           "It can be built and maintained where it is needed.",
         ],
+        state: ["Built in 2023.", "Its yield is a design target."],
         facts: [
           { label: "Yield target", value: "70%+" },
           { label: "Blade spacing", value: "5 cm" },
           { label: "Blades set every", value: "120°" },
           { label: "Made for", value: "Small farmers" },
         ],
+        machine: {
+          factsTitle: "Design values",
+          parts: [
+            { name: "Shaft and blades", value: "Blades every 120°, 5 cm apart" },
+            { name: "Cover", value: "It carries the hopper" },
+            { name: "Pulleys and belts", value: "A double-groove pulley drives shaft and fan" },
+            { name: "Motor", value: "Another model than the 1.1 kW planned" },
+            { name: "Frame and trough", value: "Steel, kept light to be moved" },
+          ],
+          steps: ["Complete machine", "Blade speed and motor torque", "In the pack", "One machine", "Force to open a pod"],
+          files: [
+            { name: "Drawings", value: "PDF and DWG" },
+            { name: "3D model", value: "SOLIDWORKS and STEP" },
+            { name: "Parts list", value: "PDF and Excel" },
+            { name: "How we designed it", value: "Video" },
+          ],
+        },
         problem:
           "During a visit to Maroua in northern Cameroon, I watched farmers unwrap beans entirely by hand — slow, punishing work that throttled their output. Machinery to do it was either unavailable locally or unaffordable for small and medium producers. Any real solution had to suit rural Central Africa: limited materials, no specialist maintenance, portability across dispersed communities — while still reaching a yield of more than 70%, cutting operator effort and meeting health-and-safety requirements on a tight budget.",
         approach:
@@ -396,9 +491,9 @@ const en = {
         results:
           "A machine that meets its performance targets and can genuinely be built and maintained where it's needed. Working with Nepitimbaye, Grace and Tatsinda drove home that engineering in constrained environments has to absorb real-world unpredictability — and that setting teammates up through patient onboarding beats shouldering every task alone.",
         videoNote: "The project's own animation. On-screen text is in English.",
-        ctaTitle: "Want the drawings?",
+        ctaTitle: "The complete files are in the catalog.",
         ctaBody:
-          "The 2D drawings are not published here. If you want them, write to me directly and we will agree on the payment.",
+          "The files of the machine: study it, change it, build it. Payment is not open yet.",
         cta: "Write to me",
       },
       "helical-gear-reducer": {
@@ -411,12 +506,30 @@ const en = {
           "We rebuilt it in 3D, then questioned every part.",
           "Every shaft now guided, retained, sealed and lubricated.",
         ],
+        state: ["Design finished.", "Not built yet."],
         facts: [
           { label: "Stages", value: "2" },
           { label: "Drawings received", value: "None" },
           { label: "Overall ratio", value: "5.84" },
-          { label: "Status", value: "Design stage, not built yet" },
+          { label: "My role", value: "Mentor" },
         ],
+        machine: {
+          factsTitle: "The redesigned unit",
+          parts: [
+            { name: "Output wheel", value: "57 teeth" },
+            { name: "Ball bearings", value: "Angular contact" },
+            { name: "Intermediate shaft", value: "17-tooth pinion" },
+            { name: "Input shaft", value: "27-tooth pinion" },
+            { name: "Intermediate wheel", value: "47 teeth" },
+          ],
+          steps: ["Every part modelled", "Gears, shafts, bearings, heat", "Complete set", "Not yet", "Not yet"],
+          files: [
+            { name: "3D model", value: "On this site" },
+            { name: "Film", value: "On this page" },
+            { name: "2D drawings", value: "Not published" },
+            { name: "Sizing study", value: "Not published" },
+          ],
+        },
         problem:
           "During an internship, a student was asked to study an industrial speed reducer. It had already been taken apart, and nobody had shown how it came apart or how it went back together: no drawings, no record of the assembly order and, at first, not even the motor power. What remained was a set of parts, workshop photos and hand sketches. The internship ended with the problem still open. My job was to mentor the student towards a better version.",
         approach:
@@ -442,7 +555,17 @@ const en = {
         /** What each part says, set large above it: problem, approach, result. */
         headlines: string[];
         /** Key facts under the opening. Each one is stated in the story below. */
-        facts: { label: string; value: string }[];
+        facts: { label: string; value: string; unit?: string }[];
+        /** Where the machine stands, in two short sentences. */
+        state?: [string, string];
+        /** The words of the machine page, in the order of `machine` in src/lib/projects.ts. */
+        machine?: {
+          /** Says which machine the facts describe. */
+          factsTitle: string;
+          parts: { name: string; value: string }[];
+          steps: string[];
+          files: { name: string; value: string }[];
+        };
         /** The approach as a list, when the work is a set of separate systems. */
         systems?: string[];
         mainCaption?: string;
@@ -466,16 +589,49 @@ const en = {
       "charger-white-whole": "3D model, adult version: the whole machine, three-quarter view",
       "charger-white-phones": "3D model, adult version: two phones on the wooden shelf",
       "charger-white-electronics": "3D model, adult version: the electronics, seen from above without the shelf",
-      "banana-2": "Cutting tests at four blade angles",
+      "banana-2": "Cutting tests at four angles of the pendulum",
+      "banana-4": "How the disc cuts the stem",
+      "banana-5": "The pendulum used for the cutting tests",
+      "shredder-photo": "Photo: the prototype in the workshop",
+      "shredder-chamber": "Photo: the blade disc, seen through the opening of the chamber",
+      "shredder-drive": "Photo: the drive side, with its pulleys, belt, bearing and motor",
+      "shredder-workshop": "Photo: the prototype, seen from the front",
+      "shredder-white-opening": "3D model: the whole shredder",
+      "shredder-white-exploded": "3D model: the parts moved apart",
+      "shredder-white-problem": "3D model: the opening where the stem goes in, and the blade disc",
+      "shredder-white-whole": "3D model: the whole shredder, three-quarter view",
+      "shredder-white-approach": "3D model: the drive side, with its pulleys, belt, bearing and motor",
+      "wheelbarrow-5": "3D model: the whole wheelbarrow",
+      "wheelbarrow-6": "3D model: the engine under the tray",
+      "wheelbarrow-tray": "Photo: the tray and the frame during the build",
+      "wheelbarrow-white-opening": "3D model: the whole wheelbarrow",
+      "wheelbarrow-white-exploded": "3D model: the parts moved apart",
+      "wheelbarrow-white-problem": "3D model: the engine and its wheel, under the tray",
+      "wheelbarrow-white-whole": "3D model: the whole wheelbarrow, three-quarter view",
+      "wheelbarrow-white-approach": "3D model: the frame, the tray and the handles",
       "banana-3": "How the power reaches the blade disc",
       "braking-1": "The CC3300-AC brake triangle, after the Douala–Yaoundé route",
       "beans-8": "3D model: the machine, open",
       "beans-9": "3D model: the shaft and its blades",
+      "beans-1": "The four kinds of beans met in the north of Cameroon",
+      "beans-2": "How pods are opened today: by hand, or by beating",
+      "beans-3": "How the motor drives the shaft and the fan",
+      "beans-10": "Test: the force needed to open a pod",
+      "beans-11": "3D model: the whole machine, cover open",
+      "beans-white-opening": "3D model: the whole machine, cover open",
+      "beans-white-exploded": "3D model: the parts moved apart",
+      "beans-white-problem": "3D model: inside the trough, the shaft and its blades",
+      "beans-white-whole": "3D model: the machine from the front, cover open",
+      "beans-white-approach": "3D model: the drive end, its pulleys, belts and motor",
       "beans-13": "3D model: the machine from the front, lid open",
       "beans-14": "3D model: inside the drum, the shaft and its blades",
       "beans-15": "3D model: the drive end, its pulleys, belts and motor",
-      "beans-hero": "The machine as built",
-      "reducer-photo": "The parts as they arrived in the workshop",
+      "beans-hero": "Photo: the machine as built",
+      "reducer-1": "3D model: the redesigned unit, closed",
+      "reducer-2": "3D model, cut open: input and output on one axis",
+      "reducer-4": "3D model, cut open: the intermediate pinion and the output wheel",
+      "reducer-11": "3D model: the redesigned unit, closed",
+      "reducer-photo": "Photo: the parts as they arrived in the workshop",
       "reducer-12": "3D model: the unit open, with its two shaft lines",
       "reducer-13": "3D model: every part, laid out along its shaft",
       "reducer-14": "3D model, cut open: the two helical stages in mesh",
@@ -1521,17 +1677,25 @@ const en = {
 
   catalog: {
     title: "Catalog",
-    intro: "The files of our machines, and our ebooks to come.",
+    intro: "The files to study our machines, change them and build them.",
+    payment: "Payment is not open yet.",
     machines: "Machines",
-    ebooks: "Ebooks",
     soon: "Coming soon",
+    /** On a machine card, above the first lines of its file list. */
+    holds: "The pack will hold",
+    more: "and {n} more",
+    seePack: "See the pack",
     /** Under a machine with a page of its own; its price is in src/lib/packs.ts. */
     machineKind: "Machine pack",
     see3d: "Turn it in 3D",
     seeProject: "See the project",
     ebook: {
-      title: "4TUNHub ebooks",
+      soon: "Coming soon",
+      title: "Our ebooks.",
       body: "Practical guides on CAD, simulation (FEA) and design for manufacture, taken from our own work.",
+      cta: "Tell me when they are out",
+      /** On the drawn covers. Subjects, not titles: no book is announced yet. */
+      subjects: ["CAD", "Simulation", "Design for manufacture"],
     },
     product: {
       back: "Catalog",

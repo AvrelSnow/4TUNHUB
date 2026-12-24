@@ -6,6 +6,7 @@ import { ArLink } from "@/components/machine3d/ArLink";
 import { Turntable, type Setup } from "@/components/machine3d/Turntable";
 import chargerExplode from "@/components/machine3d/charger-explode.json";
 import reducer from "@/components/machine3d/reducer.json";
+import { products } from "@/lib/catalog";
 import { machines3d, path3d, words3d } from "@/lib/machines-3d";
 import { projectDetailPath } from "@/lib/projects";
 import { isLocale } from "@/lib/i18n/config";
@@ -17,6 +18,11 @@ type Params = { params: Promise<{ locale: string; slug: string }> };
 /** How each machine opens. The reducer opens in the order of a real strip-down. */
 const setups: Record<string, Setup> = {
   "pedal-power-charger": { explode: chargerExplode },
+  "beans-unwrapping-machine": {
+    explode: products["beans-unwrapping-machine"].model.explode,
+    view: products["beans-unwrapping-machine"].model.view,
+    lit: true,
+  },
   "helical-gear-reducer": {
     ...reducer,
     lit: true,

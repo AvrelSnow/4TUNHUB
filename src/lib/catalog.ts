@@ -88,17 +88,25 @@ export const products: Record<string, Product> = {
  * The machines on the catalog page, in order. Without a product page yet, an
  * item says "Coming soon" and leads to what can be seen of it today.
  * `document`: a full page load, because that page has its own security rules.
+ * `square`: the picture is square, so its soft shadow fades at its own edges.
+ * `open`: the same view with the parts apart, shown on hover. `holds`: the
+ * lines of its file list that its card shows.
  */
-export const machines: { project: string; image: string; product?: string; href: string; document?: boolean }[] = [
+export const machines: { project: string; image: string; open?: string; square?: boolean; holds?: number[]; product?: string; href: string; document?: boolean }[] = [
   {
     project: "beans-unwrapping-machine",
     image: `${BEANS}/front.webp`,
+    open: `${BEANS}/open.webp`,
+    holds: [0, 2, 3],
     product: "beans-unwrapping-machine",
     href: productPath("beans-unwrapping-machine"),
   },
   {
     project: "pedal-power-charger",
     image: `${CHARGER}/front.webp`,
+    open: "/images/projects/charger-white-exploded.webp",
+    square: true,
+    holds: [0, 1, 2],
     product: "pedal-power-charger",
     href: productPath("pedal-power-charger"),
   },
@@ -106,16 +114,6 @@ export const machines: { project: string; image: string; product?: string; href:
 ];
 
 /** The parts a visitor can point at in the 3D model. */
-export const partNames: Record<string, Record<Locale, Record<string, string>>> = {
-  "beans-unwrapping-machine": {
-    en: {
-      cover: "Cover with the hopper", concave: "Inner part of the cover", shaft: "Main shaft and its blades", bearing_a: "Flange bearing", bearing_b: "Flange bearing",
-      drive: "Pulleys and belts", fan: "Fan", motor: "Motor", frame: "Frame and cylinder",
-    },
-    fr: {
-      cover: "Couvercle avec la trémie", concave: "Pièce intérieure du couvercle", shaft: "Arbre principal et ses lames", bearing_a: "Palier à bride", bearing_b: "Palier à bride",
-      drive: "Poulies et courroies", fan: "Ventilateur", motor: "Moteur", frame: "Châssis et cylindre",
-    },
-  },
-};
-partNames["pedal-power-charger"] = machines3d["pedal-power-charger"].names;
+export const partNames: Record<string, Record<Locale, Record<string, string>>> = Object.fromEntries(
+  Object.keys(products).map((slug) => [slug, machines3d[slug].names]),
+);

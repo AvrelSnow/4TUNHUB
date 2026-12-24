@@ -13,12 +13,12 @@ const FIGURE = /^(\d+(?:\s?%\+?|°)?)(?:\s(.+))?$/;
  * The key facts, on the same screen as the machine (after the row of figures
  * under Rivian's R1T). A figure is set very large with its unit beside it.
  */
-export function Facts({ facts, dark }: { facts: { label: string; value: string }[]; dark?: boolean }) {
+export function Facts({ facts, dark }: { facts: { label: string; value: string; unit?: string }[]; dark?: boolean }) {
   return (
     <Container size="wide" className="pb-16 pt-8 sm:pb-20 lg:pt-7">
       <dl className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-4 lg:gap-x-10">
         {facts.map((fact) => {
-          const [, figure, unit] = FIGURE.exec(fact.value) ?? [];
+          const [, figure, unit] = fact.unit ? ["", fact.value, fact.unit] : (FIGURE.exec(fact.value) ?? []);
           return (
             <div key={fact.label}>
               <dt className={cn("text-base", dark ? "text-white/70" : "text-muted")}>{fact.label}</dt>
@@ -64,6 +64,7 @@ export function Chapter({
   paper,
   whole,
   framed,
+  tint,
   list,
   labels,
 }: {
@@ -75,6 +76,7 @@ export function Chapter({
   paper?: boolean;
   whole?: boolean;
   framed?: boolean;
+  tint?: boolean;
   list?: string[];
   labels: Labels;
 }) {
@@ -109,7 +111,7 @@ export function Chapter({
       label={labels.zoom}
       closeLabel={labels.close}
       fit={paper ? "contain" : "cover"}
-      className={cn("shot", paper && "bg-transparent shadow-none [&>img]:p-0", className)}
+      className={cn("shot", paper && "bg-transparent shadow-none [&>img]:p-0", tint && "[&>img]:mix-blend-multiply", className)}
     />
   );
   const caption = picture.caption && (
