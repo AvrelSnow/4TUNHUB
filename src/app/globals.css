@@ -102,6 +102,7 @@
   --color-secondary-foreground: #ffffff; /* 17.8:1 */
   --color-accent: #14181d; /* small accent text is the logo's black (17.8:1); links carry a yellow underline */
   --color-danger: #b42318;
+  --color-alert: #d92d20; /* the number on the cart, and nothing else: white on it is 4.8:1 */
   --color-success: #1f6b45;
 
   /* --- Type. Mona Sans: one variable family with a width axis. Headlines

@@ -155,7 +155,7 @@ export default async function AcademyPage({ params }: Params) {
           YouTube. Only sessions with a recording appear here.
           Dates, speakers and chapters are in talks.ts, taken from the event
           pages and the recordings' own descriptions. */}
-      <Section eyebrow={t.sessions.eyebrow} title={t.sessions.title} intro={t.sessions.intro}>
+      <Section id="sessions" eyebrow={t.sessions.eyebrow} title={t.sessions.title} intro={t.sessions.intro}>
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {talks
             .filter((talk) => talk.lesson && talk.recording)

@@ -19,16 +19,13 @@ Done, English and French:
 - **Top bar**: the round 4 mark at every width; the full logo stays in the footer.
 - Rules: `docs/visual-experience.md`, "The machine page" and "The catalog and the ebooks".
 
-Next, asked by the owner on 2026-12-24:
+- **Community page**: the WhatsApp group first, with a QR code on computers.
+- **Cart page** at `/cart`, in place of the side panel, with an empty state. Payment still closed.
+- **Cart counter** in red. Rules for the three: `docs/visual-experience.md`,
+  "The community page and the cart".
 
-1. **Community page** (`src/app/[locale]/community/page.tsx`): redesign, same method (audit,
-   mockups, his choice, then code).
-2. **Cart page**: a page of its own that lists what was added. Today the cart is a side panel
-   (`src/components/cart/CartButton.tsx`, store in `src/lib/cart.ts`).
-3. **Cart counter in red**: 1 pack shows 1, 2 packs show 2. The counter exists, in amber.
-   A pack is in the cart once or not at all, so it counts different packs.
-
-Then: project list (three mockups shown, not chosen), About pages, Academy last.
+Next, in the owner's order: the project list (three mockups shown, not chosen), About pages,
+Academy last.
 
 The open questions for the owner are in his private notes, not here.
 

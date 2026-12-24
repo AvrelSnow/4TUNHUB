@@ -322,6 +322,22 @@ and equal tiles (nothing tells what is for sale from what is coming).
   projects and say which one on hover; photographs have a fine edge; white
   bands hand over to grey ones without a line; the catalog machine opens.
 
+### The community page and the cart (owner, 2026-12-24)
+
+- **Community** has one job: bring people into the WhatsApp group. Words on the
+  left, the group and its QR code on the right (hidden on a phone, which has the
+  button). Then what the group is for, the members' own words, the other places
+  as a list. No numbers that were not read on the place itself, no founder.
+  Structure in `src/lib/community.ts`. The QR file is named after the
+  invitation: a new invitation needs a new code, and a test says so.
+- **Cart** is a page, `/cart`, not a side panel: two packs at most, the back
+  button works, and less code goes to the browser. It is not indexed and not in
+  the sitemap. A removed pack can be put back. While payment is closed there is
+  no Pay button, only the sentence and the way to the footer sign-up; both are
+  in `closed`, in `src/app/[locale]/cart/page.tsx`.
+- **The number on the cart** is red (`--color-alert`, white on it 4.8:1) and
+  counts different packs. It is the only use of that red. No number when empty.
+
 ## Link-preview card and home-screen icon
 
 - `src/lib/og-card.tsx`: drafting paper, indigo ink, the claim in Mona Sans

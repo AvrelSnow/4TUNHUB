@@ -246,7 +246,7 @@ export default async function Home({
                       {dict.community.live}
                     </Badge>
                   </div>
-                  <h3 className="mt-3 text-display-sm text-foreground">{dict.community.cta.title}</h3>
+                  <h3 className="mt-3 text-display-sm text-foreground">{dict.community.invite}</h3>
                   <p className="mt-4 text-muted">{t.pillars.community}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-x-7 gap-y-4">

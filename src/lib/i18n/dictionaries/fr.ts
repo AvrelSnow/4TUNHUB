@@ -123,7 +123,7 @@ const fr: Dictionary = {
 
     pillars: {
       community:
-        "Ingénieurs et étudiants qui apprennent ensemble — une communauté WhatsApp ouverte, active dès aujourd'hui.",
+        "Ingénieurs et étudiants qui apprennent ensemble, dans un groupe WhatsApp ouvert.",
       services:
         "Conception mécanique, simulation par éléments finis et systèmes d'énergie renouvelable pour les entreprises et les équipes.",
       academy:
@@ -795,7 +795,7 @@ const fr: Dictionary = {
       title: "Ou contactez-nous directement.",
       intro: "Vous préférez l'e-mail ou un message rapide ? Utilisez ce qui vous convient le mieux.",
       email: "E-mail",
-      whatsapp: "Communauté WhatsApp",
+      whatsapp: "Groupe WhatsApp",
       whatsappNote: "Groupe ouvert — ingénieurs, étudiants et créateurs.",
       linkedin: "LinkedIn",
       location: "Basé à",
@@ -852,64 +852,45 @@ const fr: Dictionary = {
   },
 
   community: {
-    // Micro-copie partagée — aussi utilisée par la page d'accueil et le gabarit de route.
-    join: "Rejoindre la communauté WhatsApp",
+    // Aussi utilisé par la page d'accueil, le menu et le gabarit de route.
+    join: "Rejoindre le groupe WhatsApp",
     note: "Groupe ouvert · ingénieurs, étudiants et créateurs",
     live: "En ligne",
+    invite: "Venez construire avec nous.",
 
-    eyebrow: "Communauté · En ligne",
-    title: "Ingénieurs, étudiants et créateurs — déjà à l'œuvre ensemble.",
-    subtitle:
-      "4TUNHub n'est pas qu'un studio. C'est une communauté grandissante, au Cameroun et au-delà — un groupe WhatsApp ouvert, une infolettre d'ingénierie suivie par 3 200 lecteurs et un groupe d'utilisateurs SolidWorks. Chacun y est le bienvenu.",
-    primaryCta: "Rejoindre la communauté WhatsApp",
-    secondaryCta: "Suivre sur LinkedIn",
+    title: "Venez avec vos questions d'ingénierie.",
+    intro: "Notre groupe WhatsApp est ouvert aux ingénieurs, aux étudiants et aux créateurs. L'entrée est gratuite.",
+    cta: "Rejoindre sur WhatsApp",
+    other: "Nous suivre ailleurs",
+    phone: "Les autres membres peuvent voir votre numéro.",
+    group: "Groupe WhatsApp",
+    scan: "Sur un ordinateur ? Scannez-le avec votre téléphone.",
+    qrAlt: "Code QR qui ouvre le groupe WhatsApp",
 
-    channelsEyebrow: "Où l'on se retrouve",
-    channelsTitle: "Comment nous rejoindre.",
-    channelsIntro: "Choisissez l'espace qui vous convient — tous sont actifs aujourd'hui.",
-    channels: {
-      whatsapp: {
-        title: "Communauté WhatsApp",
-        desc: "Le point de rencontre au quotidien — questions, retours, entraide sur les projets et annonces. Un groupe ouvert aux ingénieurs, étudiants et créateurs.",
-        action: "Rejoindre le groupe",
-      },
-      rem: {
-        title: "L'infolettre The REM",
-        desc: "Renewable Energy Mall & Engineering Review — analyses d'énergie et d'ingénierie fondées sur les premiers principes, lues par plus de 3 200 ingénieurs et décideurs.",
-        action: "Lire The REM",
-      },
-      linkedin: {
-        title: "LinkedIn",
-        desc: "Suivez 4TUNHub pour des comptes rendus de projets, des analyses d'ingénierie et l'actualité de la communauté.",
-        action: "Suivre sur LinkedIn",
-      },
-    } as Record<string, { title: string; desc: string; action: string }>,
-
-    whoEyebrow: "Qui en fait partie",
-    whoTitle: "Une communauté ancrée dans la pratique réelle.",
-    whoBody:
-      "Des étudiants qui affûtent leurs compétences en CAO et en simulation, des ingénieurs en exercice qui échangent, et des créateurs qui transforment leurs idées en machines — tous au même endroit, depuis Dschang et bien au-delà.",
-    whoStats: [
-      { value: "3 200+", label: "lecteurs de l'infolettre The REM" },
-      { value: "300+", label: "au sein du groupe SolidWorks de Douala" },
-      { value: "Ouvert", label: "groupe WhatsApp, gratuit" },
+    useTitle: "À quoi sert le groupe.",
+    use: [
+      { title: "Demander", body: "Bloqué sur un plan, un calcul ou une simulation ? Écrivez votre question et joignez une image." },
+      { title: "Montrer", body: "Partagez ce que vous construisez, terminé ou non, et demandez des remarques précises." },
+      { title: "Transmettre", body: "Si vous connaissez la réponse, donnez-la. Expliquer est aussi une façon d'apprendre." },
     ],
+    rule: "Une seule règle : le respect. Étudiants, professionnels et amateurs partagent le même groupe.",
 
-    ethosEyebrow: "Comment ça marche",
-    ethosTitle: "Quelques principes simples.",
-    ethos: [
-      { title: "De la vraie aide, du vrai travail", desc: "Partagez ce que vous concevez et recevez des retours d'ingénierie concrets — pas des encouragements vagues." },
-      { title: "Chacun transmet", desc: "La communauté se renforce quand chacun partage ce qu'il sait. Demandez librement, répondez généreusement." },
-      { title: "Le respect d'abord", desc: "Étudiants, professionnels et amateurs partagent l'espace. Gardons-le accueillant et pertinent." },
-    ],
+    membersTitle: "Deux membres en parlent.",
+    // Dans l'ordre de `members` dans src/lib/community.ts. Leurs phrases restent telles quelles.
+    roles: ["Études de génie mécanique", "Personnel enseignant agréé par l'État"],
 
-    cta: {
-      title: "Venez construire avec nous.",
-      subtitle:
-        "Le groupe est ouvert et actif. Rejoignez la conversation et présentez ce sur quoi vous travaillez.",
-      primary: "Rejoindre la communauté WhatsApp",
-      secondary: "Nous écrire directement",
+    placesTitle: "Suivez notre travail ailleurs.",
+    places: {
+      youtube: { name: "YouTube", body: "Tutoriels LS-DYNA et LS-PrePost, étape par étape. En anglais.", action: "Regarder" },
+      linkedin: { name: "LinkedIn", body: "La page de 4TUNHub : projets et nouvelles.", action: "Suivre" },
+      rem: { name: "The REM", body: "Analyses d'énergie et d'ingénierie, en articles longs.", action: "Lire" },
+      sessions: { name: "Séances enregistrées", body: "Des séances SOLIDWORKS, sur notre page Académie.", action: "Regarder" },
+      swug: { name: "Groupe d'utilisateurs SOLIDWORKS de Douala", body: "Un groupe indépendant, avec plus de 490 membres. Entrée gratuite.", action: "Voir le groupe" },
     },
+
+    endTitle: "Une question avant d'entrer ?",
+    endBody: "Écrivez-nous. Nous répondons par e-mail.",
+    endCta: "Nous écrire",
   },
 
   academy: {
@@ -2188,7 +2169,7 @@ const fr: Dictionary = {
     rights: "Tous droits réservés.",
     motto: "Ingénierie · Formation · Innovation",
     reach: "Nous joindre",
-    whatsapp: "Communauté WhatsApp",
+    whatsapp: "Groupe WhatsApp",
     backToTop: "Haut de page",
   },
 };

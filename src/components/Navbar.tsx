@@ -7,7 +7,7 @@ import { NavMenu } from "./NavMenu";
 import { MobileNav } from "./MobileNav";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { SoundToggle } from "./SoundToggle";
-import { cartWords } from "@/lib/packs";
+import { CART_PATH, cartWords, packs } from "@/lib/packs";
 import { CartButton } from "./cart/CartButton";
 import { primaryNav } from "@/lib/sitemap";
 import { projectDetailPath } from "@/lib/projects";
@@ -142,7 +142,7 @@ export function Navbar({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           >
             {dict.nav.workWithUs}
           </Button>
-          <CartButton locale={locale} t={cartWords[locale]} />
+          <CartButton href={L(CART_PATH)} skus={Object.keys(packs)} t={cartWords[locale]} />
           <MobileNav items={items} nav={dict.nav} ctaHref={L("/contact")} locale={locale} />
         </div>
 

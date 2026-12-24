@@ -140,7 +140,7 @@ const en = {
 
     pillars: {
       community:
-        "Engineers and students learning together — an open WhatsApp community, live today.",
+        "Engineers and students learning together, in an open WhatsApp group.",
       services:
         "Mechanical design, FEA simulation and renewable-energy systems for companies and teams.",
       academy:
@@ -849,7 +849,7 @@ const en = {
       title: "Or reach us directly.",
       intro: "Prefer email or a quick message? Use whichever is easiest.",
       email: "Email",
-      whatsapp: "WhatsApp community",
+      whatsapp: "WhatsApp group",
       whatsappNote: "Open group — engineers, students and makers.",
       linkedin: "LinkedIn",
       location: "Based in",
@@ -907,64 +907,45 @@ const en = {
   },
 
   community: {
-    // Shared micro-copy — also used by the home outlook + route placeholder.
-    join: "Join the WhatsApp community",
+    // Also used by the home page, the menu and the route placeholder.
+    join: "Join the WhatsApp group",
     note: "Open group · engineers, students and makers",
     live: "Live now",
+    invite: "Come build with us.",
 
-    eyebrow: "Community · Live now",
-    title: "Engineers, students and makers — already building together.",
-    subtitle:
-      "4TUNHub isn't only a studio. It's a growing community across Cameroon and beyond — an open WhatsApp group, a 3,200-reader engineering newsletter and a SolidWorks user group. Everyone's welcome.",
-    primaryCta: "Join the WhatsApp community",
-    secondaryCta: "Follow on LinkedIn",
+    title: "Bring your engineering questions.",
+    intro: "Our WhatsApp group is open to engineers, students and makers. Joining is free.",
+    cta: "Join on WhatsApp",
+    other: "Other ways to follow us",
+    phone: "Other members may see your phone number.",
+    group: "WhatsApp group",
+    scan: "On a computer? Scan it with your phone.",
+    qrAlt: "QR code that opens the WhatsApp group",
 
-    channelsEyebrow: "Where we gather",
-    channelsTitle: "Ways to plug in.",
-    channelsIntro: "Pick the space that fits — every one of them is active today.",
-    channels: {
-      whatsapp: {
-        title: "WhatsApp community",
-        desc: "The day-to-day hub — questions, feedback, project help and announcements. An open group for engineers, students and makers.",
-        action: "Join the group",
-      },
-      rem: {
-        title: "The REM newsletter",
-        desc: "Renewable Energy Mall & Engineering Review — first-principles energy and engineering analysis, read by 3,200+ engineers and policymakers.",
-        action: "Read The REM",
-      },
-      linkedin: {
-        title: "LinkedIn",
-        desc: "Follow 4TUNHub for project write-ups, engineering insight and community updates.",
-        action: "Follow on LinkedIn",
-      },
-    } as Record<string, { title: string; desc: string; action: string }>,
-
-    whoEyebrow: "Who's here",
-    whoTitle: "A community grounded in real practice.",
-    whoBody:
-      "Students sharpening CAD and simulation skills, working engineers comparing notes, and makers turning ideas into hardware — all in one place, from Dschang outward.",
-    whoStats: [
-      { value: "3,200+", label: "readers of The REM newsletter" },
-      { value: "300+", label: "in the Douala SolidWorks user group" },
-      { value: "Open", label: "WhatsApp group, free to join" },
+    useTitle: "What the group is for.",
+    use: [
+      { title: "Ask", body: "Stuck on a drawing, a calculation or a simulation? Write your question and send a picture." },
+      { title: "Show", body: "Share what you are building, finished or not, and ask for precise remarks." },
+      { title: "Pass it on", body: "If you know the answer, give it. Explaining is also a way to learn." },
     ],
+    rule: "One rule: respect. Students, professionals and hobbyists share the same group.",
 
-    ethosEyebrow: "How it works",
-    ethosTitle: "A few simple principles.",
-    ethos: [
-      { title: "Real help, real work", desc: "Share what you're building and get concrete engineering feedback — not vague encouragement." },
-      { title: "Everyone teaches", desc: "The community compounds when people pass on what they know. Ask freely, answer generously." },
-      { title: "Respect first", desc: "Students, professionals and hobbyists share the space. Keep it welcoming and on-topic." },
-    ],
+    membersTitle: "In the words of two members.",
+    // In the order of `members` in src/lib/community.ts. Their sentences are printed as written.
+    roles: ["Mechanical engineering student", "Accredited state educator"],
 
-    cta: {
-      title: "Come build with us.",
-      subtitle:
-        "The group is open and active. Join the conversation and introduce what you're working on.",
-      primary: "Join the WhatsApp community",
-      secondary: "Reach out directly",
+    placesTitle: "Follow our work elsewhere.",
+    places: {
+      youtube: { name: "YouTube", body: "LS-DYNA and LS-PrePost tutorials, step by step. In English.", action: "Watch" },
+      linkedin: { name: "LinkedIn", body: "4TUNHub's page: projects and news.", action: "Follow" },
+      rem: { name: "The REM", body: "Energy and engineering analysis, in long articles.", action: "Read" },
+      sessions: { name: "Recorded sessions", body: "SOLIDWORKS sessions, on our Academy page.", action: "Watch" },
+      swug: { name: "Douala City SOLIDWORKS User Group", body: "An independent group, with more than 490 members. Free to join.", action: "See the group" },
     },
+
+    endTitle: "A question before you join?",
+    endBody: "Write to us. We reply by email.",
+    endCta: "Write to us",
   },
 
   academy: {
@@ -2259,7 +2240,7 @@ const en = {
     motto: "Engineering · Education · Innovation",
     /** The direct-contact column. */
     reach: "Reach us",
-    whatsapp: "WhatsApp community",
+    whatsapp: "WhatsApp group",
     backToTop: "Back to top",
   },
 };

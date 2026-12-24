@@ -58,7 +58,3 @@ function subscribe(onChange: () => void) {
 }
 
 export const useCart = () => useSyncExternalStore(subscribe, read, () => EMPTY);
-
-/** Opens the cart panel from anywhere on the page. */
-export const OPEN_CART = "4tun:cart-open";
-export const openCart = () => window.dispatchEvent(new Event(OPEN_CART));

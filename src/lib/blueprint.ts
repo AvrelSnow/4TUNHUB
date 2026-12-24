@@ -475,6 +475,20 @@ export const decisions: Decision[] = [
     status: "locked",
   },
   {
+    decision:
+      "The cart is a page, /cart, and no longer a side panel; the number on it is red (owner, 2026-12-24).",
+    rationale:
+      "A cart holds two packs at most, so a page reads better on a phone, works with the back button and sends less code to the browser. It is not indexed. Payment is closed, so the page says so and offers the sign-up instead of a Pay button.",
+    status: "locked",
+  },
+  {
+    decision:
+      "The Community page has one job: bring people into the WhatsApp group (owner, 2026-12-24, chosen from three mockups).",
+    rationale:
+      "The group was one card among three. It now opens the page, with a QR code on computers. Below: what the group is for, two members in their own words, and the other places as a plain list. The Douala SOLIDWORKS group is named as independent.",
+    status: "locked",
+  },
+  {
     decision: "Logo is the official vector SVG (public/4tunhub-logo.svg).",
     rationale:
       "Crisp at any size; cropped to the wordmark with a transparent background so it sits flush in nav/footer.",
