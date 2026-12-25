@@ -478,7 +478,7 @@ export const decisions: Decision[] = [
     decision:
       "The cart is a page, /cart, and no longer a side panel; the number on it is red (owner, 2026-12-24).",
     rationale:
-      "A cart holds two packs at most, so a page reads better on a phone, works with the back button and sends less code to the browser. It is not indexed. Payment is closed, so the page says so and offers the sign-up instead of a Pay button.",
+      "A cart holds two packs at most, so a page reads better on a phone, and works with the back button. It is not indexed. Payment is closed, so the page says so and offers the sign-up instead of a Pay button.",
     status: "locked",
   },
   {
@@ -486,6 +486,13 @@ export const decisions: Decision[] = [
       "The Community page has one job: bring people into the WhatsApp group (owner, 2026-12-24, chosen from three mockups).",
     rationale:
       "The group was one card among three. It now opens the page, with a QR code on computers. Below: what the group is for, two members in their own words, and the other places as a plain list. The Douala SOLIDWORKS group is named as independent.",
+    status: "locked",
+  },
+  {
+    decision:
+      "The About page shows the machines first and the founder second; the founder's full record is folded under his story (owner, 2026-12-25, chosen from five mockups).",
+    rationale:
+      "Four machines were built and photographed, and the old page showed none of them. A visitor now sees proof before any promise. The founder page was a long CV: it now says who he is, then keeps every diploma, certificate and talk one tap away. Numbers without a page that proves them were removed.",
     status: "locked",
   },
   {

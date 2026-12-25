@@ -7,72 +7,48 @@ import type { Loc } from "./founder";
 
 const IMG = "/images/camrail";
 
+/** The picture of a case, its three short lines, and the project page if one exists. */
+export type CamrailCase = {
+  title: Loc;
+  img: string;
+  caption: Loc;
+  /** Problem, work and, where one is known, result. */
+  short: Loc[];
+  project?: string;
+  /** The full technical text, folded under the case. */
+  blocks: { label: Loc; body: Loc }[];
+};
+
 export const camrail = {
-  eyebrow: { en: "Professional experience · Former senior role", fr: "Expérience professionnelle · Ancien poste senior" } as Loc,
-  title: { en: "Senior Mechanical Engineer at CAMRAIL", fr: "Ingénieur mécanicien senior à CAMRAIL" } as Loc,
+  title: { en: "Keeping old locomotives running.", fr: "Faire rouler de vieilles locomotives." } as Loc,
+  /** Browser tab and link previews. */
+  metaTitle: { en: "Donfack Fortune at CAMRAIL", fr: "Donfack Fortune à CAMRAIL" } as Loc,
   intro: {
-    en: "Contributed to the operation and modernisation of Cameroon's 1,010 km national rail network — from locomotive compressor systems to structural brake-support design validated through FEA.",
-    fr: "A contribué à l'exploitation et à la modernisation du réseau ferré national camerounais de 1 010 km — des systèmes de compresseurs de locomotives à la conception de supports de frein validés par FEA.",
+    en: "At CAMRAIL, Cameroon's railway company, Donfack Fortune worked on two problems: a brake support that could no longer be replaced, and a bench that could not test every compressor.",
+    fr: "À CAMRAIL, la compagnie des chemins de fer du Cameroun, Donfack Fortune a travaillé sur deux problèmes : un support de frein impossible à remplacer, et un banc qui ne pouvait pas tester tous les compresseurs.",
   } as Loc,
   portrait: `${IMG}/portrait.webp`,
-  portraitCaption: { en: "On site · CAMRAIL workshop, Douala", fr: "Sur site · Atelier CAMRAIL, Douala" } as Loc,
+  portraitCaption: { en: "CAMRAIL workshop, Douala", fr: "Atelier CAMRAIL, Douala" } as Loc,
 
-  stats: [
-    { value: "1,010 km", label: { en: "Rail network", fr: "Réseau ferré" } as Loc },
-    { value: "319B FCFA", label: { en: "Modernisation plan", fr: "Plan de modernisation" } as Loc },
-    { value: "5,500+", label: { en: "Jobs supported", fr: "Emplois soutenus" } as Loc },
-  ],
-
-  overviewEyebrow: { en: "Overview", fr: "Vue d'ensemble" } as Loc,
-  overviewTitle: {
-    en: "Engineering at the edge of real-world constraints",
-    fr: "L'ingénierie à la limite des contraintes réelles",
-  } as Loc,
-  overview: [
-    {
-      en: "At CAMRAIL I worked as a mechanical engineer and 3D modeller, contributing to compressor test-bench optimisation and the development of train braking systems. The test bench was a build-to-spec project; the braking systems followed a full development process — multiple iterations, system integration and the adaptation of new technologies.",
-      fr: "À CAMRAIL, j'ai travaillé comme ingénieur mécanicien et modeleur 3D, contribuant à l'optimisation du banc d'essai des compresseurs et au développement des systèmes de freinage. Le banc d'essai était un projet sur cahier des charges ; les systèmes de freinage ont suivi un processus complet — itérations multiples, intégration système et adaptation de nouvelles technologies.",
-    } as Loc,
-    {
-      en: "The work demanded technical rigour, problem-solving and close teamwork at the edge of practical engineering constraints — pushing existing limits while guaranteeing safety, reliability and performance. Knowing it directly supports train drivers and the millions of Cameroonians who rely on these trains every day is a source of deep professional pride.",
-      fr: "Ce travail exigeait rigueur technique, résolution de problèmes et étroite collaboration, à la limite des contraintes pratiques — repousser les limites existantes tout en garantissant sécurité, fiabilité et performance. Savoir que cela soutient directement les conducteurs et les millions de Camerounais qui dépendent chaque jour de ces trains est une fierté professionnelle profonde.",
-    } as Loc,
-  ],
-
-  caseStudiesEyebrow: { en: "Case studies", fr: "Études de cas" } as Loc,
-  caseStudiesTitle: { en: "Engineering challenges & solutions", fr: "Défis d'ingénierie & solutions" } as Loc,
+  steps: [
+    { en: "Problem", fr: "Problème" },
+    { en: "Work", fr: "Travail" },
+    { en: "Result", fr: "Résultat" },
+  ] as Loc[],
+  more: { en: "Read the full technical text", fr: "Lire le texte technique complet" } as Loc,
+  projectCta: { en: "See the project page", fr: "Voir la page du projet" } as Loc,
 
   cases: [
     {
-      n: "01",
-      title: { en: "Compressor test-bench optimisation", fr: "Optimisation du banc d'essai des compresseurs" } as Loc,
-      blocks: [
-        {
-          label: { en: "The problem", fr: "Le problème" } as Loc,
-          body: {
-            en: "Optimising and reconfiguring the mechanical and pneumatic systems of ageing intercity locomotives — BB1100, CC2200, CC3300 and CC3300-AC — amid rolling-stock and spare-part shortages. While preparing locomotives for operational validation, we uncovered incompatibilities in the compressor test bench, a crucial tool for preventive and corrective maintenance. The compressor ensures air compression and oil circulation for braking, control and auxiliary systems, yet the existing bench could only test BB1100 and CC2200 units — other models needed fragmented testing across separate locations, costing time, traceability and reliability.",
-            fr: "Optimiser et reconfigurer les systèmes mécaniques et pneumatiques de locomotives interurbaines vieillissantes — BB1100, CC2200, CC3300 et CC3300-AC — dans un contexte de pénurie de matériel roulant et de pièces. En préparant les locomotives à la validation opérationnelle, nous avons découvert des incompatibilités sur le banc d'essai des compresseurs, outil clé de la maintenance préventive et corrective. Le compresseur assure la compression d'air et la circulation d'huile pour le freinage, la commande et les systèmes auxiliaires ; or le banc existant ne testait que les BB1100 et CC2200 — les autres modèles imposaient des essais fragmentés en plusieurs lieux, au prix du temps, de la traçabilité et de la fiabilité.",
-          } as Loc,
-        },
-        {
-          label: { en: "The approach", fr: "La démarche" } as Loc,
-          body: {
-            en: "I defined and implemented a new testing methodology to turn the bench into a versatile, modular, universal system able to run pressurised-air, water and oil tests across compressor types. Three parallel workstreams: a full 3D model of the bench (frame, mounting interfaces, testing zones) accommodating units from compact BB1100 to larger CC3300; a low-cost modular frame built for multi-compressor compatibility, easy assembly and enough rigidity to limit test vibration; and a functional analysis of vibration, air/fluid-jet forces and compressor–structure interactions to prevent instability or failure during testing.",
-            fr: "J'ai défini et mis en œuvre une nouvelle méthodologie d'essai pour transformer le banc en un système polyvalent, modulaire et universel, capable d'essais air comprimé, eau et huile pour plusieurs types de compresseurs. Trois chantiers parallèles : un modèle 3D complet du banc (bâti, interfaces de montage, zones d'essai) accueillant des unités du compact BB1100 au plus grand CC3300 ; un bâti modulaire économique compatible multi-compresseurs, facile à assembler et assez rigide pour limiter les vibrations d'essai ; et une analyse fonctionnelle des vibrations, des efforts des jets d'air/fluide et des interactions compresseur–structure pour éviter instabilité ou défaillance en essai.",
-          } as Loc,
-        },
-        {
-          label: { en: "Additional scope", fr: "Périmètre complémentaire" } as Loc,
-          body: {
-            en: "Beyond the bench, I tackled recurrent radiator overheating — driven by ageing components, unavailable original parts and locally-made alternatives disrupting airflow. I analysed ventilation impacts, proposed pneumatic-system modifications, integrated additional radiator ventilation, and ensured the changes didn't interfere with other mechanical or pneumatic systems.",
-            fr: "Au-delà du banc, j'ai traité la surchauffe récurrente des radiateurs — liée au vieillissement, à l'indisponibilité des pièces d'origine et à des alternatives locales perturbant l'écoulement d'air. J'ai analysé les impacts de ventilation, proposé des modifications pneumatiques, intégré une ventilation de radiateur supplémentaire et veillé à ne pas perturber les autres systèmes.",
-          } as Loc,
-        },
+      title: { en: "The brake support", fr: "Le support de frein" } as Loc,
+      img: `${IMG}/brake-support.webp`,
+      caption: { en: "Photo: brake support, BB1100 and CC3300-AC", fr: "Photo : support de frein, BB1100 et CC3300-AC" } as Loc,
+      short: [
+        { en: "The original parts were no longer available. The pivots were worn: their play exceeded the specification by 300%.", fr: "Les pièces d'origine n'étaient plus disponibles. Les pivots étaient usés : leur jeu dépassait la spécification de 300 %." },
+        { en: "A new support in S235JR steel, with reinforced joints, drawn in SOLIDWORKS and checked by finite-element analysis (ANSYS).", fr: "Un nouveau support en acier S235JR, aux assemblages renforcés, dessiné sous SOLIDWORKS et vérifié par éléments finis (ANSYS)." },
+        { en: "Tested at 150% of the design braking force, then under simulated braking cycles.", fr: "Essayé à 150 % de l'effort de freinage prévu, puis sous des cycles de freinage simulés." },
       ],
-    },
-    {
-      n: "02",
-      title: { en: "Brake support design", fr: "Conception du support de frein" } as Loc,
+      project: "locomotive-braking-analysis",
       blocks: [
         {
           label: { en: "The problem", fr: "Le problème" } as Loc,
@@ -97,23 +73,45 @@ export const camrail = {
         },
       ],
     },
-  ],
+    {
+      title: { en: "The compressor test bench", fr: "Le banc d'essai des compresseurs" } as Loc,
+      img: `${IMG}/test-bench.webp`,
+      caption: { en: "Photo: the compressor test bench", fr: "Photo : le banc d'essai des compresseurs" } as Loc,
+      /** Two lines only: this case has no result line. */
+      short: [
+        { en: "The bench could test the compressors of only two locomotive types. The others were tested in separate places.", fr: "Le banc ne testait que les compresseurs de deux types de locomotives. Les autres étaient testés à des endroits séparés." },
+        { en: "A 3D model of the bench, a low-cost modular frame, and one method for air, water and oil tests. He also added ventilation against radiator overheating.", fr: "Un modèle 3D du banc, un bâti modulaire économique, et une seule méthode pour les essais à l'air, à l'eau et à l'huile. Il a aussi ajouté une ventilation contre la surchauffe des radiateurs." },
+      ],
+      blocks: [
+        {
+          label: { en: "The problem", fr: "Le problème" } as Loc,
+          body: {
+            en: "Optimising and reconfiguring the mechanical and pneumatic systems of ageing intercity locomotives — BB1100, CC2200, CC3300 and CC3300-AC — amid rolling-stock and spare-part shortages. While preparing locomotives for operational validation, we uncovered incompatibilities in the compressor test bench, a crucial tool for preventive and corrective maintenance. The compressor ensures air compression and oil circulation for braking, control and auxiliary systems, yet the existing bench could only test BB1100 and CC2200 units — other models needed fragmented testing across separate locations, costing time, traceability and reliability.",
+            fr: "Optimiser et reconfigurer les systèmes mécaniques et pneumatiques de locomotives interurbaines vieillissantes — BB1100, CC2200, CC3300 et CC3300-AC — dans un contexte de pénurie de matériel roulant et de pièces. En préparant les locomotives à la validation opérationnelle, nous avons découvert des incompatibilités sur le banc d'essai des compresseurs, outil clé de la maintenance préventive et corrective. Le compresseur assure la compression d'air et la circulation d'huile pour le freinage, la commande et les systèmes auxiliaires ; or le banc existant ne testait que les BB1100 et CC2200 — les autres modèles imposaient des essais fragmentés en plusieurs lieux, au prix du temps, de la traçabilité et de la fiabilité.",
+          } as Loc,
+        },
+        {
+          label: { en: "The approach", fr: "La démarche" } as Loc,
+          body: {
+            en: "I defined and implemented a new testing methodology to turn the bench into a versatile, modular, universal system able to run pressurised-air, water and oil tests across compressor types. Three parallel workstreams: a full 3D model of the bench (frame, mounting interfaces, testing zones) accommodating units from compact BB1100 to larger CC3300; a low-cost modular frame built for multi-compressor compatibility, easy assembly and enough rigidity to limit test vibration; and a functional analysis of vibration, air/fluid-jet forces and compressor–structure interactions to prevent instability or failure during testing.",
+            fr: "J'ai défini et mis en œuvre une nouvelle méthodologie d'essai pour transformer le banc en un système polyvalent, modulaire et universel, capable d'essais air comprimé, eau et huile pour plusieurs types de compresseurs. Trois chantiers parallèles : un modèle 3D complet du banc (bâti, interfaces de montage, zones d'essai) accueillant des unités du compact BB1100 au plus grand CC3300 ; un bâti modulaire économique compatible multi-compresseurs, facile à assembler et assez rigide pour limiter les vibrations d'essai ; et une analyse fonctionnelle des vibrations, des efforts des jets d'air/fluide et des interactions compresseur–structure pour éviter instabilité ou défaillance en essai.",
+          } as Loc,
+        },
+        {
+          label: { en: "Additional scope", fr: "Périmètre complémentaire" } as Loc,
+          body: {
+            en: "Beyond the bench, I tackled recurrent radiator overheating — driven by ageing components, unavailable original parts and locally-made alternatives disrupting airflow. I analysed ventilation impacts, proposed pneumatic-system modifications, integrated additional radiator ventilation, and ensured the changes didn't interfere with other mechanical or pneumatic systems.",
+            fr: "Au-delà du banc, j'ai traité la surchauffe récurrente des radiateurs — liée au vieillissement, à l'indisponibilité des pièces d'origine et à des alternatives locales perturbant l'écoulement d'air. J'ai analysé les impacts de ventilation, proposé des modifications pneumatiques, intégré une ventilation de radiateur supplémentaire et veillé à ne pas perturber les autres systèmes.",
+          } as Loc,
+        },
+      ],
+    },
+  ] as CamrailCase[],
 
-  galleryEyebrow: { en: "Gallery", fr: "Galerie" } as Loc,
-  galleryTitle: { en: "Engineering in the field", fr: "L'ingénierie sur le terrain" } as Loc,
+  galleryTitle: { en: "In the workshop.", fr: "Dans l'atelier." } as Loc,
   gallery: [
-    { img: `${IMG}/brake-support.webp`, caption: { en: "Brake support — BB1100 & CC3300-AC, full view", fr: "Support de frein — BB1100 & CC3300-AC, vue complète" } as Loc },
-    { img: `${IMG}/intercity-trains.webp`, caption: { en: "CAMRAIL intercity trains", fr: "Trains interurbains CAMRAIL" } as Loc },
-    { img: `${IMG}/cc3300ac-compressors.webp`, caption: { en: "CC3300-AC compressors", fr: "Compresseurs CC3300-AC" } as Loc },
-    { img: `${IMG}/cc2500-compressors.webp`, caption: { en: "CC2500 compressors", fr: "Compresseurs CC2500" } as Loc },
-    { img: `${IMG}/test-bench.webp`, caption: { en: "The compressor test bench", fr: "Le banc d'essai des compresseurs" } as Loc },
-    { img: `${IMG}/bench-before.webp`, caption: { en: "Test bench — before optimisation", fr: "Banc d'essai — avant optimisation" } as Loc },
-    { img: `${IMG}/train-wagons.webp`, caption: { en: "Intercity train wagons", fr: "Wagons de train interurbain" } as Loc },
+    { img: `${IMG}/cc3300ac-compressors.webp`, caption: { en: "Compressors of the CC3300-AC", fr: "Compresseurs de la CC3300-AC" } as Loc },
+    { img: `${IMG}/cc2500-compressors.webp`, caption: { en: "Compressor of the CC2500", fr: "Compresseur de la CC2500" } as Loc },
+    { img: `${IMG}/train-wagons.webp`, caption: { en: "Wagons in the workshop", fr: "Wagons dans l'atelier" } as Loc },
   ],
-
-  ctaTitle: { en: "Interested in this kind of engineering?", fr: "Ce type d'ingénierie vous intéresse ?" } as Loc,
-  ctaBody: {
-    en: "Available for mechanical engineering consulting, FEA simulation and industrial systems analysis.",
-    fr: "Disponible pour du conseil en ingénierie mécanique, de la simulation FEA et de l'analyse de systèmes industriels.",
-  } as Loc,
 };

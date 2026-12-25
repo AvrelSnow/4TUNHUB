@@ -330,13 +330,29 @@ and equal tiles (nothing tells what is for sale from what is coming).
   as a list. No numbers that were not read on the place itself, no founder.
   Structure in `src/lib/community.ts`. The QR file is named after the
   invitation: a new invitation needs a new code, and a test says so.
-- **Cart** is a page, `/cart`, not a side panel: two packs at most, the back
-  button works, and less code goes to the browser. It is not indexed and not in
+- **Cart** is a page, `/cart`, not a side panel: two packs at most, and
+  the back button works. It is not indexed and not in
   the sitemap. A removed pack can be put back. While payment is closed there is
   no Pay button, only the sentence and the way to the footer sign-up; both are
   in `closed`, in `src/app/[locale]/cart/page.tsx`.
 - **The number on the cart** is red (`--color-alert`, white on it 4.8:1) and
   counts different packs. It is the only use of that red. No number when empty.
+
+### The About pages (owner, 2026-12-25)
+
+- **About** shows the machines first: four that were built, each with a photo of
+  the real thing, leading to its project page. A machine that is only a design
+  never goes in this row, and a test says so. Then what we do, why, how, and the
+  founder second.
+- **The founder** page tells the story in one screen each: who, three roles, the
+  railway, the path by year. The full record (diplomas, certificates, talks,
+  awards, employers, tools) is folded under it, in native `<details>`: no
+  JavaScript, and nothing was dropped.
+- **CAMRAIL** gives two cases, each beside its own photo, in three short lines:
+  problem, work, result. Where the result is not known, there is no result line.
+  The full technical text is folded under the case.
+- No number on these pages without a page that proves it. Counts of sessions are
+  taken from `src/lib/talks.ts`.
 
 ## Link-preview card and home-screen icon
 

@@ -1,6 +1,6 @@
 # Next session: start here
 
-_Last updated 2026-12-24. State of the project: `docs/PROJECT-STATE.md`. Plan and decisions: `/blueprint`._
+_Last updated 2026-12-25. State of the project: `docs/PROJECT-STATE.md`. Plan and decisions: `/blueprint`._
 
 ## Section redesign, 2026-12-24 (on the preview branch, NOT live)
 
@@ -23,8 +23,10 @@ Done, English and French:
 - **Cart page** at `/cart`, in place of the side panel, with an empty state. Payment still closed.
 - **Cart counter** in red. Rules for the three: `docs/visual-experience.md`,
   "The community page and the cart".
+- **About, founder and CAMRAIL pages**: machines first, the record folded, each case beside its
+  photo. Rules: "The About pages" in the same document.
 
-Next, in the owner's order: the project list (three mockups shown, not chosen), About pages,
+Next, in the owner's order: the project list (three mockups shown, not chosen), then the
 Academy last.
 
 The open questions for the owner are in his private notes, not here.

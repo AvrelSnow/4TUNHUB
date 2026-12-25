@@ -76,7 +76,7 @@ const en = {
       rem: "The REM newsletter",
       remDesc: "Renewable-energy analysis, read by 3,200+ people.",
       aboutOrg: "About 4TUNHub",
-      aboutOrgDesc: "Why the ecosystem exists and how it works.",
+      aboutOrgDesc: "What we do, how we work, and who started it.",
       founder: "The founder",
       founderDesc: "Donfack Fortune: engineer, energy specialist, educator.",
       camrail: "CAMRAIL story",
@@ -857,53 +857,76 @@ const en = {
   },
 
   about: {
-    eyebrow: "About 4TUNHub",
-    title: "An engineering ecosystem, built from real practice.",
-    lead: "4TUNHub exists to bring engineering services, education, research and products together in one place — and to make world-class engineering practical in the Cameroonian and wider African context.",
-    missionEyebrow: "Mission",
-    mission:
-      "To turn engineering knowledge into solutions that can actually be built, maintained and taught where they're needed most.",
-    visionEyebrow: "Vision",
-    vision:
-      "To become a recognisable engineering hub — the first place engineers, students and companies think of for engineering knowledge, services and collaboration across Cameroon and beyond.",
-    principlesEyebrow: "What we stand for",
-    principlesTitle: "Principles behind the work.",
-    principles: [
-      { title: "Built for reality", desc: "Designed for local materials, budgets and the people who maintain the result — not an idealised workshop." },
-      { title: "Proof over promises", desc: "Every claim is backed by a real project, a real number, a real outcome." },
-      { title: "Knowledge that spreads", desc: "Engineering only compounds when it's taught — so teaching is part of the mission, not an afterthought." },
+    title: "Engineering that gets built.",
+    lead: "4TUNHub is an engineering hub in Dschang, Cameroon. We design machines, check them by calculation, and teach the method.",
+    primary: "Work with us",
+    projectsCta: "See the projects",
+    /** Four machines that were built. Order and pictures: about/page.tsx. */
+    machinesLabel: "Machines that were built",
+    machines: {
+      "pedal-power-charger": "Phone charger with pedals",
+      "beans-unwrapping-machine": "Beans machine",
+      "motorised-wheelbarrow": "Motorised wheelbarrow",
+      "banana-pseudostem-shredder": "Banana stem shredder",
+    } as Record<string, string>,
+    photos: "Real photos. Each machine has its own page.",
+    doTitle: "What we do.",
+    does: [
+      { title: "Design", body: "Machines, parts and drawings that a workshop can build from.", cta: "Services", href: "/services" },
+      { title: "Check", body: "Strength and flow, calculated before the metal is cut.", cta: "Services", href: "/services" },
+      { title: "Teach", body: "CAD and simulation, step by step.", cta: "Academy", href: "/academy" },
+      { title: "Research", body: "Energy and engineering questions from the field.", cta: "Research", href: "/research" },
     ],
-    founderEyebrow: "The founder",
-    founderTitle: "The engineer behind the ecosystem.",
-    founderCta: "Read his story",
+    missionLabel: "Why we exist",
+    mission: "To turn engineering knowledge into machines that can be built, repaired and taught where they are needed most.",
+    howTitle: "How we work.",
+    how: [
+      { title: "Built for reality", body: "We design for local materials, real budgets, and the people who will repair the machine." },
+      { title: "Proof first", body: "Each project page says what was built, what was tested, and what was not." },
+      { title: "Pass it on", body: "Tutorials, recorded sessions and an open group. What we learn, we teach." },
+    ],
+    founderTitle: "Who started it.",
+    founderBody: "Donfack Fortune, mechanical engineer and teacher. He worked on locomotive brakes and compressors at CAMRAIL, and he holds two state teaching diplomas.",
+    founderCta: "Meet the founder",
+    /** Also closes the founder page and the CAMRAIL page. */
+    endTitle: "Have a machine to design?",
+    endBody: "Tell us the problem. We reply by email.",
   },
 
   founderPage: {
     back: "About",
+    role: "Mechanical engineer and teacher, in Dschang, Cameroon.",
+    intro: "He designs machines, checks them by calculation, and teaches others to do the same.",
     contactCta: "Work with Donfack",
-    resumeCta: "Download résumé",
-    sections: {
-      experience: "Experience",
-      education: "Education",
-      skills: "Skills & tools",
-      certifications: "Certifications",
-      awards: "Awards & honours",
-      connect: "Connect",
+    resumeCta: "Download a CV",
+    /** {hosted} and {cohosted} are counted from src/lib/talks.ts. */
+    whatTitle: "What he does",
+    what: [
+      { title: "Engineer", body: "Seven projects, from a locomotive brake to a gear reducer. Four of the machines were built." },
+      { title: "Teacher", body: "Two state diplomas in technical teaching, and lessons given in Douala's engineering schools." },
+      { title: "Organiser", body: "Public sessions with the Douala City SOLIDWORKS User Group: {hosted} organised, {cohosted} more co-hosted." },
+    ],
+    railTitle: "On the national railway.",
+    railBody: "At CAMRAIL he worked on locomotive brakes and on the bench that tests their compressors.",
+    railCta: "Read the CAMRAIL story",
+    pathTitle: "The path.",
+    recordTitle: "The full record.",
+    record: {
+      education: "Diplomas",
+      certifications: "Certificates",
+      talks: "Talks and sessions",
+      awards: "Awards",
+      places: "Where he has worked and taught",
+      skills: "Software and workshop",
     },
-    affiliations: "Where he has worked and taught",
-    projectsIntro: "The machines and analyses have their own section, with one page for each project.",
-    projectsCta: "See all projects",
-
-    /** Every entry links to the event that proves it — see src/lib/talks.ts. */
+    /** Every entry links to the event that proves it: src/lib/talks.ts. */
     talks: {
-      title: "Talks & conferences",
-      intro:
-        "Sessions run for the Douala City SOLIDWORKS User Group and its sister chapters across Africa, and panels he has been invited onto. Every one is public, and every one links to its own page.",
       roles: { hosted: "Organised", cohosted: "Co-hosted", spoke: "Speaker" },
       archive: "The full programme on SWUGN",
       videos: "Watch the sessions",
     },
     skillGroups: { software: "Software", technical: "Technical", workshop: "Workshop" },
+    connect: "Find him online.",
   },
 
   community: {
