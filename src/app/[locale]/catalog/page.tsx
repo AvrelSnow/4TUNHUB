@@ -73,7 +73,7 @@ export default async function CatalogPage({ params }: Params) {
                   </li>
                 );
 
-              const { files } = t.items[m.product!];
+              const { files, name } = t.items[m.product!];
               const holds = (m.holds ?? [0, 1, 2]).map((i) => files[i]);
               const note = machines3d[m.project]?.note?.[locale];
               return (
@@ -86,7 +86,7 @@ export default async function CatalogPage({ params }: Params) {
                       </div>
                     </div>
                     <div className="flex flex-1 flex-col p-7 pt-4 sm:p-10 sm:pt-5">
-                      <h3 className="text-headline text-foreground">{project.title}</h3>
+                      <h3 className="text-headline text-foreground">{name}</h3>
                       <p className="mt-2 flex flex-wrap items-baseline gap-x-3 text-muted">
                         <span className="figure text-headline">
                           <Price pack={packs[product.sku]} locale={locale} t={cartWords[locale]} />

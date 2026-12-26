@@ -19,6 +19,11 @@ export const packs: Record<string, Pack> = {
     name: { en: "Pedal-power charger, full pack", fr: "Chargeur à pédales, pack complet" },
     price: 99999,
   },
+  "reducer-machine-pack": {
+    image: "/3d/helical-gear-reducer/front-sm.webp",
+    name: { en: "Coaxial gear reducer, full pack", fr: "Réducteur coaxial, pack complet" },
+    price: 99999,
+  },
 };
 
 /** The page that lists what is in the cart. Here, not in cart.ts: the server cannot read a constant of a client file. */

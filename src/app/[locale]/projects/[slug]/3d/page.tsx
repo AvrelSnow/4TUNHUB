@@ -5,7 +5,6 @@ import { ArrowLink } from "@/components/ui/ArrowLink";
 import { ArLink } from "@/components/machine3d/ArLink";
 import { Turntable, type Setup } from "@/components/machine3d/Turntable";
 import chargerExplode from "@/components/machine3d/charger-explode.json";
-import reducer from "@/components/machine3d/reducer.json";
 import { products } from "@/lib/catalog";
 import { machines3d, path3d, words3d } from "@/lib/machines-3d";
 import { projectDetailPath } from "@/lib/projects";
@@ -24,9 +23,10 @@ const setups: Record<string, Setup> = {
     lit: true,
   },
   "helical-gear-reducer": {
-    ...reducer,
+    explode: products["helical-gear-reducer"].model.explode,
+    motion: products["helical-gear-reducer"].model.motion,
+    view: products["helical-gear-reducer"].model.view,
     lit: true,
-    view: { at: [-0.13, 0.472, 0], scale: 1.9, half: [0.7, 0.72], grow: [0.85, 0.3], look: [0.42, 0], side: -2.5, tilt: 1.15, inside: [3.3, 0.95], key: [-2.6, 3.6, -2.4], time: [8, 6], slide: [0, 0.75] },
   },
 };
 

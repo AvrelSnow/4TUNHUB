@@ -78,7 +78,7 @@ export function ProductGallery({ title, model, film, pictures, names, words }: {
 /** The live model. Its buttons are found by the viewer through `data-*`. */
 function Model({ title, model, names, words }: { title: string; model: ProductModel; names: Record<string, string>; words: Words }) {
   const root = useRef<HTMLDivElement>(null);
-  const options = useMemo(() => ({ glb: model.glb, wood: model.wood, view: model.view, explode: model.explode, light: true, wheel: false, names, words }), [model, names, words]);
+  const options = useMemo(() => ({ glb: model.glb, wood: model.wood, view: model.view, explode: model.explode, motion: model.motion, light: true, wheel: false, names, words }), [model, names, words]);
   const state = useViewer(root, options);
   const ready = state === "ready";
 

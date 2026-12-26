@@ -28,6 +28,7 @@ const targets = [
   join(ROOT, "projects", "pedal-11.webp"),
   join(ROOT, "projects", "wheelbarrow-5.webp"),
   ...["exploded", "station", "drive", "electronics"].map((f) => join(ROOT, "projects", `charger-white-${f}.webp`)),
+  ...[12, 13, 14, 15].map((n) => join(ROOT, "projects", `reducer-${n}.webp`)),
   ...["front", "back", "inside", "open"].map((f) => join(ROOT, "..", "3d", "beans-unwrapping-machine", `${f}.webp`)),
 ];
 
