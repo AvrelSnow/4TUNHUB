@@ -27,15 +27,15 @@ export async function submitWaitlist(
     return { status: "success" };
   }
 
-  if (await rateLimited(await clientIp())) {
-    return { status: "error", formError: "rateLimited" };
-  }
-
   const email = str(formData, "email").slice(0, WAITLIST_LIMITS.emailMax);
   const name = str(formData, "name").slice(0, WAITLIST_LIMITS.nameMax);
   // Known values only, each once.
   const tracks = TRACK_VALUES.filter((t) => formData.getAll("tracks").includes(t));
   const values = { email, name, tracks };
+
+  if (await rateLimited(await clientIp())) {
+    return { status: "error", formError: "rateLimited", values };
+  }
 
   const fieldErrors: WaitlistState["fieldErrors"] = {};
   if (!email) fieldErrors.email = "required";

@@ -933,9 +933,23 @@ export const decisions: Decision[] = [
   },
   {
     decision:
-      "Five projects share one format, the machine page: charger, reducer, beans machine, shredder and wheelbarrow. The race car and the train brakes keep their page, and the project list stays as it is for now (owner, 2026-12-24).",
+      "Five projects share one format, the machine page: charger, reducer, beans machine, shredder and wheelbarrow. The race car and the train brakes keep their page, and the project list was redesigned the next day (owner, 2026-12-24).",
     rationale:
       "Chosen from HTML mockups. The film and the 3D model were too far down, large pictures did not name the parts, and nothing showed how far each project got. The format puts them first, names the parts, and shows the same five steps on every machine. Missing renders have fixed places, held by older renders and workshop photos until the final pictures arrive. Rules: docs/visual-experience.md, The machine page.",
+    status: "locked",
+  },
+  {
+    decision:
+      "The project list opens with one lead project, then pairs. No filter: each project says how far it got (owner, 2026-12-25, chosen from three mockups).",
+    rationale:
+      "Seven projects do not need a filter; three of the five filters led to a single project. What a visitor wants to know is which machines were really built.",
+    status: "locked",
+  },
+  {
+    decision:
+      "Services opens with what to send us, Research opens with The REM, and Contact asks what the visitor needs before the message (owner, 2026-12-25, chosen from mockups). Resources, Blog, Careers and Products stay hidden.",
+    rationale:
+      "Each page has one job on its first screen. The four hidden pages have almost nothing to show yet, so a new design would only dress up empty pages.",
     status: "locked",
   },
   {

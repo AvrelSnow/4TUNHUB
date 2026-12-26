@@ -187,12 +187,18 @@ const fr: Dictionary = {
   },
 
   projects: {
-    eyebrow: "Projets",
-    title: "De l'ingénierie livrée.",
-    intro:
-      "Des machines et des analyses réelles — conçues, simulées et construites. Chaque projet expose le problème, la démarche et le résultat obtenu.",
-    filterLabel: "Filtrer par catégorie",
-    filterAll: "Tous",
+    title: "Les machines que nous concevons.",
+    intro: "Chaque page montre le problème, la conception, et jusqu'où elle est allée : calculs, plans, construction, essais.",
+    see: "Voir le projet",
+    names: {
+      "pedal-power-charger": "Chargeur de téléphone à pédales",
+      "helical-gear-reducer": "Réducteur à engrenages hélicoïdaux",
+      "beans-unwrapping-machine": "Machine à décortiquer les haricots",
+      "locomotive-braking-analysis": "Triangles de frein de locomotive",
+      "banana-pseudostem-shredder": "Broyeur de troncs de bananier",
+      "motorised-wheelbarrow": "Brouette motorisée",
+      "fsae-race-car": "Voiture de course Formule SAE",
+    },
     categories: {
       simulation: "Pilotée par la simulation",
       sustainability: "Durabilité",
@@ -209,7 +215,7 @@ const fr: Dictionary = {
       category: "Catégorie",
       back: "Tous les projets",
       ctaTitle: "Un problème similaire ?",
-      ctaBody: "Dites-nous ce que vous construisez — nous vous dirons comment nous l'aborderions.",
+      ctaBody: "Dites-nous ce que vous construisez. Nous vous dirons comment nous l'aborderions.",
       cta: "Discuter d'un projet",
       visualNote: "Photographies du projet à venir",
       illustrativeNote: "Illustration de référence — le travail de conception est en CAO et en analyse FEA/CFD.",
@@ -243,6 +249,7 @@ const fr: Dictionary = {
         outcome:
           "Une voiture Formule SAE complète menée du concept à la simulation — huit sous-systèmes, en solo, en pleine conformité avec le règlement de la compétition.",
         lead: "Une voiture Formule SAE complète, du concept à la simulation.",
+        state: ["Vérifiée en simulation.", "Pas encore construite."],
         headlines: [
           "Une voiture de course complète, conçue en solo.",
           "Huit systèmes, un par un.",
@@ -320,6 +327,7 @@ const fr: Dictionary = {
         outcome:
           "Triangles de frein reproduits localement pour les locomotives CC2200 et CC3300-AC chez CAMRAIL — rétro-conçus à partir d'originaux usés.",
         lead: "Des triangles de frein pour les locomotives CC2200 et CC3300-\u2060AC, refaits localement à partir d'originaux usés.",
+        state: ["Construits en 2023.", "L'un a fait tout le trajet Douala\u2060–\u2060Yaoundé."],
         headlines: [
           "Les pièces d'origine n'étaient plus vendues.",
           "Mesuré à la main, dessiné pour être fabriqué.",
@@ -631,140 +639,74 @@ const fr: Dictionary = {
   },
 
   services: {
-    eyebrow: "Services d'ingénierie",
-    title: "De l'ingénierie qui se construit, pas seulement qui se dessine.",
-    subtitle:
-      "Conception mécanique, simulation et rétro-ingénierie pour les entreprises, les équipes et les entrepreneurs — ancrées dans ce qui peut réellement être fabriqué et entretenu, au Cameroun et au-delà.",
-    primaryCta: "Demander une consultation",
-    secondaryCta: "Voir les réalisations",
-    jumpLabel: "Aller à un service",
-
-    brief: {
-      eyebrow: "Démarrer une mission",
-      title: "Ce que vous nous envoyez, et ce que vous recevez.",
-      bringTitle: "Vous apportez",
-      bring: [
-        "Un plan, un fichier CAO ou une photo de la pièce",
-        "Les conditions d'usage : charge, environnement, budget",
-        "Qui la fabriquera, et où",
-      ],
-      getTitle: "Vous recevez",
-      get: [
-        "Des plans et des modèles qu'un atelier local peut fabriquer",
-        "Une vérification écrite que la conception tient, quand la simulation est prévue",
-        "Une recommandation claire : la fabriquer, la modifier ou s'arrêter",
-      ],
-    },
-
-    offeringsEyebrow: "Ce que nous faisons",
-    offeringsTitle: "Quatre façons de transformer un cahier des charges en matériel.",
-    offeringsIntro:
-      "Chaque service aboutit à quelque chose de concret — une machine, une analyse, un jeu de plans de fabrication.",
-    proofLabel: "Voir le projet",
-
+    tile: "De l'ingénierie qui se construit, pas seulement qui se dessine.",
+    title: "Envoyez la pièce, le plan ou l'idée.",
+    lead: "Nous vous disons comment nous ferions, et ce qu'il faut.",
+    reply: "Nous répondons sous 48 heures.",
+    sendTitle: "À mettre dans votre message",
+    send: [
+      "Un plan, un fichier CAO ou une photo de la pièce",
+      "Les conditions : charge, environnement, budget",
+      "Qui va la fabriquer, et où",
+    ],
+    cta: "Écrivez-nous",
+    doTitle: "Ce que nous en faisons.",
     offerings: {
+      "reverse-engineering": {
+        kind: "Rétro-ingénierie",
+        title: "Une pièce introuvable",
+        body: "Nous mesurons l'ancienne, nous la redessinons, et nous préparons ce qu'il faut à un atelier local pour la refaire.",
+      },
       "mechanical-design": {
-        title: "Conception mécanique & fabrication",
-        outcome:
-          "D'un cahier des charges à une machine réellement constructible et entretenable localement — plans 2D et 3D complets, dimensionnement des pièces et choix des matériaux.",
-        who: "Pour les entreprises et entrepreneurs qui ont besoin d'équipements sur mesure conçus pour des conditions de terrain réelles.",
+        kind: "Conception mécanique",
+        title: "Une machine qui n'existe pas encore",
+        body: "De votre besoin aux plans complets : pièces dimensionnées, matériaux choisis, réparation possible sur place.",
       },
       simulation: {
-        title: "FEA & simulation",
-        outcome:
-          "Nous testons résistance, contraintes et écoulement d'air par logiciel et détectons les points de rupture avant toute découpe — la FEA (analyse par éléments finis) valide une conception à l'écran, pas à l'atelier.",
-        who: "Pour les équipes qui veulent avoir confiance en une conception avant d'engager le budget de fabrication.",
-      },
-      "reverse-engineering": {
-        title: "Rétro-ingénierie",
-        outcome:
-          "Nous reconstituons des plans et modèles fidèles de pièces sans documentation ni pièces de rechange, afin de pouvoir les refabriquer localement.",
-        who: "Pour les exploitants qui maintiennent en service des équipements vieillissants quand les pièces d'origine ne sont plus sur le marché.",
+        kind: "Simulation",
+        title: "Une conception dont vous doutez",
+        body: "Nous calculons la résistance, les contraintes ou l'écoulement d'air avant de couper le métal, et nous disons où elle peut céder.",
       },
       "energy-consulting": {
-        title: "Énergie renouvelable & conseil",
-        outcome:
-          "Analyse des systèmes énergétiques et accompagnement en ingénierie pour des solutions durables, adaptées au hors-réseau.",
-        who: "Pour les organisations œuvrant dans les énergies renouvelables et la durabilité en contexte de pénurie énergétique.",
+        kind: "Énergie",
+        title: "Un lieu sans courant fiable",
+        body: "Nous étudions l'énergie qu'il vous faut et ce qui peut la fournir sur place.",
       },
-    } as Record<string, { title: string; outcome: string; who: string }>,
-
-    process: {
-      eyebrow: "Notre méthode",
-      title: "Un chemin clair, du cahier des charges à la livraison.",
-      steps: [
-        {
-          title: "Comprendre",
-          desc: "Nous cartographions le vrai problème et ses contraintes — budget, matériaux, et qui construira et entretiendra le résultat.",
-        },
-        {
-          title: "Concevoir",
-          desc: "D'abord les concepts, puis des plans 2D et 3D détaillés avec dimensionnement des pièces et choix des matériaux.",
-        },
-        {
-          title: "Valider",
-          desc: "Simulation et analyse pour confirmer que la conception tient — avant toute fabrication.",
-        },
-        {
-          title: "Livrer",
-          desc: "Une documentation prête pour la fabrication, itérée avec ceux qui la construisent réellement.",
-        },
-      ],
     },
-
-    proof: {
-      eyebrow: "Preuve",
-      title: "Des services livrés sous forme de projets réels.",
-      intro: "Chaque offre ici a déjà produit quelque chose de concret.",
-      cta: "Parcourir tous les projets",
-    },
-
-    models: {
-      eyebrow: "Modes de collaboration",
-      title: "Comment travailler ensemble.",
-      items: [
-        { title: "Freelance", desc: "Appui continu en conception et simulation, à distance ou sur site." },
-        { title: "Projet", desc: "Un livrable défini — une machine, une analyse, un jeu de documents — cadré de bout en bout." },
-        { title: "Conseil", desc: "Revue technique et accompagnement sur vos propres travaux d'ingénierie." },
-      ],
-    },
-
-    cta: {
-      title: "Un besoin qui demande de l'ingénierie ?",
-      subtitle:
-        "Dites-nous ce que vous construisez. Nous vous dirons comment nous l'aborderions — et ce qu'il faut pour y arriver.",
-      primary: "Demander une consultation",
-      secondary: "Voir les projets",
-    },
+    getTitle: "Ce que vous recevez.",
+    get: [
+      "Des plans et modèles utilisables par un atelier local",
+      "Une vérification écrite, quand la simulation est comprise",
+      "Un avis clair : construire, modifier ou arrêter",
+    ],
+    howTitle: "Comment ça se passe.",
+    how: [
+      { title: "Nous discutons.", body: "Ce que la machine doit faire, le budget, et qui la réparera." },
+      { title: "Nous concevons et vérifions.", body: "Plans, dimensions, matériaux et calculs, avant toute découpe." },
+      { title: "Nous livrons.", body: "Des fichiers prêts pour l'atelier, corrigés avec ceux qui fabriquent." },
+    ],
+    ways: "Un projet, un appui sur la durée, ou la relecture de votre propre travail : les trois sont possibles.",
   },
 
   contact: {
-    eyebrow: "Contact",
-    title: "Parlons de ce que vous construisez.",
-    subtitle:
-      "Une machine à concevoir, une pièce à rétro-concevoir, une analyse à mener ou un cours à donner — donnez-nous l'essentiel et nous reviendrons vers vous avec notre approche.",
-    slaBadge: "Réponse sous 48 heures",
+    title: "De quoi avez-vous besoin ?",
+    subtitle: "Une machine, une pièce, un calcul ou un cours. Quelques phrases suffisent.",
+    sla: "Nous répondons sous 48 heures.",
+    write: "Puis écrivez quelques phrases.",
 
     form: {
-      heading: "Envoyer un message",
       name: { label: "Votre nom", placeholder: "Jean Dupont" },
       email: { label: "E-mail", placeholder: "vous@entreprise.com" },
-      topic: {
-        label: "De quoi s'agit-il ?",
-        placeholder: "Choisissez un sujet",
-        options: {
-          services: "Services d'ingénierie",
-          simulation: "Simulation & FEA",
-          energy: "Énergie renouvelable",
-          training: "Formation & éducation",
-          research: "Collaboration de recherche",
-          other: "Autre chose",
-        } as Record<string, string>,
+      topics: {
+        services: { title: "Une machine ou une pièce", body: "Conception, plan, pièce de rechange" },
+        simulation: { title: "Un calcul", body: "Résistance, contraintes, écoulement d'air" },
+        training: { title: "Un cours ou une formation", body: "SOLIDWORKS, simulation, cotation GD&T" },
+        other: { title: "Autre chose", body: "Recherche, partenariat, question" },
       },
       message: {
         label: "Message",
-        placeholder: "Décrivez votre projet, son contexte et les contraintes — budget, délais, matériaux.",
-        hint: "Quelques phrases suffisent. Plus c'est concret, mieux nous pouvons aider.",
+        placeholder: "Ce qu'il vous faut, pour où, et pour quand.",
+        hint: "Ce formulaire ne prend pas de fichiers. Dites ce que vous avez, et nous vous le demanderons par e-mail.",
       },
       submit: "Envoyer le message",
       submitting: "Envoi…",
@@ -773,7 +715,7 @@ const fr: Dictionary = {
         emailInvalid: "Saisissez une adresse e-mail valide.",
         topicRequired: "Veuillez choisir un sujet.",
         messageTooShort: "Veuillez ajouter un peu plus de détails.",
-        messageTooLong: "C'est un peu trop long — veuillez raccourcir.",
+        messageTooLong: "C'est un peu trop long ; veuillez raccourcir.",
         botCheck: "Nous n'avons pas pu confirmer que vous n'êtes pas un robot : le message n'est pas parti. Votre texte est conservé ; patientez quelques secondes et renvoyez-le, ou envoyez-le par e-mail.",
         rateLimited: "Trop de messages depuis cette connexion. Patientez un instant et réessayez.",
         offline: "La connexion a été coupée : votre message n'est peut-être pas parti. Votre texte est toujours là ; vérifiez votre connexion et renvoyez-le.",
@@ -786,17 +728,15 @@ const fr: Dictionary = {
 
     success: {
       title: "Message envoyé.",
-      body: "Merci de nous avoir contactés — nous reviendrons vers vous sous 48 heures. Pour toute urgence, l'e-mail reste le plus rapide.",
+      body: "Merci de nous avoir écrit. Nous vous répondrons sous 48 heures.",
       again: "Envoyer un autre message",
     },
 
     channels: {
-      eyebrow: "Canaux directs",
-      title: "Ou contactez-nous directement.",
-      intro: "Vous préférez l'e-mail ou un message rapide ? Utilisez ce qui vous convient le mieux.",
+      title: "Ou directement",
       email: "E-mail",
       whatsapp: "Groupe WhatsApp",
-      whatsappNote: "Groupe ouvert — ingénieurs, étudiants et créateurs.",
+      whatsappNote: "Ouvert à tous",
       linkedin: "LinkedIn",
       location: "Basé à",
     },
@@ -1381,78 +1321,20 @@ const fr: Dictionary = {
   },
 
   research: {
-    eyebrow: "Recherche & R&D",
-    title: "Une recherche à finalité industrielle.",
-    subtitle:
-      "Une recherche appliquée en énergies renouvelables, durabilité et systèmes industriels — ancrée dans les réalités d'infrastructure d'Afrique de l'Ouest et centrale, pas dans des abstractions.",
-    primaryCta: "Collaborer sur un projet de recherche",
-    secondaryCta: "Voir les projets",
-    jumpLabel: "Aller à un axe de recherche",
-
-    approach: {
-      eyebrow: "Notre méthode",
-      steps: [
-        {
-          title: "Partir du terrain",
-          desc: "Un vrai manque : une pièce introuvable, des déchets brûlés, un courant qui n'est pas là.",
-        },
-        {
-          title: "Construire et tester",
-          desc: "Une conception, un essai en laboratoire ou une analyse que d'autres peuvent vérifier.",
-        },
-        {
-          title: "Publier et réutiliser",
-          desc: "Les résultats vont à The REM, puis reviennent dans les services, les machines et les cours.",
-        },
-      ],
-      ledBy: "Dirigée par le fondateur de 4TUNHub, ingénieur mécanicien et enseignant.",
-      ledByLink: "Rencontrer le fondateur",
+    tile: "Une recherche à finalité industrielle.",
+    fullName: "Renewable Energy Mall & Engineering Review",
+    lead: "Notre newsletter sur l'énergie : solaire, stockage et courant là où le réseau n'arrive pas. Un épisode écrit à la fois.",
+    read: "La lire sur Medium",
+    follow: "Suivre sur LinkedIn",
+    topicsTitle: "Nos sujets.",
+    topics: {
+      energy: { title: "L'énergie hors réseau", body: "Étudiée dans The REM" },
+      farm: { title: "Des machines pour les agriculteurs", body: "Broyeur de troncs de bananier, machine à haricots" },
+      parts: { title: "Les pièces que plus personne ne vend", body: "Triangles de frein de locomotive" },
     },
-
-    focusEyebrow: "Axes de recherche",
-    focusTitle: "Là où nous concentrons le travail.",
-    focusIntro:
-      "Trois fronts où la recherche en ingénierie change ce qui est réellement construit et utilisé.",
-    whyLabel: "Pourquoi c'est important",
-    doingLabel: "Ce que nous faisons",
-    proofLabel: "Voir les travaux liés",
-    areas: {
-      "renewable-energy": {
-        title: "Énergie renouvelable & hors réseau",
-        why: "En Afrique de l'Ouest et centrale, une électricité peu fiable et hors réseau conditionne chaque décision d'ingénierie. Bien concevoir les systèmes énergétiques fait la différence entre une conception qui marche sur le papier et une qui marche sur le terrain.",
-        doing: "Analyse technique des systèmes solaires, de stockage et hors réseau — traduite en éclairages utiles aux politiques via la newsletter The REM.",
-      },
-      "sustainable-machinery": {
-        title: "Machines agricoles durables",
-        why: "Les déchets post-récolte et le coût des équipements importés freinent les petits producteurs. Des machines constructibles localement transforment les déchets en valeur et l'effort en production.",
-        doing: "Concevoir et valider en laboratoire des machines — comme le broyeur de pseudo-troncs de bananier — construites avec des matériaux et outils disponibles localement.",
-      },
-      "industrial-rd": {
-        title: "R&D industrielle & rétro-ingénierie",
-        why: "Les équipements industriels vieillissants tombent en panne quand les pièces disparaissent du marché. Reproduire les pièces localement maintient les infrastructures critiques en service.",
-        doing: "Rétro-concevoir et re-fabriquer des composants — comme les triangles de frein de locomotives à CAMRAIL — aux tolérances d'origine.",
-      },
-    } as Record<string, { title: string; why: string; doing: string }>,
-
-    pubEyebrow: "Publications",
-    pubTitle: "The REM — Renewable Energy Mall & Engineering Review.",
-    pubBody:
-      "Une newsletter suivie par plus de 3 200 ingénieurs et décideurs, qui traduit la recherche technique sur l'énergie en éclairages pour l'Afrique de l'Ouest et centrale. Des analyses détaillées, fondées sur les premiers principes, publiées régulièrement.",
-    pubReadRem: "Lire The REM sur Medium",
-    pubFollow: "Suivre la newsletter sur LinkedIn",
-
-    initiativesEyebrow: "Initiatives",
-    initiativesTitle: "Une recherche qui quitte le papier.",
-    initiativesBody:
-      "Les résultats reviennent directement dans les services, les machines et les cours de 4TUNHub — la recherche se justifie par des livrables réels, pas seulement par des publications.",
-
-    cta: {
-      title: "Un problème de recherche qui mérite d'être résolu ?",
-      subtitle:
-        "Nous collaborons avec des chercheurs, des partenaires et l'industrie sur des travaux d'énergie et de durabilité. Dites-nous sur quoi vous travaillez.",
-      primary: "Collaborer sur un projet de recherche",
-      secondary: "Voir les projets",
-    },
+    endTitle: "Une question à étudier ?",
+    endBody: "Chercheur, école ou entreprise : dites-nous sur quoi vous travaillez.",
+    endCta: "Écrivez-nous",
   },
 
   products: {
@@ -1906,61 +1788,30 @@ const fr: Dictionary = {
 
 
   waitlist: {
-    eyebrow: "Liste d'attente",
-    title: "Être prévenu à l'ouverture.",
-    subtitle:
-      "L'essentiel de l'écosystème 4TUNHub est encore en construction. Choisissez ce qui vous intéresse et nous écrirons quand ce sera prêt — pas avant.",
+    title: "Soyez prévenu à l'ouverture.",
+    subtitle: "Cochez ce qui vous intéresse. Nous écrivons seulement quand c'est prêt.",
 
-
-    insteadCta: "Vous préférez parler à quelqu'un ? Écrivez-nous",
+    insteadCta: "Vous préférez parler à quelqu'un ? Écrivez-nous",
 
     success: {
       title: "Vous êtes sur la liste.",
-      body: "Vous aurez de nos nouvelles quand quelque chose ouvrira vraiment — et rien entre-temps.",
+      body: "Vous aurez de nos nouvelles quand quelque chose ouvrira vraiment.",
     },
 
     form: {
-      tracksLabel: "Sur quoi voulez-vous être prévenu ?",
-      tracksHint:
-        "Choisissez-en autant que vous voulez. Nous n'écrivons que sur ce que vous cochez ici.",
+      tracksLabel: "Qu'est-ce qui vous intéresse ?",
       tracks: {
-        lab: {
-          title: "Raisonner en ingénieur : nouvelles leçons",
-          desc: "Les prochaines leçons gratuites du parcours guidé, GD&T et SOLIDWORKS. Sans compte : elles se suivent dans votre navigateur.",
-          when: "Pas encore de date",
-        },
-        academy: {
-          title: "Cours de l'Académie",
-          desc: "Le cours de GD&T et dessin technique, et la suite. Les dates sont annoncées une fois fixées.",
-          when: "Dates à venir",
-        },
-        lsdyna: {
-          title: "Vidéos YouTube",
-          desc: "Chaque nouveau tutoriel LS-DYNA de la chaîne @4TUNHUB, avec les fichiers keyword et les modèles pour suivre pas à pas.",
-          when: "En cours",
-        },
-        rem: {
-          title: "REM — la revue d'ingénierie",
-          desc: "Renewable Energy Mall : un épisode d'ingénierie écrit à la fois, sur les systèmes énergétiques qui doivent fonctionner là où le réseau n'arrive pas.",
-          when: "En cours",
-        },
-        products: {
-          title: "Les outils en construction",
-          desc: "Le tuteur IA pour le programme camerounais d'ingénierie, l'assistant de conception mécanique, et le travail de jumeau numérique derrière eux.",
-          when: "Pas encore de date",
-        },
+        lab: { title: "Nouvelles leçons gratuites", desc: "Raisonner en ingénieur", when: "Pas encore de date" },
+        academy: { title: "Cours de l'Académie", desc: "La cotation GD&T d'abord", when: "Dates à venir" },
+        lsdyna: { title: "Vidéos YouTube", desc: "Tutoriels LS-DYNA, avec leurs fichiers", when: "En cours" },
+        rem: { title: "The REM", desc: "Notre newsletter sur l'énergie", when: "En cours" },
+        products: { title: "Les logiciels que nous préparons", desc: "Le tuteur IA et d'autres outils", when: "Pas encore de date" },
       },
       email: { label: "E-mail", placeholder: "vous@exemple.com" },
-      name: {
-        label: "Nom",
-        placeholder: "Jeanne Dupont",
-        hint: "Facultatif — cela nous permet simplement de vous écrire par votre nom.",
-      },
-      submit: "Rejoindre la liste d'attente",
+      submit: "Tenez-moi au courant",
       submitting: "Inscription…",
       emailInstead: "Envoyer plutôt par e-mail",
-      promise:
-        "Une adresse, rien d'autre. Aucune newsletter que vous n'avez pas choisie, aucun partage avec qui que ce soit. Pour quitter la liste, répondez « stop » à n'importe lequel de nos e-mails.",
+      promise: "Une adresse, rien d'autre. Répondez « stop » à un e-mail pour quitter la liste.",
       privacy: "Lire la note de confidentialité",
       errors: {
         required: "Ce champ est obligatoire.",
@@ -2011,6 +1862,13 @@ const fr: Dictionary = {
     updated: "Dernière mise à jour : 22 décembre 2026",
     intro:
       "Ce site ne recueille de données personnelles que lorsque vous les transmettez par un formulaire, et n'enregistre presque rien dans votre navigateur. Cette note indique ce que nous conservons, pourquoi, combien de temps, et comment le faire effacer.",
+    shortTitle: "En bref",
+    short: [
+      "Nous recueillons vos données seulement quand vous nous envoyez un formulaire.",
+      "Ni cookies, ni publicité.",
+      "Nous ne vendons pas vos données.",
+      "Écrivez-nous pour les voir, les corriger ou les supprimer.",
+    ],
     sections: [
       {
         title: "Ce que nous recueillons",
@@ -2155,6 +2013,13 @@ const fr: Dictionary = {
     updated: "Dernière mise à jour : 16 décembre 2026",
     intro:
       "Les r\u00e8gles de ce site et des formations que nous conduisons. \u00c9crites simplement, car des conditions que personne ne lit ne prot\u00e8gent personne.",
+    shortTitle: "En bref",
+    short: [
+      "Lisez nos pages, citez-les avec un lien, partagez-les. Ne les revendez pas.",
+      "Les projets montrent notre propre travail. Ce ne sont pas des plans à construire sans nous.",
+      "Les formations gratuites sont sans garantie. Le travail payant a son propre contrat.",
+      "Le droit camerounais s'applique.",
+    ],
     sections: [
       {
         title: "Qui nous sommes",
