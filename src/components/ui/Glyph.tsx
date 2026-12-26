@@ -11,6 +11,7 @@ export type GlyphName =
   | "letter"
   | "building"
   | "person"
+  | "people"
   | "train"
   | "mail"
   | "linkedin"
@@ -60,6 +61,12 @@ const paths: Record<GlyphName, React.ReactNode> = {
     <>
       <circle cx="10" cy="6.5" r="3" />
       <path d="M4 17c.7-3.2 3.1-5 6-5s5.3 1.8 6 5" />
+    </>
+  ),
+  people: (
+    <>
+      <circle cx="7.3" cy="7" r="2.7" />
+      <path d="M2.3 16c.4-3 2.3-4.5 5-4.5s4.6 1.5 5 4.5M12.8 4.5a2.6 2.6 0 0 1 0 5M14.3 11.8c2 .5 3.1 1.9 3.4 4.2" />
     </>
   ),
   train: (

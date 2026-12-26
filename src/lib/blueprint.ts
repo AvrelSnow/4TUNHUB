@@ -475,6 +475,27 @@ export const decisions: Decision[] = [
     status: "locked",
   },
   {
+    decision:
+      "The cart is a page, /cart, and no longer a side panel; the number on it is red (owner, 2026-12-24).",
+    rationale:
+      "A cart holds two packs at most, so a page reads better on a phone, and works with the back button. It is not indexed. Payment is closed, so the page says so and offers the sign-up instead of a Pay button.",
+    status: "locked",
+  },
+  {
+    decision:
+      "The Community page has one job: bring people into the WhatsApp group (owner, 2026-12-24, chosen from three mockups).",
+    rationale:
+      "The group was one card among three. It now opens the page, with a QR code on computers. Below: what the group is for, two members in their own words, and the other places as a plain list. The Douala SOLIDWORKS group is named as independent.",
+    status: "locked",
+  },
+  {
+    decision:
+      "The About page shows the machines first and the founder second; the founder's full record is folded under his story (owner, 2026-12-25, chosen from five mockups).",
+    rationale:
+      "Four machines were built and photographed, and the old page showed none of them. A visitor now sees proof before any promise. The founder page was a long CV: it now says who he is, then keeps every diploma, certificate and talk one tap away. Numbers without a page that proves them were removed.",
+    status: "locked",
+  },
+  {
     decision: "Logo is the official vector SVG (public/4tunhub-logo.svg).",
     rationale:
       "Crisp at any size; cropped to the wordmark with a transparent background so it sits flush in nav/footer.",
@@ -898,9 +919,44 @@ export const decisions: Decision[] = [
   },
   {
     decision:
+      "The charger's project page tells both machines, each under its own name: the 2023 machine, built, and the adult version, a 3D model (owner, 2026-12-22).",
+    rationale:
+      "New pictures beside the old text would have given the 2023 results to a machine that was never built. Every caption now says which machine it shows, and the workshop photo stands beside the result.",
+    status: "locked",
+  },
+  {
+    decision:
       "The catalog pages carry no note about terms still to be written (owner, 2026-12-22). Payment stays closed.",
     rationale:
       "Fortune's direction: nothing can be bought yet, so the page should not talk about what comes later. It still says the charger is not built and its roller and chain have no guard.",
+    status: "locked",
+  },
+  {
+    decision:
+      "Five projects share one format, the machine page: charger, reducer, beans machine, shredder and wheelbarrow. The race car and the train brakes keep their page, and the project list was redesigned the next day (owner, 2026-12-24).",
+    rationale:
+      "Chosen from HTML mockups. The film and the 3D model were too far down, large pictures did not name the parts, and nothing showed how far each project got. The format puts them first, names the parts, and shows the same five steps on every machine. Missing renders have fixed places, held by older renders and workshop photos until the final pictures arrive. Rules: docs/visual-experience.md, The machine page.",
+    status: "locked",
+  },
+  {
+    decision:
+      "The project list opens with one lead project, then pairs. No filter: each project says how far it got (owner, 2026-12-25, chosen from three mockups).",
+    rationale:
+      "Seven projects do not need a filter; three of the five filters led to a single project. What a visitor wants to know is which machines were really built.",
+    status: "locked",
+  },
+  {
+    decision:
+      "Services opens with what to send us, Research opens with The REM, and Contact asks what the visitor needs before the message (owner, 2026-12-25, chosen from mockups). Resources, Blog, Careers and Products stay hidden.",
+    rationale:
+      "Each page has one job on its first screen. The four hidden pages have almost nothing to show yet, so a new design would only dress up empty pages.",
+    status: "locked",
+  },
+  {
+    decision:
+      "The catalog shows the packs with a price as two large cards, machines to come as quieter wide ones, then the ebooks to come. The same ebooks block follows the catalog band on the home page, whose layout stays as it is (owner, 2026-12-24).",
+    rationale:
+      "Three equal cards did not tell what has a price from what is coming. The ebook covers carry subjects, not titles, because no book is announced yet. Rules: docs/visual-experience.md, The catalog and the ebooks.",
     status: "locked",
   },
 ];

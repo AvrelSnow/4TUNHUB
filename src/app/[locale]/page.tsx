@@ -15,6 +15,8 @@ import { Testimonials } from "@/components/Testimonials";
 import { MachineShow, type ShownMachine } from "@/components/machine3d/MachineShow";
 import { TrailPreview } from "@/components/trail/TrailPreview";
 import { TourCard } from "@/components/TourCard";
+import { Ebooks } from "@/components/catalog/Ebooks";
+import { MachinePeek } from "@/components/catalog/MachinePeek";
 import { flattenTree } from "@/lib/sitemap";
 import { projects, featuredProjects, projectDetailPath } from "@/lib/projects";
 import { WHATSAPP_COMMUNITY_URL } from "@/lib/site";
@@ -32,7 +34,8 @@ import { cn } from "@/lib/cn";
  *
  *   workshop light → the claim → the evidence fanned out → the disciplines
  *   ticking past → what we do, with a machine turning and the Academy path →
- *   the machines that shipped → the catalog → what people say →
+ *   the machines that shipped → the catalog and the ebooks to come →
+ *   what people say →
  *   the closing band and footer where every page ends.
  *
  * The hero is a fan of five real photographs: machines that were designed,
@@ -118,14 +121,22 @@ export default async function Home({
                     className="animate-fade-up"
                     style={{ animationDelay: `${560 + Math.abs(2 - i) * 90}ms` }}
                   >
-                    <Media
-                      src={shot.src}
-                      alt={alt}
-                      priority={i === 2}
-                      responsive
-                      sizes="(min-width: 1024px) 20vw, 33vw"
-                      className="aspect-[3/4] rounded-2xl shadow-e2 sm:rounded-3xl"
-                    />
+                    {/* Each photograph leads to its project, and says which one
+                        when the pointer or the keyboard reaches it. */}
+                    <Link href={localizeHref(locale, projectDetailPath(shot.key))} className="group relative block rounded-2xl sm:rounded-3xl">
+                      <Media
+                        src={shot.src}
+                        alt={alt}
+                        priority={i === 2}
+                        responsive
+                        zoom
+                        sizes="(min-width: 1024px) 20vw, 33vw"
+                        className="photo-edge aspect-[3/4] rounded-2xl shadow-e2 sm:rounded-3xl"
+                      />
+                      <span aria-hidden="true" className="absolute inset-x-3 bottom-3 hidden translate-y-1 rounded-[calc(var(--radius-3xl)-0.75rem)] bg-background px-4 py-2.5 text-sm font-semibold leading-snug text-foreground opacity-0 shadow-e1 transition-[opacity,transform] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:translate-y-0 lg:block">
+                        {alt}
+                      </span>
+                    </Link>
                   </div>
                 </div>
               );
@@ -182,7 +193,7 @@ export default async function Home({
       {/* 3 · WHAT WE DO — four tiles, four hues. Each tile answers the
           pointer with light in its pillar's colour and carries its own
           evidence. */}
-      <section className="bg-surface py-24 sm:py-32">
+      <section className="band-soft py-24 sm:py-32">
         <Container>
           <SectionHeader eyebrow={t.doEyebrow} title={t.doTitle} intro={t.doIntro} />
 
@@ -191,7 +202,7 @@ export default async function Home({
               <div className="spotlight grid h-full grid-cols-1 overflow-hidden rounded-3xl bg-surface-2 lg:grid-cols-2">
                 <div className="flex flex-col justify-center p-8 sm:p-12">
                   <PillarName>{dict.routes.services}</PillarName>
-                  <h3 className="mt-3 text-display-sm text-foreground">{dict.services.title}</h3>
+                  <h3 className="mt-3 text-display-sm text-foreground">{dict.services.tile}</h3>
                   <p className="mt-4 max-w-md text-muted">{t.pillars.services}</p>
                   <ArrowLink href={href("services")} className="mt-6 self-start">{t.secondaryCta}</ArrowLink>
                 </div>
@@ -217,7 +228,7 @@ export default async function Home({
             <PillarTile
               href={href("research")}
               eyebrow={dict.routes.research}
-              title={dict.research.title}
+              title={dict.research.tile}
               body={t.pillars.research}
               cta={t.learnMore}
               image="/images/projects/banana-2.webp"
@@ -235,7 +246,7 @@ export default async function Home({
                       {dict.community.live}
                     </Badge>
                   </div>
-                  <h3 className="mt-3 text-display-sm text-foreground">{dict.community.cta.title}</h3>
+                  <h3 className="mt-3 text-display-sm text-foreground">{dict.community.invite}</h3>
                   <p className="mt-4 text-muted">{t.pillars.community}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
@@ -283,7 +294,7 @@ export default async function Home({
                     zoom
                     responsive
                     sizes="(min-width: 1024px) 384px, 78vw"
-                    className="aspect-[4/5] rounded-3xl"
+                    className="photo-edge aspect-[4/5] rounded-3xl"
                   />
                   <p className="mt-5 text-2xs font-medium text-muted">
                     {dict.projects.categories[p.category]} · <span className="figure">{p.year}</span>
@@ -297,25 +308,30 @@ export default async function Home({
         </Rail>
       </section>
 
-      {/* 6 · THE CATALOG — one short band that leads to it. The 3D picture,
-          never the workshop photo; prices and files are on the product page. */}
-      <section className="bg-surface py-12 sm:py-16">
-        <Container>
-          <div className="grid items-center overflow-hidden rounded-3xl bg-surface-2 sm:grid-cols-2">
+      {/* 6 · THE CATALOG — one short band that leads to it, then the ebooks to
+          come. The 3D picture, never the workshop photo; prices and files are
+          on the product page. */}
+      <section className="band-soft pt-16 pb-12 sm:pt-24 sm:pb-16">
+        <Container className="grid gap-5">
+          <Reveal><div className="machine grid items-center overflow-hidden rounded-3xl bg-surface-2 sm:grid-cols-2">
             <div className="p-8 sm:p-12">
               <SectionHeader eyebrow={t.catalog.eyebrow} title={t.catalog.title} />
               <p className="mt-4 max-w-md text-muted">{t.catalog.body}</p>
               <Button as="a" href={localizeHref(locale, CATALOG)} variant="ink" className="mt-7">{t.catalog.cta}</Button>
             </div>
-            <Media
-              src={machines[0].image}
-              alt={dict.projects.items[machines[0].project].title}
-              responsive
-              sizes="(min-width: 640px) 50vw, 100vw"
-              className="aspect-[4/3] bg-transparent max-sm:-mt-6 sm:aspect-[3/2]"
-              imgClassName="object-contain"
-            />
-          </div>
+            <div className="relative max-sm:-mt-6">
+              <Media
+                src={machines[0].image}
+                alt={dict.projects.items[machines[0].project].title}
+                responsive
+                sizes="(min-width: 640px) 50vw, 100vw"
+                className="aspect-[4/3] bg-transparent sm:aspect-[3/2]"
+                imgClassName="object-contain!"
+              />
+              <MachinePeek src={machines[0].open} />
+            </div>
+          </div></Reveal>
+          <Reveal><Ebooks t={dict.catalog.ebook} /></Reveal>
         </Container>
       </section>
 

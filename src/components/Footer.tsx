@@ -4,6 +4,7 @@ import { Logo } from "./ui/Logo";
 import { CONSENT_ANCHOR } from "@/lib/consent";
 import { EmailCapture } from "./EmailCapture";
 import { UntilJoined } from "./UntilJoined";
+import { KEEP_POSTED } from "./catalog/Ebooks";
 import { flattenTree } from "@/lib/sitemap";
 import {
   CONTACT_EMAIL,
@@ -91,6 +92,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             page. The track is fixed to `academy` because the line above
             the field promises course dates, nothing else. Gone once the
             visitor has joined. */}
+        <div id={KEEP_POSTED} className="scroll-mt-28">
         <UntilJoined>
           <div className="spotlight flex flex-col gap-6 rounded-3xl bg-surface p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
             <div className="max-w-md">
@@ -107,6 +109,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             />
           </div>
         </UntilJoined>
+        </div>
 
         {/* Who we are, the map, and how to reach us. */}
         <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">

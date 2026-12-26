@@ -176,12 +176,13 @@ night stage, the beans machine on white.
 
 ## Structure
 
-- **Header**: a floating glass pill. What we do ▾ (for companies / for learners,
+- **Header**: a floating glass pill, with the round 4 mark at every width (owner,
+  2026-12-24; the full logo is in the footer). What we do ▾ (for companies / for learners,
   with a real project as the featured story) · Projects · Community · About ▾
   (with the live WhatsApp community as the featured card). Then sound, EN | FR,
   and one indigo action. Only live pages and real channels appear.
 - **Home**: hero → honest logo strip (the Hub's partner listed apart) → four
-  pillar tiles → projects rail → first machine pack → testimonials → closing band.
+  pillar tiles → projects rail → catalog → ebooks to come → testimonials → closing band.
 - **Closing band + footer**: one continuous indigo night in both themes. The band
   has the question on the left and, on the right, an atmosphere-lit action card
   above a real, named testimonial (picked per page; off on home, which prints all
@@ -260,7 +261,125 @@ order of each page: `story` in `src/lib/projects.ts`, words: the dictionaries.
 - **The opening takes a 3D render and an exploded view**: `opening.shot`,
   `opening.rendered`, `opening.exploded`. The exploded view opens on hover and
   with a button, and closes again. Tested with stand-in pictures.
-- A render may melt into the dark panel. A photograph is never faded.
+- A render may melt into the dark panel, or into a white page (`.melt`). A
+  photograph is never faded.
+
+### The machine page (owner, 2026-12-24)
+
+The format of the five machines: charger, reducer, beans machine, shredder,
+wheelbarrow. The race car and the train brakes have no `machine` in
+`src/lib/projects.ts` and keep the page above (owner, 2026-12-24). Code:
+`src/components/project/MachinePage.tsx`. The project list has its own section below.
+
+1. Opening: words left, machine right, where it stands in two short sentences,
+   "Turn it in 3D" and "Watch the film", and a switch that shows the parts.
+2. Four facts, under a line that says which machine they describe.
+3. A section bar that stays under the site's bar, with an amber way to the files.
+4. The problem; the parts named on one picture; the approach; the film.
+5. The result, then the same five steps on every project: 3D model,
+   calculations, drawings, built, tested. Done, partly done or not yet is said
+   by the shape of the line, by the words, and to a screen reader.
+6. The documents worth showing (`machine.docs`), never enlarged. `gallery`
+   stays the full record. No blurred drawings: the files band names the drawings.
+7. The files, with links to the pack and to the contact page; the next project.
+
+To move a project to it: add `machine` in `projects.ts`, `state` and `machine`
+in both dictionaries, and a part picture on white. A test checks that the words
+match in both languages and that every link exists.
+
+Without a pack in the catalog (`machine.product`), the way to the files becomes
+"Ask about it". Without a film or a 3D model, the page says it is coming soon.
+
+**Pictures still to come.** The renders of the beans machine, the shredder and
+the wheelbarrow have fixed names: `<machine>-white-opening`, `-exploded`,
+`-problem`, `-whole`, `-approach`, `-film`. `studio` in `projects.ts` shows each
+one as soon as it is listed in `project-pictures.ts`; until then a stand-in (an
+older render or a workshop photo) holds its place, with its own caption.
+`node scripts/machine-pictures/import.mjs <machine> <folder>` checks finished
+renders, converts them and lists them. `whole` comes with `points.json`: where
+the five named parts are. The render prompts are kept on the owner's computer,
+not here: they come with private drawings.
+
+### The catalog and the ebooks (owner, 2026-12-24)
+
+Chosen from two searches of real shops. Kept: large light cards for few
+products, a quieter shape for what is not ready, one cover template for a
+series of books. Left out: one band per machine (it repeats the product pages)
+and equal tiles (nothing tells what is for sale from what is coming).
+
+- Catalog: the packs with a price are two large cards; a machine without a
+  `product` in `src/lib/catalog.ts` is one wide quiet card, and moves up on its
+  own when it gets one. A card shows three lines of the pack's own file list
+  (`holds`), never words of its own. "Payment is not open yet" is said once,
+  at the top; take `catalog.payment` out when it opens.
+- Pointing at a card shows the machine with its parts apart (`open`). A touch
+  screen neither shows nor downloads that second picture. 3D pictures only.
+- Ebooks: one block, `src/components/catalog/Ebooks.tsx`, on the home page and
+  in the catalog. The covers are drawn in code and carry subjects, never
+  titles, dates or reader numbers: no book is announced before it exists. Its
+  link goes to the sign-up form of the footer (`KEEP_POSTED`).
+- Home page: same layout and order. The five photographs lead to their
+  projects and say which one on hover; photographs have a fine edge; white
+  bands hand over to grey ones without a line; the catalog machine opens.
+
+### The community page and the cart (owner, 2026-12-24)
+
+- **Community** has one job: bring people into the WhatsApp group. Words on the
+  left, the group and its QR code on the right (hidden on a phone, which has the
+  button). Then what the group is for, the members' own words, the other places
+  as a list. No numbers that were not read on the place itself, no founder.
+  Structure in `src/lib/community.ts`. The QR file is named after the
+  invitation: a new invitation needs a new code, and a test says so.
+- **Cart** is a page, `/cart`, not a side panel: two packs at most, and
+  the back button works. It is not indexed and not in
+  the sitemap. A removed pack can be put back. While payment is closed there is
+  no Pay button, only the sentence and the way to the footer sign-up; both are
+  in `closed`, in `src/app/[locale]/cart/page.tsx`.
+- **The number on the cart** is red (`--color-alert`, white on it 4.8:1) and
+  counts different packs. It is the only use of that red. No number when empty.
+
+### The project list (owner, 2026-12-25)
+
+One lead, then pairs. `src/app/[locale]/projects/page.tsx`, no client code.
+
+- The charger opens the page in one large card. The others follow in rows of 7 and 5 columns;
+  the locomotive takes the full width.
+- No filter for seven projects. Each project says how far it got instead: built, tested, or not built yet.
+- A 3D picture is shown whole on the band colour; a photo fills its frame.
+- A project without a picture of its own closes the page as a line of text (the race car today).
+  Never use a picture taken from a document that is not ours.
+
+### Services, Research, Contact and the small pages (owner, 2026-12-25)
+
+- **Services**: the message first. What to send us is a card on the first screen; the four services
+  follow, each with a picture and the project it comes from. The simulation picture is an example, so
+  it has no project link.
+- **Research**: The REM opens the page like a masthead, then three subjects with where to see the work.
+  No number of readers on this page.
+- **Contact**: four choices, then the form. The choices are plain radio buttons (`TOPIC_VALUES` in
+  `src/lib/contact.ts` is the list the server accepts). On a phone the form comes before the other
+  ways to reach us. The form takes no files, and says so.
+- **Waitlist**: the subjects as a list, one email field, no name.
+- **Privacy and Terms** share `src/components/LegalPage.tsx`: a summary, the list of sections on a
+  computer, the full text. The summary only repeats the text; change both together.
+- **Page not found**: four ways on (`src/components/ui/LinkRows.tsx`). The error page matches it.
+- Resources, Blog, Careers and Products stay hidden and keep their old design.
+
+### The About pages (owner, 2026-12-25)
+
+- **About** shows the machines first: four that were built, each with a photo of
+  the real thing, leading to its project page. A machine that is only a design
+  never goes in this row, and a test says so. Then what we do, why, how, and the
+  founder second.
+- **The founder** page tells the story in one screen each: who, three roles, the
+  railway, the path by year. The full record (diplomas, certificates, talks,
+  awards, employers, tools) is folded under it, in native `<details>`: no
+  JavaScript, and nothing was dropped.
+- **CAMRAIL** gives two cases, each beside its own photo, in three short lines:
+  problem, work, result. Where the result is not known, there is no result line.
+  The full technical text is folded under the case.
+- No number on these pages without a page that proves it. Counts of sessions are
+  taken from `src/lib/talks.ts`.
 
 ## Link-preview card and home-screen icon
 

@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { ArLink } from "@/components/machine3d/ArLink";
-import { Turntable } from "@/components/machine3d/Turntable";
+import { Turntable, type Setup } from "@/components/machine3d/Turntable";
+import chargerExplode from "@/components/machine3d/charger-explode.json";
+import { products } from "@/lib/catalog";
 import { machines3d, path3d, words3d } from "@/lib/machines-3d";
 import { projectDetailPath } from "@/lib/projects";
 import { isLocale } from "@/lib/i18n/config";
@@ -11,6 +13,22 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
+
+/** How each machine opens. The reducer opens in the order of a real strip-down. */
+const setups: Record<string, Setup> = {
+  "pedal-power-charger": { explode: chargerExplode },
+  "beans-unwrapping-machine": {
+    explode: products["beans-unwrapping-machine"].model.explode,
+    view: products["beans-unwrapping-machine"].model.view,
+    lit: true,
+  },
+  "helical-gear-reducer": {
+    explode: products["helical-gear-reducer"].model.explode,
+    motion: products["helical-gear-reducer"].model.motion,
+    view: products["helical-gear-reducer"].model.view,
+    lit: true,
+  },
+};
 
 export const dynamicParams = false;
 
@@ -35,11 +53,12 @@ export default async function Machine3DPage({ params }: Params) {
   const machine = machines3d[slug];
   if (!isLocale(locale) || !machine) notFound();
   const title = (await getDictionary(locale)).projects.items[slug].title;
-  const w = words3d[locale];
+  const mb = machine.megabytes.toLocaleString(locale);
+  const w = { ...words3d[locale], loading: words3d[locale].loading.replace("{mb}", mb) };
 
   return (
     <>
-      <Turntable title={title} glb={machine.glb} wood={machine.wood} names={machine.names[locale]} words={w} note={machine.note?.[locale]}>
+      <Turntable title={title} glb={machine.glb} wood={machine.wood} setup={setups[slug]} names={machine.names[locale]} words={w} note={machine.note?.[locale]}>
         {machine.ar && (
         <ArLink
           glb={machine.ar.glb}

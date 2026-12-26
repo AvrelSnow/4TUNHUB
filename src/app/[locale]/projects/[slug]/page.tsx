@@ -9,8 +9,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { cn } from "@/lib/cn";
 import { Rail } from "@/components/ui/Rail";
 import { Opening } from "@/components/project/Opening";
+import { MachinePage } from "@/components/project/MachinePage";
 import { Chapter, Facts, Plate, type Picture } from "@/components/project/Story";
-import { projects, getProject, pictureName, pictureSrc, projectDetailPath } from "@/lib/projects";
+import { projects, getProject, pictureName, pictureSrc, projectDetailPath, type StoryBlock, type StoryPart } from "@/lib/projects";
 import { pictureSizes } from "@/lib/project-pictures";
 import { founder } from "@/lib/founder";
 import { machines3d, path3d, words3d } from "@/lib/machines-3d";
@@ -51,6 +52,9 @@ export default async function ProjectDetail({ params }: Params) {
   const t = dict.projects;
   const copy = t.items[slug];
   if (!copy) notFound();
+
+  const film = project.video?.src;
+  const videoSrc = typeof film === "object" ? film[locale] : film;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -102,6 +106,67 @@ export default async function ProjectDetail({ params }: Params) {
     </Link>
   );
 
+  const chapter = (block: Extract<StoryBlock, { kind: "chapter" }>) => (
+    <Chapter
+      key={block.part}
+      {...parts[block.part]}
+      layout={block.layout}
+      picture={"shot" in block ? picture(block.shot) : undefined}
+      paper={"shot" in block && block.paper}
+      whole={"shot" in block && block.whole}
+      framed={"shot" in block && block.framed}
+      tint={"shot" in block && block.tint}
+      labels={labels}
+    />
+  );
+
+  const meta = (
+    <dl className="grid gap-8 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-[auto_auto_auto_1fr] lg:gap-16">
+      <div>
+        <dt className="text-muted">{t.detail.year}</dt>
+        <dd className="figure mt-1 font-semibold text-foreground">{project.year}</dd>
+      </div>
+      <div>
+        <dt className="text-muted">{t.detail.category}</dt>
+        <dd className="mt-1 font-semibold text-foreground">{t.categories[project.category]}</dd>
+      </div>
+      <div>
+        <dt className="text-muted">{t.detail.engineer}</dt>
+        <dd className="mt-1 font-semibold">
+          <ArrowLink href={localizeHref(locale, "/about/founder")}>{founder.name}</ArrowLink>
+        </dd>
+      </div>
+      <div>
+        <dt className="text-muted">{t.detail.tools}</dt>
+        <dd className="mt-1 font-semibold text-foreground">{project.tools.join(", ")}</dd>
+      </div>
+    </dl>
+  );
+
+  if (project.machine && copy.machine) {
+    const chapters = Object.fromEntries(
+      project.story.flatMap((block) => (block.kind === "chapter" ? [[block.part, chapter(block)]] : [])),
+    ) as Record<StoryPart, React.ReactNode>;
+    return (
+      <>
+        <JsonLd data={jsonLd} />
+        <MachinePage
+          locale={locale}
+          dict={dict}
+          project={project}
+          machine={project.machine}
+          copy={copy}
+          words={copy.machine}
+          chapters={chapters}
+          back={back}
+          meta={meta}
+          film={videoSrc}
+          picture={picture}
+        />
+      </>
+    );
+  }
+
   return (
     <>
       <JsonLd data={jsonLd} />
@@ -122,7 +187,7 @@ export default async function ProjectDetail({ params }: Params) {
               : `${project.image.replace(".webp", "-sm.webp")} 720w, ${project.image} ${pictureSizes[pictureName(project.image)][0]}w`
           }
           explodedSrc={opening.exploded && pictureSrc(opening.exploded)}
-          alt={opening.shot ? copy.title : (copy.mainCaption ?? copy.title)}
+          alt={opening.shot ? (t.captions[opening.shot] ?? copy.title) : (copy.mainCaption ?? copy.title)}
           note={
             project.imageIllustrative
               ? t.detail.illustrativeNote
@@ -158,46 +223,19 @@ export default async function ProjectDetail({ params }: Params) {
         block.kind === "plate" ? (
           <Plate key={block.shot} picture={picture(block.shot)} focus={block.focus} labels={labels} />
         ) : (
-          <Chapter
-            key={block.part}
-            {...parts[block.part]}
-            layout={block.layout}
-            picture={"shot" in block ? picture(block.shot) : undefined}
-            paper={"shot" in block && block.paper}
-            whole={"shot" in block && block.whole}
-            labels={labels}
-          />
+          chapter(block)
         ),
       )}
 
       {/* HOW IT WAS MADE */}
       <section className="pb-24 sm:pb-32">
         <Container size="wide">
-          <dl className="grid gap-8 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-[auto_auto_auto_1fr] lg:gap-16">
-            <div>
-              <dt className="text-muted">{t.detail.year}</dt>
-              <dd className="figure mt-1 font-semibold text-foreground">{project.year}</dd>
-            </div>
-            <div>
-              <dt className="text-muted">{t.detail.category}</dt>
-              <dd className="mt-1 font-semibold text-foreground">{t.categories[project.category]}</dd>
-            </div>
-            <div>
-              <dt className="text-muted">{t.detail.engineer}</dt>
-              <dd className="mt-1 font-semibold">
-                <ArrowLink href={localizeHref(locale, "/about/founder")}>{founder.name}</ArrowLink>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-muted">{t.detail.tools}</dt>
-              <dd className="mt-1 font-semibold text-foreground">{project.tools.join(", ")}</dd>
-            </div>
-          </dl>
+          {meta}
         </Container>
       </section>
 
       {/* ANIMATION — self-hosted, nothing is downloaded until play. */}
-      {project.video && (
+      {project.video && videoSrc && (
         <section className="pb-24 sm:pb-32">
           <Container size="wide">
             <h2 className="text-display-sm text-foreground">{t.videoTitle}</h2>
@@ -209,7 +247,7 @@ export default async function ProjectDetail({ params }: Params) {
               aria-label={copy.title}
               className="mt-12 aspect-video w-full rounded-3xl bg-surface"
             >
-              <source src={project.video.src} type="video/mp4" />
+              <source src={videoSrc} type="video/mp4" />
             </video>
             {copy.videoNote && <p className="mt-4 text-base text-muted">{copy.videoNote}</p>}
           </Container>

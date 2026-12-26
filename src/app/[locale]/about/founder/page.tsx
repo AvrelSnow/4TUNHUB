@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { ArrowLink, Chevron } from "@/components/ui/ArrowLink";
-import { Reveal } from "@/components/ui/Reveal";
+import { CtaPanel } from "@/components/ui/CtaPanel";
 import { Media } from "@/components/ui/Media";
 import { JsonLd } from "@/components/JsonLd";
 import { FounderConnect } from "@/components/FounderConnect";
@@ -13,7 +12,7 @@ import { LogoChip } from "@/components/ui/LogoChip";
 import { ResumeMenu } from "@/components/ResumeMenu";
 import { founder } from "@/lib/founder";
 import { founderAffiliations } from "@/lib/trust";
-import { talks, TALKS_ARCHIVE_URL, TALKS_VIDEO_URL } from "@/lib/talks";
+import { talks, TALKS_ARCHIVE_URL, TALKS_VIDEO_URL, type TalkRole } from "@/lib/talks";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
@@ -32,12 +31,54 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
+/** One folded line of the record. Native, so it needs no JavaScript and find-in-page opens it. */
+function Fold({ title, count, children }: { title: string; count?: number; children: React.ReactNode }) {
+  return (
+    <details className="group border-b border-border">
+      <summary className="flex min-h-18 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-3 [&::-webkit-details-marker]:hidden">
+        <h3 className="text-headline text-foreground">
+          {title}
+          {count !== undefined && <span className="figure ml-2.5 font-normal text-muted">{count}</span>}
+        </h3>
+        <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" className="mr-3 h-5 w-5 shrink-0">
+          <path d="M4 10h12" />
+          <path d="M10 4v12" className="group-open:hidden" />
+        </svg>
+      </summary>
+      <div className="pb-7">{children}</div>
+    </details>
+  );
+}
+
+/** Rows inside a fold: what, where, and the year on the right. */
+function Rows({ items }: { items: { what: string; where?: string; year?: string }[] }) {
+  return (
+    <ul className="divide-y divide-border">
+      {items.map((r) => (
+        <li key={r.what + r.year} className="flex items-baseline justify-between gap-5 py-3.5">
+          <span>
+            <span className="font-medium text-foreground">{r.what}</span>
+            {r.where && <span className="mt-0.5 block text-sm text-muted">{r.where}</span>}
+          </span>
+          <span className="figure shrink-0 text-sm text-muted">{r.year}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * The story first, the record folded under it (owner, 2026-12-25, chosen from
+ * two mockups). Nothing was dropped: diplomas, certificates, talks, awards,
+ * employers and tools are all in the record.
+ */
 export default async function FounderPage({ params }: Params) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = await getDictionary(locale);
   const t = dict.founderPage;
-  const s = t.sections;
+  const count = (role: TalkRole) => String(talks.filter((x) => x.role === role).length);
+  const rail = localizeHref(locale, "/about/founder/camrail");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -56,37 +97,26 @@ export default async function FounderPage({ params }: Params) {
     <>
       <JsonLd data={jsonLd} />
 
-      {/* HERO — the person, plainly. */}
-      <section className="pt-10 pb-20 sm:pt-14 sm:pb-28">
+      <section className="pb-16 pt-6 sm:pb-24 sm:pt-10">
         <Container>
-          <Link
-            href={localizeHref(locale, "/about")}
-            className="inline-flex items-center gap-1 text-sm text-muted transition-colors hover:text-foreground"
-          >
+          <Link href={localizeHref(locale, "/about")} className="inline-flex min-h-11 items-center gap-1 text-sm text-muted transition-colors hover:text-foreground">
             <span className="rotate-180">
               <Chevron />
             </span>
             {t.back}
           </Link>
-
-          <div className="mt-10 grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-            <div className="order-2 lg:order-1">
-              <p className="eyebrow">{founder.title[locale]}</p>
-              <h1 className="mt-3 animate-fade-up text-display text-foreground">{founder.name}</h1>
-              <p className="mt-3 text-muted">{founder.location[locale]}</p>
-              <p className="mt-7 max-w-xl text-lead text-muted">{founder.bio[locale]}</p>
-              <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-2 grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-18">
+            <div>
+              <h1 className="animate-fade-up text-display text-foreground">{founder.name}</h1>
+              <p className="mt-6 max-w-xl text-lead font-semibold text-foreground">{t.role}</p>
+              <p className="mt-3 max-w-xl text-lead text-muted">{t.intro}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
                 <Button as="a" href={localizeHref(locale, "/contact")} size="lg">
                   {t.contactCta}
                 </Button>
                 <ResumeMenu
                   label={t.resumeCta}
-                  items={founder.resumes.map((r) => ({
-                    key: r.key,
-                    label: r.label[locale],
-                    href: r.href,
-                    external: r.external,
-                  }))}
+                  items={founder.resumes.map((r) => ({ key: r.key, label: r.label[locale], href: r.href, external: r.external }))}
                 />
               </div>
             </div>
@@ -95,207 +125,133 @@ export default async function FounderPage({ params }: Params) {
               alt={founder.name}
               priority
               responsive
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              position="50% 18%"
-              className="order-1 aspect-[4/5] animate-fade-up rounded-3xl lg:order-2"
+              sizes="(min-width: 1024px) 440px, 100vw"
+              position="50% 16%"
+              className="aspect-square rounded-3xl max-lg:order-first lg:aspect-[4/5]"
             />
           </div>
-
-          <dl className="mt-20 grid grid-cols-2 gap-y-10 border-t border-border pt-10 lg:grid-cols-4 lg:divide-x lg:divide-border">
-            {founder.stats.map((st) => (
-              <div key={st.label.en} className="lg:px-6 lg:first:pl-0">
-                <dt className="sr-only">{st.label[locale]}</dt>
-                <dd>
-                  <span className="figure block text-display-sm text-foreground">{st.value}</span>
-                  <span className="mt-2 block text-sm leading-6 text-muted">{st.label[locale]}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          {/* His employers and the schools he taught at, not partners of the
-              Hub: the label says so, and they appear on this page only. */}
-          <div className="mt-16">
-            <h2 className="text-sm font-semibold text-foreground">{t.affiliations}</h2>
-            <ul className="mt-4 flex flex-wrap items-center gap-3">
-              {founderAffiliations.map((a) => (
-                <li key={a.name}>
-                  <LogoChip {...a} />
-                </li>
-              ))}
-            </ul>
-          </div>
         </Container>
       </section>
 
-      {/* EXPERIENCE — the CAMRAIL years, with their own page. */}
-      <section className="bg-surface py-24 sm:py-32">
+      <section className="pb-20 sm:pb-28">
         <Container>
-          <h2 className="eyebrow">{s.experience}</h2>
-          <Reveal>
-            <Link
-              href={localizeHref(locale, "/about/founder/camrail")}
-              className="group mt-6 grid overflow-hidden rounded-3xl bg-surface-2 lg:grid-cols-[1.3fr_1fr]"
-            >
-              <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-14">
-                <h3 className="text-display-sm text-foreground">{founder.camrail.role[locale]}</h3>
-                <p className="mt-5 max-w-2xl text-lead text-muted">{founder.camrail.blurb[locale]}</p>
-                <span className="mt-7 inline-flex items-center gap-1 font-semibold text-accent underline decoration-brand-500 decoration-2 underline-offset-4">
-                  {founder.camrail.cta[locale]}
-                  <Chevron />
-                </span>
-              </div>
-              <Media
-                src="/images/camrail/portrait.webp"
-                alt=""
-                zoom
-                responsive
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                position="50% 30%"
-                className="aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[26rem]"
-              />
-            </Link>
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* EDUCATION */}
-      <Section>
-        <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
-          <h2 className="text-display-sm text-foreground">{s.education}</h2>
-          <ul className="divide-y divide-border border-y border-border">
-            {founder.education.map((ed) => (
-              <li key={ed.period} className="grid gap-1 py-6 sm:grid-cols-[1fr_auto] sm:gap-8">
-                <div>
-                  <h3 className="text-lg font-semibold tracking-tight text-foreground">
-                    {ed.degree[locale]}
-                  </h3>
-                  <p className="mt-1 text-sm leading-6 text-muted">
-                    {ed.school} · {ed.note}
-                  </p>
-                </div>
-                <span className="figure text-sm text-muted sm:text-right">{ed.period}</span>
+          <h2 className="sr-only">{t.whatTitle}</h2>
+          <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-3">
+            {t.what.map((w) => (
+              <li key={w.title} className="border-t-2 border-foreground pt-5">
+                <h3 className="text-headline text-foreground">{w.title}</h3>
+                <p className="mt-2 text-muted">{w.body.replace("{hosted}", count("hosted")).replace("{cohosted}", count("cohosted"))}</p>
               </li>
             ))}
           </ul>
-        </div>
-      </Section>
 
-      {/* TALKS — the public record: what he has run, co-hosted and been
-          invited onto, each one linked to the page that proves it. This is
-          the part of the founder page a search engine can actually read,
-          and the part a stranger can check. */}
-      <Section title={t.talks.title} intro={t.talks.intro}>
-        <ul className="mt-10 divide-y divide-border border-y border-border">
-          {talks.map((talk) => (
-            <li key={`${talk.title}-${talk.org}`}>
-              <a
-                href={talk.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col gap-2 py-6 sm:flex-row sm:items-baseline sm:gap-8"
-              >
-                <span className="w-32 shrink-0 text-2xs font-semibold tracking-wide text-accent">
-                  {t.talks.roles[talk.role]}
-                </span>
-                <span className="flex-1">
-                  <span className="font-medium text-foreground group-hover:underline group-hover:underline-offset-4">
-                    {talk.title}
-                  </span>
-                  <span className="mt-1 block text-sm text-muted">
-                    {talk.org}
-                    {talk.date ? ` · ${talk.date}` : ""}
-                  </span>
-                  {talk.note && (
-                    <span className="mt-2 block max-w-2xl text-sm leading-6 text-muted">
-                      {talk.note}
-                    </span>
-                  )}
-                </span>
-                <span className="hidden shrink-0 text-muted sm:block">
-                  <Chevron external />
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
-          <ArrowLink href={TALKS_ARCHIVE_URL} external>
-            {t.talks.archive}
-          </ArrowLink>
-          <ArrowLink href={TALKS_VIDEO_URL} external>
-            {t.talks.videos}
-          </ArrowLink>
-        </div>
-      </Section>
-
-      {/* PROJECTS — they have their own section; here, one way in. */}
-      <Section tone="surface" title={dict.routes.projects} intro={t.projectsIntro}>
-        <ArrowLink href={localizeHref(locale, "/projects")} className="mt-7">
-          {t.projectsCta}
-        </ArrowLink>
-      </Section>
-
-      {/* SKILLS · AWARDS · CERTIFICATIONS · CONNECT */}
-      <Section>
-        <div className="grid gap-16 lg:grid-cols-2">
-          <div>
-            <h2 className="text-display-sm text-foreground">{s.skills}</h2>
-            <div className="mt-8 space-y-7">
-              {(["software", "technical", "workshop"] as const).map((group) => (
-                <div key={group}>
-                  <p className="text-sm font-semibold text-foreground">{t.skillGroups[group]}</p>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {founder.skills[group].map((skill) => (
-                      <li
-                        key={skill}
-                        className="rounded-full bg-surface px-3.5 py-1.5 text-sm text-foreground"
-                      >
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+          <Link href={rail} className="on-dark group mt-16 grid overflow-hidden rounded-3xl bg-foreground text-background sm:mt-24 lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="flex flex-col justify-center p-7 sm:p-12 lg:p-14">
+              <h2 className="text-display-sm">{t.railTitle}</h2>
+              <p className="mt-5 text-lead text-background/75">{t.railBody}</p>
+              <span className="mt-6 inline-flex min-h-11 items-center gap-1 font-semibold underline decoration-brand-500 decoration-2 underline-offset-4">
+                {t.railCta}
+                <Chevron />
+              </span>
             </div>
+            <Media
+              src="/images/camrail/portrait.webp"
+              alt=""
+              zoom
+              responsive
+              sizes="(min-width: 1024px) 500px, 100vw"
+              position="50% 32%"
+              className="aspect-[5/4] max-lg:order-first lg:aspect-auto lg:min-h-[34rem]"
+            />
+          </Link>
+        </Container>
+      </section>
 
-            <h2 className="mt-16 text-display-sm text-foreground">{s.awards}</h2>
-            <ul className="mt-6 divide-y divide-border border-y border-border">
-              {founder.awards.map((a) => (
-                <li key={a.title.en + a.year} className="flex items-baseline justify-between gap-4 py-4">
-                  <span>
-                    <span className="font-medium text-foreground">{a.title[locale]}</span>
-                    <span className="block text-sm text-muted">{a.place}</span>
-                  </span>
-                  <span className="figure shrink-0 text-sm text-muted">{a.year}</span>
-                </li>
-              ))}
-            </ul>
+      <section className="bg-surface py-20 sm:py-28">
+        <Container>
+          <h2 className="text-display-sm text-foreground">{t.pathTitle}</h2>
+          <ol className="mt-10 divide-y divide-border border-t border-border">
+            {founder.path.map((p) => (
+              <li key={p.year} className="grid grid-cols-[3.75rem_minmax(0,1fr)] gap-4 py-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6">
+                <span className="figure text-lg font-bold tracking-tight text-foreground">{p.year}</span>
+                <span className="text-lg font-medium text-foreground">{p.what[locale]}</span>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      <section className="pt-20 sm:pt-28">
+        <Container>
+          <h2 className="text-display-sm text-foreground">{t.recordTitle}</h2>
+          <div className="mt-8 border-t border-border">
+            <Fold title={t.record.education} count={founder.education.length}>
+              <Rows items={founder.education.map((e) => ({ what: e.degree[locale], where: `${e.school} · ${e.note}`, year: e.period }))} />
+            </Fold>
+            <Fold title={t.record.certifications} count={founder.certifications.length}>
+              <Rows items={founder.certifications.map((c) => ({ what: c.name, where: c.issuer, year: c.year }))} />
+            </Fold>
+            {/* The public record: each one links to the page that proves it. */}
+            <Fold title={t.record.talks} count={talks.length}>
+              <ul className="divide-y divide-border">
+                {talks.map((talk) => (
+                  <li key={`${talk.title}-${talk.org}`}>
+                    <a href={talk.href} target="_blank" rel="noopener noreferrer" className="group/talk grid gap-x-6 gap-y-0.5 py-3.5 sm:grid-cols-[8rem_minmax(0,1fr)_auto]">
+                      <span className="text-sm text-muted">{t.talks.roles[talk.role]}</span>
+                      <span>
+                        <span className="font-medium text-foreground group-hover/talk:underline group-hover/talk:underline-offset-4">{talk.title}</span>
+                        <span className="mt-0.5 block text-sm text-muted">
+                          {talk.org}
+                          {talk.date ? ` · ${talk.date}` : ""}
+                        </span>
+                      </span>
+                      <span className="hidden self-center text-muted sm:block">
+                        <Chevron external />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-3 flex flex-wrap gap-x-8">
+                <ArrowLink href={TALKS_ARCHIVE_URL} external className="min-h-11">
+                  {t.talks.archive}
+                </ArrowLink>
+                <ArrowLink href={TALKS_VIDEO_URL} external className="min-h-11">
+                  {t.talks.videos}
+                </ArrowLink>
+              </div>
+            </Fold>
+            <Fold title={t.record.awards} count={founder.awards.length}>
+              <Rows items={founder.awards.map((a) => ({ what: a.title[locale], where: a.place, year: a.year }))} />
+            </Fold>
+            {/* His employers and schools, not partners of the Hub: on this page only. */}
+            <Fold title={t.record.places} count={founderAffiliations.length}>
+              <ul className="flex flex-wrap items-center gap-3 pt-2">
+                {founderAffiliations.map((a) => (
+                  <li key={a.name}>
+                    <LogoChip {...a} />
+                  </li>
+                ))}
+              </ul>
+            </Fold>
+            <Fold title={t.record.skills}>
+              <dl className="grid gap-5 pt-2 sm:grid-cols-3 sm:gap-10">
+                {(["software", "technical", "workshop"] as const).map((group) => (
+                  <div key={group}>
+                    <dt className="font-medium text-foreground">{t.skillGroups[group]}</dt>
+                    <dd className="mt-1 text-muted">{founder.skills[group].join(", ")}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Fold>
           </div>
 
-          <div>
-            <h2 className="text-display-sm text-foreground">{s.certifications}</h2>
-            <ul className="mt-8 divide-y divide-border border-y border-border">
-              {founder.certifications.map((c) => (
-                <li
-                  key={c.name + c.issuer}
-                  className="flex items-baseline justify-between gap-4 py-4"
-                >
-                  <span>
-                    <span className="font-medium text-foreground">{c.name}</span>
-                    <span className="block text-sm text-muted">{c.issuer}</span>
-                  </span>
-                  <span className="figure shrink-0 text-sm text-muted">{c.year}</span>
-                </li>
-              ))}
-            </ul>
+          <h2 className="mt-14 text-headline text-foreground">{t.connect}</h2>
+          <FounderConnect className="mt-6" links={founder.links} />
+        </Container>
+      </section>
 
-            <h2 className="mt-16 text-display-sm text-foreground">{s.connect}</h2>
-            <FounderConnect className="mt-8" links={founder.links} />
-          </div>
-        </div>
-      </Section>
+      <CtaPanel title={dict.about.endTitle} subtitle={dict.about.endBody} primary={{ label: t.contactCta, href: localizeHref(locale, "/contact") }} quote={false} />
     </>
   );
 }

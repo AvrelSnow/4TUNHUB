@@ -2,6 +2,11 @@
 
 _Written 2026-12-22. Page: `/projects/beans-unwrapping-machine`. Cameras: `scripts/stand-ins/shots.json`._
 
+> 2026-12-24: the page changed. The finished files now have other names and
+> sizes, and go in with `scripts/machine-pictures/import.mjs`: see "Pictures
+> still to come" in `docs/visual-experience.md`. The look, the cameras and the
+> open questions below still hold.
+
 ## What this is for
 
 The project page is laid out like the pedal charger page, with five **stand-in**

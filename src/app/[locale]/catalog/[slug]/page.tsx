@@ -6,7 +6,7 @@ import { CtaPanel } from "@/components/ui/CtaPanel";
 import { AddToCart } from "@/components/cart/AddToCart";
 import { ProductGallery } from "@/components/catalog/ProductGallery";
 import { CATALOG, partNames, productPath, products } from "@/lib/catalog";
-import { cartWords, packs } from "@/lib/packs";
+import { CART_PATH, cartWords, packs } from "@/lib/packs";
 import { Price } from "@/components/cart/Price";
 import { projectDetailPath } from "@/lib/projects";
 import { isLocale } from "@/lib/i18n/config";
@@ -61,7 +61,7 @@ export default async function ProductPage({ params }: Params) {
                 <Price pack={packs[product.sku]} locale={locale} t={cartWords[locale]} />
               </p>
               <p className="mt-1 text-muted">{t.onePayment}</p>
-              <AddToCart sku={product.sku} t={cartWords[locale]} />
+              <AddToCart sku={product.sku} href={localizeHref(locale, CART_PATH)} t={cartWords[locale]} />
               <ArrowLink href={localizeHref(locale, projectDetailPath(product.project))} className="mt-5">{t.project}</ArrowLink>
             </div>
           </div>

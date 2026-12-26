@@ -61,7 +61,7 @@ const fr: Dictionary = {
       rem: "La newsletter The REM",
       remDesc: "Analyses sur les énergies renouvelables, lues par plus de 3 200 personnes.",
       aboutOrg: "À propos de 4TUNHub",
-      aboutOrgDesc: "Pourquoi l'écosystème existe et comment il fonctionne.",
+      aboutOrgDesc: "Ce que nous faisons, comment, et qui est à l'origine.",
       founder: "Le fondateur",
       founderDesc: "Donfack Fortune : ingénieur, spécialiste de l'énergie, enseignant.",
       camrail: "L'histoire CAMRAIL",
@@ -112,7 +112,7 @@ const fr: Dictionary = {
     catalog: {
       eyebrow: "Catalogue",
       title: "Nos machines, en fichiers prêts à construire.",
-      body: "Voyez nos machines en 3D et ce qu'un pack contiendra. Nos ebooks arrivent.",
+      body: "Voyez nos machines en 3D et ce qu'un pack contiendra.",
       cta: "Voir le catalogue",
     },
 
@@ -123,7 +123,7 @@ const fr: Dictionary = {
 
     pillars: {
       community:
-        "Ingénieurs et étudiants qui apprennent ensemble — une communauté WhatsApp ouverte, active dès aujourd'hui.",
+        "Ingénieurs et étudiants qui apprennent ensemble, dans un groupe WhatsApp ouvert.",
       services:
         "Conception mécanique, simulation par éléments finis et systèmes d'énergie renouvelable pour les entreprises et les équipes.",
       academy:
@@ -187,12 +187,18 @@ const fr: Dictionary = {
   },
 
   projects: {
-    eyebrow: "Projets",
-    title: "De l'ingénierie livrée.",
-    intro:
-      "Des machines et des analyses réelles — conçues, simulées et construites. Chaque projet expose le problème, la démarche et le résultat obtenu.",
-    filterLabel: "Filtrer par catégorie",
-    filterAll: "Tous",
+    title: "Les machines que nous concevons.",
+    intro: "Chaque page montre le problème, la conception, et jusqu'où elle est allée : calculs, plans, construction, essais.",
+    see: "Voir le projet",
+    names: {
+      "pedal-power-charger": "Chargeur de téléphone à pédales",
+      "helical-gear-reducer": "Réducteur à engrenages hélicoïdaux",
+      "beans-unwrapping-machine": "Machine à décortiquer les haricots",
+      "locomotive-braking-analysis": "Triangles de frein de locomotive",
+      "banana-pseudostem-shredder": "Broyeur de troncs de bananier",
+      "motorised-wheelbarrow": "Brouette motorisée",
+      "fsae-race-car": "Voiture de course Formule SAE",
+    },
     categories: {
       simulation: "Pilotée par la simulation",
       sustainability: "Durabilité",
@@ -209,7 +215,7 @@ const fr: Dictionary = {
       category: "Catégorie",
       back: "Tous les projets",
       ctaTitle: "Un problème similaire ?",
-      ctaBody: "Dites-nous ce que vous construisez — nous vous dirons comment nous l'aborderions.",
+      ctaBody: "Dites-nous ce que vous construisez. Nous vous dirons comment nous l'aborderions.",
       cta: "Discuter d'un projet",
       visualNote: "Photographies du projet à venir",
       illustrativeNote: "Illustration de référence — le travail de conception est en CAO et en analyse FEA/CFD.",
@@ -222,12 +228,28 @@ const fr: Dictionary = {
       plansBadge: "Écrire pour voir",
       engineer: "Ingénieur",
     },
+    machine: {
+      nav: "Sections de cette page",
+      sections: { problem: "Problème", parts: "Pièces", approach: "Démarche", film: "Film", result: "Résultat", documents: "Documents" },
+      getFiles: "Voir les fichiers",
+      ask: "Poser une question",
+      modelSoon: "Modèle 3D : bientôt",
+      filmSoon: "Le film arrive bientôt.",
+      watchFilm: "Voir le film",
+      partsTitle: "Pièce par pièce",
+      stepsTitle: "Où en est le projet",
+      steps: ["Modèle 3D", "Calculs", "Plans", "Construit", "Testé"],
+      stepStates: { yes: "fait", part: "fait en partie", no: "pas fait" },
+      seePack: "Voir le pack",
+      next: "Projet suivant",
+    },
     items: {
       "fsae-race-car": {
         title: "Conception d'une voiture Formule FSAE",
         outcome:
           "Une voiture Formule SAE complète menée du concept à la simulation — huit sous-systèmes, en solo, en pleine conformité avec le règlement de la compétition.",
         lead: "Une voiture Formule SAE complète, du concept à la simulation.",
+        state: ["Vérifiée en simulation.", "Pas encore construite."],
         headlines: [
           "Une voiture de course complète, conçue en solo.",
           "Huit systèmes, un par un.",
@@ -266,24 +288,46 @@ const fr: Dictionary = {
           "Un disque, une courroie, peu d'entretien.",
           "Testé en laboratoire sur du pseudo-tronc réel.",
         ],
+        state: ["Construit en 2025.", "Testé en laboratoire."],
         facts: [
           { label: "Coupe", value: "1 disque" },
           { label: "Transmission", value: "Courroie" },
           { label: "Testé sur", value: "Pseudo-tronc réel" },
           { label: "Lieu", value: "Université de Douala" },
         ],
+        machine: {
+          factsTitle: "Le prototype",
+          parts: [
+            { name: "Chambre de broyage", value: "Elle contient le disque à lames" },
+            { name: "Poulie réceptrice", value: "Elle entraîne l'arbre du disque" },
+            { name: "Courroie", value: "Transmission souple, peu d'entretien" },
+            { name: "Moteur électrique", value: "Au pied du châssis" },
+            { name: "Bac de récupération", value: "Le tronc broyé tombe ici" },
+          ],
+          steps: ["Réalisé sous SolidWorks", "Arbre, lames, roulements, châssis", "Feuilles A2 et nomenclature", "Un prototype", "En laboratoire, sur du vrai tronc"],
+          files: [
+            { name: "Plans", value: "Feuilles A2" },
+            { name: "Nomenclature", value: "Complète" },
+            { name: "Schéma cinématique", value: "Sur cette page" },
+          ],
+        },
         problem:
           "Le Cameroun est un grand producteur de bananes, mais le pseudo-tronc fibreux laissé après récolte est le plus souvent brûlé ou jeté — une biomasse perdue et un gaspillage inutile. Les équipements de broyage disponibles sont soit importés à coût élevé, soit conçus pour des conditions étrangères aux réalités locales. Il fallait une machine pensée dès l'origine pour être construite avec des matériaux et un outillage disponibles sur place.",
         approach:
           "J'ai encadré le projet aux côtés du Dr Betene Achille à l'Université de Douala, guidant les étudiants de l'analyse des contraintes jusqu'au prototype. Nous avons retenu une architecture mono-disque à courroie pour sa construction simplifiée, sa transmission souple, son encombrement réduit et sa faible maintenance, puis l'avons dimensionnée rigoureusement — arbre, géométrie des lames, choix des roulements et rigidité du châssis — pour traiter du pseudo-tronc réel.",
         results:
           "La machine a été validée par des essais en laboratoire confirmant son efficacité de broyage sur du pseudo-tronc réel, et entièrement documentée — nomenclature, plans A2 et schéma cinématique — en vue d'une fabrication et d'une reproduction locales. Elle a prouvé qu'une machine agricole à fort impact n'exige ni outillage industriel ni pièces importées, seulement une ingénierie rigoureuse appliquée à des moyens accessibles.",
+        ctaTitle: "Vous voulez les plans ?",
+        ctaBody:
+          "Les plans 2D ne sont pas publiés ici. Si vous les voulez, écrivez-moi directement et nous conviendrons du paiement.",
+        cta: "M'écrire",
       },
       "locomotive-braking-analysis": {
         title: "Rétro-ingénierie de systèmes de freinage ferroviaire",
         outcome:
           "Triangles de frein reproduits localement pour les locomotives CC2200 et CC3300-AC chez CAMRAIL — rétro-conçus à partir d'originaux usés.",
         lead: "Des triangles de frein pour les locomotives CC2200 et CC3300-\u2060AC, refaits localement à partir d'originaux usés.",
+        state: ["Construits en 2023.", "L'un a fait tout le trajet Douala\u2060–\u2060Yaoundé."],
         headlines: [
           "Les pièces d'origine n'étaient plus vendues.",
           "Mesuré à la main, dessiné pour être fabriqué.",
@@ -312,46 +356,85 @@ const fr: Dictionary = {
           "Souder, couper, essayer, corriger.",
           "Trois semaines de travail, et moins d'effort pour l'opérateur.",
         ],
+        state: ["Construite en 2024.", "Essayée par ses utilisateurs."],
         facts: [
           { label: "Construite en", value: "3 semaines" },
           { label: "Utilisateurs de", value: "1,5 à 1,9 m" },
           { label: "Moteur", value: "Scooter à essence reconditionné" },
           { label: "Fabrication", value: "Entièrement à la main" },
         ],
+        machine: {
+          factsTitle: "La brouette construite",
+          parts: [
+            { name: "Poignées", value: "Pour des utilisateurs de 1,5 à 1,9 m" },
+            { name: "Benne", value: "Soudée à la main" },
+            { name: "Moteur de scooter", value: "À essence, reconditionné" },
+            { name: "Roue du moteur", value: "35 à 40 cm, livrée avec le moteur" },
+            { name: "Support roulant", value: "Deux roues derrière le châssis" },
+          ],
+          steps: ["Réalisé après la construction", "Aucun : ajustée par essais", "Réalisés après la construction", "À la main, en trois semaines", "Par des utilisateurs de 1,50 à 1,90 m"],
+          files: [
+            { name: "Plans", value: "Assemblage, châssis, roues" },
+            { name: "Modèle 3D", value: "Réalisé après la construction" },
+          ],
+        },
         problem:
           "Sur les chantiers et dans les exploitations agricoles au Cameroun, une brouette manuelle exige un effort lourd et soutenu — elle fatigue vite et exclut quiconque dispose de moins de force dans le haut du corps. Le cahier des charges : une brouette motorisée facile et confortable pour des tailles de 1,5 m à 1,9 m, à budget serré et sans aucun outil de modélisation 3D ni de simulation.",
         approach:
           "De l'ingénierie purement manuelle — soudure, découpe et assemblage du châssis à la mesure et par itérations, sans CAO ni FEA en secours ; chaque décision prise physiquement et corrigée à l'atelier. Trois semaines de recherche ont permis de trouver un moteur de scooter à essence reconditionné avec roue pré-montée de 35–40 cm, idéal pour la plage de tailles. Lorsqu'un collaborateur, Badou, a signalé que les utilisateurs plus petits étaient mal servis et qu'un mécanisme réglable dépassait le budget, la solution a été d'augmenter le diamètre de la roue — rehaussant tout le châssis juste ce qu'il fallait. Une contrainte est devenue un principe de conception.",
         results:
           "Achevée en trois semaines et validée comme confortable pour des hommes de 1,75–1,90 m et des femmes de 1,50–1,90 m, avec un moteur qui réduit l'effort de l'opérateur et prolonge nettement la durée de travail par rapport à une brouette manuelle. La vraie leçon a porté sur l'échelle des outils : une approche CAO-et-simulation aurait ajouté quatre à six semaines ici, sans gain proportionné. Les modèles 3D et les plans de cette page ont été réalisés après la construction, pour la documenter. Le bon outil est celui dont le travail a réellement besoin.",
+        mainCaption: "Photo : la brouette construite",
+        ctaTitle: "Vous voulez les plans ?",
+        ctaBody:
+          "Les plans 2D ne sont pas publiés ici. Si vous les voulez, écrivez-moi directement et nous conviendrons du paiement.",
+        cta: "M'écrire",
       },
       "pedal-power-charger": {
         title: "Chargeur de téléphone à pédales",
         outcome:
-          "Une station de recharge à énergie humaine pour les milieux à faible accès à l'électricité — châssis mécano-soudé validé par FEA, dimensionné du 5ᵉ au 95ᵉ percentile anthropométrique.",
-        lead: "Une station de recharge à énergie humaine pour les milieux à faible accès à l'électricité.",
+          "Un vélo qui recharge les téléphones là où le courant est peu fiable : un prototype construit en 2023, puis une nouvelle conception 3D pour un vélo d'adulte normal.",
+        lead: "Un vélo qui recharge les téléphones quand le courant est coupé.",
+        state: ["Construit en 2023.", "Nouvelle version en 3D, pas encore construite."],
         facts: [
-          { label: "Construit en", value: "3 semaines" },
-          { label: "Équipe", value: "3 personnes" },
-          { label: "Utilisateurs", value: "du 5ᵉ au 95ᵉ percentile" },
-          { label: "Présenté au", value: "Festival de l'HTTTC, 2023" },
+          { label: "Recharge", value: "2 téléphones" },
+          { label: "Sortie électrique", value: "10 W" },
+          { label: "Roues du vélo", value: "26 pouces" },
+          { label: "Longueur de la base", value: "2,29", unit: "m" },
         ],
-        mainCaption: "Le prototype dans l'atelier",
+        machine: {
+          factsTitle: "Nouvelle version 3D, valeurs de conception",
+          parts: [
+            { name: "Génératrice", value: "24 V, 100 W. Le pneu arrière l'entraîne." },
+            { name: "Vélo d'adulte", value: "Roues de 26 pouces" },
+            { name: "Coffret", value: "Deux téléphones s'y rechargent" },
+            { name: "Chaîne", value: "96 maillons, sur 38 et 14 dents" },
+            { name: "Base en acier", value: "2 290 mm de long" },
+          ],
+          steps: ["Version adulte, 330 composants", "Faits pour la taille adulte", "34 feuilles pour la version adulte", "La version de 2023 seulement", "Version adulte : pas encore"],
+          files: [
+            { name: "Plans", value: "34 feuilles, PDF et DWG" },
+            { name: "Modèle 3D", value: "SOLIDWORKS 2023" },
+            { name: "Manuel de fabrication et d'utilisation", value: "64 pages, PDF" },
+            { name: "Calculs", value: "Word, Python, texte" },
+          ],
+        },
+        mainCaption: "Photo : le prototype de 2023 dans l'atelier",
         headlines: [
           "Sans courant, impossible de recharger son téléphone.",
-          "L'essentiel de l'effort a porté sur le châssis.",
-          "Un prototype fonctionnel, présenté au festival.",
+          "Construit une fois en 2023, puis redessiné pour un vélo d'adulte.",
+          "Un prototype fonctionnel en 2023. Une nouvelle conception en 3D aujourd'hui.",
         ],
         problem:
-          "Les coupures fréquentes à l'Université de Douala empêchaient régulièrement les étudiants de recharger leur téléphone — le reflet d'une électricité peu fiable partout au Cameroun. En tant que chef de projet, j'ai fixé à une équipe de trois à l'HTTTC un objectif exigeant : concevoir et construire un chargeur à énergie humaine en trois semaines pour le Festival Sciences & Ingénierie, à budget serré, sans expérience préalable en mécano-soudure ni en FEA, et confortable du 5ᵉ au 95ᵉ percentile.",
+          "Les coupures fréquentes à l'Université de Douala empêchaient régulièrement les étudiants de recharger leur téléphone. En 2023, j'ai dirigé une équipe de trois personnes à l'HTTTC avec un objectif exigeant : concevoir et construire un chargeur à énergie humaine en trois semaines pour le Festival Sciences & Ingénierie, avec un budget serré.",
         approach:
-          "Nous avons travaillé selon le Design-for-Manufacturing et une boucle Empathize–Define–Ideate–Prototype–Test ; j'ai appris seul, en une semaine, la mécano-soudure avancée sous SolidWorks et la FEA pour tenir le délai. L'essentiel de l'effort a porté sur le châssis — une transmission par poulie à double gorge et toute l'électronique intégrée dans la structure. Le support a été dimensionné pour un cycliste de 100 kg (981 N) sur un vélo de 10 kg : 1 079,1 N au total. Lorsque la FEA a révélé des concentrations de contraintes aux jonctions critiques au-delà de 800 N, j'ai ajouté des goussets de renfort stratégiques contre la fatigue, et retenu du tube acier creux pour son rapport résistance/poids.",
+          "La machine de 2023. Le support a été dimensionné pour un cycliste de 100 kg sur un vélo de 10 kg : 1 079,1 N au total. La FEA a montré des concentrations de contraintes aux jonctions critiques au-delà de 800 N ; j'y ai donc ajouté des goussets.\n\nLa version adulte. J'ai ensuite repensé toute la machine autour d'un vélo d'adulte normal. D'après le modèle 3D, sa masse est de 95,3 kg.",
         results:
-          "Un prototype fonctionnel présenté au Festival de l'HTTTC, prouvant la recharge à énergie humaine comme réponse viable en milieu à faible accès énergétique. L'approche pilotée par la simulation a détecté les faiblesses structurelles avant fabrication et réduit les itérations physiques coûteuses. C'est aussi là qu'un principe s'est ancré : concevoir pour la diversité anthropométrique n'est pas une contrainte — c'est la mesure de la valeur réelle d'une conception.",
-        videoNote: "L'animation d'origine du projet. Les textes à l'écran sont en anglais.",
-        ctaTitle: "Vous voulez les plans ?",
+          "La photo montre le prototype de 2023, présenté au Festival de l'HTTTC. La version adulte n'a pas été construite : ses chiffres sont des valeurs de conception, pas des mesures.",
+        videoNote: "Modèle 3D de la version adulte, avec des valeurs calculées. Musique : « Inspired », Kevin MacLeod (incompetech.com), CC BY 4.0, raccourcie.",
+        ctaTitle: "Les fichiers complets sont dans le catalogue.",
         ctaBody:
-          "Les plans 2D ne sont pas publiés ici. Si vous les voulez, écrivez-moi directement et nous conviendrons du paiement.",
+          "Les fichiers de la version adulte : pour l'étudier, la modifier, la construire. Le paiement n'est pas encore ouvert.",
         cta: "M'écrire",
       },
       "beans-unwrapping-machine": {
@@ -364,12 +447,30 @@ const fr: Dictionary = {
           "Des lames réglées pour décortiquer sans casser les grains.",
           "Construite et entretenue là où elle est nécessaire.",
         ],
+        state: ["Construite en 2023.", "Son rendement est un objectif de conception."],
         facts: [
           { label: "Rendement visé", value: "70 %+" },
           { label: "Espacement des lames", value: "5 cm" },
           { label: "Une lame tous les", value: "120°" },
           { label: "Conçue pour", value: "Petits agriculteurs" },
         ],
+        machine: {
+          factsTitle: "Valeurs de conception",
+          parts: [
+            { name: "Arbre et lames", value: "Une lame tous les 120°, à 5 cm d'écart" },
+            { name: "Couvercle", value: "Il porte la trémie" },
+            { name: "Poulies et courroies", value: "Une poulie double gorge entraîne l'arbre et le ventilateur" },
+            { name: "Moteur", value: "Un autre modèle que le 1,1 kW prévu" },
+            { name: "Châssis et cuve", value: "En acier, légers pour le transport" },
+          ],
+          steps: ["Machine complète", "Vitesse des lames et couple moteur", "Dans le pack", "Une machine", "Force pour ouvrir une gousse"],
+          files: [
+            { name: "Plans", value: "PDF et DWG" },
+            { name: "Modèle 3D", value: "SOLIDWORKS et STEP" },
+            { name: "Nomenclature", value: "PDF et Excel" },
+            { name: "Notre démarche de conception", value: "Vidéo" },
+          ],
+        },
         problem:
           "Lors d'une visite à Maroua, dans le nord du Cameroun, j'ai vu des agriculteurs décortiquer les haricots entièrement à la main — un travail lent et éprouvant qui bridait leur production. Les machines pour le faire étaient soit indisponibles localement, soit inabordables pour les petites et moyennes exploitations. Toute vraie solution devait convenir à l'Afrique centrale rurale : matériaux limités, pas de maintenance spécialisée, portabilité entre communautés dispersées — tout en atteignant plus de 70 % de rendement, en réduisant l'effort et en respectant l'hygiène et la sécurité, à budget serré.",
         approach:
@@ -377,9 +478,9 @@ const fr: Dictionary = {
         results:
           "Une machine qui atteint ses objectifs de performance et peut réellement être construite et entretenue là où elle est nécessaire. Travailler avec Nepitimbaye, Grace et Tatsinda m'a montré que l'ingénierie en milieu contraint doit absorber l'imprévu — et que préparer ses coéquipiers par un accompagnement patient vaut mieux que tout porter seul.",
         videoNote: "L'animation d'origine du projet. Les textes à l'écran sont en anglais.",
-        ctaTitle: "Vous voulez les plans ?",
+        ctaTitle: "Les fichiers complets sont dans le catalogue.",
         ctaBody:
-          "Les plans 2D ne sont pas publiés ici. Si vous les voulez, écrivez-moi directement et nous conviendrons du paiement.",
+          "Les fichiers de la machine : pour l'étudier, la modifier, la construire. Le paiement n'est pas encore ouvert.",
         cta: "M'écrire",
       },
       "helical-gear-reducer": {
@@ -392,19 +493,37 @@ const fr: Dictionary = {
           "Reconstruit en 3D, puis audité pièce par pièce.",
           "Chaque arbre est enfin guidé, arrêté, étanche et lubrifié.",
         ],
+        state: ["Conception terminée.", "Pas encore construit."],
         facts: [
           { label: "Étages", value: "2" },
           { label: "Plans reçus", value: "Aucun" },
           { label: "Rapport global", value: "5,84" },
-          { label: "Statut", value: "Étude, pas encore fabriqué" },
+          { label: "Mon rôle", value: "Encadrant" },
         ],
+        machine: {
+          factsTitle: "Le réducteur reconçu",
+          parts: [
+            { name: "Roue de sortie", value: "57 dents" },
+            { name: "Roulements à billes", value: "À contact oblique" },
+            { name: "Arbre intermédiaire", value: "Pignon de 17 dents" },
+            { name: "Arbre d'entrée", value: "Pignon de 27 dents" },
+            { name: "Roue intermédiaire", value: "47 dents" },
+          ],
+          steps: ["Chaque pièce modélisée", "Engrenages, arbres, roulements, chaleur", "Jeu complet", "Pas encore", "Pas encore"],
+          files: [
+            { name: "Modèle 3D", value: "Sur ce site" },
+            { name: "Film", value: "Sur cette page" },
+            { name: "Plans 2D", value: "Non publiés" },
+            { name: "Dimensionnement", value: "Non publié" },
+          ],
+        },
         problem:
           "Pendant un stage, on a confié à une étudiante l'étude d'un réducteur de vitesse industriel. Il était déjà démonté, et personne n'avait montré comment il se démontait ni comment le remonter : aucun plan, aucune trace de l'ordre de montage et, au début, même pas la puissance du moteur. Il restait des pièces, des photos d'atelier et des croquis à la main. Le stage s'est terminé sans solution. Mon rôle : encadrer cette étudiante pour arriver à une meilleure version.",
         approach:
           "J'ai encadré le travail, et la conception est la nôtre. Nous avons avancé par étapes. D'abord, nous avons relevé les cotes des pièces et modélisé chacune en 3D. Ensuite, nous avons reconstitué l'assemblage et compris comment les pièces se montent. Puis nous l'avons audité élément par élément : comment chaque arbre est guidé, comment chaque pièce est maintenue, comment l'ensemble est étanche et lubrifié, en notant les défauts avant toute modification. Est venu alors le dimensionnement : engrenages, arbres, roulements, rendement et échauffement de l'huile. Enfin, nous avons reconçu ce que les vérifications montraient trop faible et établi le jeu de plans complet.",
         results:
           "Un réducteur à deux étages reconçu, où chaque arbre est correctement guidé, arrêté, étanche et lubrifié, documenté par un jeu de plans complet, une note de dimensionnement et une animation. C'est un résultat d'étude : la version améliorée n'a pas encore été fabriquée ni essayée. La vraie leçon : des engrenages solides ne suffisent pas. C'est la façon dont les arbres sont maintenus, protégés et lubrifiés qui décide de la survie d'une machine.",
-        videoNote: "Animation de l'assemblage reconçu.",
+        videoNote: "Modèle 3D du réducteur reconçu. Musique : « Impact Moderato », Kevin MacLeod (incompetech.com), CC BY 4.0, raccourcie.",
         ctaTitle: "Une question sur les plans ?",
         ctaBody:
           "C'est un projet étudiant que j'ai encadré : les plans 2D et le dimensionnement ne sont pas divulgués ici. Si vous avez une question à leur sujet, écrivez-moi directement.",
@@ -416,26 +535,64 @@ const fr: Dictionary = {
     galleryTitle: "Documentation technique",
     /** Captions of the pictures used in the stories, by file name. */
     captions: {
-      "pedal-11": "Modèle 3D : le chargeur complet sur son châssis",
-      "pedal-12": "Modèle 3D : la roue arrière sur son support",
-      "pedal-13": "Modèle 3D : le coffre où les téléphones se rechargent",
-      "banana-2": "Essais de coupe à quatre angles de lame",
+      "charger-white-opening": "Modèle 3D, version adulte : la machine complète",
+      "charger-white-exploded": "Modèle 3D, version adulte : les pièces écartées",
+      "charger-white-station": "Modèle 3D, version adulte : le coffret où deux téléphones se rechargent",
+      "charger-white-plate": "Modèle 3D, version adulte : la roue arrière, la génératrice et la base",
+      "charger-white-drive": "Modèle 3D, version adulte : les pédales, la chaîne et le galet sur le pneu",
+      "pedal-workshop-2023": "Photo : le prototype de 2023 dans l'atelier",
+      "charger-white-whole": "Modèle 3D, version adulte : la machine entière, vue de trois quarts",
+      "charger-white-phones": "Modèle 3D, version adulte : deux téléphones sur la tablette en bois",
+      "charger-white-electronics": "Modèle 3D, version adulte : l'électronique, vue de dessus sans la tablette",
+      "banana-2": "Essais de coupe à quatre angles du pendule",
+      "banana-4": "Comment le disque coupe le tronc",
+      "banana-5": "Le pendule utilisé pour les essais de coupe",
+      "shredder-photo": "Photo : le prototype dans l'atelier",
+      "shredder-chamber": "Photo : le disque à lames, vu par l'ouverture de la chambre",
+      "shredder-drive": "Photo : le côté de l'entraînement, avec ses poulies, sa courroie, son palier et son moteur",
+      "shredder-workshop": "Photo : le prototype, vu de face",
+      "shredder-white-opening": "Modèle 3D : le broyeur complet",
+      "shredder-white-exploded": "Modèle 3D : les pièces écartées",
+      "shredder-white-problem": "Modèle 3D : l'ouverture où entre le tronc, et le disque à lames",
+      "shredder-white-whole": "Modèle 3D : le broyeur complet, vue de trois quarts",
+      "shredder-white-approach": "Modèle 3D : le côté de l'entraînement, avec ses poulies, sa courroie, son palier et son moteur",
+      "wheelbarrow-5": "Modèle 3D : la brouette complète",
+      "wheelbarrow-6": "Modèle 3D : le moteur sous la benne",
+      "wheelbarrow-tray": "Photo : la benne et le châssis pendant la construction",
+      "wheelbarrow-white-opening": "Modèle 3D : la brouette complète",
+      "wheelbarrow-white-exploded": "Modèle 3D : les pièces écartées",
+      "wheelbarrow-white-problem": "Modèle 3D : le moteur et sa roue, sous la benne",
+      "wheelbarrow-white-whole": "Modèle 3D : la brouette complète, vue de trois quarts",
+      "wheelbarrow-white-approach": "Modèle 3D : le châssis, la benne et les poignées",
       "banana-3": "Comment la puissance arrive au disque à lames",
       "braking-1": "Le triangle de frein CC3300-AC, après le trajet Douala–Yaoundé",
       "beans-8": "Modèle 3D : la machine, ouverte",
       "beans-9": "Modèle 3D : l'arbre et ses lames",
+      "beans-1": "Les quatre sortes de haricots rencontrées dans le nord du Cameroun",
+      "beans-2": "Comment on ouvre les gousses aujourd'hui : à la main, ou en les battant",
+      "beans-3": "Comment le moteur entraîne l'arbre et le ventilateur",
+      "beans-10": "Essai : la force nécessaire pour ouvrir une gousse",
+      "beans-11": "Modèle 3D : la machine complète, couvercle ouvert",
+      "beans-white-opening": "Modèle 3D : la machine complète, couvercle ouvert",
+      "beans-white-exploded": "Modèle 3D : les pièces écartées",
+      "beans-white-problem": "Modèle 3D : dans la cuve, l'arbre et ses lames",
+      "beans-white-whole": "Modèle 3D : la machine vue de face, couvercle ouvert",
+      "beans-white-approach": "Modèle 3D : le côté de l'entraînement, poulies, courroies et moteur",
       "beans-13": "Modèle 3D : la machine vue de face, couvercle ouvert",
       "beans-14": "Modèle 3D : dans le tambour, l'arbre et ses lames",
       "beans-15": "Modèle 3D : le côté de l'entraînement, poulies, courroies et moteur",
-      "beans-hero": "La machine construite",
+      "beans-hero": "Photo : la machine construite",
+      "reducer-1": "Modèle 3D : le réducteur reconçu, fermé",
+      "reducer-2": "Modèle 3D en coupe : l'entrée et la sortie sur un même axe",
+      "reducer-4": "Modèle 3D en coupe : le pignon intermédiaire et la roue de sortie",
+      "reducer-11": "Modèle 3D : le réducteur reconçu, fermé",
+      "reducer-photo": "Photo : les pièces telles qu'elles sont arrivées à l'atelier",
+      "reducer-12": "Modèle 3D : le réducteur ouvert, avec ses deux lignes d'arbres",
+      "reducer-13": "Modèle 3D : chaque pièce, rangée le long de son arbre",
+      "reducer-14": "Modèle 3D en coupe : les deux étages hélicoïdaux en prise",
+      "reducer-15": "Modèle 3D en coupe : le réducteur reconçu, avec ses arbres et ses roulements en place",
     },
     galleries: {
-      "helical-gear-reducer": [
-        "Le réducteur reconçu, fermé",
-        "Coupe de l'assemblage : deux étages hélicoïdaux, entrée et sortie sur le même axe",
-        "L'engrènement du premier étage",
-        "Deuxième étage : le pignon intermédiaire et la roue de sortie",
-      ],
       "fsae-race-car": ["Champ de pression CFD — illustratif"],
       "banana-pseudostem-shredder": [
         "Résultats des essais en laboratoire — pseudo-tronc broyé",
@@ -456,17 +613,17 @@ const fr: Dictionary = {
         "Moteur de scooter — pièces de la transmission",
       ],
       "pedal-power-charger": [
-        "Calculs de transmission et optimisation du rapport de démultiplication",
-        "Schéma du circuit électrique et implantation des composants",
-        "Modèle CAO simplifié préparé pour la FEA",
-        "Efforts sur le vélo avec un cycliste de 100 kg (981 N)",
-        "Structure de support — pièces, charges appliquées et points fixes",
-        "Structure de support — autre perspective",
-        "Modèle 3D — vue 1",
-        "Modèle 3D — vue 2",
-        "Modèle 3D — vue 3",
-        "Ensemble de montage arrière",
-        "Poids total sur le support : cycliste de 100 kg et vélo de 10 kg",
+        "Machine de 2023 : calculs de transmission et optimisation du rapport de démultiplication",
+        "Machine de 2023 : schéma du circuit électrique et implantation des composants",
+        "Machine de 2023 : modèle CAO simplifié préparé pour la FEA",
+        "Machine de 2023 : efforts sur le vélo avec un cycliste de 100 kg (981 N)",
+        "Machine de 2023 : structure de support, avec ses pièces, les charges appliquées et les points fixes",
+        "Machine de 2023 : structure de support, autre vue",
+        "Machine de 2023 : modèle 3D, le chargeur complet",
+        "Machine de 2023 : modèle 3D, la roue arrière sur son support",
+        "Machine de 2023 : modèle 3D, le coffre où les téléphones se rechargent",
+        "Machine de 2023 : ensemble de montage arrière",
+        "Machine de 2023 : poids total sur le support, cycliste de 100 kg et vélo de 10 kg",
       ],
       "beans-unwrapping-machine": [
         "Plan explicatif — implantation et assemblage des composants",
@@ -482,140 +639,74 @@ const fr: Dictionary = {
   },
 
   services: {
-    eyebrow: "Services d'ingénierie",
-    title: "De l'ingénierie qui se construit, pas seulement qui se dessine.",
-    subtitle:
-      "Conception mécanique, simulation et rétro-ingénierie pour les entreprises, les équipes et les entrepreneurs — ancrées dans ce qui peut réellement être fabriqué et entretenu, au Cameroun et au-delà.",
-    primaryCta: "Demander une consultation",
-    secondaryCta: "Voir les réalisations",
-    jumpLabel: "Aller à un service",
-
-    brief: {
-      eyebrow: "Démarrer une mission",
-      title: "Ce que vous nous envoyez, et ce que vous recevez.",
-      bringTitle: "Vous apportez",
-      bring: [
-        "Un plan, un fichier CAO ou une photo de la pièce",
-        "Les conditions d'usage : charge, environnement, budget",
-        "Qui la fabriquera, et où",
-      ],
-      getTitle: "Vous recevez",
-      get: [
-        "Des plans et des modèles qu'un atelier local peut fabriquer",
-        "Une vérification écrite que la conception tient, quand la simulation est prévue",
-        "Une recommandation claire : la fabriquer, la modifier ou s'arrêter",
-      ],
-    },
-
-    offeringsEyebrow: "Ce que nous faisons",
-    offeringsTitle: "Quatre façons de transformer un cahier des charges en matériel.",
-    offeringsIntro:
-      "Chaque service aboutit à quelque chose de concret — une machine, une analyse, un jeu de plans de fabrication.",
-    proofLabel: "Voir le projet",
-
+    tile: "De l'ingénierie qui se construit, pas seulement qui se dessine.",
+    title: "Envoyez la pièce, le plan ou l'idée.",
+    lead: "Nous vous disons comment nous ferions, et ce qu'il faut.",
+    reply: "Nous répondons sous 48 heures.",
+    sendTitle: "À mettre dans votre message",
+    send: [
+      "Un plan, un fichier CAO ou une photo de la pièce",
+      "Les conditions : charge, environnement, budget",
+      "Qui va la fabriquer, et où",
+    ],
+    cta: "Écrivez-nous",
+    doTitle: "Ce que nous en faisons.",
     offerings: {
+      "reverse-engineering": {
+        kind: "Rétro-ingénierie",
+        title: "Une pièce introuvable",
+        body: "Nous mesurons l'ancienne, nous la redessinons, et nous préparons ce qu'il faut à un atelier local pour la refaire.",
+      },
       "mechanical-design": {
-        title: "Conception mécanique & fabrication",
-        outcome:
-          "D'un cahier des charges à une machine réellement constructible et entretenable localement — plans 2D et 3D complets, dimensionnement des pièces et choix des matériaux.",
-        who: "Pour les entreprises et entrepreneurs qui ont besoin d'équipements sur mesure conçus pour des conditions de terrain réelles.",
+        kind: "Conception mécanique",
+        title: "Une machine qui n'existe pas encore",
+        body: "De votre besoin aux plans complets : pièces dimensionnées, matériaux choisis, réparation possible sur place.",
       },
       simulation: {
-        title: "FEA & simulation",
-        outcome:
-          "Nous testons résistance, contraintes et écoulement d'air par logiciel et détectons les points de rupture avant toute découpe — la FEA (analyse par éléments finis) valide une conception à l'écran, pas à l'atelier.",
-        who: "Pour les équipes qui veulent avoir confiance en une conception avant d'engager le budget de fabrication.",
-      },
-      "reverse-engineering": {
-        title: "Rétro-ingénierie",
-        outcome:
-          "Nous reconstituons des plans et modèles fidèles de pièces sans documentation ni pièces de rechange, afin de pouvoir les refabriquer localement.",
-        who: "Pour les exploitants qui maintiennent en service des équipements vieillissants quand les pièces d'origine ne sont plus sur le marché.",
+        kind: "Simulation",
+        title: "Une conception dont vous doutez",
+        body: "Nous calculons la résistance, les contraintes ou l'écoulement d'air avant de couper le métal, et nous disons où elle peut céder.",
       },
       "energy-consulting": {
-        title: "Énergie renouvelable & conseil",
-        outcome:
-          "Analyse des systèmes énergétiques et accompagnement en ingénierie pour des solutions durables, adaptées au hors-réseau.",
-        who: "Pour les organisations œuvrant dans les énergies renouvelables et la durabilité en contexte de pénurie énergétique.",
+        kind: "Énergie",
+        title: "Un lieu sans courant fiable",
+        body: "Nous étudions l'énergie qu'il vous faut et ce qui peut la fournir sur place.",
       },
-    } as Record<string, { title: string; outcome: string; who: string }>,
-
-    process: {
-      eyebrow: "Notre méthode",
-      title: "Un chemin clair, du cahier des charges à la livraison.",
-      steps: [
-        {
-          title: "Comprendre",
-          desc: "Nous cartographions le vrai problème et ses contraintes — budget, matériaux, et qui construira et entretiendra le résultat.",
-        },
-        {
-          title: "Concevoir",
-          desc: "D'abord les concepts, puis des plans 2D et 3D détaillés avec dimensionnement des pièces et choix des matériaux.",
-        },
-        {
-          title: "Valider",
-          desc: "Simulation et analyse pour confirmer que la conception tient — avant toute fabrication.",
-        },
-        {
-          title: "Livrer",
-          desc: "Une documentation prête pour la fabrication, itérée avec ceux qui la construisent réellement.",
-        },
-      ],
     },
-
-    proof: {
-      eyebrow: "Preuve",
-      title: "Des services livrés sous forme de projets réels.",
-      intro: "Chaque offre ici a déjà produit quelque chose de concret.",
-      cta: "Parcourir tous les projets",
-    },
-
-    models: {
-      eyebrow: "Modes de collaboration",
-      title: "Comment travailler ensemble.",
-      items: [
-        { title: "Freelance", desc: "Appui continu en conception et simulation, à distance ou sur site." },
-        { title: "Projet", desc: "Un livrable défini — une machine, une analyse, un jeu de documents — cadré de bout en bout." },
-        { title: "Conseil", desc: "Revue technique et accompagnement sur vos propres travaux d'ingénierie." },
-      ],
-    },
-
-    cta: {
-      title: "Un besoin qui demande de l'ingénierie ?",
-      subtitle:
-        "Dites-nous ce que vous construisez. Nous vous dirons comment nous l'aborderions — et ce qu'il faut pour y arriver.",
-      primary: "Demander une consultation",
-      secondary: "Voir les projets",
-    },
+    getTitle: "Ce que vous recevez.",
+    get: [
+      "Des plans et modèles utilisables par un atelier local",
+      "Une vérification écrite, quand la simulation est comprise",
+      "Un avis clair : construire, modifier ou arrêter",
+    ],
+    howTitle: "Comment ça se passe.",
+    how: [
+      { title: "Nous discutons.", body: "Ce que la machine doit faire, le budget, et qui la réparera." },
+      { title: "Nous concevons et vérifions.", body: "Plans, dimensions, matériaux et calculs, avant toute découpe." },
+      { title: "Nous livrons.", body: "Des fichiers prêts pour l'atelier, corrigés avec ceux qui fabriquent." },
+    ],
+    ways: "Un projet, un appui sur la durée, ou la relecture de votre propre travail : les trois sont possibles.",
   },
 
   contact: {
-    eyebrow: "Contact",
-    title: "Parlons de ce que vous construisez.",
-    subtitle:
-      "Une machine à concevoir, une pièce à rétro-concevoir, une analyse à mener ou un cours à donner — donnez-nous l'essentiel et nous reviendrons vers vous avec notre approche.",
-    slaBadge: "Réponse sous 48 heures",
+    title: "De quoi avez-vous besoin ?",
+    subtitle: "Une machine, une pièce, un calcul ou un cours. Quelques phrases suffisent.",
+    sla: "Nous répondons sous 48 heures.",
+    write: "Puis écrivez quelques phrases.",
 
     form: {
-      heading: "Envoyer un message",
       name: { label: "Votre nom", placeholder: "Jean Dupont" },
       email: { label: "E-mail", placeholder: "vous@entreprise.com" },
-      topic: {
-        label: "De quoi s'agit-il ?",
-        placeholder: "Choisissez un sujet",
-        options: {
-          services: "Services d'ingénierie",
-          simulation: "Simulation & FEA",
-          energy: "Énergie renouvelable",
-          training: "Formation & éducation",
-          research: "Collaboration de recherche",
-          other: "Autre chose",
-        } as Record<string, string>,
+      topics: {
+        services: { title: "Une machine ou une pièce", body: "Conception, plan, pièce de rechange" },
+        simulation: { title: "Un calcul", body: "Résistance, contraintes, écoulement d'air" },
+        training: { title: "Un cours ou une formation", body: "SOLIDWORKS, simulation, cotation GD&T" },
+        other: { title: "Autre chose", body: "Recherche, partenariat, question" },
       },
       message: {
         label: "Message",
-        placeholder: "Décrivez votre projet, son contexte et les contraintes — budget, délais, matériaux.",
-        hint: "Quelques phrases suffisent. Plus c'est concret, mieux nous pouvons aider.",
+        placeholder: "Ce qu'il vous faut, pour où, et pour quand.",
+        hint: "Ce formulaire ne prend pas de fichiers. Dites ce que vous avez, et nous vous le demanderons par e-mail.",
       },
       submit: "Envoyer le message",
       submitting: "Envoi…",
@@ -624,7 +715,7 @@ const fr: Dictionary = {
         emailInvalid: "Saisissez une adresse e-mail valide.",
         topicRequired: "Veuillez choisir un sujet.",
         messageTooShort: "Veuillez ajouter un peu plus de détails.",
-        messageTooLong: "C'est un peu trop long — veuillez raccourcir.",
+        messageTooLong: "C'est un peu trop long ; veuillez raccourcir.",
         botCheck: "Nous n'avons pas pu confirmer que vous n'êtes pas un robot : le message n'est pas parti. Votre texte est conservé ; patientez quelques secondes et renvoyez-le, ou envoyez-le par e-mail.",
         rateLimited: "Trop de messages depuis cette connexion. Patientez un instant et réessayez.",
         offline: "La connexion a été coupée : votre message n'est peut-être pas parti. Votre texte est toujours là ; vérifiez votre connexion et renvoyez-le.",
@@ -637,130 +728,129 @@ const fr: Dictionary = {
 
     success: {
       title: "Message envoyé.",
-      body: "Merci de nous avoir contactés — nous reviendrons vers vous sous 48 heures. Pour toute urgence, l'e-mail reste le plus rapide.",
+      body: "Merci de nous avoir écrit. Nous vous répondrons sous 48 heures.",
       again: "Envoyer un autre message",
     },
 
     channels: {
-      eyebrow: "Canaux directs",
-      title: "Ou contactez-nous directement.",
-      intro: "Vous préférez l'e-mail ou un message rapide ? Utilisez ce qui vous convient le mieux.",
+      title: "Ou directement",
       email: "E-mail",
-      whatsapp: "Communauté WhatsApp",
-      whatsappNote: "Groupe ouvert — ingénieurs, étudiants et créateurs.",
+      whatsapp: "Groupe WhatsApp",
+      whatsappNote: "Ouvert à tous",
       linkedin: "LinkedIn",
       location: "Basé à",
     },
   },
 
   about: {
-    eyebrow: "À propos de 4TUNHub",
-    title: "Un écosystème d'ingénierie, bâti sur la pratique réelle.",
-    lead: "4TUNHub réunit services d'ingénierie, formation, recherche et produits en un seul lieu — et rend une ingénierie de haut niveau concrète dans le contexte camerounais et africain au sens large.",
-    missionEyebrow: "Mission",
-    mission:
-      "Transformer le savoir en ingénierie en solutions réellement constructibles, entretenables et transmissibles là où on en a le plus besoin.",
-    visionEyebrow: "Vision",
-    vision:
-      "Devenir un pôle d'ingénierie de référence — le premier réflexe des ingénieurs, étudiants et entreprises pour le savoir, les services et la collaboration en ingénierie, au Cameroun et au-delà.",
-    principlesEyebrow: "Nos convictions",
-    principlesTitle: "Les principes derrière le travail.",
-    principles: [
-      { title: "Pensé pour le réel", desc: "Conçu pour les matériaux, les budgets et les personnes qui entretiennent le résultat — pas pour un atelier idéalisé." },
-      { title: "La preuve avant les promesses", desc: "Chaque affirmation s'appuie sur un projet réel, un chiffre réel, un résultat réel." },
-      { title: "Un savoir qui se diffuse", desc: "L'ingénierie ne se démultiplie que lorsqu'elle s'enseigne — la formation fait donc partie de la mission." },
+    title: "Une ingénierie qui se construit.",
+    lead: "4TUNHub est un pôle d'ingénierie à Dschang, au Cameroun. Nous concevons des machines, nous les vérifions par le calcul, et nous enseignons la méthode.",
+    primary: "Travailler avec nous",
+    projectsCta: "Voir les projets",
+    machinesLabel: "Des machines construites",
+    machines: {
+      "pedal-power-charger": "Chargeur de téléphone à pédales",
+      "beans-unwrapping-machine": "Machine à haricots",
+      "motorised-wheelbarrow": "Brouette motorisée",
+      "banana-pseudostem-shredder": "Broyeur de troncs de bananier",
+    },
+    photos: "De vraies photos. Chaque machine a sa page.",
+    doTitle: "Ce que nous faisons.",
+    does: [
+      { title: "Concevoir", body: "Des machines, des pièces et des plans qu'un atelier peut fabriquer.", cta: "Services", href: "/services" },
+      { title: "Vérifier", body: "La résistance et les écoulements, calculés avant de couper le métal.", cta: "Services", href: "/services" },
+      { title: "Enseigner", body: "La CAO et la simulation, étape par étape.", cta: "Académie", href: "/academy" },
+      { title: "Chercher", body: "Des questions d'énergie et d'ingénierie venues du terrain.", cta: "Recherche", href: "/research" },
     ],
-    founderEyebrow: "Le fondateur",
-    founderTitle: "L'ingénieur derrière l'écosystème.",
-    founderCta: "Lire son parcours",
+    missionLabel: "Notre raison d'être",
+    mission: "Transformer le savoir en ingénierie en machines que l'on peut construire, réparer et enseigner là où on en a le plus besoin.",
+    howTitle: "Notre façon de travailler.",
+    how: [
+      { title: "Pensé pour le réel", body: "Nous concevons pour les matériaux locaux, de vrais budgets, et les personnes qui répareront la machine." },
+      { title: "La preuve d'abord", body: "Chaque page de projet dit ce qui a été construit, ce qui a été testé, et ce qui ne l'a pas été." },
+      { title: "Transmettre", body: "Des tutoriels, des séances enregistrées et un groupe ouvert. Ce que nous apprenons, nous l'enseignons." },
+    ],
+    founderTitle: "À l'origine du projet.",
+    founderBody: "Donfack Fortune, ingénieur mécanicien et enseignant. Il a travaillé sur les freins et les compresseurs de locomotives à CAMRAIL, et il est titulaire de deux diplômes d'État d'enseignement technique.",
+    founderCta: "Découvrir le fondateur",
+    endTitle: "Une machine à concevoir ?",
+    endBody: "Décrivez-nous le problème. Nous répondons par e-mail.",
   },
 
   founderPage: {
     back: "À propos",
+    role: "Ingénieur mécanicien et enseignant, à Dschang, au Cameroun.",
+    intro: "Il conçoit des machines, les vérifie par le calcul, et apprend aux autres à faire de même.",
     contactCta: "Travailler avec Donfack",
-    resumeCta: "Télécharger le CV",
-    sections: {
-      experience: "Expérience",
-      education: "Formation",
-      skills: "Compétences & outils",
-      certifications: "Certifications",
-      awards: "Prix & distinctions",
-      connect: "Contact",
+    resumeCta: "Télécharger un CV",
+    whatTitle: "Ce qu'il fait",
+    what: [
+      { title: "Ingénieur", body: "Sept projets, d'un frein de locomotive à un réducteur. Quatre des machines ont été construites." },
+      { title: "Enseignant", body: "Deux diplômes d'État d'enseignement technique, et des cours donnés dans les écoles d'ingénierie de Douala." },
+      { title: "Organisateur", body: "Des séances publiques avec le groupe d'utilisateurs SOLIDWORKS de Douala : {hosted} organisées, {cohosted} autres coorganisées." },
+    ],
+    railTitle: "Au chemin de fer national.",
+    railBody: "À CAMRAIL, il a travaillé sur les freins des locomotives et sur le banc qui teste leurs compresseurs.",
+    railCta: "Lire l'histoire CAMRAIL",
+    pathTitle: "Le parcours.",
+    recordTitle: "Le dossier complet.",
+    record: {
+      education: "Diplômes",
+      certifications: "Certificats",
+      talks: "Conférences et séances",
+      awards: "Distinctions",
+      places: "Là où il a travaillé et enseigné",
+      skills: "Logiciels et atelier",
     },
-    affiliations: "Là où il a travaillé et enseigné",
-    projectsIntro: "Les machines et les analyses ont leur propre section, avec une page par projet.",
-    projectsCta: "Voir tous les projets",
-
     talks: {
-      title: "Conférences & sessions",
-      intro:
-        "Les sessions animées pour le Douala City SOLIDWORKS User Group et ses chapitres frères à travers l'Afrique, et les panels auxquels il est invité. Toutes sont publiques, et chacune renvoie à sa propre page.",
-      roles: { hosted: "Organisée", cohosted: "Co-organisée", spoke: "Intervenant" },
+      roles: { hosted: "Organisée", cohosted: "Coorganisée", spoke: "Intervenant" },
       archive: "Le programme complet sur SWUGN",
-      videos: "Voir les sessions",
+      videos: "Voir les séances",
     },
     skillGroups: { software: "Logiciels", technical: "Technique", workshop: "Atelier" },
+    connect: "Le retrouver en ligne.",
   },
 
   community: {
-    // Micro-copie partagée — aussi utilisée par la page d'accueil et le gabarit de route.
-    join: "Rejoindre la communauté WhatsApp",
+    // Aussi utilisé par la page d'accueil, le menu et le gabarit de route.
+    join: "Rejoindre le groupe WhatsApp",
     note: "Groupe ouvert · ingénieurs, étudiants et créateurs",
     live: "En ligne",
+    invite: "Venez construire avec nous.",
 
-    eyebrow: "Communauté · En ligne",
-    title: "Ingénieurs, étudiants et créateurs — déjà à l'œuvre ensemble.",
-    subtitle:
-      "4TUNHub n'est pas qu'un studio. C'est une communauté grandissante, au Cameroun et au-delà — un groupe WhatsApp ouvert, une infolettre d'ingénierie suivie par 3 200 lecteurs et un groupe d'utilisateurs SolidWorks. Chacun y est le bienvenu.",
-    primaryCta: "Rejoindre la communauté WhatsApp",
-    secondaryCta: "Suivre sur LinkedIn",
+    title: "Venez avec vos questions d'ingénierie.",
+    intro: "Notre groupe WhatsApp est ouvert aux ingénieurs, aux étudiants et aux créateurs. L'entrée est gratuite.",
+    cta: "Rejoindre sur WhatsApp",
+    other: "Nous suivre ailleurs",
+    phone: "Les autres membres peuvent voir votre numéro.",
+    group: "Groupe WhatsApp",
+    scan: "Sur un ordinateur ? Scannez-le avec votre téléphone.",
+    qrAlt: "Code QR qui ouvre le groupe WhatsApp",
 
-    channelsEyebrow: "Où l'on se retrouve",
-    channelsTitle: "Comment nous rejoindre.",
-    channelsIntro: "Choisissez l'espace qui vous convient — tous sont actifs aujourd'hui.",
-    channels: {
-      whatsapp: {
-        title: "Communauté WhatsApp",
-        desc: "Le point de rencontre au quotidien — questions, retours, entraide sur les projets et annonces. Un groupe ouvert aux ingénieurs, étudiants et créateurs.",
-        action: "Rejoindre le groupe",
-      },
-      rem: {
-        title: "L'infolettre The REM",
-        desc: "Renewable Energy Mall & Engineering Review — analyses d'énergie et d'ingénierie fondées sur les premiers principes, lues par plus de 3 200 ingénieurs et décideurs.",
-        action: "Lire The REM",
-      },
-      linkedin: {
-        title: "LinkedIn",
-        desc: "Suivez 4TUNHub pour des comptes rendus de projets, des analyses d'ingénierie et l'actualité de la communauté.",
-        action: "Suivre sur LinkedIn",
-      },
-    } as Record<string, { title: string; desc: string; action: string }>,
-
-    whoEyebrow: "Qui en fait partie",
-    whoTitle: "Une communauté ancrée dans la pratique réelle.",
-    whoBody:
-      "Des étudiants qui affûtent leurs compétences en CAO et en simulation, des ingénieurs en exercice qui échangent, et des créateurs qui transforment leurs idées en machines — tous au même endroit, depuis Dschang et bien au-delà.",
-    whoStats: [
-      { value: "3 200+", label: "lecteurs de l'infolettre The REM" },
-      { value: "300+", label: "au sein du groupe SolidWorks de Douala" },
-      { value: "Ouvert", label: "groupe WhatsApp, gratuit" },
+    useTitle: "À quoi sert le groupe.",
+    use: [
+      { title: "Demander", body: "Bloqué sur un plan, un calcul ou une simulation ? Écrivez votre question et joignez une image." },
+      { title: "Montrer", body: "Partagez ce que vous construisez, terminé ou non, et demandez des remarques précises." },
+      { title: "Transmettre", body: "Si vous connaissez la réponse, donnez-la. Expliquer est aussi une façon d'apprendre." },
     ],
+    rule: "Une seule règle : le respect. Étudiants, professionnels et amateurs partagent le même groupe.",
 
-    ethosEyebrow: "Comment ça marche",
-    ethosTitle: "Quelques principes simples.",
-    ethos: [
-      { title: "De la vraie aide, du vrai travail", desc: "Partagez ce que vous concevez et recevez des retours d'ingénierie concrets — pas des encouragements vagues." },
-      { title: "Chacun transmet", desc: "La communauté se renforce quand chacun partage ce qu'il sait. Demandez librement, répondez généreusement." },
-      { title: "Le respect d'abord", desc: "Étudiants, professionnels et amateurs partagent l'espace. Gardons-le accueillant et pertinent." },
-    ],
+    membersTitle: "Deux membres en parlent.",
+    // Dans l'ordre de `members` dans src/lib/community.ts. Leurs phrases restent telles quelles.
+    roles: ["Études de génie mécanique", "Personnel enseignant agréé par l'État"],
 
-    cta: {
-      title: "Venez construire avec nous.",
-      subtitle:
-        "Le groupe est ouvert et actif. Rejoignez la conversation et présentez ce sur quoi vous travaillez.",
-      primary: "Rejoindre la communauté WhatsApp",
-      secondary: "Nous écrire directement",
+    placesTitle: "Suivez notre travail ailleurs.",
+    places: {
+      youtube: { name: "YouTube", body: "Tutoriels LS-DYNA et LS-PrePost, étape par étape. En anglais.", action: "Regarder" },
+      linkedin: { name: "LinkedIn", body: "La page de 4TUNHub : projets et nouvelles.", action: "Suivre" },
+      rem: { name: "The REM", body: "Analyses d'énergie et d'ingénierie, en articles longs.", action: "Lire" },
+      sessions: { name: "Séances enregistrées", body: "Des séances SOLIDWORKS, sur notre page Académie.", action: "Regarder" },
+      swug: { name: "Groupe d'utilisateurs SOLIDWORKS de Douala", body: "Un groupe indépendant, avec plus de 490 membres. Entrée gratuite.", action: "Voir le groupe" },
     },
+
+    endTitle: "Une question avant d'entrer ?",
+    endBody: "Écrivez-nous. Nous répondons par e-mail.",
+    endCta: "Nous écrire",
   },
 
   academy: {
@@ -1231,78 +1321,20 @@ const fr: Dictionary = {
   },
 
   research: {
-    eyebrow: "Recherche & R&D",
-    title: "Une recherche à finalité industrielle.",
-    subtitle:
-      "Une recherche appliquée en énergies renouvelables, durabilité et systèmes industriels — ancrée dans les réalités d'infrastructure d'Afrique de l'Ouest et centrale, pas dans des abstractions.",
-    primaryCta: "Collaborer sur un projet de recherche",
-    secondaryCta: "Voir les projets",
-    jumpLabel: "Aller à un axe de recherche",
-
-    approach: {
-      eyebrow: "Notre méthode",
-      steps: [
-        {
-          title: "Partir du terrain",
-          desc: "Un vrai manque : une pièce introuvable, des déchets brûlés, un courant qui n'est pas là.",
-        },
-        {
-          title: "Construire et tester",
-          desc: "Une conception, un essai en laboratoire ou une analyse que d'autres peuvent vérifier.",
-        },
-        {
-          title: "Publier et réutiliser",
-          desc: "Les résultats vont à The REM, puis reviennent dans les services, les machines et les cours.",
-        },
-      ],
-      ledBy: "Dirigée par le fondateur de 4TUNHub, ingénieur mécanicien et enseignant.",
-      ledByLink: "Rencontrer le fondateur",
+    tile: "Une recherche à finalité industrielle.",
+    fullName: "Renewable Energy Mall & Engineering Review",
+    lead: "Notre newsletter sur l'énergie : solaire, stockage et courant là où le réseau n'arrive pas. Un épisode écrit à la fois.",
+    read: "La lire sur Medium",
+    follow: "Suivre sur LinkedIn",
+    topicsTitle: "Nos sujets.",
+    topics: {
+      energy: { title: "L'énergie hors réseau", body: "Étudiée dans The REM" },
+      farm: { title: "Des machines pour les agriculteurs", body: "Broyeur de troncs de bananier, machine à haricots" },
+      parts: { title: "Les pièces que plus personne ne vend", body: "Triangles de frein de locomotive" },
     },
-
-    focusEyebrow: "Axes de recherche",
-    focusTitle: "Là où nous concentrons le travail.",
-    focusIntro:
-      "Trois fronts où la recherche en ingénierie change ce qui est réellement construit et utilisé.",
-    whyLabel: "Pourquoi c'est important",
-    doingLabel: "Ce que nous faisons",
-    proofLabel: "Voir les travaux liés",
-    areas: {
-      "renewable-energy": {
-        title: "Énergie renouvelable & hors réseau",
-        why: "En Afrique de l'Ouest et centrale, une électricité peu fiable et hors réseau conditionne chaque décision d'ingénierie. Bien concevoir les systèmes énergétiques fait la différence entre une conception qui marche sur le papier et une qui marche sur le terrain.",
-        doing: "Analyse technique des systèmes solaires, de stockage et hors réseau — traduite en éclairages utiles aux politiques via la newsletter The REM.",
-      },
-      "sustainable-machinery": {
-        title: "Machines agricoles durables",
-        why: "Les déchets post-récolte et le coût des équipements importés freinent les petits producteurs. Des machines constructibles localement transforment les déchets en valeur et l'effort en production.",
-        doing: "Concevoir et valider en laboratoire des machines — comme le broyeur de pseudo-troncs de bananier — construites avec des matériaux et outils disponibles localement.",
-      },
-      "industrial-rd": {
-        title: "R&D industrielle & rétro-ingénierie",
-        why: "Les équipements industriels vieillissants tombent en panne quand les pièces disparaissent du marché. Reproduire les pièces localement maintient les infrastructures critiques en service.",
-        doing: "Rétro-concevoir et re-fabriquer des composants — comme les triangles de frein de locomotives à CAMRAIL — aux tolérances d'origine.",
-      },
-    } as Record<string, { title: string; why: string; doing: string }>,
-
-    pubEyebrow: "Publications",
-    pubTitle: "The REM — Renewable Energy Mall & Engineering Review.",
-    pubBody:
-      "Une newsletter suivie par plus de 3 200 ingénieurs et décideurs, qui traduit la recherche technique sur l'énergie en éclairages pour l'Afrique de l'Ouest et centrale. Des analyses détaillées, fondées sur les premiers principes, publiées régulièrement.",
-    pubReadRem: "Lire The REM sur Medium",
-    pubFollow: "Suivre la newsletter sur LinkedIn",
-
-    initiativesEyebrow: "Initiatives",
-    initiativesTitle: "Une recherche qui quitte le papier.",
-    initiativesBody:
-      "Les résultats reviennent directement dans les services, les machines et les cours de 4TUNHub — la recherche se justifie par des livrables réels, pas seulement par des publications.",
-
-    cta: {
-      title: "Un problème de recherche qui mérite d'être résolu ?",
-      subtitle:
-        "Nous collaborons avec des chercheurs, des partenaires et l'industrie sur des travaux d'énergie et de durabilité. Dites-nous sur quoi vous travaillez.",
-      primary: "Collaborer sur un projet de recherche",
-      secondary: "Voir les projets",
-    },
+    endTitle: "Une question à étudier ?",
+    endBody: "Chercheur, école ou entreprise : dites-nous sur quoi vous travaillez.",
+    endCta: "Écrivez-nous",
   },
 
   products: {
@@ -1465,21 +1497,27 @@ const fr: Dictionary = {
 
   catalog: {
     title: "Catalogue",
-    intro: "Les fichiers de nos machines, et nos ebooks à venir.",
+    intro: "Les fichiers pour étudier nos machines, les modifier et les construire.",
+    payment: "Le paiement n'est pas encore ouvert.",
     machines: "Machines",
-    ebooks: "Ebooks",
     soon: "Bientôt disponible",
+    holds: "Le pack contiendra",
+    more: "et {n} autres",
+    seePack: "Voir le pack",
     machineKind: "Pack machine",
     see3d: "Tourner en 3D",
     seeProject: "Voir le projet",
     ebook: {
-      title: "Les ebooks 4TUNHub",
+      soon: "Bientôt disponible",
+      title: "Nos ebooks.",
       body: "Des guides pratiques de CAO, de simulation par éléments finis et de conception pour la fabrication, tirés de notre propre travail.",
+      cta: "Me prévenir à leur sortie",
+      subjects: ["CAO", "Simulation", "Conception pour la fabrication"],
     },
     product: {
       back: "Catalogue",
       onePayment: "Un seul paiement pour tout le pack.",
-      project: "Voir comment elle a été conçue et construite",
+      project: "Voir le projet",
       filesTitle: "Ce que le pack contiendra",
       locked: "Dans le pack",
       sample: "Gratuit, bientôt",
@@ -1521,14 +1559,23 @@ const fr: Dictionary = {
       "pedal-power-charger": {
         name: "Chargeur de téléphone à pédales",
         lead: "Le pack complet d'un vélo fixe qui recharge deux téléphones : les fichiers pour l'étudier, le modifier et le construire.",
-        note: "Conçu et calculé pour un vélo d'adulte. Cette version n'est pas encore construite. Le galet et la chaîne n'ont pas de protection.",
-        pictures: [],
+        note: "Conçu et calculé pour un vélo d'adulte. Cette version n'est pas encore construite. Le galet et la chaîne n'ont pas de protection. Pas dans le pack : plans de protections, prix des pièces, plans en français, fichiers AR.",
+        pictures: [
+          "Modèle 3D : les pièces écartées",
+          "Modèle 3D : le coffret où deux téléphones se rechargent",
+          "Modèle 3D : les pédales, la chaîne et le galet sur le pneu",
+          "Modèle 3D : l'électronique, vue de dessus sans la tablette",
+        ],
         files: [
-          { name: "34 feuilles de plans (en anglais)", format: "PDF, DWG", free: false },
-          { name: "Le modèle 3D complet", format: "SOLIDWORKS", free: false },
-          { name: "Le manuel de fabrication et d'utilisation (en anglais)", format: "PDF", free: false },
-          { name: "Les calculs (en anglais)", format: "Word", free: false },
+          { name: "34 feuilles de plans, et un PDF qui les réunit (en anglais)", format: "PDF, DWG", free: false },
+          { name: "Le modèle 3D complet : 330 composants, 112 fichiers", format: "SOLIDWORKS 2023", free: false },
+          { name: "Le manuel de fabrication et d'utilisation, 64 pages (en anglais)", format: "PDF", free: false },
+          { name: "Les calculs : le document et les fichiers de calcul (en anglais)", format: "Word, Python, texte", free: false },
           { name: "La liste des pièces", format: "CSV", free: false },
+          { name: "Les notes de conception et les crédits des modèles 3D faits par d'autres (en anglais)", format: "Markdown, texte", free: false },
+          { name: "10 images du modèle 3D", format: "PNG", free: false },
+          { name: "Le modèle 3D interactif, dans un navigateur", format: "HTML", free: false },
+          { name: "Les scripts utilisés pour le modèle et les plans", format: "Python", free: false },
         ],
         programs: [
           "Les fichiers SOLIDWORKS demandent SOLIDWORKS 2023 ou plus récent.",
@@ -1537,9 +1584,46 @@ const fr: Dictionary = {
         ],
         figures: [
           { label: "Recharge", value: "2 téléphones" },
-          { label: "Sortie électrique", value: "5 V, 10 W" },
+          { label: "Sortie électrique, valeur de conception", value: "5 V, 10 W" },
           { label: "Longueur de la base", value: "2,29 m" },
-          { label: "Masse", value: "95 kg" },
+          { label: "Masse, d'après le modèle 3D", value: "95,3 kg" },
+        ],
+      },
+      "helical-gear-reducer": {
+        name: "Réducteur coaxial à engrenages hélicoïdaux",
+        lead: "Le pack complet d'un réducteur à deux étages, entrée et sortie sur le même axe : les fichiers pour l'étudier, le modifier et le construire.",
+        note: "C'est au départ un projet étudiant que j'ai encadré ; le modèle a ensuite été corrigé et tous les plans refaits. Conçu et calculé. Il n'est pas encore construit ni essayé. Les images et le film montrent la révision précédente : les anneaux de levage, les goupilles et certaines gorges de circlips n'y sont pas. Pas dans le pack : protections, moteur, accouplements, simulation du carter, prix des pièces, plans en français.",
+        pictures: [
+          "Modèle 3D : le réducteur ouvert, avec ses deux lignes d'arbres",
+          "Modèle 3D : chaque pièce, rangée le long de son arbre",
+          "Modèle 3D en coupe : les deux étages hélicoïdaux en prise",
+          "Modèle 3D en coupe : les arbres et les roulements en place",
+        ],
+        files: [
+          { name: "17 feuilles de plans, et un PDF qui les réunit (en anglais)", format: "PDF, DWG", free: false },
+          { name: "Le modèle 3D complet : 66 composants, 33 fichiers", format: "SOLIDWORKS 2023", free: false },
+          { name: "Le même modèle 3D pour les autres logiciels de CAO", format: "STEP", free: false },
+          { name: "La note de calcul, 4 pages (en anglais)", format: "PDF", free: false },
+          { name: "La liste des pièces (en anglais)", format: "CSV", free: false },
+          { name: "Fiche de sécurité, contrôle du modèle (en anglais) et licence", format: "Markdown", free: false },
+          { name: "5 images du modèle 3D", format: "PNG", free: false },
+          { name: "Le film en français et en anglais, et une vue tournante", format: "MP4", free: false },
+          { name: "Le modèle 3D interactif, dans un navigateur", format: "HTML", free: false },
+        ],
+        programs: [
+          "Les fichiers SOLIDWORKS demandent SOLIDWORKS 2023 ou plus récent.",
+          "Le modèle STEP s'ouvre dans la plupart des logiciels de CAO, même gratuits.",
+          "Les plans DWG s'ouvrent dans AutoCAD et la plupart des logiciels de CAO.",
+          "Les plans PDF s'ouvrent sur tout téléphone ou ordinateur.",
+          "Le pack est un seul fichier ZIP de 239 Mo.",
+        ],
+        figures: [
+          { label: "Rapport de réduction", value: "5,837" },
+          { label: "Entrée, valeur de conception", value: "2,2 kW, 1500 tr/min" },
+          { label: "Sortie, valeur calculée", value: "257 tr/min, 77,3 N·m" },
+          { label: "Bouts d'arbre, entrée et sortie", value: "Ø50 et Ø60 mm" },
+          { label: "Longueur × largeur × hauteur", value: "622 × 480 × 540 mm" },
+          { label: "Masse sans huile, d'après le modèle 3D", value: "259 kg" },
         ],
       },
     },
@@ -1704,61 +1788,30 @@ const fr: Dictionary = {
 
 
   waitlist: {
-    eyebrow: "Liste d'attente",
-    title: "Être prévenu à l'ouverture.",
-    subtitle:
-      "L'essentiel de l'écosystème 4TUNHub est encore en construction. Choisissez ce qui vous intéresse et nous écrirons quand ce sera prêt — pas avant.",
+    title: "Soyez prévenu à l'ouverture.",
+    subtitle: "Cochez ce qui vous intéresse. Nous écrivons seulement quand c'est prêt.",
 
-
-    insteadCta: "Vous préférez parler à quelqu'un ? Écrivez-nous",
+    insteadCta: "Vous préférez parler à quelqu'un ? Écrivez-nous",
 
     success: {
       title: "Vous êtes sur la liste.",
-      body: "Vous aurez de nos nouvelles quand quelque chose ouvrira vraiment — et rien entre-temps.",
+      body: "Vous aurez de nos nouvelles quand quelque chose ouvrira vraiment.",
     },
 
     form: {
-      tracksLabel: "Sur quoi voulez-vous être prévenu ?",
-      tracksHint:
-        "Choisissez-en autant que vous voulez. Nous n'écrivons que sur ce que vous cochez ici.",
+      tracksLabel: "Qu'est-ce qui vous intéresse ?",
       tracks: {
-        lab: {
-          title: "Raisonner en ingénieur : nouvelles leçons",
-          desc: "Les prochaines leçons gratuites du parcours guidé, GD&T et SOLIDWORKS. Sans compte : elles se suivent dans votre navigateur.",
-          when: "Pas encore de date",
-        },
-        academy: {
-          title: "Cours de l'Académie",
-          desc: "Le cours de GD&T et dessin technique, et la suite. Les dates sont annoncées une fois fixées.",
-          when: "Dates à venir",
-        },
-        lsdyna: {
-          title: "Vidéos YouTube",
-          desc: "Chaque nouveau tutoriel LS-DYNA de la chaîne @4TUNHUB, avec les fichiers keyword et les modèles pour suivre pas à pas.",
-          when: "En cours",
-        },
-        rem: {
-          title: "REM — la revue d'ingénierie",
-          desc: "Renewable Energy Mall : un épisode d'ingénierie écrit à la fois, sur les systèmes énergétiques qui doivent fonctionner là où le réseau n'arrive pas.",
-          when: "En cours",
-        },
-        products: {
-          title: "Les outils en construction",
-          desc: "Le tuteur IA pour le programme camerounais d'ingénierie, l'assistant de conception mécanique, et le travail de jumeau numérique derrière eux.",
-          when: "Pas encore de date",
-        },
+        lab: { title: "Nouvelles leçons gratuites", desc: "Raisonner en ingénieur", when: "Pas encore de date" },
+        academy: { title: "Cours de l'Académie", desc: "La cotation GD&T d'abord", when: "Dates à venir" },
+        lsdyna: { title: "Vidéos YouTube", desc: "Tutoriels LS-DYNA, avec leurs fichiers", when: "En cours" },
+        rem: { title: "The REM", desc: "Notre newsletter sur l'énergie", when: "En cours" },
+        products: { title: "Les logiciels que nous préparons", desc: "Le tuteur IA et d'autres outils", when: "Pas encore de date" },
       },
       email: { label: "E-mail", placeholder: "vous@exemple.com" },
-      name: {
-        label: "Nom",
-        placeholder: "Jeanne Dupont",
-        hint: "Facultatif — cela nous permet simplement de vous écrire par votre nom.",
-      },
-      submit: "Rejoindre la liste d'attente",
+      submit: "Tenez-moi au courant",
       submitting: "Inscription…",
       emailInstead: "Envoyer plutôt par e-mail",
-      promise:
-        "Une adresse, rien d'autre. Aucune newsletter que vous n'avez pas choisie, aucun partage avec qui que ce soit. Pour quitter la liste, répondez « stop » à n'importe lequel de nos e-mails.",
+      promise: "Une adresse, rien d'autre. Répondez « stop » à un e-mail pour quitter la liste.",
       privacy: "Lire la note de confidentialité",
       errors: {
         required: "Ce champ est obligatoire.",
@@ -1809,6 +1862,13 @@ const fr: Dictionary = {
     updated: "Dernière mise à jour : 22 décembre 2026",
     intro:
       "Ce site ne recueille de données personnelles que lorsque vous les transmettez par un formulaire, et n'enregistre presque rien dans votre navigateur. Cette note indique ce que nous conservons, pourquoi, combien de temps, et comment le faire effacer.",
+    shortTitle: "En bref",
+    short: [
+      "Nous recueillons vos données seulement quand vous nous envoyez un formulaire.",
+      "Ni cookies, ni publicité.",
+      "Nous ne vendons pas vos données.",
+      "Écrivez-nous pour les voir, les corriger ou les supprimer.",
+    ],
     sections: [
       {
         title: "Ce que nous recueillons",
@@ -1905,6 +1965,13 @@ const fr: Dictionary = {
           refuse: "Il n'existe qu'une fois un pack ajouté. Effacer les données de votre navigateur le supprime.",
         },
         {
+          what: "La machine affichée sur la page d'accueil",
+          key: "4tun.machine",
+          why: "Permet à la page d'accueil de montrer une autre machine quand vous y revenez.",
+          kept: "Votre navigateur, sur cet appareil, jusqu'à la fermeture de l'onglet. Rien n'est transmis.",
+          refuse: "Il ne contient qu'un nombre. Fermer l'onglet le supprime.",
+        },
+        {
           what: "Votre inscription à la liste",
           key: "4tun.joined",
           why: "Retient que vous avez laissé votre adresse, pour que les encadrés d'inscription ne vous la redemandent plus. Il contient un oui, pas l'adresse.",
@@ -1953,6 +2020,13 @@ const fr: Dictionary = {
     updated: "Dernière mise à jour : 16 décembre 2026",
     intro:
       "Les r\u00e8gles de ce site et des formations que nous conduisons. \u00c9crites simplement, car des conditions que personne ne lit ne prot\u00e8gent personne.",
+    shortTitle: "En bref",
+    short: [
+      "Lisez nos pages, citez-les avec un lien, partagez-les. Ne les revendez pas.",
+      "Les projets montrent notre propre travail. Ce ne sont pas des plans à construire sans nous.",
+      "Les formations gratuites sont sans garantie. Le travail payant a son propre contrat.",
+      "Le droit camerounais s'applique.",
+    ],
     sections: [
       {
         title: "Qui nous sommes",
@@ -2024,7 +2098,7 @@ const fr: Dictionary = {
     rights: "Tous droits réservés.",
     motto: "Ingénierie · Formation · Innovation",
     reach: "Nous joindre",
-    whatsapp: "Communauté WhatsApp",
+    whatsapp: "Groupe WhatsApp",
     backToTop: "Haut de page",
   },
 };

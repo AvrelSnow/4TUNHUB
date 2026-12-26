@@ -3,8 +3,7 @@
  * donfackfortune.com (blueprint §06, About/Founder P0).
  *
  * Translatable prose uses `Loc { en, fr }`; proper nouns, dates, GPAs and
- * software names stay neutral. The portfolio reads from projects.ts, so
- * every project on /projects is linked here — no duplication.
+ * software names stay neutral. No number here without a page that proves it.
  */
 import type { Locale } from "./i18n/config";
 import { CONTACT_EMAIL } from "./site";
@@ -20,27 +19,20 @@ export const founder = {
   } as Loc,
   location: { en: "Dschang, Cameroon", fr: "Dschang, Cameroun" } as Loc,
   portrait: "/images/founder-portrait.webp",
+  /** Search engines and link previews. */
   bio: {
-    en: "A simulation-driven mechanical engineer with hands-on experience in FEA, CAD modelling and industrial systems design — from braking components at CAMRAIL to sustainable machinery and off-grid energy. Alongside the engineering, a state-accredited educator and SolidWorks group leader who has reached 300+ students, and the founder of The REM, a renewable-energy newsletter read by 3,200+ engineers and policymakers.",
-    fr: "Ingénieur mécanicien orienté simulation, avec une expérience concrète en FEA, modélisation CAO et conception de systèmes industriels — des composants de freinage à CAMRAIL aux machines durables et à l'énergie hors réseau. En parallèle, un enseignant accrédité par l'État et animateur d'un groupe SolidWorks ayant touché plus de 300 étudiants, et le fondateur de The REM, une newsletter sur les énergies renouvelables suivie par plus de 3 200 ingénieurs et décideurs.",
+    en: "Mechanical engineer and teacher in Dschang, Cameroon. He designs machines, checks them by calculation, worked on locomotives at CAMRAIL, and founded 4TUNHub.",
+    fr: "Ingénieur mécanicien et enseignant à Dschang, au Cameroun. Il conçoit des machines, les vérifie par le calcul, a travaillé sur les locomotives à CAMRAIL, et a fondé 4TUNHub.",
   } as Loc,
 
-  stats: [
-    { value: "300+", label: { en: "students taught", fr: "étudiants formés" } as Loc },
-    { value: "3,200+", label: { en: "REM subscribers", fr: "abonnés REM" } as Loc },
-    { value: "7", label: { en: "engineering projects", fr: "projets d'ingénierie" } as Loc },
-    { value: "4", label: { en: "diplomas, with honours", fr: "diplômes, avec mention" } as Loc },
+  /** One line a year. Each one is dated by a diploma, a certificate, a project or a public event. */
+  path: [
+    { year: "2022", what: { en: "Bachelor's in mechanical engineering, and first teaching diploma (DIPET I)", fr: "Licence en génie mécanique, et premier diplôme d'enseignement (DIPET I)" } as Loc },
+    { year: "2023", what: { en: "Two machines built: the phone charger and the beans machine", fr: "Deux machines construites : le chargeur de téléphone et la machine à haricots" } as Loc },
+    { year: "2024", what: { en: "Master's degree, DIPET II, and the SOLIDWORKS professional certificate (CSWP)", fr: "Master, DIPET II, et certificat professionnel SOLIDWORKS (CSWP)" } as Loc },
+    { year: "2025", what: { en: "The banana stem shredder, and SOLIDWORKS sessions online", fr: "Le broyeur de troncs de bananier, et des séances SOLIDWORKS en ligne" } as Loc },
+    { year: "2026", what: { en: "Speaker on a panel about the nuclear fuel cycle in Africa", fr: "Intervenant dans un panel sur le cycle du combustible nucléaire en Afrique" } as Loc },
   ],
-
-  /** Flagship experience — a dedicated deep page (/about/founder/camrail). */
-  camrail: {
-    role: { en: "Senior Mechanical Engineer at CAMRAIL", fr: "Ingénieur mécanicien senior à CAMRAIL" } as Loc,
-    blurb: {
-      en: "Contributed to the operation and modernisation of Cameroon's 1,010 km national rail network — from locomotive compressor test-bench optimisation to FEA-validated brake support design.",
-      fr: "A contribué à l'exploitation et à la modernisation du réseau ferré national camerounais de 1 010 km — de l'optimisation du banc d'essai des compresseurs à la conception de supports de frein validés par FEA.",
-    } as Loc,
-    cta: { en: "Read the CAMRAIL story", fr: "Lire l'expérience CAMRAIL" } as Loc,
-  },
 
   education: [
     {
@@ -51,8 +43,8 @@ export const founder = {
     },
     {
       degree: {
-        en: "Bachelor's in Mechanical Engineering — Mechanical Construction",
-        fr: "Licence en génie mécanique — construction mécanique",
+        en: "Bachelor's in Mechanical Engineering, Mechanical Construction",
+        fr: "Licence en génie mécanique, construction mécanique",
       } as Loc,
       school: "ENSET, Douala",
       period: "2019 – 2022",
@@ -60,8 +52,8 @@ export const founder = {
     },
     {
       degree: {
-        en: "DIPET II — Technical Teaching Diploma, Grade II",
-        fr: "DIPET II — Diplôme de Professeur de l'Enseignement Technique, Grade II",
+        en: "DIPET II, Technical Teaching Diploma, Grade II",
+        fr: "DIPET II, Diplôme de Professeur de l'Enseignement Technique, Grade II",
       } as Loc,
       school: "ENSET, Douala",
       period: "2024",
@@ -69,8 +61,8 @@ export const founder = {
     },
     {
       degree: {
-        en: "DIPET I — Technical Teaching Diploma, Grade I",
-        fr: "DIPET I — Diplôme de Professeur de l'Enseignement Technique, Grade I",
+        en: "DIPET I, Technical Teaching Diploma, Grade I",
+        fr: "DIPET I, Diplôme de Professeur de l'Enseignement Technique, Grade I",
       } as Loc,
       school: "ENSET, Douala",
       period: "2022",
@@ -86,8 +78,8 @@ export const founder = {
 
   certifications: [
     // Candidate until the exam is passed (docs/launch-plan.md, launch gates).
-    { name: "CSWE candidate — Certified SolidWorks Expert", issuer: "SOLIDWORKS", year: "2026" },
-    { name: "CSWP — Certified SolidWorks Professional", issuer: "SOLIDWORKS", year: "2024" },
+    { name: "CSWE candidate, Certified SolidWorks Expert", issuer: "SOLIDWORKS", year: "2026" },
+    { name: "CSWP, Certified SolidWorks Professional", issuer: "SOLIDWORKS", year: "2024" },
     { name: "Additive Manufacturing Certified", issuer: "SOLIDWORKS", year: "2024" },
     { name: "User Certified", issuer: "ANSYS", year: "2024" },
     { name: "Failure Mode & Effects Professional", issuer: "AIGPE", year: "2024" },
@@ -97,8 +89,8 @@ export const founder = {
   ],
 
   awards: [
-    { title: { en: "Honours College Graduate — Master's", fr: "Diplômé avec mention — Master" } as Loc, place: "ENSET Douala", year: "2025" },
-    { title: { en: "Best Project Award — Third Place", fr: "Prix du meilleur projet — 3ᵉ place" } as Loc, place: "ENSET Douala", year: "2022" },
+    { title: { en: "Honours College Graduate, Master's", fr: "Diplômé avec mention, Master" } as Loc, place: "ENSET Douala", year: "2025" },
+    { title: { en: "Best Project Award, third Place", fr: "Prix du meilleur projet, 3ᵉ place" } as Loc, place: "ENSET Douala", year: "2022" },
   ],
 
   /** Downloadable CVs, one per career track. `icon` selects the connect glyph. */

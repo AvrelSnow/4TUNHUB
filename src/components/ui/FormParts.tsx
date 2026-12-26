@@ -16,15 +16,13 @@ const CALM = "(prefers-reduced-motion: reduce)";
 type Answer = { status: "idle" | "success" | "error" };
 
 /**
- * useActionState, plus the three things it leaves to the form:
+ * useActionState, plus the two things it leaves to the form:
  *
  * - A dropped connection makes the call reject, which would replace the page
  *   with the error screen and take the typed answers with it. `lost` turns
  *   that into an ordinary error instead.
  * - After an error the first field to fix is brought into view and focused,
  *   and each affected field shakes once (not under reduced motion).
- * - React resets the form when the action answers and a <select> falls back
- *   to its placeholder, so each choice is put back.
  *
  * Until the page is in the browser the form posts to the server action
  * itself, so it still works where the script never arrives.
@@ -35,11 +33,9 @@ export function useFormAnswer<S extends Answer>(
   lost: (data: FormData) => S,
 ) {
   const form = useRef<HTMLFormElement>(null);
-  const sent = useRef<FormData>(null);
   const live = useSyncExternalStore(never, () => true, () => false);
   const [posted, post] = useActionState<S, FormData>(action, initial);
   const [answered, send, pending] = useActionState<S, FormData>(async (prev, data) => {
-    sent.current = data;
     try {
       await addToken(form.current, data);
       return await action(prev, data);
@@ -51,10 +47,6 @@ export function useFormAnswer<S extends Answer>(
 
   useEffect(() => {
     if (state.status !== "error" || !form.current) return;
-    for (const select of form.current.querySelectorAll("select")) {
-      const choice = sent.current?.get(select.name);
-      if (typeof choice === "string") select.value = choice;
-    }
     const wrong = [...form.current.querySelectorAll<HTMLElement>('[aria-invalid="true"], [data-invalid]')];
     if (!wrong.length) return;
     const first = wrong[0].matches("[data-invalid]") ? wrong[0].querySelector("input") : wrong[0];

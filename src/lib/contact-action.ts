@@ -25,17 +25,17 @@ export async function submitContact(
     return { status: "success" };
   }
 
-  // 2) Rate limit per IP.
-  if (await rateLimited(await clientIp())) {
-    return { status: "error", formError: "rateLimited" };
-  }
-
-  // 3) Collect + validate.
+  // 2) Collect, so that any refusal gives the visitor their text back.
   const name = str(formData, "name").slice(0, LIMITS.nameMax);
   const email = str(formData, "email").slice(0, LIMITS.emailMax);
   const topic = str(formData, "topic");
   const message = text(formData, "message");
   const values: Record<FieldName, string> = { name, email, topic, message };
+
+  // 3) Rate limit per IP, then validate.
+  if (await rateLimited(await clientIp())) {
+    return { status: "error", formError: "rateLimited", values };
+  }
 
   const fieldErrors: ContactState["fieldErrors"] = {};
   if (!name) fieldErrors.name = "required";
