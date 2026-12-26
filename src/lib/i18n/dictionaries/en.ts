@@ -2042,6 +2042,13 @@ const en = {
           refuse: "It only exists once you add a pack. Clearing your browser data removes it.",
         },
         {
+          what: "Which machine the home page shows",
+          key: "4tun.machine",
+          why: "Lets the home page show a different machine the next time you come back to it.",
+          kept: "Your browser, on this device, until you close the tab. It is never sent anywhere.",
+          refuse: "It holds a number only. Closing the tab removes it.",
+        },
+        {
           what: "That you joined the list",
           key: "4tun.joined",
           why: "Remembers that you left your address, so the sign-up boxes stop asking for it. It holds a yes, not the address.",

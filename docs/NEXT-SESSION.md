@@ -2,6 +2,13 @@
 
 _Last updated 2026-12-25. State of the project: `docs/PROJECT-STATE.md`. Plan and decisions: `/blueprint`._
 
+## One preview for everything, 2026-12-26 (NOT live)
+
+Owner's request: all open previews merged into PR #23. It now carries the section redesign,
+PR #22 (privacy entry, CI pinning, JS limit 252 KB), the dependency updates of PR #21 and
+PR #11, and the coaxial gear reducer pack in the catalog. Merge PR #23 only: 11, 21 and 22 are
+inside it. Payment is closed and the site does not deliver pack files yet.
+
 ## Section redesign, 2026-12-24 (on the preview branch, NOT live)
 
 Order set by the owner: Projects, home page, catalog, then About and the rest, Academy last.
@@ -45,7 +52,7 @@ The open questions for the owner are in his private notes, not here.
   The contact form was tested on the live site and delivers; the waitlist form was not.
 - The next merge costs 15 Netlify credits. Read the balance first; merge only on the owner's word.
 
-## Done 2026-12-22 (live, except the last block)
+## Done 2026-12-22
 
 - Charger 3D: the adult-bicycle version (model `public/3d/pedal-power-charger/model.bin`,
   a gzipped GLB, 3.4 MB), with a Light / Dark button. A plain scroll moves the page;
@@ -58,16 +65,19 @@ The open questions for the owner are in his private notes, not here.
     Proposed, not chosen: a private Cloudflare R2 bucket and a personal link that
     expires (7 days at most). A Netlify function stops at 20 MB, Supabase Free at 50 MB.
 - Done later the same day, text approved by the owner.
-  NOT on `main`: PR #19 was merged before these commits; they need a new PR:
+  Released after PR #19, in the next pull request:
   - The charger's project page tells two machines apart: the 2023 one (built; photo
     `pedal-workshop-2023`, captions "2023 machine") and the adult version (3D model, not built;
     pictures `charger-white-*`). Never give a result of one to the other.
   - The catalog page has four new pictures and the exact content of the pack.
-  - Client JS is 243.6 KB of 246: the Resources page no longer loads `next/image`.
+  - The Resources page no longer loads `next/image`.
   - The two dark charger pictures are not used: the page has no dark place now.
   - Open: the four blurred drawing previews on the project page are the older ones.
 - Owner, 2026-12-22: all the GrabCAD designers agreed; no guard drawings; no lawyer review of
   terms; no terms note on the catalog pages. SOLIDWORKS licence is commercial.
+- Also released with it: `/privacy` (EN, FR) lists `4tun.machine`; CI actions pinned and the
+  Gitleaks download checked; client JS limit 252 KB (owner, 2026-12-22); dependency updates
+  (React 19.3.1 and others).
 
 ## Waiting for the owner
 
@@ -79,44 +89,6 @@ Project facts confirmed by the owner on 2026-12-16 and corrected in EN and FR:
 - wheelbarrow: reconditioned **petrol** scooter engine, never an e-scooter;
 - wheelbarrow: built without CAD; the owner made the 3D models and drawings after the build;
 - charger: 981 N is a 100 kg rider, 1079.1 N adds a 10 kg bicycle, 800 N is where FEA showed stress concentrations.
-
-## Built, not released (2026-12-16)
-
-Branch `claude/nostalgic-wozniak-d9373e`:
-
-- Home page: the pedal charger turns in the Services tile, the Academy tile
-  shows the real path and opens it, the beam and the founder block are gone.
-- `/projects/pedal-power-charger/3d`: 3D model, opens into its parts, AR.
-- Cart in the top bar, nothing can be paid for yet.
-- The von Mises picture is removed from the whole site.
-- `/catalog`: the beans machine pack, the charger and the wheelbarrow as
-  "Coming soon", and one ebooks card. In the menu between Projects and Community.
-- `/catalog/beans-unwrapping-machine`: 3D model made from the owner's CAD,
-  animation, pictures, pack contents, figures, add to cart.
-- The large pack section on the home page is now a small catalog section.
-- `/store` redirects to `/catalog`.
-- The cohorts are gone: pages, application form, banners, seat and refund terms.
-  `/academy/cohort-0` redirects to `/academy`. The last version with them is `19d7064`.
-- The bar shows the round mark on phones and from 1024 to 1279 px, where the
-  full logo no longer fits beside the cart and the Catalog link.
-
-Add a product: one entry in `src/lib/catalog.ts` and `src/lib/packs.ts`, its
-words in both dictionaries, its files in `public/3d/<slug>/`, then
-`node scripts/make-thumbnails.mjs`. `tests/catalog.test.mjs` says what is missing.
-
-Before release:
-
-- The JS budget passes. The owner accepted the 3D viewer on 2026-12-16: it has
-  its own limit (170 KB) because it loads only when a visitor opens a 3D view.
-  Everything else keeps 246 KB and is almost full: trim before adding code.
-- AR is untested on a phone; Safari is untested.
-
-## The owner decides, before anything is sold
-
-1. The price. The page says "Price coming soon" until `price` is set in `src/lib/packs.ts`.
-2. What the pack really holds; the page says "will hold".
-3. The rights on the maker parts inside the CAD (fan, motor, bearing).
-4. Licence, refund terms, payment link.
 
 ## Rules
 
