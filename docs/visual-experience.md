@@ -269,7 +269,7 @@ order of each page: `story` in `src/lib/projects.ts`, words: the dictionaries.
 The format of the five machines: charger, reducer, beans machine, shredder,
 wheelbarrow. The race car and the train brakes have no `machine` in
 `src/lib/projects.ts` and keep the page above (owner, 2026-12-24). Code:
-`src/components/project/MachinePage.tsx`. The project list is unchanged.
+`src/components/project/MachinePage.tsx`. The project list has its own section below.
 
 1. Opening: words left, machine right, where it stands in two short sentences,
    "Turn it in 3D" and "Watch the film", and a switch that shows the parts.
@@ -337,6 +337,33 @@ and equal tiles (nothing tells what is for sale from what is coming).
   in `closed`, in `src/app/[locale]/cart/page.tsx`.
 - **The number on the cart** is red (`--color-alert`, white on it 4.8:1) and
   counts different packs. It is the only use of that red. No number when empty.
+
+### The project list (owner, 2026-12-25)
+
+One lead, then pairs. `src/app/[locale]/projects/page.tsx`, no client code.
+
+- The charger opens the page in one large card. The others follow in rows of 7 and 5 columns;
+  the locomotive takes the full width.
+- No filter for seven projects. Each project says how far it got instead: built, tested, or not built yet.
+- A 3D picture is shown whole on the band colour; a photo fills its frame.
+- A project without a picture of its own closes the page as a line of text (the race car today).
+  Never use a picture taken from a document that is not ours.
+
+### Services, Research, Contact and the small pages (owner, 2026-12-25)
+
+- **Services**: the message first. What to send us is a card on the first screen; the four services
+  follow, each with a picture and the project it comes from. The simulation picture is an example, so
+  it has no project link.
+- **Research**: The REM opens the page like a masthead, then three subjects with where to see the work.
+  No number of readers on this page.
+- **Contact**: four choices, then the form. The choices are plain radio buttons (`TOPIC_VALUES` in
+  `src/lib/contact.ts` is the list the server accepts). On a phone the form comes before the other
+  ways to reach us. The form takes no files, and says so.
+- **Waitlist**: the subjects as a list, one email field, no name.
+- **Privacy and Terms** share `src/components/LegalPage.tsx`: a summary, the list of sections on a
+  computer, the full text. The summary only repeats the text; change both together.
+- **Page not found**: four ways on (`src/components/ui/LinkRows.tsx`). The error page matches it.
+- Resources, Blog, Careers and Products stay hidden and keep their old design.
 
 ### The About pages (owner, 2026-12-25)
 

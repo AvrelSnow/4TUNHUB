@@ -202,7 +202,7 @@ export default async function Home({
               <div className="spotlight grid h-full grid-cols-1 overflow-hidden rounded-3xl bg-surface-2 lg:grid-cols-2">
                 <div className="flex flex-col justify-center p-8 sm:p-12">
                   <PillarName>{dict.routes.services}</PillarName>
-                  <h3 className="mt-3 text-display-sm text-foreground">{dict.services.title}</h3>
+                  <h3 className="mt-3 text-display-sm text-foreground">{dict.services.tile}</h3>
                   <p className="mt-4 max-w-md text-muted">{t.pillars.services}</p>
                   <ArrowLink href={href("services")} className="mt-6 self-start">{t.secondaryCta}</ArrowLink>
                 </div>
@@ -228,7 +228,7 @@ export default async function Home({
             <PillarTile
               href={href("research")}
               eyebrow={dict.routes.research}
-              title={dict.research.title}
+              title={dict.research.tile}
               body={t.pillars.research}
               cta={t.learnMore}
               image="/images/projects/banana-2.webp"

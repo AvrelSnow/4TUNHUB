@@ -205,12 +205,19 @@ const en = {
   },
 
   projects: {
-    eyebrow: "Projects",
-    title: "Engineering that shipped.",
-    intro:
-      "Real machines and real analysis — designed, simulated and built. Each one states the problem, the approach and what came out of it.",
-    filterLabel: "Filter by category",
-    filterAll: "All",
+    title: "The machines we design.",
+    intro: "Each page shows the problem, the design, and how far it got: calculated, drawn, built, tested.",
+    see: "See the project",
+    /** Short names, for the list only. */
+    names: {
+      "pedal-power-charger": "Pedal-power phone charger",
+      "helical-gear-reducer": "Helical gear reducer",
+      "beans-unwrapping-machine": "Beans unwrapping machine",
+      "locomotive-braking-analysis": "Locomotive brake triangles",
+      "banana-pseudostem-shredder": "Banana stem shredder",
+      "motorised-wheelbarrow": "Motorised wheelbarrow",
+      "fsae-race-car": "Formula SAE race car",
+    } as Record<string, string>,
     categories: {
       simulation: "Simulation-driven",
       sustainability: "Sustainability",
@@ -227,7 +234,7 @@ const en = {
       category: "Category",
       back: "All projects",
       ctaTitle: "Have a similar problem?",
-      ctaBody: "Tell us what you're building — we'll tell you how we'd approach it.",
+      ctaBody: "Tell us what you're building. We'll tell you how we'd approach it.",
       cta: "Discuss a project",
       visualNote: "Project photography coming soon",
       illustrativeNote: "Illustrative reference — the design work is CAD models and FEA/CFD analysis.",
@@ -263,6 +270,7 @@ const en = {
         outcome:
           "A complete Formula SAE vehicle taken from concept to simulation — eight sub-systems, solo, in full compliance with the competition rules.",
         lead: "A complete Formula SAE vehicle, taken from concept to simulation.",
+        state: ["Checked in simulation.", "Not built yet."],
         headlines: [
           "A full race car, designed alone.",
           "Eight systems, one by one.",
@@ -340,6 +348,7 @@ const en = {
         outcome:
           "Brake triangles reproduced locally for CC2200 and CC3300-AC locomotives at CAMRAIL — reverse-engineered from worn originals.",
         lead: "Brake triangles for CC2200 and CC3300-\u2060AC locomotives, remade locally from worn originals.",
+        state: ["Built in 2023.", "One ran the full Douala\u2060–\u2060Yaoundé route."],
         headlines: [
           "The spare parts were no longer sold.",
           "Measured by hand, drawn to be built.",
@@ -684,140 +693,75 @@ const en = {
   },
 
   services: {
-    eyebrow: "Engineering Services",
-    title: "Engineering that gets built, not just drawn.",
-    subtitle:
-      "Mechanical design, simulation and reverse engineering for companies, teams and entrepreneurs — grounded in what can actually be manufactured and maintained, across Cameroon and beyond.",
-    primaryCta: "Request a consultation",
-    secondaryCta: "See the work",
-    jumpLabel: "Jump to a service",
-
-    brief: {
-      eyebrow: "Starting a job",
-      title: "What to send us, and what comes back.",
-      bringTitle: "You bring",
-      bring: [
-        "A drawing, a CAD file or a photo of the part",
-        "The conditions it works in: load, environment, budget",
-        "Who will build it, and where",
-      ],
-      getTitle: "You get",
-      get: [
-        "Drawings and models a local workshop can build from",
-        "A written check that the design holds, when simulation is in scope",
-        "A clear recommendation: build it, change it or stop",
-      ],
-    },
-
-    offeringsEyebrow: "What we do",
-    offeringsTitle: "Four ways we turn a brief into hardware.",
-    offeringsIntro:
-      "Each service ends in something real — a machine, an analysis, a set of manufacturing drawings.",
-    proofLabel: "See the project",
-
+    /** The home page's tile keeps its own line. */
+    tile: "Engineering that gets built, not just drawn.",
+    title: "Send us the part, the drawing or the idea.",
+    lead: "We tell you how we would do it, and what it takes.",
+    reply: "We reply within 48 hours.",
+    sendTitle: "Put this in your message",
+    send: [
+      "A drawing, a CAD file or a photo of the part",
+      "The conditions: load, environment, budget",
+      "Who will build it, and where",
+    ],
+    cta: "Write to us",
+    doTitle: "What we do with it.",
     offerings: {
+      "reverse-engineering": {
+        kind: "Reverse engineering",
+        title: "A part you can no longer buy",
+        body: "We measure the old one, draw it again, and prepare what a local workshop needs to remake it.",
+      },
       "mechanical-design": {
-        title: "Mechanical design & fabrication",
-        outcome:
-          "From a brief to a machine that can actually be built and maintained locally — full 2D and 3D drawings, part sizing and material selection.",
-        who: "For companies and entrepreneurs who need custom equipment designed for real, on-the-ground conditions.",
+        kind: "Mechanical design",
+        title: "A machine that does not exist yet",
+        body: "From your need to complete drawings: parts sized, materials chosen, made for local repair.",
       },
       simulation: {
-        title: "FEA & simulation",
-        outcome:
-          "We test strength, stress and airflow in software and catch failure points before anything is cut — FEA (finite-element analysis) means validating a design on screen, not on the workshop floor.",
-        who: "For teams who want confidence in a design before committing budget to fabrication.",
-      },
-      "reverse-engineering": {
-        title: "Reverse engineering",
-        outcome:
-          "We rebuild accurate drawings and models of parts that no longer have documentation or spares, so they can be re-made locally.",
-        who: "For operators keeping ageing equipment running when the original parts are off the market.",
+        kind: "Simulation",
+        title: "A design you are not sure about",
+        body: "We calculate strength, stress or airflow before the metal is cut, and tell you where it could fail.",
       },
       "energy-consulting": {
-        title: "Renewable energy & consulting",
-        outcome:
-          "Energy-systems analysis and engineering guidance for sustainable, off-grid-friendly solutions.",
-        who: "For organisations working on renewable energy and sustainability in energy-scarce settings.",
+        kind: "Energy",
+        title: "A place without reliable power",
+        body: "We study the energy you need and what can supply it on site.",
       },
-    } as Record<string, { title: string; outcome: string; who: string }>,
-
-    process: {
-      eyebrow: "How we work",
-      title: "A clear path from brief to delivery.",
-      steps: [
-        {
-          title: "Discover",
-          desc: "We map the real problem and its constraints — budget, materials, and who will build and maintain the result.",
-        },
-        {
-          title: "Design",
-          desc: "Concepts first, then detailed 2D and 3D drawings with part sizing and material choices.",
-        },
-        {
-          title: "Validate",
-          desc: "Simulation and analysis to confirm the design holds up — before anything is fabricated.",
-        },
-        {
-          title: "Deliver",
-          desc: "Manufacturing-ready documentation, iterated with the people actually building it.",
-        },
-      ],
-    },
-
-    proof: {
-      eyebrow: "Proof",
-      title: "Services, shipped as real projects.",
-      intro: "Every offering here has already produced something real.",
-      cta: "Browse all projects",
-    },
-
-    models: {
-      eyebrow: "Ways to engage",
-      title: "How we can work together.",
-      items: [
-        { title: "Freelance", desc: "Ongoing design and simulation support, remote or on-site." },
-        { title: "Project", desc: "A defined deliverable — a machine, an analysis, a documentation set — scoped end to end." },
-        { title: "Advisory", desc: "Technical review and guidance on your own engineering work." },
-      ],
-    },
-
-    cta: {
-      title: "Have something that needs engineering?",
-      subtitle:
-        "Tell us what you're building. We'll tell you how we'd approach it — and what it takes.",
-      primary: "Request a consultation",
-      secondary: "See the projects",
-    },
+    } as Record<string, { kind: string; title: string; body: string }>,
+    getTitle: "What you get back.",
+    get: [
+      "Drawings and models a local workshop can build from",
+      "A written check of the design, when simulation is included",
+      "Clear advice: build it, change it or stop",
+    ],
+    howTitle: "How it goes.",
+    how: [
+      { title: "We talk.", body: "What the machine must do, the budget, and who will repair it." },
+      { title: "We design and check.", body: "Drawings, sizes, materials and calculations, before anything is cut." },
+      { title: "We deliver.", body: "Files ready for the workshop, corrected with the people who build." },
+    ],
+    ways: "One project, long-term support, or a review of your own work: all three are possible.",
   },
 
   contact: {
-    eyebrow: "Contact",
-    title: "Let's talk about what you're building.",
-    subtitle:
-      "Whether it's a machine to design, a part to reverse-engineer, an analysis to run, or a class to teach — tell us the essentials and we'll come back with how we'd approach it.",
-    slaBadge: "Replies within 48 hours",
+    title: "What do you need?",
+    subtitle: "A machine, a part, a calculation or a class. A few sentences are enough.",
+    sla: "We reply within 48 hours.",
+    write: "Then write a few sentences.",
 
     form: {
-      heading: "Send a message",
       name: { label: "Your name", placeholder: "Jane Doe" },
       email: { label: "Email", placeholder: "you@company.com" },
-      topic: {
-        label: "What's this about?",
-        placeholder: "Choose a topic",
-        options: {
-          services: "Engineering services",
-          simulation: "Simulation & FEA",
-          energy: "Renewable energy",
-          training: "Training & education",
-          research: "Research collaboration",
-          other: "Something else",
-        } as Record<string, string>,
-      },
+      topics: {
+        services: { title: "A machine or a part", body: "Design, drawing, repair part" },
+        simulation: { title: "A calculation", body: "Strength, stress, airflow" },
+        training: { title: "A class or training", body: "SOLIDWORKS, simulation, GD&T" },
+        other: { title: "Something else", body: "Research, a partnership, a question" },
+      } as Record<string, { title: string; body: string }>,
       message: {
         label: "Message",
-        placeholder: "Tell us what you're working on, the context, and any constraints — budget, timeline, materials.",
-        hint: "A few sentences is plenty. The more concrete, the better we can help.",
+        placeholder: "What you need, for where, and by when.",
+        hint: "This form takes no files. Say what you have, and we will ask for it by email.",
       },
       submit: "Send message",
       submitting: "Sending…",
@@ -827,7 +771,7 @@ const en = {
         emailInvalid: "Enter a valid email address.",
         topicRequired: "Please choose a topic.",
         messageTooShort: "Please add a little more detail.",
-        messageTooLong: "That's a bit too long — please shorten it.",
+        messageTooLong: "That's a bit too long, please shorten it.",
         botCheck: "We could not confirm that you are not a robot, so this was not sent. Your text is kept: wait a few seconds and send it again, or send it by email.",
         rateLimited: "Too many messages from this connection. Please wait a moment and try again.",
         offline: "The connection dropped, so your message may not have been sent. Your text is still here: check your connection and send it again.",
@@ -840,17 +784,15 @@ const en = {
 
     success: {
       title: "Message sent.",
-      body: "Thanks for reaching out — we'll get back to you within 48 hours. For anything urgent, email works fastest.",
+      body: "Thanks for writing. We'll get back to you within 48 hours.",
       again: "Send another message",
     },
 
     channels: {
-      eyebrow: "Direct channels",
-      title: "Or reach us directly.",
-      intro: "Prefer email or a quick message? Use whichever is easiest.",
+      title: "Or directly",
       email: "Email",
       whatsapp: "WhatsApp group",
-      whatsappNote: "Open group — engineers, students and makers.",
+      whatsappNote: "Open to everyone",
       linkedin: "LinkedIn",
       location: "Based in",
     },
@@ -1447,78 +1389,21 @@ const en = {
   },
 
   research: {
-    eyebrow: "Research & R&D",
-    title: "Research with industrial purpose.",
-    subtitle:
-      "Applied engineering research in renewable energy, sustainability and industrial systems — grounded in West and Central African infrastructure realities, not abstractions.",
-    primaryCta: "Collaborate on research",
-    secondaryCta: "See the projects",
-    jumpLabel: "Jump to a focus area",
-
-    approach: {
-      eyebrow: "How we work",
-      steps: [
-        {
-          title: "Start in the field",
-          desc: "A real gap: a part that cannot be bought, waste that is burned, power that is not there.",
-        },
-        {
-          title: "Build and test",
-          desc: "A design, a lab trial or an analysis that someone else can check.",
-        },
-        {
-          title: "Publish and reuse",
-          desc: "Results go to The REM, then back into services, machines and courses.",
-        },
-      ],
-      ledBy: "Led by 4TUNHub's founder, a mechanical engineer and lecturer.",
-      ledByLink: "Meet the founder",
-    },
-
-    focusEyebrow: "Focus areas",
-    focusTitle: "Where we put the work.",
-    focusIntro:
-      "Three fronts where engineering research changes what actually gets built and used.",
-    whyLabel: "Why it matters",
-    doingLabel: "What we're doing",
-    proofLabel: "See related work",
-    areas: {
-      "renewable-energy": {
-        title: "Renewable & off-grid energy",
-        why: "Across West and Central Africa, unreliable and off-grid power shapes every engineering decision. Getting energy systems right is the difference between a design that works on paper and one that works in the field.",
-        doing: "Technical analysis of solar, storage and off-grid systems — translated into policy-relevant insight through The REM newsletter.",
-      },
-      "sustainable-machinery": {
-        title: "Sustainable agricultural machinery",
-        why: "Post-harvest waste and unaffordable imported equipment hold back small producers. Locally buildable machines turn waste into value and effort into output.",
-        doing: "Designing and lab-validating machines — like the banana-pseudostem shredder — built from locally available materials and tooling.",
-      },
-      "industrial-rd": {
-        title: "Industrial R&D & reverse engineering",
-        why: "Ageing industrial equipment fails when spares leave the market. Reproducing parts locally keeps critical infrastructure running.",
-        doing: "Reverse-engineering and re-manufacturing components — like locomotive brake triangles at CAMRAIL — to original tolerances.",
-      },
-    } as Record<string, { title: string; why: string; doing: string }>,
-
-    pubEyebrow: "Publications",
-    pubTitle: "The REM — Renewable Energy Mall & Engineering Review.",
-    pubBody:
-      "A newsletter read by 3,200+ engineers and policymakers, translating technical energy research into insight for West and Central Africa. Detailed, first-principles analysis, published regularly.",
-    pubReadRem: "Read The REM on Medium",
-    pubFollow: "Follow the newsletter on LinkedIn",
-
-    initiativesEyebrow: "Initiatives",
-    initiativesTitle: "Research that leaves the page.",
-    initiativesBody:
-      "Findings feed straight back into 4TUNHub's services, machines and courses — so research earns its keep in real deliverables, not just publications.",
-
-    cta: {
-      title: "Have a research problem worth solving?",
-      subtitle:
-        "We collaborate with researchers, partners and industry on energy and sustainability work. Tell us what you're working on.",
-      primary: "Collaborate on research",
-      secondary: "See the projects",
-    },
+    /** The home page's tile keeps its own line. */
+    tile: "Research with industrial purpose.",
+    fullName: "Renewable Energy Mall & Engineering Review",
+    lead: "Our newsletter on energy: solar, storage and power where the grid does not reach. One written episode at a time.",
+    read: "Read it on Medium",
+    follow: "Follow on LinkedIn",
+    topicsTitle: "What we work on.",
+    topics: {
+      energy: { title: "Energy off the grid", body: "Studied in The REM" },
+      farm: { title: "Machines for farmers", body: "Banana stem shredder, beans machine" },
+      parts: { title: "Parts nobody sells any more", body: "Locomotive brake triangles" },
+    } as Record<string, { title: string; body: string }>,
+    endTitle: "Have a question worth studying?",
+    endBody: "Researcher, school or company: tell us what you are working on.",
+    endCta: "Write to us",
   },
 
   products: {
@@ -1938,60 +1823,30 @@ const en = {
 
 
   waitlist: {
-    eyebrow: "Waitlist",
     title: "Be told when it opens.",
-    subtitle:
-      "Most of the 4TUNHub ecosystem is still being built. Choose what you want to hear about and we'll write when it's ready — not before.",
-
+    subtitle: "Tick what interests you. We write only when it is ready.",
 
     insteadCta: "Rather talk to a person? Write to us",
 
     success: {
       title: "You're on the list.",
-      body: "You'll hear from us when there's something real to open — and nothing in between.",
+      body: "You'll hear from us when there is something real to open.",
     },
 
     form: {
-      tracksLabel: "What should we tell you about?",
-      tracksHint: "Pick as many as you like. We only email about what you tick here.",
+      tracksLabel: "What interests you?",
       tracks: {
-        lab: {
-          title: "Engineering Thinking: new lessons",
-          desc: "The next free lessons on the guided path, GD&T and SOLIDWORKS. No account: they run in your browser.",
-          when: "No date yet",
-        },
-        academy: {
-          title: "Academy courses",
-          desc: "The GD&T and technical-drawing course, and what follows it. Dates are announced once they are fixed.",
-          when: "Dates to come",
-        },
-        lsdyna: {
-          title: "YouTube videos",
-          desc: "Each new LS-DYNA tutorial on the @4TUNHUB channel, with the keyword decks and model files to follow along.",
-          when: "Running now",
-        },
-        rem: {
-          title: "REM — the engineering review",
-          desc: "Renewable Energy Mall: one written engineering episode at a time, on energy systems that have to work where the grid doesn't.",
-          when: "Running now",
-        },
-        products: {
-          title: "Tools we're building",
-          desc: "The AI tutor for the Cameroonian engineering curriculum, the mechanical-design assistant, and the digital-twin work behind them.",
-          when: "No date yet",
-        },
+        lab: { title: "New free lessons", desc: "Engineering Thinking", when: "No date yet" },
+        academy: { title: "Academy courses", desc: "GD&T first", when: "Dates to come" },
+        lsdyna: { title: "YouTube videos", desc: "LS-DYNA tutorials, with their files", when: "Running now" },
+        rem: { title: "The REM", desc: "Our newsletter on energy", when: "Running now" },
+        products: { title: "Software we are building", desc: "The AI tutor and other tools", when: "No date yet" },
       } as Record<string, { title: string; desc: string; when: string }>,
       email: { label: "Email", placeholder: "you@example.com" },
-      name: {
-        label: "Name",
-        placeholder: "Jane Doe",
-        hint: "Optional — it just lets us write to you by name.",
-      },
-      submit: "Join the waitlist",
+      submit: "Keep me posted",
       submitting: "Adding you…",
       emailInstead: "Send it by email instead",
-      promise:
-        "One address, nothing else. No newsletter you didn't choose, no sharing with anyone. To leave the list, reply “stop” to any email we send you.",
+      promise: "One address, nothing else. Reply “stop” to any email to leave.",
       privacy: "Read the privacy note",
       errors: {
         required: "This field is required.",
@@ -2046,6 +1901,13 @@ const en = {
     updated: "Last updated 22 December 2026",
     intro:
       "This site collects personal details only when you send them through a form, and stores almost nothing in your browser. This note says what we keep, why, for how long, and how to have it removed.",
+    shortTitle: "In short",
+    short: [
+      "We collect your details only when you send us a form.",
+      "No cookies and no advertising.",
+      "We do not sell your details.",
+      "Write to us to see, correct or delete them.",
+    ],
     sections: [
       {
         title: "What we collect",
@@ -2191,6 +2053,13 @@ const en = {
     updated: "Last updated 16 December 2026",
     intro:
       "The rules of this site and of the training we run. Written plainly, because terms nobody reads protect nobody.",
+    shortTitle: "In short",
+    short: [
+      "Read our pages, quote them with a link, share them. Do not resell them.",
+      "The projects show our own work. They are not plans to build from without us.",
+      "Free training comes without a warranty. Paid work has its own contract.",
+      "Cameroonian law applies.",
+    ],
     sections: [
       {
         title: "Who we are",

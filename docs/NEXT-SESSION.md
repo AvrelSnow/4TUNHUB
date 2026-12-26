@@ -26,8 +26,14 @@ Done, English and French:
 - **About, founder and CAMRAIL pages**: machines first, the record folded, each case beside its
   photo. Rules: "The About pages" in the same document.
 
-Next, in the owner's order: the project list (three mockups shown, not chosen), then the
-Academy last.
+- **Project list**: one lead, then pairs, no filter. Rules: "The project list" in the same document.
+
+- **Services, Research, Contact, waitlist, Privacy, Terms, page not found and error page**: rules in
+  the same document. The forms now keep the typed text when the send limit is reached.
+- Resources, Blog, Careers and Products stay hidden (owner, 2026-12-25). The SOLIDWORKS offer for
+  students in Resources moves to the Academy when that section is redesigned.
+
+Next, in the owner's order: the Academy, last.
 
 The open questions for the owner are in his private notes, not here.
 
