@@ -66,11 +66,19 @@ export function Trail({
   const placedFor = useRef<number | null>(null);
   useEffect(() => {
     const el = box.current;
+    // A unit's address ("#trail-card-2", from the Academy page) opens on that unit.
+    const asked = units.findIndex((u) => location.hash === `#trail-${u.id}`);
+    if (el && asked >= 0 && !moved.current) {
+      moved.current = true;
+      el.scrollTop = layout.units[asked].top;
+      el.scrollIntoView();
+      return;
+    }
     if (!el || moved.current || placedFor.current === current) return;
     placedFor.current = current;
     const y = current < 0 ? layout.height : layout.nodes[current].y;
     el.scrollTop = Math.max(0, y - el.clientHeight / 3);
-  }, [current, layout]);
+  }, [current, layout, units]);
   const hold = () => {
     moved.current = true;
   };

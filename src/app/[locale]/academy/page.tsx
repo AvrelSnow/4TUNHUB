@@ -1,31 +1,30 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Section } from "@/components/ui/Section";
-import { PageHero } from "@/components/ui/PageHero";
+import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { ArrowLink } from "@/components/ui/ArrowLink";
-import { CtaPanel } from "@/components/ui/CtaPanel";
-import { Reveal } from "@/components/ui/Reveal";
+import { Keep } from "@/components/ui/Keep";
+import { Length } from "@/components/ui/Length";
 import { Media } from "@/components/ui/Media";
+import { Motor } from "@/components/academy/Motor";
+import { AskBoard } from "@/components/practice/AskBoard";
+import { GLYPH, TOPIC } from "@/components/trail/icons";
+import { SchoolLink } from "@/components/school/SchoolLink";
 import { SessionCard } from "@/components/SessionCard";
-import { EmailCaptureBand } from "@/components/EmailCaptureBand";
 import { UntilJoined } from "@/components/UntilJoined";
-import { talks, TALKS_ARCHIVE_URL } from "@/lib/talks";
-import Link from "next/link";
-import { LIBRARY_PATH, episodePath, episodes } from "@/lib/lsdyna";
-import { FREE_RESOURCES_PATH } from "@/lib/free-resources";
-import { PATH_ROOT } from "@/lib/engineering-thinking";
-import { SHELF_PATH } from "@/lib/shelf";
-import { isLocale } from "@/lib/i18n/config";
+import { cn } from "@/lib/cn";
+import { fmt } from "@/lib/fmt";
+import { talks, TALKS_ARCHIVE_URL, type Talk } from "@/lib/talks";
+import { LIBRARY_PATH, episodes, series } from "@/lib/lsdyna";
+import { PATH_ROOT, lessonIds, pathIn } from "@/lib/engineering-thinking";
+import { firstQuestion, pathPages } from "@/lib/path-pages";
+import { KEYS, LESSONS, STAGES } from "@/lib/school/lessons";
+import { isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
-import { ACADEMY_OG_IMAGE, SITE_NAME, SITE_URL, YOUTUBE_URL } from "@/lib/site";
-
-const startCards = [
-  { key: "path", href: PATH_ROOT, image: "/images/previews/engineering-thinking.webp" },
-  { key: "library", href: SHELF_PATH, image: "/images/previews/library.webp" },
-  { key: "free", href: FREE_RESOURCES_PATH, image: "/images/previews/free-places.webp" },
-] as const;
+import { ACADEMY_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
+import "./academy.css";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -48,156 +47,235 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
+/** Lessons with a recording, the beginner's one first. */
+const sessions = talks.filter((talk) => talk.lesson && talk.recording).reverse();
+
+/** "8 April 2026" as the reader's language writes it. */
+const dated = (talk: Talk, locale: Locale): Talk =>
+  locale === "fr" && talk.date && /^\d/.test(talk.date)
+    ? { ...talk, date: new Date(`${talk.date} UTC`).toLocaleDateString("fr-FR", { dateStyle: "long", timeZone: "UTC" }) }
+    : talk;
+
+/** The size of the school's pictures of the machine. */
+const MACHINE = { w: 985, h: 636 };
+
+const TITLE = "text-3xl font-bold tracking-tight text-foreground sm:text-5xl sm:leading-none";
+const UNDERLINE = "decoration-brand-500 decoration-2 underline-offset-4 group-hover:underline";
+
+function Part({
+  id,
+  title,
+  lead,
+  soft = false,
+  children,
+}: {
+  id: string;
+  title: string;
+  lead: string;
+  soft?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} className={cn("scroll-mt-16 py-16 sm:py-24", soft && "bg-surface")}>
+      <Container>
+        <div className="grid items-end gap-x-16 gap-y-4 lg:grid-cols-[1.15fr_0.85fr]">
+          <h2 className={TITLE}>
+            <Keep>{title}</Keep>
+          </h2>
+          <p className="max-w-xl text-lead text-muted">
+            <Keep>{lead}</Keep>
+          </p>
+        </div>
+        {children}
+      </Container>
+    </section>
+  );
+}
+
+/**
+ * The question first (owner, 2026-12-26, chosen from three mockups): the
+ * visitor does some engineering on the first screen. Then the machine school,
+ * the basics, the SOLIDWORKS sessions and the LS-DYNA videos (owner,
+ * 2026-12-28: no books, free places or student offer here). Counts come from the data, never typed twice.
+ */
 export default async function AcademyPage({ params }: Params) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = await getDictionary(locale);
   const t = dict.academy;
-  return (
-    <div>
-      {/* 1 · HERO */}
-      <PageHero
-        lit
-        eyebrow={t.eyebrow}
-        title={t.title}
-        intro={t.subtitle}
-        actions={
-          <>
-            <Button as="a" href={localizeHref(locale, "/waitlist?track=academy")} size="lg">
-              {t.primaryCta}
-            </Button>
-            <ArrowLink href="#start">{t.secondaryCta}</ArrowLink>
-          </>
-        }
-      >
-      </PageHero>
+  const to = (path: string) => localizeHref(locale, path);
+  const trail = `${to(PATH_ROOT)}#trail`;
+  const trailWords = dict.path.trail;
 
-      {/* START HERE — three ways in, by what the visitor wants to do, each
-          with a real preview: our own page, covers from the Library,
-          covers of the resources on the list. Images are ours (the CSP
-          allows none from elsewhere, and a third-party image would tell
-          that third party who is reading). */}
-      <Section
-        id="start"
-        rhythm="compressed"
-        className="scroll-mt-24 pt-0 sm:pt-0 lg:pt-0"
-        eyebrow={t.start.eyebrow}
-        title={t.start.title}
-        intro={t.start.intro}
-      >
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
-          {startCards.map(({ key, href, image }, i) => {
-            const copy = t.start.items[key];
+  const counts = {
+    school: { n: KEYS.filter((k) => !LESSONS[k].test).length, m: STAGES.length },
+    lessons: { n: lessonIds.length },
+    sessions: { n: sessions.length },
+    "ls-dyna": { n: episodes.length },
+  };
+  const units = pathIn(locale).cards.filter((c) => c.kind === "card" && c.open);
+  const [first, ...others] = sessions.map((talk) => dated(talk, locale));
+
+  return (
+    <>
+      <section className="pt-8 pb-12 sm:pt-12 sm:pb-16">
+        <Container>
+          <AskBoard
+            pages={pathPages(locale)}
+            question={firstQuestion()}
+            trailHref={trail}
+            lang={locale}
+            t={{ kick: t.kick, lead: t.lead, skip: t.skip, back: t.back, cont: t.cont, all: t.all }}
+            board={dict.board}
+            check={dict.path.check}
+          >
+            <Motor />
+          </AskBoard>
+        </Container>
+      </section>
+
+      <nav aria-label={t.jump.label} className="border-y border-border">
+        <Container className="grid grid-cols-2 px-0 sm:px-0 lg:grid-cols-4 lg:px-8">
+          {(["school", "lessons", "sessions", "ls-dyna"] as const).map((key, i) => (
+            <a
+              key={key}
+              href={`#${key}`}
+              className={cn(
+                "group block border-border px-5 py-4 sm:px-8 lg:px-5 lg:py-5",
+                i % 2 === 1 && "border-l",
+                i < 2 && "max-lg:border-b",
+                i === 2 && "lg:border-l",
+                i === 0 && "lg:pl-0",
+              )}
+            >
+              <span className={cn("block text-lg leading-snug font-semibold text-foreground", UNDERLINE)}>
+                <Keep>{t.jump[key].title}</Keep>
+              </span>
+              <span className="mt-0.5 block text-sm text-muted">{fmt(t.jump[key].body, counts[key])}</span>
+            </a>
+          ))}
+        </Container>
+      </nav>
+
+      <Part id="school" title={t.school.title} lead={t.school.lead} soft>
+        <div className="mt-10 grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
+          <Link href={to("/academy/learn")} aria-hidden="true" tabIndex={-1} className="block rounded-3xl bg-background p-4 shadow-e2 sm:p-8">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/school/m3.webp" alt="" width={MACHINE.w} height={MACHINE.h} loading="lazy" decoding="async" className="h-auto w-full" />
+          </Link>
+          <div>
+            <ol className="grid gap-6">
+              {t.school.steps.map((s, i) => (
+                <li key={s.title} className="grid grid-cols-[2.6rem_minmax(0,1fr)]">
+                  <span aria-hidden="true" className="text-2xl leading-tight font-extrabold text-foreground">
+                    {i + 1}
+                  </span>
+                  <span>
+                    <h3 className="text-headline text-foreground">{s.title}</h3>
+                    <p className="mt-1 text-muted">{s.body}</p>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <SchoolLink href={to("/academy/learn")} start={t.school.cta} cont={t.school.cont} />
+            <p className="mt-4 text-sm text-muted">{t.school.note}</p>
+          </div>
+        </div>
+      </Part>
+
+      <Part id="lessons" title={t.path.title} lead={t.path.lead}>
+        <div className="units mt-10 sm:mt-14">
+          {units.map((c) => (
+            <Link key={c.id} href={`${to(PATH_ROOT)}#trail-${c.id}`} className="group">
+              <span className="coin">{TOPIC[c.lessons[0].id] ?? GLYPH.star}</span>
+              <span>
+                <span className={cn("block leading-snug font-semibold text-foreground", UNDERLINE)}>{c.title}</span>
+                <span className="mt-1 block text-sm text-muted">
+                  {c.lessons.length === 1 ? trailWords.oneLesson : fmt(trailWords.lessons, { n: c.lessons.length })}
+                </span>
+              </span>
+            </Link>
+          ))}
+          <Link href={`${to(PATH_ROOT)}#trail-boss`} className="group">
+            <span className="coin is-final">{GLYPH.bracket}</span>
+            <span>
+              <span className={cn("block leading-snug font-semibold text-foreground", UNDERLINE)}>{t.path.bracket}</span>
+              <span className="mt-1 block text-sm text-muted">{trailWords.final}</span>
+            </span>
+          </Link>
+        </div>
+        <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 sm:mt-12">
+          <Button as="a" href={to(PATH_ROOT)} size="lg" className="max-sm:w-full">
+            {t.path.cta}
+          </Button>
+          <p className="text-muted">{t.path.note}</p>
+        </div>
+      </Part>
+
+      {/* Each session plays here in a pop-up, with what it covers and its
+          chapters. Dates, speakers and chapters: talks.ts. */}
+      <Part id="sessions" title={t.sessions.title} lead={t.sessions.intro} soft>
+        <div className="mt-10 grid items-start gap-x-14 gap-y-8 lg:grid-cols-[1.12fr_0.88fr]">
+          <SessionCard talk={first} labels={dict.session} playerLabels={dict.library} />
+          <ul className="divide-y divide-border lg:-mt-3.5">
+            {others.map((talk) => (
+              <li key={talk.href}>
+                <SessionCard row talk={talk} labels={dict.session} playerLabels={dict.library} />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <ArrowLink href={TALKS_ARCHIVE_URL} external className="mt-6 min-h-11">
+          {t.sessions.archive}
+        </ArrowLink>
+      </Part>
+
+      <Part id="ls-dyna" title={t.videos.title} lead={t.videos.intro}>
+        <ul className="mt-10 grid gap-x-5 gap-y-7 sm:grid-cols-3">
+          {series.map((s) => {
+            const list = episodes.filter((e) => e.series === s.key);
             return (
-              <Reveal key={key} delay={i * 80} className="h-full">
-                <div className="flex h-full flex-col overflow-hidden rounded-3xl bg-surface">
-                  <Media src={image} alt={copy.alt} className="aspect-video w-full" />
-                  <div className="flex flex-1 flex-col p-7 sm:p-8">
-                    <p className="eyebrow">{copy.goal}</p>
-                    <h3 className="mt-3 text-3xl leading-tight font-bold tracking-tight text-foreground">
-                      {copy.title}
-                    </h3>
-                    <p className="mt-3 text-muted">{copy.body}</p>
-                    <div className="mt-auto pt-7">
-                      <Button as="a" href={localizeHref(locale, href)}>
-                        {copy.cta}
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
+              <li key={s.key}>
+                <Link
+                  href={`${to(LIBRARY_PATH)}#${s.key}`}
+                  className="group grid grid-cols-[8.4rem_minmax(0,1fr)] gap-x-4 sm:block"
+                >
+                  <span className="relative block self-start">
+                    <Media
+                      src={`/images/youtube/${list[Math.min(4, list.length - 1)].slug}.webp`}
+                      alt=""
+                      className="aspect-video rounded-xl sm:rounded-2xl"
+                    />
+                    <Length small>{fmt(t.videos.count, { n: list.length })}</Length>
+                  </span>
+                  <span className="block sm:mt-5">
+                    <h3 className={cn("text-headline text-foreground", UNDERLINE)}>{dict.library.series[s.key].title}</h3>
+                    <span className="mt-1.5 block text-sm leading-6 text-muted">{dict.library.series[s.key].body}</span>
+                  </span>
+                </Link>
+              </li>
             );
           })}
-        </div>
-
-      </Section>
-
-      {/* YOUTUBE — the channel's newest tutorials, by their own thumbnails
-          (our files, so YouTube learns nothing until someone plays one).
-          Each opens its page here: the video, its chapters and its files. */}
-      <Section tone="surface" eyebrow={t.videos.eyebrow} title={t.videos.title} intro={t.videos.intro}>
-        <ul className="mt-10 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {episodes
-            .slice(-6)
-            .reverse()
-            .map((e, i) => (
-              <li key={e.slug}>
-                <Reveal delay={(i % 3) * 80}>
-                  <Link href={localizeHref(locale, episodePath(e.slug))} className="group block">
-                    <span className="relative block">
-                      <Media src={`/images/youtube/${e.slug}.webp`} alt="" className="aspect-video w-full rounded-2xl" />
-                      {/* In the corner: the thumbnails carry their own words. */}
-                      <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-primary py-1.5 pr-3 pl-2.5 text-2xs font-semibold text-primary-foreground transition-transform duration-200 group-hover:scale-105">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="currentColor">
-                          <path d="M8 5.5v13a.75.75 0 0 0 1.14.64l10.5-6.5a.75.75 0 0 0 0-1.28l-10.5-6.5A.75.75 0 0 0 8 5.5Z" />
-                        </svg>
-                        {e.length ?? t.videos.watch}
-                      </span>
-                    </span>
-                    <h3 className="mt-4 text-lg leading-snug font-semibold tracking-tight text-foreground">{e.title}</h3>
-                  </Link>
-                </Reveal>
-              </li>
-            ))}
         </ul>
-        <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <Button as="a" href={localizeHref(locale, LIBRARY_PATH)}>
-            {t.videos.all.replace("{n}", String(episodes.length))}
-          </Button>
-          <ArrowLink href={YOUTUBE_URL} external>
-            {dict.library.subscribe}
-          </ArrowLink>
-        </div>
-      </Section>
+        <Button as="a" href={to(LIBRARY_PATH)} size="lg" className="mt-10 max-sm:w-full">
+          {fmt(t.videos.all, counts["ls-dyna"])}
+        </Button>
+      </Part>
 
-      {/* 2b · HOSTED IN PUBLIC — each session as a card with its picture,
-          its speaker and a pop-up player: the recording plays here, not on
-          YouTube. Only sessions with a recording appear here.
-          Dates, speakers and chapters are in talks.ts, taken from the event
-          pages and the recordings' own descriptions. */}
-      <Section id="sessions" eyebrow={t.sessions.eyebrow} title={t.sessions.title} intro={t.sessions.intro}>
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {talks
-            .filter((talk) => talk.lesson && talk.recording)
-            .map((talk, i) => (
-              <li key={talk.href}>
-                <Reveal delay={(i % 3) * 80} className="group h-full">
-                  <SessionCard
-                    talk={talk}
-                    roleLabel={dict.session.roles[talk.role]}
-                    labels={dict.session}
-                    playerLabels={dict.library}
-                  />
-                </Reveal>
-              </li>
-            ))}
-        </ul>
-        <div className="mt-9">
-          <ArrowLink href={TALKS_ARCHIVE_URL} external>
-            {t.sessions.archive}
-          </ArrowLink>
-        </div>
-      </Section>
-
-      {/* 5 · THE LIST — most people who read this page are not ready to
-          buy a seat today. An address is what keeps them. */}
-      <EmailCaptureBand
-        t={dict.waitlist}
-        band="academy"
-        track="academy"
-        privacyHref={localizeHref(locale, "/privacy")}
-        moreHref={localizeHref(locale, "/waitlist")}
-      />
-
-      {/* 6 · ENROLMENT: offers the list, so it leaves once someone joined. */}
+      {/* The one place the page asks for an address; gone once it has one. */}
       <UntilJoined>
-        <CtaPanel
-          title={t.cta.title}
-          subtitle={t.cta.subtitle}
-          primary={{ label: t.cta.primary, href: localizeHref(locale, "/waitlist?track=academy") }}
-          secondary={{ label: t.cta.secondary, href: localizeHref(locale, "/projects") }}
-        />
+        <section className="border-t border-border py-10 sm:py-14">
+          <Container className="flex flex-wrap items-center justify-between gap-5">
+            <div>
+              <h2 className="text-headline text-foreground">{t.later.title}</h2>
+              <p className="mt-1 text-muted">{t.later.body}</p>
+            </div>
+            <Button as="a" href={to("/waitlist?track=academy")} variant="secondary" size="lg" className="max-sm:w-full">
+              {t.later.cta}
+            </Button>
+          </Container>
+        </section>
       </UntilJoined>
-    </div>
+    </>
   );
 }

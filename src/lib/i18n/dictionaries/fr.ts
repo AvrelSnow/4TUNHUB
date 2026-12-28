@@ -55,11 +55,11 @@ const fr: Dictionary = {
       company: "4TUNHub",
       services: "Conception mécanique, simulation par éléments finis et systèmes énergétiques pour votre projet.",
       research: "Énergies renouvelables et R&D appliquée, depuis le terrain.",
-      academy: "Formation CAO et SolidWorks, enseignée à partir de machines réellement construites.",
+      academy: "Leçons gratuites, séances SOLIDWORKS, livres et vidéos.",
       youtube: "Tutoriels YouTube",
       youtubeDesc: "Cours gratuits de LS-DYNA et de simulation sur la chaîne 4TUNHUB.",
       rem: "La newsletter The REM",
-      remDesc: "Analyses sur les énergies renouvelables, lues par plus de 3 200 personnes.",
+      remDesc: "Analyses sur les énergies renouvelables, un épisode écrit à la fois.",
       aboutOrg: "À propos de 4TUNHub",
       aboutOrgDesc: "Ce que nous faisons, comment, et qui est à l'origine.",
       founder: "Le fondateur",
@@ -854,67 +854,69 @@ const fr: Dictionary = {
   },
 
   academy: {
-    eyebrow: "4TUNHub Academy",
     title: "Apprendre une ingénierie qui se concrétise.",
     subtitle:
-      "Une formation pratique en CAO, simulation et systèmes énergétiques — enseignée à partir de projets réellement livrés, pour les ingénieurs et les étudiants au Cameroun et au-delà.",
-    primaryCta: "Rejoindre la liste d'attente",
-    secondaryCta: "Commencer gratuitement",
+      "Apprendre la mécanique sur la conception d'une vraie machine, avec des leçons courtes, des exercices, des séances SOLIDWORKS enregistrées et des vidéos LS-DYNA. Gratuit, sans compte.",
+
+    kick: "4TUNHub Academy. Gratuit, sans compte.",
+    lead: "Répondez ici. La première leçon l'explique.",
+    skip: "Aller directement aux leçons",
+    back: "Bon retour.",
+    cont: "Continuer la leçon",
+    all: "Voir toutes les leçons",
+
+    jump: {
+      label: "Sur cette page",
+      school: { title: "Apprendre sur une machine", body: "{n} leçons, {m} preuves" },
+      lessons: { title: "Calculer une pièce", body: "{n} leçons courtes" },
+      sessions: { title: "Dessiner avec SOLIDWORKS", body: "{n} séances enregistrées" },
+      "ls-dyna": { title: "Simuler avec LS-DYNA", body: "{n} vidéos" },
+    },
+
+    school: {
+      title: "Apprendre sur une machine, partie par partie.",
+      lead: "Un chargeur qui transforme le pédalage en énergie pour deux téléphones. Il est blanc au départ. Prouvez que vous comprenez une partie, et elle prend sa couleur.",
+      steps: [
+        { title: "Des leçons courtes", body: "Quelques questions chacune, sur les vrais chiffres de la conception." },
+        { title: "Puis une preuve", body: "Cinq questions sans aide. Quatre bonnes réponses, et la partie est à vous." },
+        { title: "Votre propre carnet", body: "Une page par leçon, avec ce qui n'est pas encore sûr." },
+      ],
+      cta: "Commencer par le chargeur",
+      cont: "Continuer avec le chargeur",
+      note: "La machine est calculée et dessinée. Elle n'est pas encore construite.",
+      alt: "Le chargeur de téléphones à pédales, avec les pièces de trois étapes en couleur et le reste encore blanc",
+      metaTitle: "L'école de la machine : le chargeur",
+      metaDescription:
+        "Apprendre la mécanique sur un chargeur de téléphones à pédales : 16 leçons courtes et 8 preuves, de la puissance d'un téléphone au dessin d'une pièce. Gratuit, sans compte.",
+      parts: "Les huit parties du cours",
+      noscript: "Les leçons ont besoin de JavaScript. Activez-le dans votre navigateur pour commencer.",
+    },
+
+    path: {
+      title: "D'une charge suspendue à une pièce finie.",
+      lead: "Treize leçons courtes, puis une vraie pièce à dimensionner vous-même : une console murale. Les maths du collège et une calculatrice suffisent.",
+      bracket: "La console murale",
+      cta: "Ouvrir les leçons",
+      note: "Environ 1 h 25 au total. Votre progression reste sur cet appareil.",
+    },
 
     sessions: {
-      eyebrow: "Organisé en public",
-      title: "Des séances que nous avons organisées, en vidéo.",
-      intro:
-        "Avant l'ouverture d'un cours, ces sessions en direct ont été animées pour le Douala City SOLIDWORKS User Group : chacune par un intervenant certifié, organisée par Donfack Fortune et enregistrée. Appuyez sur l'une d'elles pour la regarder ici, avec ce qu'elle couvre et ses chapitres.",
-      open: "Voir la session",
+      title: "Apprendre SOLIDWORKS en cinq séances.",
+      intro: "Enregistrées en direct pour le Douala City SOLIDWORKS User Group, organisées par Donfack Fortune. Chacune a son propre invité.",
       archive: "Le programme complet",
     },
 
-    start: {
-      eyebrow: "Par où commencer",
-      title: "Choisissez ce que vous voulez faire.",
-      intro:
-        "Trois portes d'entrée, toutes gratuites, sans compte.",
-      items: {
-        path: {
-          goal: "Je veux penser en ingénieur",
-          title: "Raisonner en ingénieur.",
-          body: "Treize courtes leçons issues du Lab 4TUNHub : transformer une charge suspendue en une force et un moment, puis dimensionner une plaque d'acier en résistance et en rigidité. Une vérification à chaque étape, puis de la pratique sur vos propres valeurs.",
-          cta: "Commencer le parcours",
-          alt: "La première page du parcours Engineering Thinking",
-        },
-        library: {
-          goal: "Je veux un bon livre",
-          title: "La bibliothèque.",
-          body: "Des livres d'ingénierie à lire gratuitement, en français et en anglais. Appuyez sur une couverture pour l'ouvrir : à qui il s'adresse, ce qu'il contient et où le lire.",
-          cta: "Ouvrir la bibliothèque",
-          alt: "Quatre couvertures de livres de la bibliothèque",
-        },
-        free: {
-          goal: "Je veux aller plus loin, gratuitement",
-          title: "Des endroits gratuits pour apprendre.",
-          body: "Les meilleurs cours, logiciels et manuels gratuits pour SolidWorks, la simulation et la mécanique, préparation au CSWA comprise. Chacun renvoie vers la page de son auteur.",
-          cta: "Ouvrir la liste",
-          alt: "Les couvertures de quatre des ressources de la liste",
-        },
-      },
-    },
-
     videos: {
-      eyebrow: "Sur YouTube",
-      title: "Regardez comment on fait.",
-      intro:
-        "Les derniers tutoriels de simulation de la chaîne @4TUNHUB, en anglais. Chacun se regarde ici, avec ses chapitres et les fichiers utilisés à l'écran.",
-      watch: "Regarder",
+      title: "Simuler avec LS-DYNA.",
+      intro: "Treize vidéos de notre chaîne YouTube, en anglais, dans l'ordre où les suivre. Chacune se regarde ici, avec ses chapitres et, quand il y en a, les fichiers du modèle.",
+      count: "{n} vidéos",
       all: "Voir les {n} vidéos",
     },
 
-    cta: {
-      title: "Soyez prévenu à l'ouverture d'un cours.",
-      subtitle:
-        "L'Academy ouvre par étapes. Rejoignez la liste d'attente et nous vous contacterons dès qu'un parcours démarre.",
-      primary: "Rejoindre la liste d'attente",
-      secondary: "Voir les projets",
+    later: {
+      title: "Les cours avec un enseignant ne sont pas encore ouverts.",
+      body: "Laissez une adresse : nous écrivons une fois, à l'ouverture.",
+      cta: "Me tenir au courant",
     },
   },
 
@@ -960,13 +962,12 @@ const fr: Dictionary = {
     metaTitle: "Où apprendre l'ingénierie gratuitement",
     metaDescription:
       "Cours, logiciels et manuels gratuits pour SolidWorks, LS-DYNA et la simulation, la mécanique, le dessin et la CAO, gratuits uniquement.",
-    eyebrow: "Academy · Ressources gratuites",
-    title: "Où apprendre l'ingénierie gratuitement.",
-    intro:
-      "Les meilleurs cours, logiciels et manuels gratuits que nous connaissons pour SolidWorks, la simulation et la mécanique. Chaque lien mène à la page de son propriétaire ; nous n'hébergeons le cours de personne.",
-    rule: "Les offres gratuites changent. Si un lien a bougé ou si une offre a pris fin, dites-le-nous et nous corrigerons.",
-    open: "Ouvrir",
-    langLabel: "Enseigné en",
+    title: "Apprendre gratuitement, ailleurs.",
+    intro: "Des cours, des logiciels et des guides que nous avons choisis, tous gratuits. Chaque lien ouvre la page de son propriétaire.",
+    jump: "Sujets",
+    gift: { title: "SOLIDWORKS, gratuit pour les étudiants", body: "Un an, sur un PC Windows. Pièces, assemblages et mises en plan.", cta: "Voir l'offre" },
+    rule: "Dites-nous si un lien a changé ou si une offre a pris fin.",
+    contact: "Nous écrire",
     costs: {
       free: "Gratuit",
       account: "Compte gratuit",
@@ -1003,11 +1004,6 @@ const fr: Dictionary = {
         body: "Python et MATLAB pour ingénieurs, et des cours gratuits pour travailler avec l'IA.",
       },
     } as Record<string, { title: string; body: string }>,
-    ctaTitle: "Envie d'apprendre avec nous ?",
-    ctaSubtitle:
-      "Tout cela se suit seul, gratuitement. Pour le contenu de l'Academy, commencez par l'Academy.",
-    ctaPrimary: "Voir l'Academy",
-    ctaSecondary: "Vidéos YouTube",
   },
 
   /** Cartes de séance : une séance que nous avons organisée, avec son image, son intervenant et un lecteur en fenêtre. */
@@ -1026,13 +1022,11 @@ const fr: Dictionary = {
     metaTitle: "Vidéos YouTube : tutoriels et fichiers",
     metaDescription:
       "Tous les tutoriels LS-DYNA et LS-PrePost de la chaîne @4TUNHUB, dans l'ordre, avec les fichiers keyword et les modèles utilisés à l'écran. Gratuit.",
-    eyebrow: "Académie · Vidéos YouTube",
-    title: "Chaque tutoriel, avec les fichiers utilisés à l'écran.",
-    intro:
-      "Tous les tutoriels de la chaîne YouTube @4TUNHUB, dans l'ordre où les suivre, avec les fichiers utilisés à l'écran pour construire le modèle en même temps. La physique d'abord, le logiciel ensuite. Gratuit.",
+    title: "Du premier clic à un résultat fiable.",
+    intro: "Treize vidéos LS-DYNA, en anglais, dans l'ordre où les suivre. Pour la plupart, les fichiers sont à télécharger à côté.",
     languageNote: "Les vidéos sont en anglais.",
     subscribe: "S'abonner sur YouTube",
-    startHere: "Commencer par le premier épisode",
+    startHere: "Commencer par la première vidéo",
     series: {
       setup: {
         title: "Premiers pas",
@@ -1048,7 +1042,7 @@ const fr: Dictionary = {
       },
     } as Record<string, { title: string; body: string }>,
     episode: "Épisode",
-    withFiles: "Fichiers",
+    withFiles: "Avec ses fichiers",
     back: "Tous les épisodes",
     play: "Lire la vidéo",
     playerNote: "La vidéo ne se charge depuis YouTube que lorsque vous appuyez sur lecture.",
@@ -1081,14 +1075,10 @@ const fr: Dictionary = {
     metaTitle: "Raisonner en ingénieur : un parcours guidé",
     metaDescription:
       "Des leçons guidées et gratuites du 4TUNHUB Lab : transformer une charge suspendue en force et en moment, puis dimensionner une plaque d'acier en résistance et en rigidité. Chaque formule avec son dessin, son piège et un exercice.",
-    eyebrow: "Académie · Parcours guidé",
     title: "Raisonner en ingénieur",
-    tagline: "D'une charge à une pièce.",
-    intro:
-      "Des leçons courtes, une étape à la fois. Chaque formule arrive avec un dessin, son origine, le piège, un exemple résolu et un exercice que vous faites vous-même. Pas de compte : votre progression reste sur cet appareil.",
-    free: "Gratuit",
-    need: "Il vous faut",
-    able: "Vous saurez",
+    intro: "D'une charge à une pièce, en treize leçons courtes. Chaque formule arrive avec un dessin, le piège à éviter et un exercice.",
+    need: "Ce qu'il vous faut",
+    able: "Ce que vous saurez faire",
     bossBody: "Dimensionnez la console murale sur vos propres valeurs : huit réponses. La vérification d'un fichier de pièce envoyé n'est pas encore disponible ici.",
     start: "Commencer le parcours",
     resume: "Reprendre où vous en étiez",
@@ -1117,17 +1107,14 @@ const fr: Dictionary = {
       moreBody: "Des défis au-delà de la console, ouverts à tout moment. Chacun vaut 30 XP la première fois que vous le réussissez.",
       challenges: "{n} défis · 30 XP chacun",
       window: "Le parcours, unité par unité",
+      device: "Votre progression reste uniquement sur cet appareil.",
       steps: "{n} étapes",
       cleared: "Réussi",
-      device: "Votre progression reste uniquement sur cet appareil.",
     },
     courses: {
-      label: "Cours",
-      et: "Raisonner en ingénieur",
-      gdt: "GD&T",
-      sw: "SOLIDWORKS",
-      soon: "Bientôt",
-      soonNote: "{c} est en cours d'écriture. Il s'ouvrira ici, sur le même parcours.",
+      othersTitle: "GD&T et SOLIDWORKS",
+      othersBody: "Ces deux cours ne sont pas encore ouverts.",
+      othersCta: "Me tenir au courant",
       streak: "Série : {n} j",
       streakBody: "Un jour compte quand vous terminez une étape de leçon ou un exercice pratique. Un jour manqué sur 7 est pardonné.",
       streakToday: "Aujourd'hui compte déjà.",
@@ -1268,21 +1255,23 @@ const fr: Dictionary = {
 
   /** Le tableau de bord de « Raisonner en ingénieur » : première visite, retour, tampons, sauvegarde. */
   board: {
-    tryNow: "Essayez tout de suite",
-    question: "Un moteur de 18 kg pend à un crochet. Avec quelle force tire-t-il ?",
+    question: "Un moteur de 18 kg pend à un crochet. Avec quelle force tire-t-il ?",
     given: "Prenez g = 9,81 m/s². Une calculatrice suffit.",
     answer: "Votre réponse",
     check: "Vérifier",
-    miss: "Pas encore. Une masse n'est pas une force : qu'est-ce qui transforme l'une en l'autre ?",
-    right: "Dans la tolérance.",
-    rightBody: "C'était votre premier exercice. Les leçons partent de là et vont jusqu'à une vraie pièce.",
+    miss: "Pas encore.",
+    missBody: "Une masse n'est pas une force : qu'est-ce qui transforme l'une en l'autre ?",
+    right: "Juste : 18 × 9,81 = 176,6 N.",
+    rightBody: "C'était votre premier exercice.",
     cardBar: "Exercices de la carte {c} faits : {n} sur {t}",
     start: "Commencer la première leçon",
-    skip: "Ou aller directement à la première leçon",
+    skip: "Aller directement à la première leçon",
     welcome: "Reprendre où vous en étiez",
     newStamp: "Nouveau tampon : {s}",
     stampName: "Carte {c}, {level}",
-    part: "Partie {n} sur {t}",
+    lessonNext: "Leçon {i} sur {l}.",
+    lessonPart: "Leçon {i} sur {l}. Vous vous êtes arrêté à l'étape {n} sur {t}.",
+    part: "Étape {n} sur {t}",
     challenge: "Défi pratique en cours",
     allRead: "Toutes les leçons sont lues",
     allReadBody: "Exercez-vous sur vos propres valeurs.",
@@ -1296,6 +1285,7 @@ const fr: Dictionary = {
     stampsEarned: "Tampons obtenus",
     of: "{n} sur {t}",
     days: "Jours de travail ici",
+    details: "Votre console et vos tampons",
     levels: { seen: "Vu", practised: "Pratiqué", proven: "Prouvé" },
     assembly: "Votre console : {n} pièces sur {t} en place",
     stamps: {
@@ -1451,7 +1441,7 @@ const fr: Dictionary = {
     items: {
       rem: {
         title: "L'infolettre The REM",
-        desc: "Renewable Energy Mall & Engineering Review — analyses d'énergie et d'ingénierie fondées sur les premiers principes, lues par plus de 3 200 ingénieurs et décideurs.",
+        desc: "Renewable Energy Mall & Engineering Review — analyses d'énergie et d'ingénierie fondées sur les premiers principes.",
       },
       grabcad: {
         title: "Modèles CAO sur GrabCAD",
@@ -1942,6 +1932,13 @@ const fr: Dictionary = {
           why: "Retient les leçons de « Raisonner en ingénieur » terminées, les exercices réussis, la page où vous étiez, vos jours de travail, les tampons déjà montrés et les points d'expérience (XP) gagnés, avec le jour où vous les avez gagnés, pour reprendre où vous en étiez et compter votre série de jours.",
           kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
           refuse: "N'existe qu'une fois une leçon ou un défi ouvert, ou une question répondue. « Tout recommencer » sur cette page, ou l'effacement des données du navigateur, en vide le contenu.",
+        },
+        {
+          what: "Votre place dans l'école de la machine",
+          key: "4tun.school",
+          why: "Retient les leçons terminées, la question où vous vous êtes arrêté, les questions à revoir, vos jours de travail, votre carnet avec vos propres phrases, ainsi que le prénom et l'avatar choisis, si vous en avez choisi.",
+          kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
+          refuse: "N'existe qu'une fois le cours commencé. « Effacer ma progression ici », sur la page Moi de l'école, ou l'effacement des données du navigateur, la supprime.",
         },
         {
           what: "Vos exercices pratiques",

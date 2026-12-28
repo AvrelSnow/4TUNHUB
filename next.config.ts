@@ -96,9 +96,10 @@ const nextConfig: NextConfig = {
       // The catalog replaced the hidden store page on 2026-12-16.
       { source: "/store", destination: "/catalog", permanent: true },
       { source: "/:locale(en|fr)/store", destination: "/:locale/catalog", permanent: true },
-      // The Engineer's Shelf became the Library on 2026-12-13.
-      { source: "/academy/shelf", destination: "/academy/library", permanent: true },
-      { source: "/:locale(en|fr)/academy/shelf", destination: "/:locale/academy/library", permanent: true },
+      // The library (once the Engineer's Shelf) and the free places are out of
+      // the Academy since 2026-12-28. Temporary: an ebook page will open later.
+      { source: "/academy/:page(shelf|library|free-resources)", destination: "/academy", permanent: false },
+      { source: "/:locale(en|fr)/academy/:page(shelf|library|free-resources)", destination: "/:locale/academy", permanent: false },
     ];
   },
   async headers() {

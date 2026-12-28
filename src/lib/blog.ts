@@ -56,6 +56,6 @@ export type Publication = {
 };
 
 export const publications: Publication[] = [
-  { key: "rem", href: LINKEDIN_URL, readers: "3,200+" },
+  { key: "rem", href: LINKEDIN_URL },
   { key: "medium", href: MEDIUM_URL },
 ];

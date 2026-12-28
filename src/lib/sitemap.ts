@@ -104,6 +104,13 @@ export const siteTree: SiteNode[] = [
     desc: "Technical training, CAD/SolidWorks workshops, courses & professional development.",
     children: [
       {
+        key: "school",
+        label: "Machine school",
+        href: "/academy/learn",
+        status: "active",
+        desc: "Mechanical engineering learnt on one machine: the pedal-power phone charger, part by part.",
+      },
+      {
         key: "lsdyna",
         label: "YouTube videos",
         href: "/academy/youtube",
@@ -117,11 +124,15 @@ export const siteTree: SiteNode[] = [
         status: "active",
         desc: "Branch 1 of the 4TUNHub Lab as a guided path: from a hanging load to a sized steel plate.",
       },
+      // Out of the Academy since 2026-12-28 (Fortune): both pages keep their code
+      // in folders Next does not serve (_library, _free-resources)
+      // and their addresses lead to the Academy (next.config.ts) until an ebook page opens.
       {
         key: "shelf",
         label: "Library",
         href: "/academy/library",
         status: "active",
+        hidden: true,
         desc: "Engineering books, free to read, shown by their covers.",
       },
       {
@@ -129,6 +140,7 @@ export const siteTree: SiteNode[] = [
         label: "Free resources",
         href: "/academy/free-resources",
         status: "active",
+        hidden: true,
         desc: "The best free courses, software and textbooks for SolidWorks, simulation and mechanics.",
       },
     ],

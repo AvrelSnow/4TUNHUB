@@ -70,11 +70,11 @@ const en = {
       company: "4TUNHub",
       services: "Mechanical design, FEA simulation and energy systems for your project.",
       research: "Renewable energy and applied R&D from the field.",
-      academy: "CAD and SolidWorks training, taught from machines that were built.",
+      academy: "Free lessons, SOLIDWORKS sessions, books and videos.",
       youtube: "YouTube tutorials",
       youtubeDesc: "Free LS-DYNA and simulation lessons on the 4TUNHUB channel.",
       rem: "The REM newsletter",
-      remDesc: "Renewable-energy analysis, read by 3,200+ people.",
+      remDesc: "Renewable-energy analysis, one written episode at a time.",
       aboutOrg: "About 4TUNHub",
       aboutOrgDesc: "What we do, how we work, and who started it.",
       founder: "The founder",
@@ -914,67 +914,72 @@ const en = {
   },
 
   academy: {
-    eyebrow: "4TUNHub Academy",
+    /** The Academy tile on the home page, and shared links. */
     title: "Learn engineering that actually ships.",
     subtitle:
-      "Practical training in CAD, simulation and energy systems — taught from real delivered projects, built for engineers and students across Cameroon and beyond.",
-    primaryCta: "Join the waitlist",
-    secondaryCta: "Start free",
+      "Learn mechanical engineering on a real machine design, with short lessons, exercises, recorded SOLIDWORKS sessions and LS-DYNA videos. Free, no account.",
+
+    // The question on the first screen; its other words are in `board`.
+    kick: "4TUNHub Academy. Free, no account.",
+    lead: "Answer it here. The first lesson explains it.",
+    skip: "Go straight to the lessons",
+    back: "Welcome back.",
+    cont: "Continue the lesson",
+    all: "See all the lessons",
+
+    jump: {
+      label: "On this page",
+      school: { title: "Learn on a machine", body: "{n} lessons, {m} proofs" },
+      lessons: { title: "Calculate a part", body: "{n} short lessons" },
+      sessions: { title: "Draw in SOLIDWORKS", body: "{n} recorded sessions" },
+      "ls-dyna": { title: "Simulate with LS-DYNA", body: "{n} videos" },
+    },
+
+    /** The machine school: its part of this page, and its own page. */
+    school: {
+      title: "Learn on one machine, part by part.",
+      lead: "A charger that turns pedalling into power for two phones. It starts white. Prove that you understand a part, and it gets its colour.",
+      steps: [
+        { title: "Short lessons", body: "A few questions each, on the real numbers of the design." },
+        { title: "Then a proof", body: "Five questions with no help. Four right, and the part is yours." },
+        { title: "Your own notebook", body: "One page for each lesson, with what is still not sure." },
+      ],
+      cta: "Start with the charger",
+      cont: "Continue with the charger",
+      note: "The machine is calculated and drawn. It is not built yet.",
+      alt: "The pedal-power phone charger with the parts of three stages in colour and the rest still white",
+      metaTitle: "Machine school: the phone charger",
+      metaDescription:
+        "Learn mechanical engineering on a pedal-power phone charger: 16 short lessons and 8 proofs, from the power a phone needs to the drawing of a part. Free, no account.",
+      parts: "The eight parts of the course",
+      noscript: "The lessons need JavaScript. Switch it on in your browser to start.",
+    },
+
+    path: {
+      title: "From a hanging load to a finished part.",
+      lead: "Thirteen short lessons, then one real part to size yourself: a wall bracket. School maths and a calculator are enough.",
+      bracket: "The wall bracket",
+      cta: "Open the lessons",
+      note: "About 1 h 25 in all. Your progress stays on this device.",
+    },
 
     sessions: {
-      eyebrow: "Hosted in public",
-      title: "Sessions we hosted, on video.",
-      intro:
-        "Before any course opens, these live sessions were run for the Douala City SOLIDWORKS User Group: each led by a certified speaker, hosted by Donfack Fortune, and recorded. Press one to watch it here, with what it covers and its chapters.",
-      open: "See the session",
+      title: "Learn SOLIDWORKS in five sessions.",
+      intro: "Recorded live for the Douala City SOLIDWORKS User Group, hosted by Donfack Fortune. Each one has its own guest speaker.",
       archive: "The full programme",
     },
 
-    start: {
-      eyebrow: "Start here",
-      title: "Pick what you want to do.",
-      intro:
-        "Three ways in, all free, none needs an account.",
-      items: {
-        path: {
-          goal: "I want to think like an engineer",
-          title: "Engineering Thinking.",
-          body: "Thirteen short lessons from the 4TUNHub Lab: turn a hanging load into a force and a moment, then size a steel plate for strength and stiffness. A check at every step, then practice on numbers of your own.",
-          cta: "Start the path",
-          alt: "The first page of the Engineering Thinking path",
-        },
-        library: {
-          goal: "I want a good book",
-          title: "The Library.",
-          body: "Engineering books, free to read, in English and French. Press a cover to open it: who it is for, what is inside and where to read it.",
-          cta: "Open the Library",
-          alt: "Four book covers from the Library",
-        },
-        free: {
-          goal: "I want to go further, for free",
-          title: "Free places to learn.",
-          body: "The best free courses, software and textbooks for SolidWorks, simulation and mechanics, CSWA preparation included. Each links to its owner's own page.",
-          cta: "Open the list",
-          alt: "Covers of four of the resources on the list",
-        },
-      },
-    },
-
     videos: {
-      eyebrow: "On YouTube",
-      title: "Watch how it is done.",
-      intro:
-        "The newest simulation tutorials from the @4TUNHUB channel. Each one plays here, with its chapters and the model files used on camera.",
-      watch: "Watch",
-      all: "See all {n} videos",
+      title: "Simulate with LS-DYNA.",
+      intro: "Thirteen videos from our YouTube channel, in the order to take them. Each plays here, with its chapters and, when there are some, the model files.",
+      count: "{n} videos",
+      all: "See the {n} videos",
     },
 
-    cta: {
-      title: "Hear when a course opens.",
-      subtitle:
-        "The Academy is opening in stages. Join the waitlist and we'll reach out as each track goes live.",
-      primary: "Join the waitlist",
-      secondary: "See the projects",
+    later: {
+      title: "Courses with a teacher are not open yet.",
+      body: "Leave an address and we write once, when one opens.",
+      cta: "Keep me posted",
     },
   },
 
@@ -1021,13 +1026,12 @@ const en = {
     metaTitle: "Free places to learn engineering",
     metaDescription:
       "Free courses, software and textbooks for SolidWorks, LS-DYNA and simulation, mechanics, drawing and CAD, free only.",
-    eyebrow: "Academy · Free resources",
-    title: "Free places to learn engineering.",
-    intro:
-      "The best free courses, software and textbooks we know for SolidWorks, simulation and mechanics. Every link goes to the owner's own page; we never host anyone's course.",
-    rule: "Free offers change. If a link has moved or an offer has ended, tell us and we will fix it.",
-    open: "Open",
-    langLabel: "Taught in",
+    title: "Free places to learn.",
+    intro: "Courses, software and guides we chose, all free. Each link opens its owner's own page.",
+    jump: "Subjects",
+    gift: { title: "SOLIDWORKS, free for students", body: "One year, on a Windows PC. Parts, assemblies and drawings.", cta: "See the offer" },
+    rule: "Tell us if a link has moved or an offer has ended.",
+    contact: "Write to us",
     costs: {
       free: "Free",
       account: "Free account",
@@ -1064,11 +1068,6 @@ const en = {
         body: "Python and MATLAB for engineers, and free courses on working with AI.",
       },
     } as Record<string, { title: string; body: string }>,
-    ctaTitle: "Want to learn it with us?",
-    ctaSubtitle:
-      "These are free to take alone. For the Academy's own material, start at the Academy.",
-    ctaPrimary: "See the Academy",
-    ctaSecondary: "YouTube videos",
   },
 
   /** Session cards: a session we hosted, with its picture, speaker and a pop-up player. */
@@ -1088,13 +1087,11 @@ const en = {
     metaTitle: "YouTube videos: tutorials and files",
     metaDescription:
       "Every LS-DYNA and LS-PrePost tutorial from the @4TUNHUB channel, in order, with the keyword decks and model files used on camera. Free.",
-    eyebrow: "Academy · YouTube videos",
-    title: "Every tutorial, with the files used on camera.",
-    intro:
-      "Every tutorial from the @4TUNHUB YouTube channel, in the order to take them, with the files used on camera so you can build the model alongside. Physics first, software second. Free.",
+    title: "From the first click to a result you can trust.",
+    intro: "Thirteen LS-DYNA videos, in the order to take them. Files are ready to download beside most of them.",
     languageNote: "",
     subscribe: "Subscribe on YouTube",
-    startHere: "Start with the first episode",
+    startHere: "Start with the first video",
     series: {
       setup: {
         title: "Getting started",
@@ -1110,7 +1107,7 @@ const en = {
       },
     } as Record<string, { title: string; body: string }>,
     episode: "Episode",
-    withFiles: "Files",
+    withFiles: "With its files",
     back: "All episodes",
     play: "Play the video",
     playerNote: "The video loads from YouTube only when you press play.",
@@ -1144,14 +1141,10 @@ const en = {
     metaTitle: "Engineering Thinking: a guided path",
     metaDescription:
       "Free, guided lessons from the 4TUNHUB Lab: turn a hanging load into a force and a moment, then size a steel plate for strength and stiffness. Every formula with its picture, its trap and a check.",
-    eyebrow: "Academy · Guided path",
     title: "Engineering Thinking",
-    tagline: "From a load to a part.",
-    intro:
-      "Short lessons, one part at a time. Every formula comes with a drawing, where it comes from, the trap, a worked example and a check you answer yourself. No account: your progress stays on this device.",
-    free: "Free",
-    need: "You need",
-    able: "You will be able to",
+    intro: "From a load to a part, in thirteen short lessons. Every formula comes with a drawing, the trap to avoid and an exercise.",
+    need: "What you need",
+    able: "What you will be able to do",
     bossBody: "Size the wall bracket on numbers of your own: eight answers. Checking an uploaded part file is not available here yet.",
     start: "Start the path",
     resume: "Continue where you stopped",
@@ -1180,17 +1173,14 @@ const en = {
       moreBody: "Challenges beyond the bracket, open any time. Each is worth 30 XP the first time you clear it.",
       challenges: "{n} challenges · 30 XP each",
       window: "The path, unit by unit",
+      device: "Your progress lives on this device only.",
       steps: "{n} steps",
       cleared: "Cleared",
-      device: "Your progress lives on this device only.",
     },
     courses: {
-      label: "Courses",
-      et: "Engineering Thinking",
-      gdt: "GD&T",
-      sw: "SOLIDWORKS",
-      soon: "Soon",
-      soonNote: "{c} is being written. It will open here, on the same path.",
+      othersTitle: "GD&T and SOLIDWORKS",
+      othersBody: "These two courses are not open yet.",
+      othersCta: "Keep me posted",
       streak: "{n}-day streak",
       streakBody: "A day counts when you finish a lesson part or a practice step. One missed day in any 7 is forgiven.",
       streakToday: "Today already counts.",
@@ -1336,20 +1326,22 @@ const en = {
 
   /** The home board of Engineering Thinking: first visit, return, stamps, backup. */
   board: {
-    tryNow: "Try one now",
     question: "An 18 kg motor hangs from a hook. How hard does it pull?",
     given: "Take g = 9.81 m/s². A calculator is enough.",
     answer: "Your answer",
     check: "Check",
-    miss: "Not yet. A mass is not a force: what turns one into the other?",
-    right: "In tolerance.",
-    rightBody: "That was your first check. The lessons build from it to a real part.",
+    miss: "Not yet.",
+    missBody: "A mass is not a force: what turns one into the other?",
+    right: "Right: 18 × 9.81 = 176.6 N.",
+    rightBody: "That was your first exercise.",
     cardBar: "Exercises done on card {c}: {n} of {t}",
     start: "Start the first lesson",
-    skip: "Or go straight to the first lesson",
+    skip: "Go straight to the first lesson",
     welcome: "Continue where you stopped",
     newStamp: "New stamp: {s}",
     stampName: "Card {c}, {level}",
+    lessonNext: "Lesson {i} of {l}.",
+    lessonPart: "Lesson {i} of {l}. You stopped at part {n} of {t}.",
     part: "Part {n} of {t}",
     challenge: "Practice challenge in progress",
     allRead: "Every lesson is read",
@@ -1364,6 +1356,7 @@ const en = {
     stampsEarned: "Stamps earned",
     of: "{n} of {t}",
     days: "Days you worked here",
+    details: "Your bracket and your stamps",
     levels: { seen: "Seen", practised: "Practised", proven: "Proven" },
     assembly: "Your bracket: {n} of {t} pieces fitted",
     stamps: {
@@ -1520,7 +1513,7 @@ const en = {
     items: {
       rem: {
         title: "The REM newsletter",
-        desc: "Renewable Energy Mall & Engineering Review — first-principles energy and engineering analysis, read by 3,200+ engineers and policymakers.",
+        desc: "Renewable Energy Mall & Engineering Review — first-principles energy and engineering analysis.",
       },
       grabcad: {
         title: "CAD models on GrabCAD",
@@ -2019,6 +2012,13 @@ const en = {
           why: "Remembers which lessons of Engineering Thinking you finished, which checks you passed, the page you were on, the days you worked, the stamps you were shown and the XP you earned, with the day you earned it, so it picks up where you stopped and can count your streak.",
           kept: "Your browser, on this device. It is never sent anywhere.",
           refuse: "It only exists once you open a lesson or a challenge, or answer a question. “Start over” on that page, or clearing your browser data, removes its contents.",
+        },
+        {
+          what: "Your place in the machine school",
+          key: "4tun.school",
+          why: "Remembers the lessons you finished, the question you stopped at, the questions to bring back, the days you worked, your notebook with your own sentences, and the first name and avatar you chose, if you chose them.",
+          kept: "Your browser, on this device. It is never sent anywhere.",
+          refuse: "It only exists once you start. “Delete my progress here”, on the Me page of the school, or clearing your browser data removes it.",
         },
         {
           what: "Your practice challenges",

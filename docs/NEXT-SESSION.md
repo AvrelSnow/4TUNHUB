@@ -1,6 +1,16 @@
 # Next session: start here
 
-_Last updated 2026-12-25. State of the project: `docs/PROJECT-STATE.md`. Plan and decisions: `/blueprint`._
+_Last updated 2026-12-28. State of the project: `docs/PROJECT-STATE.md`. Plan and decisions: `/blueprint`._
+
+## The Academy, 2026-12-28 (on the preview branch, NOT live)
+
+- New Academy page, and the **machine school** at `/academy/learn`: 16 lessons, 8 proofs and a last
+  challenge on the pedal-power charger, English and French. Rules: `docs/visual-experience.md`,
+  "The Academy and the machine school".
+- Code: `src/components/school/` (the player), `src/lib/school/` (lessons, French, saved record).
+- Out of the Academy for now, by the owner's choice: books, free places, SOLIDWORKS student offer.
+  An ebook page will open later, outside the Academy, when its content is decided.
+- No learner has tried the lessons yet. Next: ten learners, then the merge on the owner's word.
 
 ## One preview for everything, 2026-12-26 (NOT live)
 
@@ -40,7 +50,7 @@ Done, English and French:
 - Resources, Blog, Careers and Products stay hidden (owner, 2026-12-25). The SOLIDWORKS offer for
   students in Resources moves to the Academy when that section is redesigned.
 
-Next, in the owner's order: the Academy, last.
+The Academy came last: see the top of this page.
 
 The open questions for the owner are in his private notes, not here.
 

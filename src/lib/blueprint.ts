@@ -959,6 +959,20 @@ export const decisions: Decision[] = [
       "Three equal cards did not tell what has a price from what is coming. The ebook covers carry subjects, not titles, because no book is announced yet. Rules: docs/visual-experience.md, The catalog and the ebooks.",
     status: "locked",
   },
+  {
+    decision:
+      "The Academy is the machine school, the basics, the SOLIDWORKS sessions and the LS-DYNA videos (2026-12-28). The library, the free places and the student offer are out of it for now; an ebook page will open later, outside the Academy.",
+    rationale:
+      "Fortune's choice. A school page should lead to lessons, not to lists of links. The hidden pages keep their code and their addresses lead to the Academy.",
+    status: "locked",
+  },
+  {
+    decision:
+      "The Academy teaches mechanical engineering on our own machines, one part at a time (2026-12-28). First machine: the pedal-power charger, in eight stages. A part gets its colour only after a proof without help. No account: progress stays on the device.",
+    rationale:
+      "Real numbers from a real design teach the decisions, not only the formulas. A proof with no help is the only honest sign that someone understood.",
+    status: "locked",
+  },
 ];
 
 /* ============================================================

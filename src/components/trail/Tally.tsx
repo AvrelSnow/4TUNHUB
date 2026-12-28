@@ -1,31 +1,25 @@
 "use client";
 
 import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { fmt } from "@/lib/fmt";
 import { useProgress } from "@/lib/path-progress";
 import { localDate, streak, xpByDay, xpTotal } from "@/lib/xp-streak";
 import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 
 /**
- * The top of the Academy path: one chip per course (Engineering Thinking
- * now; GD&T and SOLIDWORKS still being written) and this device's streak
- * and XP. A tap on any of them says what it means, in a line below.
+ * This device's streak and XP, under the title of the lessons page. A tap on
+ * either says what it means, in a line below.
  */
 
 type Words = Dictionary["path"]["courses"];
-type Course = { id: "et" | "gdt" | "sw"; icon: ReactNode; open: boolean };
-type Note = "streak" | "xp" | Course["id"] | null;
-
-const fmt = (text: string, vars: Record<string, string | number>) =>
-  text.replace(/\{(\w+)\}/g, (m, k: string) => (vars[k] != null ? String(vars[k]) : m));
+type Note = "streak" | "xp" | null;
 
 const never = () => () => {};
 
-export function CourseBar({
-  courses,
+export function Tally({
   glyph,
   t,
 }: {
-  courses: Course[];
   glyph: Record<"flame" | "bolt", ReactNode>;
   t: Words;
 }) {
@@ -48,18 +42,16 @@ export function CourseBar({
         ]
       : note === "xp"
         ? [fmt(t.xp, { n: xp }), t.xpBody, fmt(t.xpToday, { n: xpByDay(progress.xp)[today] ?? 0 })]
-        : note === "gdt" || note === "sw"
-          ? [fmt(t.soonNote, { c: t[note] })]
-          : [];
+        : [];
 
   return (
-    <div className="course-bar">
-      <div className="course-stats">
+    <div className="mt-4">
+      <div className="tally">
         <button
           type="button"
           className={s?.today ? "pill is-lit" : "pill"}
           aria-expanded={note === "streak"}
-          aria-controls="course-note"
+          aria-controls="tally-note"
           aria-label={fmt(t.streak, { n: s ? s.current : "–" })}
           onClick={() => toggle("streak")}
         >
@@ -70,7 +62,7 @@ export function CourseBar({
           type="button"
           className="pill is-xp"
           aria-expanded={note === "xp"}
-          aria-controls="course-note"
+          aria-controls="tally-note"
           aria-label={fmt(t.xp, { n: mounted ? xp : 0 })}
           onClick={() => toggle("xp")}
         >
@@ -78,29 +70,7 @@ export function CourseBar({
           <span aria-hidden="true">{mounted ? xp : "–"}</span>
         </button>
       </div>
-      <nav aria-label={t.label} className="course-seg">
-        {courses.map((c) =>
-          c.open ? (
-            <span key={c.id} aria-current="page" className="is-here">
-              {c.icon}
-              {t[c.id]}
-            </span>
-          ) : (
-            <button
-              key={c.id}
-              type="button"
-              aria-expanded={note === c.id}
-              aria-controls="course-note"
-              onClick={() => toggle(c.id)}
-            >
-              {c.icon}
-              {t[c.id]}
-              <small>{t.soon}</small>
-            </button>
-          ),
-        )}
-      </nav>
-      <div id="course-note" aria-live="polite" className="course-note">
+      <div id="tally-note" aria-live="polite" className="tally-note">
         {said.filter(Boolean).map((line, i) => (
           <p key={i} className={i === 0 ? "font-semibold text-foreground" : undefined}>
             {line}

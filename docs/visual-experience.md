@@ -381,6 +381,26 @@ One lead, then pairs. `src/app/[locale]/projects/page.tsx`, no client code.
 - No number on these pages without a page that proves it. Counts of sessions are
   taken from `src/lib/talks.ts`.
 
+## The Academy and the machine school (2026-12-28)
+
+- **The Academy page** has four parts, in this order: the machine school, the basics
+  (Engineering Thinking), the five SOLIDWORKS sessions, the LS-DYNA videos. The first screen is
+  one question that the visitor answers. No books, no list of free places and no student offer:
+  the library and the free places keep their code in `_library` and `_free-resources`, and their
+  addresses lead to the Academy. The words of the offer are in `docs/parked/`.
+- **The school** (`/academy/learn`) has its own bar and four tabs, so the site's bar and footer
+  step aside. White page, one amber button per screen, one question per screen.
+- The machine is the progress bar: all white at first, and a part gets its colour only after its
+  proof (five questions, no help, four right).
+- A wrong answer says what was wrong in the thinking, then the question comes back with other
+  numbers. Practice brings back at most three questions a day, after 1, 3, 8 and 21 days.
+- Right answers are spread over the places and are not the longest ones on purpose
+  (`tests/school.test.mjs`).
+- Every number comes from the calculation files of the charger. The adult charger is calculated
+  and drawn, not built, and the pages say so. An assumed number is called assumed.
+- Progress stays on the device (`4tun.school`). A saved copy carries the basics and the school.
+- The player downloads only on that page and has its own budget line (`schoolGzipKB`).
+
 ## Link-preview card and home-screen icon
 
 - `src/lib/og-card.tsx`: drafting paper, indigo ink, the claim in Mona Sans

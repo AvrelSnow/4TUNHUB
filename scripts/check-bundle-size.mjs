@@ -12,6 +12,9 @@
  * downloads only when someone opens a 3D view. The gate also fails if a page
  * asks for it in its HTML, because then every visitor would pay for it.
  *
+ * The machine school (its player, its lessons and their French) is counted
+ * the same way: it downloads only on /academy/learn, after the page is shown.
+ *
  *   node scripts/check-bundle-size.mjs
  */
 import { readFileSync, readdirSync } from "node:fs";
@@ -45,8 +48,9 @@ try {
 const kb = (bytes) => bytes / 1024;
 let total = 0;
 let total3D = 0;
+let totalSchool = 0;
 let largest = { name: "", gz: 0 };
-const names3D = [];
+const onDemand = [];
 
 for (const file of files) {
   const source = readFileSync(file);
@@ -54,7 +58,13 @@ for (const file of files) {
   const name = file.split(/[\\/]/).pop();
   if (/WebGLRenderer|MeshoptDecoder/.test(source.toString("utf8"))) {
     total3D += gz;
-    names3D.push(name);
+    onDemand.push(name);
+    continue;
+  }
+  // A sentence of the lessons, one of the player and one of the French.
+  if (/The generator can give|4tunhub-academy-|Les vraies pièces|frameproof/.test(source.toString("utf8"))) {
+    totalSchool += gz;
+    onDemand.push(name);
     continue;
   }
   total += gz;
@@ -65,7 +75,7 @@ const PAGES_DIR = join(ROOT, ".next", "server", "app");
 const pages = readdirSync(PAGES_DIR, { recursive: true }).map(String).filter((f) => f.endsWith(".html"));
 const eager = pages.filter((f) => {
   const html = readFileSync(join(PAGES_DIR, f), "utf8");
-  return names3D.some((name) => html.includes(name));
+  return onDemand.some((name) => html.includes(name));
 });
 
 const totalKB = kb(total);
@@ -73,7 +83,7 @@ const largestKB = kb(largest.gz);
 
 const rows = [
   {
-    metric: "Client JS without 3D (gzip)",
+    metric: "Client JS, every page (gzip)",
     value: totalKB,
     budget: budgets.totalGzipKB,
   },
@@ -81,6 +91,11 @@ const rows = [
     metric: "3D viewer, on demand (gzip)",
     value: kb(total3D),
     budget: budgets.viewer3dGzipKB,
+  },
+  {
+    metric: "Machine school, on demand",
+    value: kb(totalSchool),
+    budget: budgets.schoolGzipKB,
   },
   {
     metric: "Largest chunk (gzip)",
@@ -102,10 +117,10 @@ for (const r of rows) {
 console.log(`\n  ${files.length} chunks · largest: ${largest.name}\n`);
 
 if (eager.length) {
-  console.error(`✗ The 3D viewer is in the HTML of ${eager.length} page(s), e.g. ${eager[0]}. Load it with import() on demand.\n`);
+  console.error(`✗ The 3D viewer or the school is in the HTML of ${eager.length} page(s), e.g. ${eager[0]}. Load it with import() on demand.\n`);
   process.exit(1);
 }
-console.log(`  ✓ None of the ${pages.length} prebuilt pages asks for the 3D viewer up front.\n`);
+console.log(`  ✓ None of the ${pages.length} prebuilt pages asks for the 3D viewer or the school up front.\n`);
 
 if (failed) {
   console.error("✗ Bundle exceeds budget. Trim JS or justify a budget bump in performance-budgets.json.\n");

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Section } from "@/components/ui/Section";
-import { PageHero } from "@/components/ui/PageHero";
-import { Button } from "@/components/ui/Button";
+import { notFound } from "next/navigation";
 import { ArrowLink } from "@/components/ui/ArrowLink";
-import { Badge } from "@/components/ui/Badge";
-import { Reveal } from "@/components/ui/Reveal";
-import { EmailCaptureBand } from "@/components/EmailCaptureBand";
+import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { Group } from "@/components/academy/Group";
+import { Keep } from "@/components/ui/Keep";
+import { Length } from "@/components/ui/Length";
+import { Media } from "@/components/ui/Media";
+import { fmt } from "@/lib/fmt";
 import { LIBRARY_PATH, episodePath, episodes, filesFor, series } from "@/lib/lsdyna";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -31,6 +32,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
+/**
+ * Every video by its picture, in the order to take them (owner, 2026-12-26).
+ * The pictures are our own copies, so YouTube learns nothing until someone
+ * plays one.
+ */
 export default async function LibraryPage({ params }: Params) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -39,69 +45,53 @@ export default async function LibraryPage({ params }: Params) {
 
   return (
     <>
-      <PageHero
-        eyebrow={t.eyebrow}
-        title={t.title}
-        intro={t.intro}
-        actions={
-          <>
-            <Button as="a" href={localizeHref(locale, episodePath(episodes[0].slug))} size="lg">
-              {t.startHere}
-            </Button>
-            <ArrowLink href={YOUTUBE_URL}>{t.subscribe}</ArrowLink>
-          </>
-        }
-      >
-        {t.languageNote && <p className="readout mt-6 text-center">{t.languageNote}</p>}
-      </PageHero>
+      <Container className="pt-8 pb-10 sm:pt-14">
+        <h1 className="max-w-4xl text-display-sm text-foreground lg:text-6xl">{t.title}</h1>
+        <p className="mt-4 max-w-2xl text-lead text-muted">
+          <Keep>{t.intro}</Keep>
+        </p>
+        <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <Button as="a" href={localizeHref(locale, episodePath(episodes[0].slug))} size="lg">
+            {t.startHere}
+          </Button>
+          <ArrowLink href={YOUTUBE_URL} external className="min-h-11">
+            {t.subscribe}
+          </ArrowLink>
+        </div>
+      </Container>
 
-      {series.map((s, si) => {
-        const copy = t.series[s.key];
-        const list = episodes.filter((e) => e.series === s.key);
-        if (!copy || list.length === 0) return null;
-        return (
-          <Section
-            key={s.key}
-            tone={si % 2 === 0 ? "surface" : "default"}
-            rhythm="compressed"
-            eyebrow={`${si + 1} / ${series.length}`}
-            title={copy.title}
-            intro={copy.body}
-          >
-            <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {list.map((e, i) => (
-                <Reveal key={e.slug} delay={(i % 3) * 60}>
-                  <li className="group h-full">
-                    <Link
-                      href={localizeHref(locale, episodePath(e.slug))}
-                      className="flex h-full flex-col rounded-3xl bg-surface-2 p-6 shadow-e1 transition-transform duration-200 group-hover:-translate-y-0.5"
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="readout">
-                          {e.number ? `${t.episode} ${e.number}` : copy.title}
-                          {e.length && ` · ${e.length}`}
-                        </span>
-                        {filesFor(e).length > 0 && <Badge variant="amber">{t.withFiles}</Badge>}
-                      </div>
-                      <h3 className="mt-4 text-lg leading-snug font-semibold tracking-tight text-foreground group-hover:text-accent">
-                        {e.title}
+      <Container className="pb-16 sm:pb-24">
+        {series.map((s) => {
+          const list = episodes.filter((e) => e.series === s.key);
+          const copy = t.series[s.key];
+          return (
+            <Group
+              key={s.key}
+              id={s.key}
+              title={copy.title}
+              body={copy.body}
+              note={fmt(dict.academy.videos.count, { n: list.length })}
+            >
+              <ol className="grid gap-x-5 gap-y-8 sm:grid-cols-2">
+                {list.map((e) => (
+                  <li key={e.slug}>
+                    <Link href={localizeHref(locale, episodePath(e.slug))} className="group block">
+                      <span className="relative block">
+                        <Media src={`/images/youtube/${e.slug}.webp`} alt="" className="aspect-video rounded-2xl" />
+                        {e.length && <Length>{e.length}</Length>}
+                      </span>
+                      <h3 className="mt-3.5 leading-snug font-semibold text-foreground decoration-brand-500 decoration-2 underline-offset-4 group-hover:underline">
+                        {episodes.indexOf(e) + 1}. <Keep>{e.title}</Keep>
                       </h3>
+                      {filesFor(e).length > 0 && <p className="mt-1 text-sm text-muted">{t.withFiles}</p>}
                     </Link>
                   </li>
-                </Reveal>
-              ))}
-            </ol>
-          </Section>
-        );
-      })}
-
-      <EmailCaptureBand
-        t={dict.waitlist}
-        band="lsdyna"
-        track="lsdyna"
-        privacyHref={localizeHref(locale, "/privacy")}
-        moreHref={localizeHref(locale, "/waitlist")}
-      />
+                ))}
+              </ol>
+            </Group>
+          );
+        })}
+      </Container>
     </>
   );
 }
