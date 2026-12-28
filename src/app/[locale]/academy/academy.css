@@ -1,0 +1,53 @@
+/* ============================================================
+   The Academy home page: the question with its hanging motor, and the row
+   of units. Every rule outside the motion block is the finished state,
+   which is what reduced motion shows.
+   ============================================================ */
+
+/* -------------------------------------------------------- the question -- */
+.ask { display: grid; gap: 1.75rem; }
+@media (min-width: 64rem) {
+  .ask { grid-template-columns: 1.08fr 0.92fr; gap: 4rem; align-items: center; }
+}
+/* On a phone the picture stays short enough to leave the subjects in reach. */
+@media (max-width: 63.99rem) { .motor svg { max-height: 21rem; } }
+
+.motor .pull { transform-origin: 215px 398px; transform: scaleY(0.62); }
+.motor .known { display: none; }
+.ask[data-ok] .pull { transform: none; }
+.ask[data-ok] .known { display: inline; }
+.ask[data-ok] .unknown { display: none; }
+
+/* --------------------------------------------------------------- units -- */
+.units { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; }
+.units::before { content: ""; position: absolute; left: 8%; right: 8%; top: 36px; border-top: 3px dashed var(--color-ink-200); }
+.units a { position: relative; display: block; text-align: center; }
+.coin {
+  --rim: var(--color-brand-600);
+  display: grid; place-items: center; width: 74px; height: 66px; margin: 0 auto 1.3rem; border-radius: 50%;
+  background: var(--color-brand-500); color: var(--color-ink-900); box-shadow: 0 8px 0 var(--rim);
+  transition: transform 0.12s var(--ease-out-quart), box-shadow 0.12s var(--ease-out-quart);
+}
+.coin .ico { width: 34px; height: 34px; }
+.coin.is-final { --rim: var(--color-ink-975); background: var(--color-ink-800); color: var(--color-brand-500); }
+.coin .ico-hole { fill: var(--color-ink-800); }
+@media (hover: hover) { .units a:hover .coin { transform: translateY(3px); box-shadow: 0 5px 0 var(--rim); } }
+.units a:active .coin { transform: translateY(6px); box-shadow: 0 2px 0 var(--rim); }
+
+@media (max-width: 63.99rem) {
+  .units { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .units::before { left: 36px; right: auto; top: 30px; bottom: 40px; border-top: 0; border-left: 3px dashed var(--color-ink-200); }
+  .units a { display: grid; grid-template-columns: 74px minmax(0, 1fr); column-gap: 1.1rem; align-items: center; padding: 0.65rem 0; text-align: left; }
+  .units .coin { margin: 0 0 8px; }
+}
+
+/* -------------------------------------------------------------- motion -- */
+@media (prefers-reduced-motion: no-preference) {
+  .motor .pull { transition: transform 0.45s var(--ease-out-quart); }
+  .motor .sway { transform-origin: 215px 84px; animation: sway 1.6s var(--ease-out-quart) 1; }
+}
+@keyframes sway {
+  from { transform: rotate(-3deg); }
+  55% { transform: rotate(1deg); }
+  to { transform: none; }
+}

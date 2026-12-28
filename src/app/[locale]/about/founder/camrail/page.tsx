@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
-import { Chevron } from "@/components/ui/ArrowLink";
+import { ArrowLink, Chevron } from "@/components/ui/ArrowLink";
 import { CtaPanel } from "@/components/ui/CtaPanel";
-import { Reveal } from "@/components/ui/Reveal";
 import { Zoomable } from "@/components/Zoomable";
 import { camrail } from "@/lib/camrail";
 import { founder } from "@/lib/founder";
+import { projectDetailPath } from "@/lib/projects";
+import { cn } from "@/lib/cn";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
@@ -20,139 +20,115 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   return {
-    title: camrail.title[locale],
+    title: camrail.metaTitle[locale],
     description: camrail.intro[locale],
     alternates: { canonical: `/${locale}/about/founder/camrail` },
-    openGraph: { title: camrail.title[locale], description: camrail.intro[locale], type: "article", images: [OG_IMAGE] },
+    openGraph: { title: camrail.metaTitle[locale], description: camrail.intro[locale], type: "article", images: [OG_IMAGE] },
   };
 }
 
+/**
+ * Two problems, each beside its own photo, in three short lines. The full
+ * technical text stays, folded under its case (owner, 2026-12-25). No figure
+ * about the company: only what this work did.
+ */
 export default async function CamrailPage({ params }: Params) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = await getDictionary(locale);
   const t = camrail;
+  const photo = (src: string) => ({ src, srcSet: `${src.replace(".webp", "-sm.webp")} 720w, ${src} 1080w` });
+  const zoom = { label: dict.projects.detail.zoom, closeLabel: dict.projects.detail.close };
 
   return (
     <>
-      {/* HERO */}
-      <section className="pt-10 pb-20 sm:pt-14 sm:pb-28">
+      <section className="pb-20 pt-6 sm:pb-28 sm:pt-10">
         <Container>
-          <Link
-            href={localizeHref(locale, "/about/founder")}
-            className="inline-flex items-center gap-1 text-sm text-muted transition-colors hover:text-foreground"
-          >
+          <Link href={localizeHref(locale, "/about/founder")} className="inline-flex min-h-11 items-center gap-1 text-sm text-muted transition-colors hover:text-foreground">
             <span className="rotate-180">
               <Chevron />
             </span>
             {founder.name}
           </Link>
-
-          <div className="mt-10 grid items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+          <div className="mt-2 grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-18">
             <div>
-              <p className="eyebrow">{t.eyebrow[locale]}</p>
-              <h1 className="mt-3 animate-fade-up text-display text-foreground">{t.title[locale]}</h1>
-              <p className="mt-7 max-w-xl text-lead text-muted">{t.intro[locale]}</p>
-              <dl className="mt-12 grid grid-cols-3 gap-6 border-t border-border pt-8">
-                {t.stats.map((st) => (
-                  <div key={st.value}>
-                    <dt className="sr-only">{st.label[locale]}</dt>
-                    <dd>
-                      <span className="figure block text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                        {st.value}
-                      </span>
-                      <span className="mt-1.5 block text-sm leading-5 text-muted">{st.label[locale]}</span>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <h1 className="animate-fade-up text-display text-foreground">{t.title[locale]}</h1>
+              <p className="mt-6 max-w-xl text-lead text-muted">{t.intro[locale]}</p>
             </div>
             <figure>
-              <Zoomable
-                src={t.portrait}
-                alt={founder.name}
-                label={t.portraitCaption[locale]}
-                closeLabel={dict.projects.detail.close}
-                position="50% 30%"
-                className="aspect-[4/5] rounded-3xl"
-              />
-              <figcaption className="readout mt-3 text-center">{t.portraitCaption[locale]}</figcaption>
+              <Zoomable src={t.portrait} alt={founder.name} {...zoom} priority position="50% 30%" className="aspect-[4/5] rounded-3xl" />
+              <figcaption className="mt-3 px-1 text-sm text-muted">{t.portraitCaption[locale]}</figcaption>
             </figure>
           </div>
         </Container>
       </section>
 
-      {/* OVERVIEW */}
-      <section className="bg-surface py-24 sm:py-32">
-        <Container size="narrow">
-          <Reveal>
-            <p className="eyebrow">{t.overviewEyebrow[locale]}</p>
-            <h2 className="mt-3 text-display-sm text-foreground">{t.overviewTitle[locale]}</h2>
-            <div className="mt-8 space-y-6">
-              {t.overview.map((p, i) => (
-                <p key={i} className="text-lead text-muted">
-                  {p[locale]}
-                </p>
-              ))}
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      <section className="pb-20 sm:pb-28">
+        <Container className="space-y-20 sm:space-y-28">
+          {t.cases.map((c, i) => (
+            <article key={c.img}>
+              <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-18">
+                <figure className={cn(i % 2 === 1 && "lg:order-last")}>
+                  <Zoomable {...photo(c.img)} sizes="(min-width: 1024px) 520px, 100vw" alt={c.caption[locale]} {...zoom} className="aspect-[4/3] rounded-3xl" />
+                  <figcaption className="mt-3 px-1 text-sm text-muted">{c.caption[locale]}</figcaption>
+                </figure>
+                <div>
+                  <h2 className="text-display-sm text-foreground">{c.title[locale]}</h2>
+                  <dl className="mt-6 divide-y divide-border border-t border-border">
+                    {c.short.map((s, k) => (
+                      <div key={s.en} className="py-4">
+                        <dt className="font-semibold text-foreground">{t.steps[k][locale]}</dt>
+                        <dd className="mt-1 text-muted">{s[locale]}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  {c.project && (
+                    <ArrowLink href={localizeHref(locale, projectDetailPath(c.project))} className="min-h-11 font-semibold">
+                      {t.projectCta[locale]}
+                    </ArrowLink>
+                  )}
+                </div>
+              </div>
 
-      {/* CASE STUDIES */}
-      <Section eyebrow={t.caseStudiesEyebrow[locale]} title={t.caseStudiesTitle[locale]}>
-        <div className="mt-12 space-y-20">
-          {t.cases.map((c) => (
-            <Reveal key={c.n}>
-              <article>
-                <p className="figure text-sm font-medium text-muted">{c.n}</p>
-                <h3 className="mt-2 max-w-3xl text-3xl font-semibold tracking-tight text-foreground">
-                  {c.title[locale]}
-                </h3>
-                <div className="mt-10 grid gap-x-8 gap-y-10 lg:grid-cols-3">
+              <details className="group mt-8 border-y border-border">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-3 font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+                  {t.more[locale]}
+                  <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" className="mr-3 h-5 w-5 shrink-0">
+                    <path d="M4 10h12" />
+                    <path d="M10 4v12" className="group-open:hidden" />
+                  </svg>
+                </summary>
+                <div className="max-w-3xl space-y-7 pb-8 pt-2">
                   {c.blocks.map((b) => (
-                    <div key={b.label.en} className="border-t border-foreground pt-5">
-                      <p className="text-sm font-semibold text-foreground">{b.label[locale]}</p>
-                      <p className="mt-2 text-muted">{b.body[locale]}</p>
+                    <div key={b.label.en}>
+                      <h3 className="font-semibold text-foreground">{b.label[locale]}</h3>
+                      <p className="mt-1.5 text-muted">{b.body[locale]}</p>
                     </div>
                   ))}
                 </div>
-              </article>
-            </Reveal>
+              </details>
+            </article>
           ))}
-        </div>
-      </Section>
+        </Container>
+      </section>
 
-      {/* GALLERY */}
-      <Section
-        eyebrow={t.galleryEyebrow[locale]}
-        title={t.galleryTitle[locale]}
-        className="border-t border-border"
-      >
-        <div className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {t.gallery.map((g, i) => (
-            <Reveal key={g.img} delay={(i % 3) * 60}>
-              <figure>
-                <Zoomable
-                  src={g.img}
-                  alt={g.caption[locale]}
-                  label={dict.projects.detail.zoom}
-                  closeLabel={dict.projects.detail.close}
-                  className="aspect-[4/3] rounded-3xl"
-                />
-                <figcaption className="mt-3 text-sm leading-6 text-muted">{g.caption[locale]}</figcaption>
-              </figure>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
+      <section className="bg-surface py-20 sm:py-28">
+        <Container>
+          <h2 className="text-display-sm text-foreground">{t.galleryTitle[locale]}</h2>
+          <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 lg:grid-cols-3">
+            {t.gallery.map((g) => (
+              <li key={g.img} className="max-lg:last:col-span-2">
+                <figure>
+                  <Zoomable {...photo(g.img)} sizes="(min-width: 1024px) 360px, 50vw" alt={g.caption[locale]} {...zoom} className="aspect-[4/3] rounded-2xl" />
+                  <figcaption className="mt-3 px-1 text-sm text-muted">{g.caption[locale]}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
 
-      <CtaPanel
-        title={t.ctaTitle[locale]}
-        subtitle={t.ctaBody[locale]}
-        primary={{ label: dict.founderPage.contactCta, href: localizeHref(locale, "/contact") }}
-        secondary={{ label: dict.projects.detail.back, href: localizeHref(locale, "/projects") }}
-      />
+      <CtaPanel title={dict.about.endTitle} subtitle={dict.about.endBody} primary={{ label: dict.founderPage.contactCta, href: localizeHref(locale, "/contact") }} quote={false} />
     </>
   );
 }

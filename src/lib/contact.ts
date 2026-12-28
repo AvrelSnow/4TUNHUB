@@ -7,13 +7,11 @@
  * and the client maps codes → copy via the dictionary.
  */
 
-/** Canonical topic values — the server allow-list and the <select> options. */
+/** Canonical topic values — the server allow-list and the four choices of the form. */
 export const TOPIC_VALUES = [
   "services",
   "simulation",
-  "energy",
   "training",
-  "research",
   "other",
 ] as const;
 export type TopicValue = (typeof TOPIC_VALUES)[number];

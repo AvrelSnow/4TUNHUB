@@ -102,6 +102,7 @@
   --color-secondary-foreground: #ffffff; /* 17.8:1 */
   --color-accent: #14181d; /* small accent text is the logo's black (17.8:1); links carry a yellow underline */
   --color-danger: #b42318;
+  --color-alert: #d92d20; /* the number on the cart, and nothing else: white on it is 4.8:1 */
   --color-success: #1f6b45;
 
   /* --- Type. Mona Sans: one variable family with a width axis. Headlines
@@ -875,6 +876,38 @@
   @media (min-width: 640px) { .sheet-card { width: min(82vw, calc(20rem * var(--ratio))); } }
   @media (min-width: 1024px) { .sheet-card { width: min(60vw, calc(24rem * var(--ratio))); } }
 
+  /* The soft shadow of a render on white fades out before the picture's edge,
+     so no edge shows. Renders only: a photograph is never faded. */
+  .melt,
+  .melt-in > img {
+    mask-image:
+      linear-gradient(90deg, transparent, #000 5%, #000 84%, transparent),
+      linear-gradient(transparent, #000 5%, #000 94%, transparent);
+    mask-composite: intersect;
+  }
+
+  /* On a machine page a sheet is as wide as its file at this height, and is
+     never enlarged: a small sketch stays sharp. */
+  .sheet-natural > img { width: auto; max-width: 100%; margin-inline: auto; object-fit: scale-down; }
+
+  /* How far a machine got. Done is a full line, partly done a broken one,
+     not yet a pale one: the shape says it as well as the colour. */
+  .steps { display: grid; gap: 0; }
+
+  .steps > li {
+    padding: 0.125rem 0 1.5rem 1.25rem;
+    background: linear-gradient(var(--color-hairline) 0 0) left / 5px 100% no-repeat;
+  }
+
+  .steps > [data-step="yes"] { background-image: linear-gradient(var(--color-primary) 0 0); }
+  .steps > [data-step="part"] { background-image: repeating-linear-gradient(var(--color-primary) 0 10px, transparent 10px 16px); }
+
+  @media (min-width: 768px) {
+    .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .steps > li { padding: 1.25rem 1.25rem 0 0; background-position: top; background-size: 100% 5px; }
+    .steps > [data-step="part"] { background-image: repeating-linear-gradient(90deg, var(--color-primary) 0 10px, transparent 10px 16px); }
+  }
+
   /* ---------- Exploded view ----------
      PURPOSE: show the parts of the machine, then close it again. TRIGGER:
      a switch, or hover on a computer. A checkbox, so touch and keyboard
@@ -914,7 +947,87 @@
   }
 
   .machine-switch:has(:checked) { background: var(--color-surface-2); }
+
+  /* Beside the main button of a machine page, so it does not compete with it. */
+  .machine-switch-quiet { background: var(--color-background); box-shadow: inset 0 0 0 1px var(--color-field); }
+  .machine-switch-quiet:has(:checked) { background: var(--color-secondary); color: var(--color-secondary-foreground); }
   .machine-switch:has(:focus-visible) { outline: 3px solid var(--color-brand-500); outline-offset: 3px; }
+
+  /* The same, on a card that is one link: hover anywhere on the card, or reach
+     it with the keyboard. A touch screen never downloads the second picture. */
+  .machine-peek { object-fit: contain; }
+
+  @media (hover: none) { .machine-peek { display: none; } }
+
+  .machine:has(a:focus-visible) .machine-peek { opacity: 1; }
+
+  /* ---------- Books ----------
+     PURPOSE: ebooks to come, as three covers in a hand. TRIGGER: hover on the
+     set opens it, hover on a cover lifts it. The hover is read on the list
+     item, which stays still. DURATION: 0.2s. TOUCH and REDUCED: still. */
+  .books {
+    --spread: 5deg;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 1.25rem 3rem;
+  }
+
+  .books > li { position: relative; width: 31%; max-width: 11.5rem; }
+  .books > li:nth-child(1) { --r: calc(-1 * var(--spread)); --y: 0.75rem; }
+  .books > li:nth-child(2) { z-index: 1; }
+  .books > li:nth-child(3) { --r: var(--spread); --y: 0.75rem; }
+
+  .book {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 2 / 3;
+    padding: 9% 8% 7% 13%;
+    border-radius: 3px 0.5rem 0.5rem 3px;
+    transform: translateY(var(--y, 0)) rotate(var(--r, 0deg));
+    transition: transform 0.2s var(--ease-out-quart), box-shadow 0.2s var(--ease-out-quart);
+    /* The hinge of the cover, then its edge, then its shadow. */
+    box-shadow:
+      inset 6px 0 0 -2px rgb(20 24 29 / 0.08),
+      inset 0 0 0 1px rgb(20 24 29 / 0.08),
+      var(--shadow-e2);
+  }
+
+  .books > li:nth-child(1) > .book { background: var(--color-background); color: var(--color-foreground); }
+  .books > li:nth-child(2) > .book { background: var(--color-ink-900); color: var(--color-background); }
+  .books > li:nth-child(3) > .book { background: var(--color-brand-500); color: var(--color-ink-900); }
+
+  @media (min-width: 640px) {
+    .books { padding: 3rem 2rem; }
+    .books > li + li { margin-left: -1%; }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .books:hover { --spread: 7deg; }
+    .books > li:hover { z-index: 2; }
+    .books > li:hover > .book { transform: translateY(-0.5rem) scale(1.02); }
+  }
+
+  @media (max-width: 359px) {
+    .books { padding-inline: 0.5rem; }
+    .books > li { width: 33%; }
+    .book { padding-inline: 11% 4%; }
+  }
+
+  /* A white band hands over to a Ghost White one without a line. */
+  .band-soft { background: linear-gradient(var(--color-background), var(--color-surface) 8rem); }
+  .band-soft-out { background: linear-gradient(var(--color-surface) calc(100% - 8rem), var(--color-background)); }
+
+  /* A photograph keeps a fine edge, so a pale one does not dissolve into the
+     page. */
+  .photo-edge::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgb(20 24 29 / 0.08);
+    pointer-events: none;
+  }
 
   /* ---------- Bouquet ----------
      PURPOSE: drawings that are not published still show that they exist,

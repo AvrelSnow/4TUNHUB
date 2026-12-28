@@ -194,7 +194,7 @@ button. This is where the energy audience lands.
 A community page with members' work on it is proof that no competitor can
 fake.
 
-**About / Founder.** Stays as it is. It is the credibility layer.
+**About / Founder.** The credibility layer. Redesigned 2026-12-25: built machines first, founder second.
 
 ## 6. The infrastructure that has to exist before the first sale
 

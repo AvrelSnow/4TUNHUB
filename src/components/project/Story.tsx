@@ -13,12 +13,12 @@ const FIGURE = /^(\d+(?:\s?%\+?|°)?)(?:\s(.+))?$/;
  * The key facts, on the same screen as the machine (after the row of figures
  * under Rivian's R1T). A figure is set very large with its unit beside it.
  */
-export function Facts({ facts, dark }: { facts: { label: string; value: string }[]; dark?: boolean }) {
+export function Facts({ facts, dark }: { facts: { label: string; value: string; unit?: string }[]; dark?: boolean }) {
   return (
     <Container size="wide" className="pb-16 pt-8 sm:pb-20 lg:pt-7">
       <dl className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-4 lg:gap-x-10">
         {facts.map((fact) => {
-          const [, figure, unit] = FIGURE.exec(fact.value) ?? [];
+          const [, figure, unit] = fact.unit ? ["", fact.value, fact.unit] : (FIGURE.exec(fact.value) ?? []);
           return (
             <div key={fact.label}>
               <dt className={cn("text-base", dark ? "text-white/70" : "text-muted")}>{fact.label}</dt>
@@ -63,6 +63,8 @@ export function Chapter({
   picture,
   paper,
   whole,
+  framed,
+  tint,
   list,
   labels,
 }: {
@@ -73,6 +75,8 @@ export function Chapter({
   picture?: Picture;
   paper?: boolean;
   whole?: boolean;
+  framed?: boolean;
+  tint?: boolean;
   list?: string[];
   labels: Labels;
 }) {
@@ -93,7 +97,7 @@ export function Chapter({
             </ol>
           )}
           <Reveal className="mt-10 sm:mt-14 lg:ml-[33.4%]">
-            <p className="text-lg leading-relaxed text-muted lg:columns-2 lg:gap-12">{body}</p>
+            <p className="text-lg whitespace-pre-line leading-relaxed text-muted lg:columns-2 lg:gap-12">{body}</p>
           </Reveal>
         </Container>
       </section>
@@ -107,7 +111,7 @@ export function Chapter({
       label={labels.zoom}
       closeLabel={labels.close}
       fit={paper ? "contain" : "cover"}
-      className={cn("shot", paper && "bg-transparent shadow-none [&>img]:p-0", className)}
+      className={cn("shot", paper && "bg-transparent shadow-none [&>img]:p-0", tint && "[&>img]:mix-blend-multiply", className)}
     />
   );
   const caption = picture.caption && (
@@ -126,7 +130,7 @@ export function Chapter({
           </figure>
           <div className="mt-14 grid gap-x-16 gap-y-8 sm:mt-20 lg:grid-cols-2">
             <Head part={part} headline={headline} />
-            <p className="text-lg leading-relaxed text-muted lg:pt-10">{body}</p>
+            <p className="text-lg whitespace-pre-line leading-relaxed text-muted lg:pt-10">{body}</p>
           </div>
         </Container>
       </section>
@@ -134,17 +138,23 @@ export function Chapter({
   }
 
   const right = layout === "right";
+  // A small photo: whole, inside the margins, never wider than it stays sharp.
+  const inset = paper || framed;
 
   return (
     <section className={cn("grid items-center gap-y-10 py-20 sm:py-28", right ? "lg:grid-cols-[1fr_1.25fr]" : "lg:grid-cols-[1.25fr_1fr]")}>
       <div className={cn(right ? "column-start pr-5 sm:pr-8 lg:pr-16" : "column-end pl-5 sm:pl-8 lg:order-last lg:pl-16")}>
         <Head part={part} headline={headline} />
-        <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">{body}</p>
+        <p className="mt-7 max-w-xl text-lg whitespace-pre-line leading-relaxed text-muted">{body}</p>
       </div>
-      <figure className={cn(paper && (right ? "column-end pl-5 sm:pl-8 lg:pl-0" : "column-start pr-5 sm:pr-8 lg:pr-0"))}>
+      <figure className={cn(inset && (right ? "column-end pl-5 sm:pl-8 lg:pl-0" : "column-start pr-5 sm:pr-8 lg:pr-0"))}>
         {paper ? (
           <div className="mx-auto" style={{ aspectRatio: `${picture.width} / ${picture.height}`, maxWidth: picture.width * 1.25 }}>
             {shot("h-full")}
+          </div>
+        ) : framed ? (
+          <div className="mx-auto max-w-120" style={{ aspectRatio: `${picture.width} / ${picture.height}` }}>
+            {shot("h-full rounded-3xl")}
           </div>
         ) : (
           <div
@@ -155,7 +165,7 @@ export function Chapter({
           </div>
         )}
         {picture.caption && (
-          <figcaption className={cn("mt-4 text-base text-muted", !paper && (right ? "px-5 sm:px-8 lg:pl-0" : "column-start pr-5 sm:pr-8"))}>
+          <figcaption className={cn("mt-4 text-base text-muted", framed && "mx-auto max-w-120", !inset && (right ? "px-5 sm:px-8 lg:pl-0" : "column-start pr-5 sm:pr-8"))}>
             {picture.caption}
           </figcaption>
         )}

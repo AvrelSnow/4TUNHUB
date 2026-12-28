@@ -22,10 +22,16 @@ const targets = [
     .filter((f) => /\.webp$/.test(f) && !/-sm\.webp$/.test(f))
     .map((f) => join(ROOT, "camrail", f)),
   join(ROOT, "founder-portrait.webp"),
+  // The About page: photos of machines that were built.
+  ...["pedal-workshop-2023", "shredder-photo"].map((f) => join(ROOT, "projects", `${f}.webp`)),
+  // The project list.
+  ...["charger-white-whole", "reducer-12", "beans-11", "braking-1"].map((f) => join(ROOT, "projects", `${f}.webp`)),
   // The catalog: the machines' 3D pictures.
   join(ROOT, "projects", "pedal-11.webp"),
   join(ROOT, "projects", "wheelbarrow-5.webp"),
   ...["front", "turn", "cover-open", "parts", "drive", "outlet"].map((f) => join(ROOT, "..", "3d", "beans-unwrapping-machine", `${f}.webp`)),
+  ...["exploded", "station", "drive", "electronics"].map((f) => join(ROOT, "projects", `charger-white-${f}.webp`)),
+  ...[12, 13, 14, 15].map((n) => join(ROOT, "projects", `reducer-${n}.webp`)),
 ];
 
 let before = 0;

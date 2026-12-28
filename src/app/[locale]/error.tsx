@@ -25,21 +25,20 @@ export default function ErrorPage({
   const { error: t, backHome } = fallbackCopy[locale];
 
   return (
-    <section className="flex flex-1 flex-col justify-center py-28 sm:py-36">
-      <Container size="narrow" className="text-center">
-        <p className="eyebrow">{t.eyebrow}</p>
-        <h1 className="mt-3 text-display text-foreground">{t.title}</h1>
-        <p className="mx-auto mt-6 max-w-md text-lead text-muted">{t.body}</p>
+    <section className="pb-20 pt-10 sm:pb-28 sm:pt-16">
+      <Container>
+        <h1 className="text-display text-foreground">{t.title}</h1>
+        <p className="mt-6 max-w-xl text-lead text-muted">{t.body}</p>
         {error?.digest && (
-          <p className="mt-4 text-2xs text-muted">
+          <p className="mt-4 text-sm text-muted">
             {t.reference} {error.digest}
           </p>
         )}
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Button size="lg" onClick={() => retry()}>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Button size="lg" onClick={() => retry()} className="max-sm:w-full">
             {t.tryAgain}
           </Button>
-          <Button as="a" href={localizeHref(locale, "/")} size="lg" variant="secondary">
+          <Button as="a" href={localizeHref(locale, "/")} size="lg" variant="secondary" className="max-sm:w-full">
             {backHome}
           </Button>
         </div>
