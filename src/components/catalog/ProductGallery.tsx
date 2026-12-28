@@ -47,7 +47,7 @@ export function ProductGallery({ title, model, film, pictures, names, words }: {
         )}
       </div>
 
-      <div role="group" aria-label={words.views} className="mt-3 grid grid-cols-5 gap-2 sm:gap-3">
+      <div role="group" aria-label={words.views} className={cn("mt-3 grid gap-2 sm:gap-3", views.length > 5 ? "grid-cols-6" : "grid-cols-5")}>
         {views.map((v, i) => (
           <button
             key={v.label}

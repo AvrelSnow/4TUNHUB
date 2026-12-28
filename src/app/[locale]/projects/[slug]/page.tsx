@@ -209,7 +209,7 @@ export default async function ProjectDetail({ params }: Params) {
               aria-label={copy.title}
               className="mt-12 aspect-video w-full rounded-3xl bg-surface"
             >
-              <source src={project.video.src} type="video/mp4" />
+              <source src={(locale === "fr" && project.video.fr) || project.video.src} type="video/mp4" />
             </video>
             {copy.videoNote && <p className="mt-4 text-base text-muted">{copy.videoNote}</p>}
           </Container>

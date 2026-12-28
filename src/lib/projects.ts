@@ -70,7 +70,8 @@ export type Project = {
   /** True when `image` illustrates the subject but isn't the engineer's own output. */
   imageIllustrative?: boolean;
   /** Self-hosted animation (public/videos/…) and the still shown before it plays. */
-  video?: { src: string; poster: string };
+  /** `fr`: the same film with French words on screen, when there is one. */
+  video?: { src: string; fr?: string; poster: string };
   /** Drawings that are not published: only blurred stills, offered on request. */
   lockedPlans?: string[];
   /** Design work not manufactured yet: stays off the home page's "built" rail. */
@@ -192,18 +193,16 @@ export const projects: Project[] = [
     slug: "beans-unwrapping-machine",
     category: "user-centered",
     year: "2023",
-    tools: ["SolidWorks", "Power transmission", "Mechanical design"],
+    tools: ["SolidWorks", "AutoCAD", "Blender", "Power transmission"],
     image: `${IMG}/beans-hero.webp`,
     /** Sheets 5 and 6 were readable drawings: now offered on request. */
-    gallery: [1, 2, 3, 4, 7, 8, 9, 10].map((n) => `${IMG}/beans-${n}.webp`),
-    video: { src: "/videos/beans-unwrapping-machine.mp4", poster: `${IMG}/beans-poster.webp` },
+    gallery: [16, 17, 18, 19, 20, 1, 2, 3, 4, 10].map((n) => `${IMG}/beans-${n}.webp`),
+    video: { src: "/videos/beans-walkthrough-en.mp4", fr: "/videos/beans-walkthrough-fr.mp4", poster: `${IMG}/beans-poster.webp` },
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/beans-plan-${i + 1}.webp`),
     /**
-     * Laid out like the pedal charger. beans-11 to beans-15 are STAND-INS taken
-     * from the web model, painted like the machine as built: the final renders
-     * replace them file for file, from the same cameras
-     * (scripts/stand-ins/shots.json, brief in docs/renders/beans-render-brief.md).
-     * The result keeps the workshop photo: the proof is the real machine.
+     * Laid out like the pedal charger. beans-11 to beans-20 are final renders of
+     * the 2026 redesign, which is not built or tested: captions say "3D model".
+     * The result keeps the workshop photo, which is the machine of 2023.
      */
     opening: { layout: "cover", shot: "beans-11", exploded: "beans-12", rendered: true },
     story: [

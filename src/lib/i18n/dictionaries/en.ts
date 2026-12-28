@@ -129,7 +129,7 @@ const en = {
     catalog: {
       eyebrow: "Catalog",
       title: "Our machines, as files you can build from.",
-      body: "See our machines in 3D and what a pack will hold. Our ebooks are on the way.",
+      body: "See our machines in 3D and what a pack will hold. Our resources are on the way, ebooks included.",
       cta: "See the catalog",
     },
 
@@ -375,26 +375,27 @@ const en = {
       "beans-unwrapping-machine": {
         title: "Beans unwrapping machine",
         outcome:
-          "An automated double-groove-pulley machine for small farmers — portable, locally maintainable, and designed for a yield of more than 70% with minimal operator effort.",
-        lead: "A portable machine for small farmers that can be maintained locally.",
+          "A machine that opens dry bean pods and blows the husks away. First built in 2023, then checked part by part and redesigned in 2026.",
+        lead: "It opens dry bean pods and blows the husks away. Built in 2023, redesigned in 2026.",
         headlines: [
           "In Maroua, farmers were opening beans by hand.",
-          "Blades tuned to free the beans without breaking them.",
-          "It can be built and maintained where it is needed.",
+          "Three years later, I checked my own design part by part.",
+          "Redesigned and drawn. The next step is to build it.",
         ],
         facts: [
-          { label: "Yield target", value: "70%+" },
-          { label: "Blade spacing", value: "5 cm" },
-          { label: "Blades set every", value: "120°" },
-          { label: "Made for", value: "Small farmers" },
+          { label: "Motor", value: "2.2 kW" },
+          { label: "Rotor speed", value: "459 rpm" },
+          { label: "Length × width × height", value: "1.67 × 1.16 × 1.45 m" },
+          { label: "Status", value: "Redesign, not built yet" },
         ],
         problem:
-          "During a visit to Maroua in northern Cameroon, I watched farmers unwrap beans entirely by hand — slow, punishing work that throttled their output. Machinery to do it was either unavailable locally or unaffordable for small and medium producers. Any real solution had to suit rural Central Africa: limited materials, no specialist maintenance, portability across dispersed communities — while still reaching a yield of more than 70%, cutting operator effort and meeting health-and-safety requirements on a tight budget.",
+          "In Maroua, in northern Cameroon, I watched farmers open dry beans by hand, or beat them in a bag with a pestle. It is slow, hard work. Machines for it were not available there, or cost too much for a small producer. Ours had to use materials found locally and be simple to repair. The target was a yield of more than 70%.",
         approach:
-          "I built competing prototype configurations before committing, choosing the final design on material availability and manufacturability. Variable-dimension blades at 120° intervals with 5 cm spacing were tuned — rotation speed against motor torque — to unwrap beans without breaking them, with a double-groove pulley partitioning drive between motor, shaft and fan. When the specified 1.1 kW motor proved unavailable, I adapted the design to an alternative while holding every performance target, and balanced steel thickness against machine weight for portability.",
+          "I worked on the first machine with Nepitimbaye, Grace and Tatsinda. In 2026 I went back to its 3D model and checked every part. Two ribs of the cover were in the way of the blades, by 23 mm. The fan shaft had no bearings. The belts had no guard in the model. The edge of the trough was 1.38 m high, too high to load with ease. In the new version, the ribs pass between the blades, the fan shaft turns in two bearings, and there is a belt guard, a cover switch and an emergency stop. The machine is 30 cm lower. The motor is larger, and the rotor turns at 459 rpm, so the blade tips move at 14.4 m/s.",
         results:
-          "A machine that meets its performance targets and can genuinely be built and maintained where it's needed. Working with Nepitimbaye, Grace and Tatsinda drove home that engineering in constrained environments has to absorb real-world unpredictability — and that setting teammates up through patient onboarding beats shouldering every task alone.",
-        videoNote: "The project's own animation. On-screen text is in English.",
+          "The new version is complete in 3D, with 31 drawing sheets. In the model, nothing touches when the rotor turns or the cover opens. The speeds and the main sizes are calculated. This version has not been built or tested yet. Two points come first: the force of the pods on the blades, and how the belt guard is fastened. The photo shows the machine of 2023.",
+        videoNote:
+          "The redesigned machine, in slow motion. Music: “Inspired”, Kevin MacLeod (incompetech.com), CC BY 4.0, shortened.",
         ctaTitle: "Want the drawings?",
         ctaBody:
           "The 2D drawings are not published here. If you want them, write to me directly and we will agree on the payment.",
@@ -462,12 +463,10 @@ const en = {
       "banana-2": "Cutting tests at four blade angles",
       "banana-3": "How the power reaches the blade disc",
       "braking-1": "The CC3300-AC brake triangle, after the Douala–Yaoundé route",
-      "beans-8": "3D model: the machine, open",
-      "beans-9": "3D model: the shaft and its blades",
-      "beans-13": "3D model: the machine from the front, lid open",
-      "beans-14": "3D model: inside the drum, the shaft and its blades",
-      "beans-15": "3D model: the drive end, its pulleys, belts and motor",
-      "beans-hero": "The machine as built",
+      "beans-13": "3D model: the cover open, with the rotor inside",
+      "beans-14": "3D model: the rotor, with its 30 blades and 3 paddles",
+      "beans-15": "3D model: the belt drive, with the guard removed",
+      "beans-hero": "The machine built in 2023, before the redesign",
     } as Record<string, string>,
     galleries: {
       "helical-gear-reducer": [
@@ -509,14 +508,16 @@ const en = {
         "Total weight on the stand: 100 kg rider and 10 kg bicycle",
       ],
       "beans-unwrapping-machine": [
-        "Explanation drawing — component layout and assembly",
-        "Explanation drawing — power transmission and shaft",
-        "Kinematic scheme of the drive",
-        "Kinematic scheme — component legend",
-        "3D CAD assembly — alternate perspective",
-        "3D CAD assembly — perspective view",
-        "Shaft 3D CAD assembly — alternate perspective",
-        "Performance testing and validation results",
+        "3D model: the side where the straw and the beans come out",
+        "3D model: the beans outlet",
+        "3D model: the fan and its shaft",
+        "3D model: the trough, its fixed rods and its grid",
+        "3D model: the cover",
+        "The bean varieties found around Maroua",
+        "How the pods were opened before: by hand, or beaten in a bag",
+        "Kinematic scheme of the first machine",
+        "Key to the kinematic scheme",
+        "Bench test of 2023: the load that cracks one dry pod",
       ],
     } as Record<string, string[]>,
   },
@@ -1515,22 +1516,22 @@ const en = {
 
   catalog: {
     title: "Catalog",
-    intro: "The files of our machines, and our ebooks to come.",
+    intro: "The files of our machines, and our resources to come.",
     machines: "Machines",
-    ebooks: "Ebooks",
+    resources: "Resources",
     soon: "Coming soon",
     /** Under a machine with a page of its own; its price is in src/lib/packs.ts. */
     machineKind: "Machine pack",
     see3d: "Turn it in 3D",
     seeProject: "See the project",
-    ebook: {
-      title: "4TUNHub ebooks",
-      body: "Practical guides on CAD, simulation (FEA) and design for manufacture, taken from our own work.",
+    resource: {
+      title: "4TUNHub resources",
+      body: "Ebooks and other practical resources on CAD, simulation (FEA) and design for manufacture, taken from our own work.",
     },
     product: {
       back: "Catalog",
       onePayment: "One payment for the whole pack.",
-      project: "See how it was designed and built",
+      project: "See how it was designed",
       filesTitle: "What the pack will hold",
       locked: "In the pack",
       sample: "Free, soon",
@@ -1548,26 +1549,43 @@ const en = {
       failed: "The 3D model could not start on this device.",
       open: "Open it", close: "Close it", stop: "Stop turning", turn: "Turn", zoomIn: "Zoom in", zoomOut: "Zoom out",
       playFilm: "Play the animation", stopFilm: "Stop the animation",
-      model: "3D model", film: "Animation: the machine turns and opens into its parts", views: "Views of the machine",
+      model: "3D model", film: "Animation: the machine turns once", views: "Views of the machine",
     },
     items: {
       "beans-unwrapping-machine": {
         name: "Beans unwrapping machine",
         lead: "The full pack of a machine for small farmers: the files to study it, change it and build it.",
-        pictures: ["3D model: seen from behind", "3D model: the shaft and its blades", "3D model: the machine opened into its parts"],
+        note:
+          "The first machine was built in 2023. This pack holds the 2026 redesign: designed and calculated, not built or tested yet. The weld at the foot of the 8 mm blades must be made stronger before building; the calculation report explains how. Not in the pack: SOLIDWORKS files, wiring diagram, part prices, French drawings.",
+        pictures: [
+          "3D model: the cover open, with the rotor inside",
+          "3D model: the machine opened into its parts",
+          "3D model: the belt drive, with the guard removed",
+          "3D model: the beans outlet",
+        ],
         files: [
-          { name: "All the 2D drawings", format: "PDF, DWG", free: false },
-          { name: "One drawing to judge our work", format: "PDF", free: true },
-          { name: "Complete 3D model", format: "SOLIDWORKS, STEP", free: false },
-          { name: "Parts list", format: "PDF, Excel", free: false },
-          { name: "How we designed it", format: "Video", free: false },
+          { name: "31 drawing sheets, and one PDF with all of them", format: "PDF, DWG", free: false },
+          { name: "Complete 3D model, and one file for each of the 57 parts", format: "STEP", free: false },
+          { name: "Calculation report, 4 pages", format: "PDF", free: false },
+          { name: "Parts list", format: "CSV", free: false },
+          { name: "Safety sheet, model check and licence", format: "Markdown", free: false },
+          { name: "15 pictures of the 3D model", format: "PNG", free: false },
+          { name: "Film in English and in French, and a turning view", format: "MP4", free: false },
+          { name: "Interactive 3D model, opens in a browser", format: "HTML", free: false },
         ],
         programs: [
-          "The STEP model opens in most CAD programs, free ones included.",
-          "The SOLIDWORKS files need SOLIDWORKS 2021 or newer.",
+          "The STEP model opens in most CAD programs, SOLIDWORKS and free ones included.",
+          "The DWG drawings open in AutoCAD and most CAD programs.",
           "The PDF drawings open on any phone or computer.",
+          "The pack is one ZIP file of 70 MB.",
         ],
-        figures: [{ label: "Size, cover open", value: "1.7 × 1.7 × 2.1 m" }],
+        figures: [
+          { label: "Motor", value: "2.2 kW" },
+          { label: "Rotor speed, calculated", value: "459 rpm" },
+          { label: "Length × width × height, closed", value: "1.67 × 1.16 × 1.45 m" },
+          { label: "Mass, from the 3D model", value: "243 kg" },
+          { label: "Output in kg per hour", value: "not measured yet" },
+        ],
       },
       "pedal-power-charger": {
         name: "Pedal-power phone charger",

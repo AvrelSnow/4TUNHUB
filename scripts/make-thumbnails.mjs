@@ -25,7 +25,7 @@ const targets = [
   // The catalog: the machines' 3D pictures.
   join(ROOT, "projects", "pedal-11.webp"),
   join(ROOT, "projects", "wheelbarrow-5.webp"),
-  ...["front", "back", "inside", "open"].map((f) => join(ROOT, "..", "3d", "beans-unwrapping-machine", `${f}.webp`)),
+  ...["front", "turn", "cover-open", "parts", "drive", "outlet"].map((f) => join(ROOT, "..", "3d", "beans-unwrapping-machine", `${f}.webp`)),
 ];
 
 let before = 0;

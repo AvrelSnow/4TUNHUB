@@ -112,7 +112,7 @@ const fr: Dictionary = {
     catalog: {
       eyebrow: "Catalogue",
       title: "Nos machines, en fichiers prêts à construire.",
-      body: "Voyez nos machines en 3D et ce qu'un pack contiendra. Nos ebooks arrivent.",
+      body: "Voyez nos machines en 3D et ce qu'un pack contiendra. Nos ressources arrivent, ebooks compris.",
       cta: "Voir le catalogue",
     },
 
@@ -357,26 +357,28 @@ const fr: Dictionary = {
       "beans-unwrapping-machine": {
         title: "Machine à décortiquer les haricots",
         outcome:
-          "Une machine automatisée à poulie double gorge pour petits agriculteurs — portable, entretenable localement et conçue pour un rendement de plus de 70 % avec un effort minimal.",
-        lead: "Une machine portable pour petits agriculteurs, entretenable sur place.",
+          "Une machine qui ouvre les gousses de haricots secs et chasse les cosses par soufflage. Construite en 2023, puis vérifiée pièce par pièce et reconçue en 2026.",
+        lead:
+          "Elle ouvre les gousses de haricots secs et chasse les cosses par soufflage. Construite en 2023, reconçue en 2026.",
         headlines: [
           "À Maroua, les haricots se décortiquaient à la main.",
-          "Des lames réglées pour décortiquer sans casser les grains.",
-          "Construite et entretenue là où elle est nécessaire.",
+          "Trois ans plus tard, j'ai vérifié ma propre conception, pièce par pièce.",
+          "Reconçue et dessinée. Prochaine étape : la construire.",
         ],
         facts: [
-          { label: "Rendement visé", value: "70 %+" },
-          { label: "Espacement des lames", value: "5 cm" },
-          { label: "Une lame tous les", value: "120°" },
-          { label: "Conçue pour", value: "Petits agriculteurs" },
+          { label: "Moteur", value: "2,2 kW" },
+          { label: "Vitesse du rotor", value: "459 tr/min" },
+          { label: "Longueur × largeur × hauteur", value: "1,67 × 1,16 × 1,45 m" },
+          { label: "Statut", value: "Reconçue, pas encore construite" },
         ],
         problem:
-          "Lors d'une visite à Maroua, dans le nord du Cameroun, j'ai vu des agriculteurs décortiquer les haricots entièrement à la main — un travail lent et éprouvant qui bridait leur production. Les machines pour le faire étaient soit indisponibles localement, soit inabordables pour les petites et moyennes exploitations. Toute vraie solution devait convenir à l'Afrique centrale rurale : matériaux limités, pas de maintenance spécialisée, portabilité entre communautés dispersées — tout en atteignant plus de 70 % de rendement, en réduisant l'effort et en respectant l'hygiène et la sécurité, à budget serré.",
+          "À Maroua, dans le nord du Cameroun, j'ai vu des agriculteurs ouvrir les haricots secs à la main, ou les battre au pilon dans un sac. C'est un travail lent et pénible. Les machines pour le faire n'existaient pas sur place, ou coûtaient trop cher pour un petit producteur. La nôtre devait utiliser des matériaux disponibles localement et rester simple à réparer. L'objectif : un rendement de plus de 70 %.",
         approach:
-          "J'ai construit des configurations de prototype concurrentes avant de trancher, en choisissant la conception finale selon la disponibilité des matériaux et la fabricabilité. Des lames à dimensions variables à intervalles de 120° et 5 cm d'espacement ont été réglées — vitesse de rotation contre couple moteur — pour décortiquer sans casser les grains, avec une poulie double gorge répartissant l'entraînement entre moteur, arbre et ventilateur. Le moteur de 1,1 kW prévu étant indisponible, j'ai adapté la conception à un modèle alternatif sans céder sur les objectifs, et équilibré l'épaisseur d'acier face au poids pour la portabilité.",
+          "J'ai travaillé sur la première machine avec Nepitimbaye, Grace et Tatsinda. En 2026, j'ai repris son modèle 3D et vérifié chaque pièce. Deux nervures du couvercle gênaient les lames, de 23 mm. L'arbre du ventilateur n'avait pas de paliers. Les courroies n'avaient pas de carter dans le modèle. Le bord de la cuve était à 1,38 m, trop haut pour charger sans effort. Dans la nouvelle version, les nervures passent entre les lames, l'arbre du ventilateur tourne dans deux paliers, et il y a un carter, un contact de sécurité sur le couvercle et un arrêt d'urgence. La machine est plus basse de 30 cm. Le moteur est plus puissant et le rotor tourne à 459 tr/min : le bout des lames avance à 14,4 m/s.",
         results:
-          "Une machine qui atteint ses objectifs de performance et peut réellement être construite et entretenue là où elle est nécessaire. Travailler avec Nepitimbaye, Grace et Tatsinda m'a montré que l'ingénierie en milieu contraint doit absorber l'imprévu — et que préparer ses coéquipiers par un accompagnement patient vaut mieux que tout porter seul.",
-        videoNote: "L'animation d'origine du projet. Les textes à l'écran sont en anglais.",
+          "La nouvelle version est complète en 3D, avec 31 feuilles de plans. Dans le modèle, rien ne se touche quand le rotor tourne ou quand le couvercle s'ouvre. Les vitesses et les dimensions principales sont calculées. Cette version n'est pas encore construite ni essayée. Deux points passent d'abord : la force des gousses sur les lames, et la fixation du carter. La photo montre la machine de 2023.",
+        videoNote:
+          "La machine reconçue, au ralenti. Musique : « Inspired », Kevin MacLeod (incompetech.com), CC BY 4.0, raccourcie.",
         ctaTitle: "Vous voulez les plans ?",
         ctaBody:
           "Les plans 2D ne sont pas publiés ici. Si vous les voulez, écrivez-moi directement et nous conviendrons du paiement.",
@@ -422,12 +424,10 @@ const fr: Dictionary = {
       "banana-2": "Essais de coupe à quatre angles de lame",
       "banana-3": "Comment la puissance arrive au disque à lames",
       "braking-1": "Le triangle de frein CC3300-AC, après le trajet Douala–Yaoundé",
-      "beans-8": "Modèle 3D : la machine, ouverte",
-      "beans-9": "Modèle 3D : l'arbre et ses lames",
-      "beans-13": "Modèle 3D : la machine vue de face, couvercle ouvert",
-      "beans-14": "Modèle 3D : dans le tambour, l'arbre et ses lames",
-      "beans-15": "Modèle 3D : le côté de l'entraînement, poulies, courroies et moteur",
-      "beans-hero": "La machine construite",
+      "beans-13": "Modèle 3D : le couvercle ouvert, avec le rotor à l'intérieur",
+      "beans-14": "Modèle 3D : le rotor, ses 30 lames et ses 3 palettes",
+      "beans-15": "Modèle 3D : la transmission par courroies, carter retiré",
+      "beans-hero": "La machine construite en 2023, avant la nouvelle conception",
     },
     galleries: {
       "helical-gear-reducer": [
@@ -469,14 +469,16 @@ const fr: Dictionary = {
         "Poids total sur le support : cycliste de 100 kg et vélo de 10 kg",
       ],
       "beans-unwrapping-machine": [
-        "Plan explicatif — implantation et assemblage des composants",
-        "Plan explicatif — transmission de puissance et arbre",
-        "Schéma cinématique de l'entraînement",
-        "Schéma cinématique — légende des composants",
-        "Assemblage CAO 3D — autre perspective",
-        "Assemblage CAO 3D — vue en perspective",
-        "Assemblage CAO 3D de l'arbre — autre perspective",
-        "Résultats des tests de performance et de validation",
+        "Modèle 3D : le côté où sortent la paille et les haricots",
+        "Modèle 3D : la sortie des haricots",
+        "Modèle 3D : le ventilateur et son arbre",
+        "Modèle 3D : la cuve, ses tiges fixes et sa grille",
+        "Modèle 3D : le couvercle",
+        "Les variétés de haricots trouvées autour de Maroua",
+        "Comment on ouvrait les gousses avant : à la main, ou battues dans un sac",
+        "Schéma cinématique de la première machine",
+        "Légende du schéma cinématique",
+        "Essai sur table de 2023 : la charge qui fend une gousse sèche",
       ],
     },
   },
@@ -1465,21 +1467,21 @@ const fr: Dictionary = {
 
   catalog: {
     title: "Catalogue",
-    intro: "Les fichiers de nos machines, et nos ebooks à venir.",
+    intro: "Les fichiers de nos machines, et nos ressources à venir.",
     machines: "Machines",
-    ebooks: "Ebooks",
+    resources: "Ressources",
     soon: "Bientôt disponible",
     machineKind: "Pack machine",
     see3d: "Tourner en 3D",
     seeProject: "Voir le projet",
-    ebook: {
-      title: "Les ebooks 4TUNHub",
-      body: "Des guides pratiques de CAO, de simulation par éléments finis et de conception pour la fabrication, tirés de notre propre travail.",
+    resource: {
+      title: "Les ressources 4TUNHub",
+      body: "Des ebooks et d'autres ressources pratiques de CAO, de simulation par éléments finis et de conception pour la fabrication, tirés de notre propre travail.",
     },
     product: {
       back: "Catalogue",
       onePayment: "Un seul paiement pour tout le pack.",
-      project: "Voir comment elle a été conçue et construite",
+      project: "Voir comment elle a été conçue",
       filesTitle: "Ce que le pack contiendra",
       locked: "Dans le pack",
       sample: "Gratuit, bientôt",
@@ -1497,26 +1499,44 @@ const fr: Dictionary = {
       failed: "Le modèle 3D n'a pas pu démarrer sur cet appareil.",
       open: "Ouvrir", close: "Fermer", stop: "Arrêter", turn: "Tourner", zoomIn: "Agrandir", zoomOut: "Réduire",
       playFilm: "Lancer l'animation", stopFilm: "Arrêter l'animation",
-      model: "Modèle 3D", film: "Animation : la machine tourne et s'ouvre en ses pièces", views: "Vues de la machine",
+      model: "Modèle 3D", film: "Animation : la machine fait un tour", views: "Vues de la machine",
     },
     items: {
       "beans-unwrapping-machine": {
         name: "Machine à décortiquer les haricots",
-        lead: "Le pack complet d'une machine pour petits agriculteurs : les fichiers pour l'étudier, la modifier et la construire.",
-        pictures: ["Modèle 3D : vue de derrière", "Modèle 3D : l'arbre et ses lames", "Modèle 3D : la machine ouverte en ses pièces"],
+        lead:
+          "Le pack complet d'une machine pour petits agriculteurs : les fichiers pour l'étudier, la modifier et la construire.",
+        note:
+          "La première machine a été construite en 2023. Ce pack contient la nouvelle version de 2026 : conçue et calculée, pas encore construite ni essayée. La soudure au pied des lames de 8 mm doit être renforcée avant la construction ; la note de calcul explique comment. Pas dans le pack : fichiers SOLIDWORKS, schéma électrique, prix des pièces, plans en français.",
+        pictures: [
+          "Modèle 3D : le couvercle ouvert, avec le rotor à l'intérieur",
+          "Modèle 3D : la machine ouverte en ses pièces",
+          "Modèle 3D : les courroies, carter enlevé",
+          "Modèle 3D : la sortie des haricots",
+        ],
         files: [
-          { name: "Tous les plans 2D", format: "PDF, DWG", free: false },
-          { name: "Un plan pour juger notre travail", format: "PDF", free: true },
-          { name: "Le modèle 3D complet", format: "SOLIDWORKS, STEP", free: false },
-          { name: "La liste des pièces", format: "PDF, Excel", free: false },
-          { name: "Comment nous l'avons conçue", format: "Vidéo", free: false },
+          { name: "31 feuilles de plans, et un PDF qui les réunit (en anglais)", format: "PDF, DWG", free: false },
+          { name: "Le modèle 3D complet, et un fichier pour chacune des 57 pièces", format: "STEP", free: false },
+          { name: "La note de calcul, 4 pages (en anglais)", format: "PDF", free: false },
+          { name: "La liste des pièces (en anglais)", format: "CSV", free: false },
+          { name: "Fiche de sécurité, contrôle du modèle (en anglais) et licence", format: "Markdown", free: false },
+          { name: "15 images du modèle 3D", format: "PNG", free: false },
+          { name: "Le film en français et en anglais, et une vue tournante", format: "MP4", free: false },
+          { name: "Le modèle 3D interactif, dans un navigateur", format: "HTML", free: false },
         ],
         programs: [
-          "Le modèle STEP s'ouvre dans la plupart des logiciels de CAO, même gratuits.",
-          "Les fichiers SOLIDWORKS demandent SOLIDWORKS 2021 ou plus récent.",
+          "Le modèle STEP s'ouvre dans la plupart des logiciels de CAO, SOLIDWORKS et logiciels gratuits compris.",
+          "Les plans DWG s'ouvrent dans AutoCAD et la plupart des logiciels de CAO.",
           "Les plans PDF s'ouvrent sur tout téléphone ou ordinateur.",
+          "Le pack est un seul fichier ZIP de 70 Mo.",
         ],
-        figures: [{ label: "Dimensions, couvercle ouvert", value: "1,7 × 1,7 × 2,1 m" }],
+        figures: [
+          { label: "Moteur", value: "2,2 kW" },
+          { label: "Vitesse du rotor, calculée", value: "459 tr/min" },
+          { label: "Longueur × largeur × hauteur, fermée", value: "1,67 × 1,16 × 1,45 m" },
+          { label: "Masse, d'après le modèle 3D", value: "243 kg" },
+          { label: "Débit en kg par heure", value: "pas encore mesuré" },
+        ],
       },
       "pedal-power-charger": {
         name: "Chargeur de téléphone à pédales",

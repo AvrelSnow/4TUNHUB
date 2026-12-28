@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return { title: t.title, description: t.intro, alternates: { canonical: `/${locale}${CATALOG}` } };
 }
 
-/** Our machines, then our ebooks to come, every item on the same white ground. */
+/** Our machines, then our resources to come (ebooks included), every item on the same white ground. */
 export default async function CatalogPage({ params }: Params) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -63,7 +63,7 @@ export default async function CatalogPage({ params }: Params) {
             })}
           </ul>
 
-          <h2 className="mt-16 text-display-sm text-foreground sm:mt-20">{t.ebooks}</h2>
+          <h2 className="mt-16 text-display-sm text-foreground sm:mt-20">{t.resources}</h2>
           <div className="mt-8 grid items-center gap-x-5 overflow-hidden rounded-3xl bg-surface-2 sm:grid-cols-2 lg:grid-cols-3">
             {/* Blank covers: no title is announced before its book exists. */}
             <div aria-hidden="true" className="relative flex h-64 items-center justify-center">
@@ -75,9 +75,9 @@ export default async function CatalogPage({ params }: Params) {
               </span>
             </div>
             <div className="p-7 pt-0 sm:py-10 lg:col-span-2">
-              <h3 className="text-headline text-foreground">{t.ebook.title}</h3>
+              <h3 className="text-headline text-foreground">{t.resource.title}</h3>
               <p className="mt-2 text-muted">{t.soon}</p>
-              <p className="mt-4 max-w-xl text-muted">{t.ebook.body}</p>
+              <p className="mt-4 max-w-xl text-muted">{t.resource.body}</p>
             </div>
           </div>
         </Container>
