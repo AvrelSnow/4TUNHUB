@@ -22,7 +22,7 @@ export function Testimonials({ t }: { t: Dictionary["home"]["testimonials"] }) {
   const solo = testimonials.length === 1;
 
   return (
-    <section className="bg-surface py-24 sm:py-32">
+    <section className="band-soft-out py-24 sm:py-32">
       <Container>
         <SectionHeader eyebrow={t.eyebrow} title={t.title} centered />
 

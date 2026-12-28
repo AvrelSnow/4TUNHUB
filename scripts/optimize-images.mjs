@@ -71,9 +71,6 @@ const JOBS = [
   [PORTFOLIO, "Bur-Explanation-2.png", "projects/beans-2.webp", 1300, { q: 82 }],
   [PORTFOLIO, "Kinematic-diagram-of-the-Bur.png", "projects/beans-3.webp", 1200, { q: 80 }],
   [PORTFOLIO, "Legend-of-the-Bur.png", "projects/beans-4.webp", 1000, { q: 82 }],
-  [PORTFOLIO, "BUR-Render-2.jpg", "projects/beans-7.webp", 1200, { q: 80 }],
-  [PORTFOLIO, "BUR-Render-1.jpg", "projects/beans-8.webp", 1200, { q: 80 }],
-  [PORTFOLIO, "BUR-Render-3.jpg", "projects/beans-9.webp", 1200, { q: 80 }],
   [PORTFOLIO, "Bur-test-and-validation.png", "projects/beans-10.webp", 1300, { q: 82 }],
 
   // --- Affiliate logos (real marks only, full colour, trimmed to content) ---

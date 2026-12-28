@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
-import { Badge } from "@/components/ui/Badge";
+import { ArrowLink } from "@/components/ui/ArrowLink";
 import { HomeBoard } from "@/components/practice/HomeBoard";
 import { ProgressTools } from "@/components/practice/ProgressTools";
-import { CourseBar } from "@/components/trail/CourseBar";
+import { Tally } from "@/components/trail/Tally";
 import { Trail, type TrailUnitView } from "@/components/trail/Trail";
-import { COURSE, GLYPH, TOPIC } from "@/components/trail/icons";
+import { GLYPH, TOPIC } from "@/components/trail/icons";
 import {
   BRACKET_ID,
   GROUPS,
   PRACTICE_ROOT,
-  challengeIds,
   challengePath,
   summaries,
   warmupPath,
   warmupUnits,
 } from "@/lib/practice/data";
 import { PATH_ROOT, assembly, lessonPath, pathIn } from "@/lib/engineering-thinking";
+import { fmt } from "@/lib/fmt";
+import { firstQuestion, pathPages } from "@/lib/path-pages";
 import { WARMUP_AFTER, layout, route } from "@/lib/trail";
 import { screenCount } from "@/lib/lesson-screens";
 import { isLocale } from "@/lib/i18n/config";
@@ -34,21 +34,6 @@ type Params = { params: Promise<{ locale: string }> };
 /** The check ids in a lesson's markup. */
 const checksIn = (steps: string[]) =>
   Array.from(steps.join("").matchAll(/data-check="([^"]+)"/g), (m) => m[1]);
-
-/** The band a typed-number check accepts, from the lesson that asks it. */
-function band(lesson: string, id: string) {
-  const found = pathIn("en").lessons[lesson].steps
-    .join("")
-    .match(new RegExp(`data-check="${id}" data-lo="([^"]+)" data-hi="([^"]+)"`));
-  if (!found) throw new Error(`The first-visit question's check "${id}" is gone from the lesson "${lesson}"`);
-  return { id, lo: Number(found[1]), hi: Number(found[2]) };
-}
-
-// The home board's first-visit question restates this check: an 18 kg mass.
-const TASTER = { lesson: "kilogram", check: "kilogram_faded" };
-
-const fmt = (text: string, vars: Record<string, string | number>) =>
-  text.replace(/\{(\w+)\}/g, (m, k: string) => (vars[k] != null ? String(vars[k]) : m));
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
@@ -75,16 +60,6 @@ export default async function PathPage({ params }: Params) {
     path.cards.flatMap((c) => c.lessons.map((l) => [l.id, localizeHref(locale, lessonPath(l.id))])),
   );
 
-  const lessons = path.cards.flatMap((c) =>
-    c.open
-      ? c.lessons.map((l) => ({
-          id: l.id,
-          title: l.title,
-          href: hrefs[l.id],
-          parts: screenCount(l.id, path.lessons[l.id].steps.length),
-        }))
-      : [],
-  );
   const markCards = path.cards
     .filter((c) => c.kind === "card")
     .map((c) => ({
@@ -155,68 +130,44 @@ export default async function PathPage({ params }: Params) {
   ];
   const placed = layout(units);
   return (
-    <section className="pt-12 pb-24 sm:pt-16">
-      <Container className="max-w-3xl">
-        <CourseBar
-          courses={[
-            { id: "et", icon: COURSE.et, open: true },
-            { id: "gdt", icon: COURSE.gdt, open: false },
-            { id: "sw", icon: COURSE.sw, open: false },
-          ]}
-          glyph={{ flame: GLYPH.flame, bolt: GLYPH.bolt }}
-          t={t.courses}
-        />
-        <div className="mb-10">
-          <HomeBoard
-            lessons={lessons}
-            warmups={Object.fromEntries(
-              warmupUnits(locale).map((u) => [
-                u.id,
-                { title: u.title, href: localizeHref(locale, warmupPath(u.id)), parts: u.steps.length },
-              ]),
-            )}
-            challenges={Object.fromEntries(
-              challengeIds.map((id) => [
-                id,
-                { title: names[id].title, href: localizeHref(locale, challengePath(id)) },
-              ]),
-            )}
-            cards={markCards}
-            bracketId={BRACKET_ID}
-            allReadHref="#trail"
-            assembly={assembly}
-            taster={band(TASTER.lesson, TASTER.check)}
-            lang={locale}
-            t={dict.board}
-            check={dict.path.check}
-          />
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <p className="eyebrow">{t.eyebrow}</p>
-          <Badge variant="amber">{t.free}</Badge>
-        </div>
-        <h1 className="mt-3 text-display-sm text-foreground">{t.title}</h1>
-        <p className="mt-3 text-lead text-foreground">{t.tagline}</p>
-        <p className="mt-4 max-w-xl text-lead text-muted">{t.intro}</p>
-        <p className="readout mt-3">{tt.device}</p>
-
-        <div className="mt-8 grid gap-3 sm:grid-cols-2">
-          {[
-            { title: t.need, items: path.need },
-            { title: t.able, items: path.able },
-          ].map((b) => (
-            <div key={b.title} className="rounded-2xl bg-surface p-5">
-              <h2 className="text-sm font-semibold text-muted">{b.title}</h2>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-foreground">
-                {b.items.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
+    <section className="pt-8 pb-20 sm:pt-12 sm:pb-28">
+      <Container>
+        {/* What to do now on the left, the whole path in its window on the
+            right; on a phone, one after the other. */}
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:gap-16">
+          <div className="lg:sticky lg:top-24">
+            <h1 className="text-display-sm text-foreground">{t.title}</h1>
+            <Tally glyph={{ flame: GLYPH.flame, bolt: GLYPH.bolt }} t={t.courses} />
+            <p className="mt-3 max-w-xl text-lead text-muted">{t.intro}</p>
+            <div className="mt-6">
+              <HomeBoard
+                pages={pathPages(locale)}
+                cards={markCards}
+                bracketId={BRACKET_ID}
+                allReadHref="#trail"
+                assembly={assembly}
+                question={firstQuestion()}
+                lang={locale}
+                t={dict.board}
+                check={dict.path.check}
+              />
             </div>
-          ))}
-        </div>
-
-        <div className="mt-10">
+            <div className="mt-6 divide-y divide-border border-y border-border">
+              {[
+                { title: t.need, items: path.need },
+                { title: t.able, items: path.able },
+              ].map((b) => (
+                <details key={b.title} className="fold">
+                  <summary>{b.title}</summary>
+                  <ul className="list-disc space-y-1.5 pb-5 pl-5 text-muted">
+                    {b.items.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                </details>
+              ))}
+            </div>
+          </div>
           <Trail
             units={units}
             layout={placed}
@@ -227,15 +178,23 @@ export default async function PathPage({ params }: Params) {
           />
         </div>
 
-        <Link href={localizeHref(locale, PRACTICE_ROOT)} className="trail-extra mt-8">
-          <span className="xn">{GLYPH.wrench}</span>
-          <span className="min-w-0 flex-1">
-            <span className="block font-semibold text-foreground">{tt.more}</span>
-            <span className="readout">{fmt(tt.challenges, { n: GROUPS.calculator.length + GROUPS.cad.length })}</span>
-          </span>
-          <span aria-hidden="true" className="text-xl text-muted">→</span>
-        </Link>
-        <ProgressTools t={dict.board.keep} />
+        <div className="mt-14 grid gap-5 sm:mt-20 lg:grid-cols-3">
+          <div className="rounded-2xl bg-surface p-6 sm:p-7">
+            <h2 className="text-headline text-foreground">{tt.more}</h2>
+            <p className="mt-2 text-muted">{tt.moreBody}</p>
+            <ArrowLink href={localizeHref(locale, PRACTICE_ROOT)} className="mt-3 min-h-11">
+              {fmt(tt.challenges, { n: GROUPS.calculator.length + GROUPS.cad.length })}
+            </ArrowLink>
+          </div>
+          <ProgressTools t={dict.board.keep} />
+          <div className="rounded-2xl bg-surface p-6 sm:p-7">
+            <h2 className="text-headline text-foreground">{t.courses.othersTitle}</h2>
+            <p className="mt-2 text-muted">{t.courses.othersBody}</p>
+            <ArrowLink href={localizeHref(locale, "/waitlist?track=academy")} className="mt-3 min-h-11">
+              {t.courses.othersCta}
+            </ArrowLink>
+          </div>
+        </div>
       </Container>
     </section>
   );

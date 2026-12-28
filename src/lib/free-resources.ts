@@ -8,9 +8,8 @@
  *  - Every entry links to the owner's own page.
  *  - `checked` is the date the page was last opened and read. A free offer
  *    can end, so re-open the links before each release.
- *  - The words about each resource are English, as the resources are; the
- *    page around them is bilingual. `lang` says what the resource itself is
- *    taught in.
+ *  - What we say about each resource is in both languages. `lang` says what
+ *    the resource itself is taught in.
  *  - The long working list, with what was and was not verified, is in
  *    docs/free-resources.md.
  */
@@ -20,7 +19,10 @@ export const FREE_RESOURCES_PATH = "/academy/free-resources";
 export type Cost = "free" | "account" | "audit";
 
 export type FreeResource = {
+  /** As its owner writes it. */
   name: string;
+  /** Our own pages have a French name. */
+  nameFr?: string;
   by: string;
   url: string;
   /** True for a path on this site, so the page localises it. */
@@ -28,18 +30,9 @@ export type FreeResource = {
   cost: Cost;
   lang: "en" | "fr" | "both";
   note: string;
-  /** The note in French, for the cards a French reader is most likely to need. */
-  noteFr?: string;
+  noteFr: string;
   /** Page opened and read on this date (YYYY-MM-DD). Omitted = not opened. */
   checked?: string;
-  /**
-   * A picture of what is behind the link, under /public/images/previews.
-   * Always a file of ours: the CSP allows no image from elsewhere, and a
-   * third-party image would tell that third party who is reading. It is a
-   * crop of the cover (a PDF's first page, a video's thumbnail) shown small,
-   * next to the link to the owner's own page. Only some cards have one.
-   */
-  preview?: string;
   /** Short facts that read the same in English and French, and were checked: "PDF · 80 pages". */
   facts?: string[];
 };
@@ -80,6 +73,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "free",
         lang: "en",
         note: "The user group's own CSWA exam-prep session: what the exam asks, and how to approach CAD design and additive manufacturing questions.",
+        noteFr: "La séance du groupe pour préparer le CSWA : ce que l'examen demande, et comment aborder les questions de CAO et de fabrication additive.",
       },
       {
         name: "Practice problems database",
@@ -88,6 +82,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "free",
         lang: "en",
         note: "Ready-to-use CAD exercises aimed at the CSWA and CSWP exams.",
+        noteFr: "Des exercices de CAO prêts à l'emploi, pensés pour les examens CSWA et CSWP.",
       },
       {
         name: "CSWA practice exam walk-through",
@@ -95,8 +90,8 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         url: "https://www.youtube.com/watch?v=XdWYW4HOLT4",
         cost: "free",
         lang: "en",
-        preview: "/images/previews/cswa-walkthrough.webp",
         note: "The education team goes through the sample test: its structure and sample questions.",
+        noteFr: "L'équipe éducation parcourt l'examen d'exemple : sa structure et des questions types.",
       },
     ],
   },
@@ -119,7 +114,6 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         url: "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/techniques/3787/3787-tolerancement-gps.pdf",
         cost: "free",
         lang: "fr",
-        preview: "/images/previews/eduscol-gps.webp",
         facts: ["PDF · 80 pages"],
         note: "An 80-page teaching document from the French education ministry: the ISO GPS concept, dimensional and geometric tolerances, and reading and writing exercises. The best French answer to GD&T.",
         noteFr: "Un document pédagogique de 80 pages de l'Éducation nationale : le concept GPS, les tolérances dimensionnelles et géométriques, et des exercices de lecture et d'écriture de spécifications. La meilleure réponse française au GD&T.",
@@ -131,7 +125,6 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         url: "https://pro.univ-lille.fr/fileadmin/user_upload/pages_pros/michael_baudoin/Cours_compressed.pdf",
         cost: "free",
         lang: "fr",
-        preview: "/images/previews/lille-mecanique.webp",
         facts: ["PDF · 71 pages"],
         note: "University lecture notes in French: statics (the equilibrium of forces) and dynamics. A PDF from the university's own staff pages. Read it beside our Engineering Thinking path.",
         noteFr: "Des notes de cours universitaires en français : la statique (l'équilibre des forces) et la dynamique. Un PDF hébergé par l'université. À lire avec notre parcours « Raisonner en ingénieur ».",
@@ -173,13 +166,14 @@ export const freeResourceGroups: FreeResourceGroup[] = [
     items: [
       {
         name: "The 4TUNHub YouTube videos",
+        nameFr: "Les vidéos YouTube de 4TUNHub",
         by: "4TUNHub",
         url: "/academy/youtube",
         internal: true,
         cost: "free",
         lang: "en",
-        preview: "/images/previews/youtube-library.webp",
         note: "Every tutorial from the @4TUNHUB channel, in order, with the keyword decks and model files used on camera. Start here.",
+        noteFr: "Tous les tutoriels de la chaîne @4TUNHUB, dans l'ordre, avec les fichiers keyword et les modèles utilisés à l'écran. Commencez ici.",
       },
       {
         name: "LS-PrePost",
@@ -188,6 +182,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "free",
         lang: "en",
         note: "The free pre- and post-processor every 4TUNHUB tutorial uses. The LS-DYNA solver itself needs a licence.",
+        noteFr: "Le pré- et post-processeur gratuit utilisé dans tous les tutoriels 4TUNHUB. Le solveur LS-DYNA, lui, demande une licence.",
       },
       {
         name: "LS-DYNA tutorials",
@@ -196,6 +191,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "free",
         lang: "en",
         note: "Getting started, contact modelling, the user's guide, and a suite for explicit and implicit analysis in LS-PrePost.",
+        noteFr: "Premiers pas, modélisation des contacts, guide de l'utilisateur, et une série sur l'analyse explicite et implicite dans LS-PrePost.",
         checked: "2026-11-19",
       },
       {
@@ -205,6 +201,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "free",
         lang: "en",
         note: "The examples manual, theory and database manuals. Heavy reading, the real reference.",
+        noteFr: "Le manuel d'exemples, le manuel théorique et celui des bases de données. Une lecture lourde, mais la vraie référence.",
       },
       {
         name: "Ansys Innovation Courses",
@@ -213,6 +210,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "account",
         lang: "en",
         note: "Free, self-paced courses with videos, homework and quizzes: solid mechanics, strain, bolted joints, fluids.",
+        noteFr: "Des cours gratuits à suivre à son rythme, avec vidéos, exercices et quiz : mécanique des solides, déformation, assemblages boulonnés, fluides.",
         checked: "2026-11-19",
       },
       {
@@ -222,6 +220,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "free",
         lang: "en",
         note: "Workbench simulation software for verified students, limited to 128K nodes or elements for structural models. LS-DYNA is not part of it.",
+        noteFr: "Le logiciel de simulation Workbench pour les étudiants vérifiés, limité à 128 000 nœuds ou éléments pour les modèles de structure. LS-DYNA n'en fait pas partie.",
         checked: "2026-11-19",
       },
       {
@@ -231,6 +230,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "account",
         lang: "en",
         note: "Search thousands of answered questions, or ask your own.",
+        noteFr: "Cherchez parmi des milliers de questions déjà résolues, ou posez la vôtre.",
         checked: "2026-11-19",
       },
       {
@@ -240,6 +240,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "free",
         lang: "en",
         note: "Two free self-paced eCornell courses (FEA with Ansys Mechanical, CFD with Ansys Fluent) and worked tutorials from Cornell classes.",
+        noteFr: "Deux cours eCornell gratuits à suivre à son rythme (éléments finis avec Ansys Mechanical, fluides avec Ansys Fluent) et des tutoriels résolus tirés des cours de Cornell.",
         checked: "2026-11-19",
       },
       {
@@ -249,6 +250,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "free",
         lang: "en",
         note: "Full video lectures on the theory behind the solver.",
+        noteFr: "Un cours complet en vidéo sur la théorie derrière le solveur.",
       },
     ],
   },
@@ -257,12 +259,12 @@ export const freeResourceGroups: FreeResourceGroup[] = [
     items: [
       {
         name: "Engineering Thinking",
+        nameFr: "Raisonner en ingénieur",
         by: "4TUNHub Lab",
         url: "/academy/engineering-thinking",
         internal: true,
         cost: "free",
         lang: "both",
-        preview: "/images/previews/engineering-thinking.webp",
         note: "Our own path: thirteen short lessons from a hanging load to a force and a bending moment, then a steel plate sized for strength and stiffness. A check at every step, no account. In English and in French.",
         noteFr: "Notre propre parcours : treize leçons courtes, d'une charge suspendue jusqu'à la force et au moment de flexion, puis une plaque d'acier dimensionnée en résistance et en rigidité. Un exercice à chaque étape, sans compte. En français et en anglais.",
       },
@@ -273,6 +275,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "free",
         lang: "en",
         note: "Start with Mechanics and Materials, Engineering Dynamics and Thermodynamics. Notes, exams and video lectures, openly licensed; the lectures are also on MIT's YouTube channel.",
+        noteFr: "Commencez par Mechanics and Materials, Engineering Dynamics et Thermodynamics. Notes, examens et cours en vidéo, sous licence libre ; les cours sont aussi sur la chaîne YouTube du MIT.",
       },
       {
         name: "Open textbooks: OpenStax and LibreTexts",
@@ -281,6 +284,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "free",
         lang: "en",
         note: "Free peer-reviewed textbooks, among them University Physics (mechanics, thermodynamics, waves). LibreTexts (libretexts.org) adds open engineering texts such as Mechanics of Materials.",
+        noteFr: "Des manuels gratuits relus par des pairs, dont University Physics (mécanique, thermodynamique, ondes). LibreTexts (libretexts.org) ajoute des manuels d'ingénierie libres comme Mechanics of Materials.",
         checked: "2026-11-19",
       },
     ],
@@ -295,6 +299,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "account",
         lang: "en",
         note: "A real free beginner course (individual licence): drawing sheets, orthographic projection, sections, dimensioning, tolerances and fits, and an introduction to GD&T. Needs an account.",
+        noteFr: "Un vrai cours gratuit pour débuter (licence individuelle) : formats de plan, projection orthogonale, coupes, cotation, tolérances et ajustements, et une introduction au GD&T. Demande un compte.",
       },
       {
         name: "GD&T Basics",
@@ -303,6 +308,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "free",
         lang: "en",
         note: "Free articles and training on geometric dimensioning and tolerancing.",
+        noteFr: "Des articles et des formations gratuits sur la cotation et le tolérancement géométriques.",
       },
       {
         name: "GD&T basics",
@@ -311,6 +317,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "free",
         lang: "en",
         note: "Symbols, rules and practical applications in one readable guide.",
+        noteFr: "Les symboles, les règles et des applications pratiques dans un seul guide facile à lire.",
       },
     ],
   },
@@ -324,6 +331,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "account",
         lang: "en",
         note: "Official training for the browser-based CAD system.",
+        noteFr: "La formation officielle du logiciel de CAO qui fonctionne dans le navigateur.",
       },
       {
         name: "Onshape for students",
@@ -332,6 +340,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "free",
         lang: "en",
         note: "A free, private Education plan for students and educators. The separate Free plan is non-commercial and every document is public.",
+        noteFr: "Une offre Éducation gratuite et privée pour les étudiants et les enseignants. L'offre Free, différente, est non commerciale et tous ses documents sont publics.",
         checked: "2026-11-19",
       },
       {
@@ -341,6 +350,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "free",
         lang: "en",
         note: "Open-source parametric 3D modeller. It runs offline on a modest PC.",
+        noteFr: "Un modeleur 3D paramétrique libre. Il fonctionne hors ligne, sur un PC modeste.",
       },
     ],
   },
@@ -354,6 +364,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "account",
         lang: "en",
         note: "MATLAB Onramp and short courses on Simscape, optimisation and statistics. The courses are free; a MATLAB licence is not.",
+        noteFr: "MATLAB Onramp et des cours courts sur Simscape, l'optimisation et les statistiques. Les cours sont gratuits ; la licence MATLAB ne l'est pas.",
       },
       {
         name: "CS50's Introduction to Programming with Python",
@@ -362,6 +373,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "audit",
         lang: "en",
         note: "A rigorous Python start. Free to take; the certificate is extra.",
+        noteFr: "Un départ rigoureux en Python. Gratuit à suivre ; le certificat est en supplément.",
       },
       {
         name: "Claude Academy",
@@ -370,6 +382,7 @@ export const freeResourceGroups: FreeResourceGroup[] = [
         cost: "free",
         lang: "en",
         note: "Free courses on working with Claude and AI: Claude 101, AI Fluency.",
+        noteFr: "Des cours gratuits pour travailler avec Claude et l'IA : Claude 101, AI Fluency.",
         checked: "2026-11-19",
       },
     ],

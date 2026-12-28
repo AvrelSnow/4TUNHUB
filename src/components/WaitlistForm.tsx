@@ -56,7 +56,7 @@ export function WaitlistForm({
   const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
     "[Waitlist] Sign me up",
   )}&body=${encodeURIComponent(
-    [`Email: ${v.email ?? ""}`, `Name: ${v.name ?? ""}`, `Tracks: ${(v.tracks ?? []).join(", ")}`].join("\n"),
+    [`Email: ${v.email ?? ""}`, `Tracks: ${(v.tracks ?? []).join(", ")}`].join("\n"),
   )}`;
 
   const tracksError = err(state.fieldErrors?.tracks);
@@ -68,36 +68,28 @@ export function WaitlistForm({
   return (
     <form ref={form} action={formAction} noValidate className="flex flex-col gap-8">
       <fieldset className="flex flex-col gap-3">
-        <legend className="text-sm font-medium text-foreground">{f.tracksLabel}</legend>
-        <p className="text-sm text-muted">{f.tracksHint}</p>
+        <legend className="mb-3 text-lg font-semibold tracking-tight text-foreground">{f.tracksLabel}</legend>
         <div
-          className="mt-1 grid gap-3 sm:grid-cols-2"
+          className="divide-y divide-border border-y border-border"
           data-invalid={tracksError ? "" : undefined}
           aria-describedby={tracksError ? `${groupId}-error` : undefined}
         >
           {TRACK_VALUES.map((key) => {
             const copy = f.tracks[key];
             return (
-              <label
-                key={key}
-                className={cn(
-                  "group flex cursor-pointer gap-3 rounded-2xl border border-hairline bg-surface-2 p-5",
-                  "transition-[border-color,background-color] duration-200 hover:border-subtle",
-                  "has-[:checked]:border-foreground has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-accent/15",
-                )}
-              >
+              <label key={key} className="flex cursor-pointer flex-wrap items-center gap-x-4 py-4">
                 <input
                   type="checkbox"
                   name="tracks"
                   value={key}
                   defaultChecked={ticked(key)}
-                  className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded accent-[var(--color-primary)]"
+                  className="h-5.5 w-5.5 shrink-0 cursor-pointer accent-[var(--color-foreground)]"
                 />
-                <span className="min-w-0">
-                  <span className="block font-medium text-foreground">{copy.title}</span>
-                  <span className="mt-1 block text-sm leading-6 text-muted">{copy.desc}</span>
-                  <span className="readout mt-2 block">{copy.when}</span>
+                <span className="min-w-0 flex-1 basis-3/5">
+                  <span className="block font-semibold text-foreground">{copy.title}</span>
+                  <span className="block text-sm text-muted">{copy.desc}</span>
                 </span>
+                <span className="text-sm text-muted max-sm:ml-9.5 max-sm:basis-full">{copy.when}</span>
               </label>
             );
           })}
@@ -109,29 +101,17 @@ export function WaitlistForm({
         )}
       </fieldset>
 
-      <div className="grid gap-6 sm:grid-cols-2">
-        <InputField
-          label={f.email.label}
-          name="email"
-          type="email"
-          autoComplete="email"
-          maxLength={WAITLIST_LIMITS.emailMax}
-          placeholder={f.email.placeholder}
-          defaultValue={v.email}
-          error={err(state.fieldErrors?.email)}
-          required
-        />
-        <InputField
-          label={f.name.label}
-          name="name"
-          type="text"
-          autoComplete="name"
-          maxLength={WAITLIST_LIMITS.nameMax}
-          placeholder={f.name.placeholder}
-          hint={f.name.hint}
-          defaultValue={v.name}
-        />
-      </div>
+      <InputField
+        label={f.email.label}
+        name="email"
+        type="email"
+        autoComplete="email"
+        maxLength={WAITLIST_LIMITS.emailMax}
+        placeholder={f.email.placeholder}
+        defaultValue={v.email}
+        error={err(state.fieldErrors?.email)}
+        required
+      />
 
       {/* Honeypot — off-screen, ignored by real users, filled by naive bots. */}
       <div className="sr-only" aria-hidden="true">

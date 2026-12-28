@@ -37,11 +37,11 @@ export function ProgressTools({ t }: { t: Dictionary["board"]["keep"] }) {
   };
 
   return (
-    <section aria-labelledby="keep-progress" className="mt-12 rounded-3xl bg-surface p-6">
-      <h2 id="keep-progress" className="text-xl font-semibold tracking-tight text-foreground">
+    <section aria-labelledby="keep-progress" className="rounded-2xl bg-surface p-6 sm:p-7">
+      <h2 id="keep-progress" className="text-headline text-foreground">
         {t.title}
       </h2>
-      <p className="mt-2 text-sm text-muted">{t.body}</p>
+      <p className="mt-2 text-muted">{t.body}</p>
       <div className="mt-4 flex flex-wrap gap-3">
         <Button type="button" variant="raised" onClick={save}>
           {t.save}

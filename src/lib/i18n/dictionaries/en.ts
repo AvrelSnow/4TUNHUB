@@ -70,13 +70,13 @@ const en = {
       company: "4TUNHub",
       services: "Mechanical design, FEA simulation and energy systems for your project.",
       research: "Renewable energy and applied R&D from the field.",
-      academy: "CAD and SolidWorks training, taught from machines that were built.",
+      academy: "Free lessons, SOLIDWORKS sessions, books and videos.",
       youtube: "YouTube tutorials",
       youtubeDesc: "Free LS-DYNA and simulation lessons on the 4TUNHUB channel.",
       rem: "The REM newsletter",
-      remDesc: "Renewable-energy analysis, read by 3,200+ people.",
+      remDesc: "Renewable-energy analysis, one written episode at a time.",
       aboutOrg: "About 4TUNHub",
-      aboutOrgDesc: "Why the ecosystem exists and how it works.",
+      aboutOrgDesc: "What we do, how we work, and who started it.",
       founder: "The founder",
       founderDesc: "Donfack Fortune: engineer, energy specialist, educator.",
       camrail: "CAMRAIL story",
@@ -122,14 +122,14 @@ const en = {
     /** Beside the WhatsApp button, so it names where it goes. */
     communityMore: "About the community",
 
-    academyBody: "Free lessons and exercises, one step at a time. Start with forces and moments.",
-    academyCta: "Start the path",
+    /** The machine school; its title and its button are in `academy.school`. */
+    academyBody: "The machine school: {n} short lessons and {m} proofs on a pedal-power phone charger. Free, no account.",
 
     /** The small section that presents the catalog. No price, no file list here. */
     catalog: {
       eyebrow: "Catalog",
       title: "Our machines, as files you can build from.",
-      body: "See our machines in 3D and what a pack will hold. Our ebooks are on the way.",
+      body: "See our machines in 3D and what a pack will hold.",
       cta: "See the catalog",
     },
 
@@ -140,7 +140,7 @@ const en = {
 
     pillars: {
       community:
-        "Engineers and students learning together — an open WhatsApp community, live today.",
+        "Engineers and students learning together, in an open WhatsApp group.",
       services:
         "Mechanical design, FEA simulation and renewable-energy systems for companies and teams.",
       academy:
@@ -205,12 +205,19 @@ const en = {
   },
 
   projects: {
-    eyebrow: "Projects",
-    title: "Engineering that shipped.",
-    intro:
-      "Real machines and real analysis — designed, simulated and built. Each one states the problem, the approach and what came out of it.",
-    filterLabel: "Filter by category",
-    filterAll: "All",
+    title: "The machines we design.",
+    intro: "Each page shows the problem, the design, and how far it got: calculated, drawn, built, tested.",
+    see: "See the project",
+    /** Short names, for the list only. */
+    names: {
+      "pedal-power-charger": "Pedal-power phone charger",
+      "helical-gear-reducer": "Helical gear reducer",
+      "beans-unwrapping-machine": "Beans unwrapping machine",
+      "locomotive-braking-analysis": "Locomotive brake triangles",
+      "banana-pseudostem-shredder": "Banana stem shredder",
+      "motorised-wheelbarrow": "Motorised wheelbarrow",
+      "fsae-race-car": "Formula SAE race car",
+    } as Record<string, string>,
     categories: {
       simulation: "Simulation-driven",
       sustainability: "Sustainability",
@@ -227,7 +234,7 @@ const en = {
       category: "Category",
       back: "All projects",
       ctaTitle: "Have a similar problem?",
-      ctaBody: "Tell us what you're building — we'll tell you how we'd approach it.",
+      ctaBody: "Tell us what you're building. We'll tell you how we'd approach it.",
       cta: "Discuss a project",
       visualNote: "Project photography coming soon",
       illustrativeNote: "Illustrative reference — the design work is CAD models and FEA/CFD analysis.",
@@ -240,12 +247,30 @@ const en = {
       plansBadge: "Write to see",
       engineer: "Engineer",
     },
+    /** The machine page. */
+    machine: {
+      nav: "Sections of this page",
+      sections: { problem: "Problem", parts: "Parts", approach: "Approach", film: "Film", result: "Result", documents: "Documents" },
+      getFiles: "Get the files",
+      /** No pack in the catalog: the files are a question, by message. */
+      ask: "Ask about it",
+      modelSoon: "3D model: coming soon",
+      filmSoon: "The film is coming soon.",
+      watchFilm: "Watch the film",
+      partsTitle: "Part by part",
+      stepsTitle: "How far it got",
+      steps: ["3D model", "Calculations", "Drawings", "Built", "Tested"],
+      stepStates: { yes: "done", part: "partly done", no: "not done" },
+      seePack: "See the pack",
+      next: "Next project",
+    },
     items: {
       "fsae-race-car": {
         title: "Formula FSAE car design",
         outcome:
           "A complete Formula SAE vehicle taken from concept to simulation — eight sub-systems, solo, in full compliance with the competition rules.",
         lead: "A complete Formula SAE vehicle, taken from concept to simulation.",
+        state: ["Checked in simulation.", "Not built yet."],
         headlines: [
           "A full race car, designed alone.",
           "Eight systems, one by one.",
@@ -284,24 +309,46 @@ const en = {
           "One disc, one belt, little to maintain.",
           "Tested in the lab on real pseudostem.",
         ],
+        state: ["Built in 2025.", "Tested in the laboratory."],
         facts: [
           { label: "Cutter", value: "1 disc" },
           { label: "Drive", value: "Belt" },
           { label: "Tested on", value: "Real pseudostem" },
           { label: "Where", value: "University of Douala" },
         ],
+        machine: {
+          factsTitle: "The prototype",
+          parts: [
+            { name: "Shredding chamber", value: "It holds the blade disc" },
+            { name: "Driven pulley", value: "It turns the disc shaft" },
+            { name: "Belt", value: "Flexible drive, little maintenance" },
+            { name: "Electric motor", value: "At the foot of the frame" },
+            { name: "Collecting box", value: "The shredded stem falls here" },
+          ],
+          steps: ["Made in SolidWorks", "Shaft, blades, bearings, frame", "A2 sheets and parts list", "One prototype", "In the laboratory, on real stem"],
+          files: [
+            { name: "Drawings", value: "A2 sheets" },
+            { name: "Parts list", value: "Complete" },
+            { name: "Kinematic scheme", value: "On this page" },
+          ],
+        },
         problem:
           "Cameroon is a leading banana producer, yet the fibrous pseudostem left after harvest is routinely burned or dumped — lost biomass and needless waste. The shredding equipment on offer is either imported at high cost or built for conditions that don't match local realities. What was needed was a machine designed from the ground up to be built with locally available materials and tooling.",
         approach:
           "I supervised the project alongside Dr. Betene Achille at the University of Douala, guiding students from constraint analysis to prototype. We chose a mono-disc, belt-driven architecture for simplified construction, flexible power transmission, a compact footprint and low maintenance, then sized it rigorously — shaft dimensioning, blade geometry, bearing selection and frame rigidity — to handle real pseudostem.",
         results:
           "The machine was validated in laboratory trials that confirmed its shredding effectiveness on actual pseudostem, and fully documented — bill of materials, A2 drawings and kinematic scheme — for local manufacture and replication. It proved that high-impact agricultural machinery doesn't need industrial tools or imported parts, only rigorous engineering applied to accessible means.",
+        ctaTitle: "Want the drawings?",
+        ctaBody:
+          "The 2D drawings are not published here. If you want them, write to me directly and we will agree on the payment.",
+        cta: "Write to me",
       },
       "locomotive-braking-analysis": {
         title: "Reverse engineering of train braking systems",
         outcome:
           "Brake triangles reproduced locally for CC2200 and CC3300-AC locomotives at CAMRAIL — reverse-engineered from worn originals.",
         lead: "Brake triangles for CC2200 and CC3300-\u2060AC locomotives, remade locally from worn originals.",
+        state: ["Built in 2023.", "One ran the full Douala\u2060–\u2060Yaoundé route."],
         headlines: [
           "The spare parts were no longer sold.",
           "Measured by hand, drawn to be built.",
@@ -330,74 +377,133 @@ const en = {
           "Weld, cut, try it, correct it.",
           "Three weeks of work, and less effort for the operator.",
         ],
+        state: ["Built in 2024.", "Tried by its users."],
         facts: [
           { label: "Time to build", value: "3 weeks" },
           { label: "Fits users from", value: "1.5 to 1.9 m" },
           { label: "Engine", value: "Reconditioned petrol scooter" },
           { label: "Made", value: "Entirely by hand" },
         ],
+        machine: {
+          factsTitle: "The wheelbarrow as built",
+          parts: [
+            { name: "Handles", value: "For users from 1.5 to 1.9 m" },
+            { name: "Tray", value: "Welded by hand" },
+            { name: "Scooter engine", value: "Petrol, reconditioned" },
+            { name: "Engine wheel", value: "35 to 40 cm, it came with the engine" },
+            { name: "Rolling support", value: "Two wheels behind the frame" },
+          ],
+          steps: ["Made after the build", "None: sized by trial", "Made after the build", "By hand, in three weeks", "By users from 1.50 to 1.90 m"],
+          files: [
+            { name: "Drawings", value: "Assembly, frame, wheels" },
+            { name: "3D model", value: "Made after the build" },
+          ],
+        },
         problem:
           "On Cameroon's building sites and farms, a manual wheelbarrow demands heavy, sustained effort — it tires workers fast and excludes anyone with less upper-body strength. The brief: a motorised wheelbarrow that's easy and comfortable to use across heights from 1.5 m to 1.9 m, on a tight budget, and with no 3D modelling or simulation tools available.",
         approach:
           "Purely hands-on engineering — welding, cutting and assembling the frame from measurement and iteration, with no CAD or FEA to fall back on; every decision made physically and corrected in the workshop. A three-week sourcing hunt landed a reconditioned petrol scooter engine with a pre-mounted 35–40 cm wheel, ideal for the height range. When a collaborator, Badou, flagged that shorter users were poorly served and an adjustable mechanism blew the budget, the fix was to enlarge the wheel diameter — raising the whole frame just enough. A constraint became a design principle.",
         results:
           "Completed in three weeks and validated as comfortable for men from 1.75–1.90 m and women from 1.50–1.90 m, the engine cutting operator effort and extending working time well beyond a manual barrow. The real lesson was about tool scope: a CAD-and-simulation route would have added four to six weeks here for no proportional gain. The 3D models and drawings on this page were made after the build, to document it. The right tool is the one the job actually needs.",
-      },
-      "pedal-power-charger": {
-        title: "Pedal-power mobile phone charger",
-        outcome:
-          "A human-powered charging station for energy-scarce environments — FEA-validated weldment frame, sized for the 5th to 95th anthropometric percentile.",
-        lead: "A human-powered charging station for energy-scarce environments.",
-        facts: [
-          { label: "Time to build", value: "3 weeks" },
-          { label: "Team", value: "3 people" },
-          { label: "Fits riders", value: "5th to 95th percentile" },
-          { label: "Shown at", value: "HTTTC Festival, 2023" },
-        ],
-        mainCaption: "The prototype in the workshop",
-        headlines: [
-          "Power cuts left students unable to charge their phones.",
-          "Most of the effort went into the frame.",
-          "A working prototype, shown at the festival.",
-        ],
-        problem:
-          "Frequent power cuts at the University of Douala regularly left students unable to charge their phones — part of a wider reality of unreliable electricity across Cameroon. As project leader I set a team of three at HTTTC a hard goal: design and build a human-powered charger in three weeks for the Science & Engineering Festival, on a tight budget, with no prior weldment or FEA experience, and comfortable for users from the 5th to the 95th percentile.",
-        approach:
-          "We worked to Design-for-Manufacturing and an Empathize–Define–Ideate–Prototype–Test loop; I taught myself advanced SolidWorks weldment and FEA in a week to hold the deadline. Most of the effort went into the frame — a double-groove pulley transmission and all the electronics packaged inside the structure. We sized the stand for a 100 kg rider (981 N) on a 10 kg bicycle: 1,079.1 N in total. When FEA exposed stress concentrations at critical joints above 800 N, I added strategic gusset reinforcements against fatigue, and chose hollow steel tubing for its strength-to-weight ratio.",
-        results:
-          "A working prototype presented at the HTTTC Festival, proving human-powered charging as a viable answer for energy-scarce settings. The simulation-driven approach caught structural weaknesses before fabrication and cut costly physical iterations. It's also where a principle stuck: designing for anthropometric diversity isn't a constraint — it's the measure of a design's real-world value.",
-        videoNote: "The project's own animation. On-screen text is in English.",
+        mainCaption: "Photo: the wheelbarrow as built",
         ctaTitle: "Want the drawings?",
         ctaBody:
           "The 2D drawings are not published here. If you want them, write to me directly and we will agree on the payment.",
         cta: "Write to me",
       },
+      "pedal-power-charger": {
+        title: "Pedal-power mobile phone charger",
+        outcome:
+          "A bicycle that charges phones where power is unreliable: a prototype built in 2023, then a new 3D design for a normal adult bicycle.",
+        lead: "A bicycle that charges phones when the power is out.",
+        state: ["Built in 2023.", "New version in 3D, not built yet."],
+        facts: [
+          { label: "Charges", value: "2 phones" },
+          { label: "Electrical output", value: "10 W" },
+          { label: "Bicycle wheels", value: "26 inches" },
+          { label: "Length of the base", value: "2.29", unit: "m" },
+        ],
+        machine: {
+          factsTitle: "New 3D version, design values",
+          parts: [
+            { name: "Generator", value: "24 V, 100 W. The rear tyre turns it." },
+            { name: "Adult bicycle", value: "26-inch wheels" },
+            { name: "Cabinet", value: "Two phones charge here" },
+            { name: "Chain", value: "96 links, on 38 and 14 teeth" },
+            { name: "Steel base", value: "2,290 mm long" },
+          ],
+          steps: ["Adult version, 330 components", "Done for the adult size", "34 sheets for the adult version", "The 2023 version only", "Adult version: not yet"],
+          files: [
+            { name: "Drawings", value: "34 sheets, PDF and DWG" },
+            { name: "3D model", value: "SOLIDWORKS 2023" },
+            { name: "Build and user manual", value: "64 pages, PDF" },
+            { name: "Calculations", value: "Word, Python, text" },
+          ],
+        },
+        mainCaption: "Photo: the 2023 prototype in the workshop",
+        headlines: [
+          "Power cuts left students unable to charge their phones.",
+          "Built once in 2023, then redrawn for an adult bicycle.",
+          "A working prototype in 2023. A new design in 3D today.",
+        ],
+        problem:
+          "Frequent power cuts at the University of Douala regularly left students unable to charge their phones. In 2023, I led a team of three at HTTTC with a hard goal: design and build a human-powered charger in three weeks for the Science & Engineering Festival, on a tight budget.",
+        /** Two machines, never mixed: the 2023 one was built, the adult one is a 3D model. */
+        approach:
+          "The 2023 machine. We sized the stand for a 100 kg rider on a 10 kg bicycle: 1,079.1 N in total. FEA showed stress concentrations at critical joints above 800 N, so I added gussets there.\n\nThe adult version. I then redesigned the whole machine around a normal adult bicycle. From the 3D model, its mass is 95.3 kg.",
+        results:
+          "The photo shows the 2023 prototype, presented at the HTTTC Festival. The adult version has not been built, so its figures are design values, not measurements.",
+        videoNote: "3D model of the adult version, with calculated values. Music: “Inspired”, Kevin MacLeod (incompetech.com), CC BY 4.0, shortened.",
+        ctaTitle: "The complete files are in the catalog.",
+        ctaBody:
+          "The files of the adult version: study it, change it, build it. Payment is not open yet.",
+        cta: "Write to me",
+      },
       "beans-unwrapping-machine": {
         title: "Beans unwrapping machine",
         outcome:
-          "An automated double-groove-pulley machine for small farmers — portable, locally maintainable, and designed for a yield of more than 70% with minimal operator effort.",
-        lead: "A portable machine for small farmers that can be maintained locally.",
+          "A machine that opens dry bean pods and blows the husks away. First built in 2023, then checked part by part and redesigned in 2026.",
+        lead: "It opens dry bean pods and blows the husks away. Built in 2023, redesigned in 2026.",
         headlines: [
           "In Maroua, farmers were opening beans by hand.",
-          "Blades tuned to free the beans without breaking them.",
-          "It can be built and maintained where it is needed.",
+          "Three years later, I checked my own design part by part.",
+          "Redesigned and drawn. The next step is to build it.",
         ],
+        state: ["Built in 2023.", "The 2026 redesign is in 3D, not built yet."],
         facts: [
-          { label: "Yield target", value: "70%+" },
-          { label: "Blade spacing", value: "5 cm" },
-          { label: "Blades set every", value: "120°" },
-          { label: "Made for", value: "Small farmers" },
+          { label: "Motor", value: "2.2 kW" },
+          { label: "Rotor speed", value: "459 rpm" },
+          { label: "Length × width × height", value: "1.67 × 1.16 × 1.45 m" },
+          { label: "Status", value: "Redesign, not built yet" },
         ],
+        machine: {
+          factsTitle: "2026 redesign, design values",
+          parts: [
+            { name: "Rotor", value: "30 blades and 3 paddles, 459 rpm" },
+            { name: "Cover", value: "It carries the hopper and opens on a hinge" },
+            { name: "Belt guard", value: "It covers the pulleys and the belts" },
+            { name: "Beans outlet", value: "The beans come out here" },
+            { name: "Emergency stop", value: "With a safety switch on the cover" },
+          ],
+          steps: ["57 parts, complete machine", "Speeds and main sizes. The blade weld must be made stronger.", "31 sheets", "The 2023 machine only", "2026 version: not yet"],
+          files: [
+            { name: "Drawings", value: "31 sheets, PDF and DWG" },
+            { name: "3D model", value: "STEP" },
+            { name: "Calculation report", value: "4 pages, PDF" },
+            { name: "Parts list", value: "CSV" },
+          ],
+        },
         problem:
-          "During a visit to Maroua in northern Cameroon, I watched farmers unwrap beans entirely by hand — slow, punishing work that throttled their output. Machinery to do it was either unavailable locally or unaffordable for small and medium producers. Any real solution had to suit rural Central Africa: limited materials, no specialist maintenance, portability across dispersed communities — while still reaching a yield of more than 70%, cutting operator effort and meeting health-and-safety requirements on a tight budget.",
+          "In Maroua, in northern Cameroon, I watched farmers open dry beans by hand, or beat them in a bag with a pestle. It is slow, hard work. Machines for it were not available there, or cost too much for a small producer. Ours had to use materials found locally and be simple to repair. The target was a yield of more than 70%.",
         approach:
-          "I built competing prototype configurations before committing, choosing the final design on material availability and manufacturability. Variable-dimension blades at 120° intervals with 5 cm spacing were tuned — rotation speed against motor torque — to unwrap beans without breaking them, with a double-groove pulley partitioning drive between motor, shaft and fan. When the specified 1.1 kW motor proved unavailable, I adapted the design to an alternative while holding every performance target, and balanced steel thickness against machine weight for portability.",
+          "I worked on the first machine with Nepitimbaye, Grace and Tatsinda. In 2026 I went back to its 3D model and checked every part. Two ribs of the cover were in the way of the blades, by 23 mm. The fan shaft had no bearings. The belts had no guard in the model. The edge of the trough was 1.38 m high, too high to load with ease. In the new version, the ribs pass between the blades, the fan shaft turns in two bearings, and there is a belt guard, a cover switch and an emergency stop. The machine is 30 cm lower. The motor is larger, and the rotor turns at 459 rpm, so the blade tips move at 14.4 m/s.",
         results:
-          "A machine that meets its performance targets and can genuinely be built and maintained where it's needed. Working with Nepitimbaye, Grace and Tatsinda drove home that engineering in constrained environments has to absorb real-world unpredictability — and that setting teammates up through patient onboarding beats shouldering every task alone.",
-        videoNote: "The project's own animation. On-screen text is in English.",
-        ctaTitle: "Want the drawings?",
+          "The new version is complete in 3D, with 31 drawing sheets. In the model, nothing touches when the rotor turns or the cover opens. The speeds and the main sizes are calculated. This version has not been built or tested yet. Two points come first: the force of the pods on the blades, and how the belt guard is fastened. The photo shows the machine of 2023.",
+        videoNote:
+          "The redesigned machine, in slow motion. Music: “Inspired”, Kevin MacLeod (incompetech.com), CC BY 4.0, shortened.",
+        ctaTitle: "The complete files are in the catalog.",
         ctaBody:
-          "The 2D drawings are not published here. If you want them, write to me directly and we will agree on the payment.",
+          "The files of the 2026 redesign: study it, change it, build it. Payment is not open yet.",
         cta: "Write to me",
       },
       "helical-gear-reducer": {
@@ -410,19 +516,37 @@ const en = {
           "We rebuilt it in 3D, then questioned every part.",
           "Every shaft now guided, retained, sealed and lubricated.",
         ],
+        state: ["Design finished.", "Not built yet."],
         facts: [
           { label: "Stages", value: "2" },
           { label: "Drawings received", value: "None" },
           { label: "Overall ratio", value: "5.84" },
-          { label: "Status", value: "Design stage, not built yet" },
+          { label: "My role", value: "Mentor" },
         ],
+        machine: {
+          factsTitle: "The redesigned unit",
+          parts: [
+            { name: "Output wheel", value: "57 teeth" },
+            { name: "Ball bearings", value: "Angular contact" },
+            { name: "Intermediate shaft", value: "17-tooth pinion" },
+            { name: "Input shaft", value: "27-tooth pinion" },
+            { name: "Intermediate wheel", value: "47 teeth" },
+          ],
+          steps: ["Every part modelled", "Gears, shafts, bearings, heat", "Complete set", "Not yet", "Not yet"],
+          files: [
+            { name: "3D model", value: "On this site" },
+            { name: "Film", value: "On this page" },
+            { name: "2D drawings", value: "Not published" },
+            { name: "Sizing study", value: "Not published" },
+          ],
+        },
         problem:
           "During an internship, a student was asked to study an industrial speed reducer. It had already been taken apart, and nobody had shown how it came apart or how it went back together: no drawings, no record of the assembly order and, at first, not even the motor power. What remained was a set of parts, workshop photos and hand sketches. The internship ended with the problem still open. My job was to mentor the student towards a better version.",
         approach:
           "I guided the work as mentor, and the design is ours. We worked in steps. First, we measured the parts and modelled each one in 3D. Next, we rebuilt the assembly and worked out how each part fits. Then we audited it piece by piece: how each shaft is guided, how every part is held, how the unit is sealed and lubricated, and we recorded the defects before changing anything. After that came the sizing: gears, shafts, bearings, efficiency and oil heating. Last, we redesigned what the checks showed was weak, and drew the complete set of drawings.",
         results:
           "A redesigned two-stage reducer where every shaft is properly guided, retained, sealed and lubricated, documented with a complete drawing set, a sizing study and an animation. It is a design-stage result: the improved version has not yet been manufactured or tested. The real lesson: strong gears are not enough. How the shafts are held, sealed and lubricated decides whether a machine survives.",
-        videoNote: "Animation of the redesigned assembly. On-screen labels are in French.",
+        videoNote: "3D model of the redesigned reducer. Music: “Impact Moderato”, Kevin MacLeod (incompetech.com), CC BY 4.0, shortened.",
         ctaTitle: "Questions about the drawings?",
         ctaBody:
           "This was a student project I mentored, so the 2D drawings and the sizing study are not disclosed here. If you have a question about them, write to me directly.",
@@ -441,7 +565,17 @@ const en = {
         /** What each part says, set large above it: problem, approach, result. */
         headlines: string[];
         /** Key facts under the opening. Each one is stated in the story below. */
-        facts: { label: string; value: string }[];
+        facts: { label: string; value: string; unit?: string }[];
+        /** Where the machine stands, in two short sentences. */
+        state?: [string, string];
+        /** The words of the machine page, in the order of `machine` in src/lib/projects.ts. */
+        machine?: {
+          /** Says which machine the facts describe. */
+          factsTitle: string;
+          parts: { name: string; value: string }[];
+          steps: string[];
+          files: { name: string; value: string }[];
+        };
         /** The approach as a list, when the work is a set of separate systems. */
         systems?: string[];
         mainCaption?: string;
@@ -456,26 +590,57 @@ const en = {
     galleryTitle: "Technical documentation",
     /** Captions of the pictures used in the stories, by file name. */
     captions: {
-      "pedal-11": "3D model: the whole charger on its frame",
-      "pedal-12": "3D model: the rear wheel on its support",
-      "pedal-13": "3D model: the box where the phones charge",
-      "banana-2": "Cutting tests at four blade angles",
+      "charger-white-opening": "3D model, adult version: the whole machine",
+      "charger-white-exploded": "3D model, adult version: the parts moved apart",
+      "charger-white-station": "3D model, adult version: the cabinet where two phones charge",
+      "charger-white-plate": "3D model, adult version: the rear wheel, the generator and the base",
+      "charger-white-drive": "3D model, adult version: the pedals, the chain and the roller on the tyre",
+      "pedal-workshop-2023": "Photo: the 2023 prototype in the workshop",
+      "charger-white-whole": "3D model, adult version: the whole machine, three-quarter view",
+      "charger-white-phones": "3D model, adult version: two phones on the wooden shelf",
+      "charger-white-electronics": "3D model, adult version: the electronics, seen from above without the shelf",
+      "banana-2": "Cutting tests at four angles of the pendulum",
+      "banana-4": "How the disc cuts the stem",
+      "banana-5": "The pendulum used for the cutting tests",
+      "shredder-photo": "Photo: the prototype in the workshop",
+      "shredder-chamber": "Photo: the blade disc, seen through the opening of the chamber",
+      "shredder-drive": "Photo: the drive side, with its pulleys, belt, bearing and motor",
+      "shredder-workshop": "Photo: the prototype, seen from the front",
+      "shredder-white-opening": "3D model: the whole shredder",
+      "shredder-white-exploded": "3D model: the parts moved apart",
+      "shredder-white-problem": "3D model: the opening where the stem goes in, and the blade disc",
+      "shredder-white-whole": "3D model: the whole shredder, three-quarter view",
+      "shredder-white-approach": "3D model: the drive side, with its pulleys, belt, bearing and motor",
+      "wheelbarrow-5": "3D model: the whole wheelbarrow",
+      "wheelbarrow-6": "3D model: the engine under the tray",
+      "wheelbarrow-tray": "Photo: the tray and the frame during the build",
+      "wheelbarrow-white-opening": "3D model: the whole wheelbarrow",
+      "wheelbarrow-white-exploded": "3D model: the parts moved apart",
+      "wheelbarrow-white-problem": "3D model: the engine and its wheel, under the tray",
+      "wheelbarrow-white-whole": "3D model: the whole wheelbarrow, three-quarter view",
+      "wheelbarrow-white-approach": "3D model: the frame, the tray and the handles",
       "banana-3": "How the power reaches the blade disc",
       "braking-1": "The CC3300-AC brake triangle, after the Douala–Yaoundé route",
-      "beans-8": "3D model: the machine, open",
-      "beans-9": "3D model: the shaft and its blades",
-      "beans-13": "3D model: the machine from the front, lid open",
-      "beans-14": "3D model: inside the drum, the shaft and its blades",
-      "beans-15": "3D model: the drive end, its pulleys, belts and motor",
-      "beans-hero": "The machine as built",
+      "beans-13": "3D model: the cover open, with the rotor inside",
+      "beans-14": "3D model: the rotor, with its 30 blades and 3 paddles",
+      "beans-15": "3D model: the belt drive, with the guard removed",
+      "beans-hero": "Photo: the machine built in 2023, before the redesign",
+      "beans-3": "Kinematic scheme of the 2023 machine",
+      "beans-10": "Bench test of 2023: the load that cracks one dry pod",
+      "beans-11": "3D model: the whole machine, cover closed",
+      "beans-1": "The four kinds of beans met in the north of Cameroon",
+      "beans-2": "How pods are opened today: by hand, or by beating",
+      "reducer-1": "3D model: the redesigned unit, closed",
+      "reducer-2": "3D model, cut open: input and output on one axis",
+      "reducer-4": "3D model, cut open: the intermediate pinion and the output wheel",
+      "reducer-11": "3D model: the redesigned unit, closed",
+      "reducer-photo": "Photo: the parts as they arrived in the workshop",
+      "reducer-12": "3D model: the unit open, with its two shaft lines",
+      "reducer-13": "3D model: every part, laid out along its shaft",
+      "reducer-14": "3D model, cut open: the two helical stages in mesh",
+      "reducer-15": "3D model, cut open: the redesigned unit, with its shafts and bearings in place",
     } as Record<string, string>,
     galleries: {
-      "helical-gear-reducer": [
-        "The redesigned reducer, closed",
-        "Cutaway of the assembly: two helical stages, input and output on one axis",
-        "First stage in mesh",
-        "Second stage: the intermediate pinion and the output wheel",
-      ],
       "fsae-race-car": ["CFD pressure field — illustrative"],
       "banana-pseudostem-shredder": [
         "Laboratory trial results — shredded pseudostem output",
@@ -496,166 +661,103 @@ const en = {
         "Scooter engine — transmission parts",
       ],
       "pedal-power-charger": [
-        "Power-transmission calculations and gear-ratio optimisation",
-        "Electrical circuit diagram and component layout",
-        "Simplified CAD model prepared for FEA",
-        "Forces on the bicycle with a 100 kg rider (981 N)",
-        "Support structure — parts, applied loads and fixed points",
-        "Support structure — alternate perspective",
-        "3D model — view 1",
-        "3D model — view 2",
-        "3D model — view 3",
-        "Rear mount assembly",
-        "Total weight on the stand: 100 kg rider and 10 kg bicycle",
+        "2023 machine: power-transmission calculations and gear-ratio optimisation",
+        "2023 machine: electrical circuit diagram and component layout",
+        "2023 machine: simplified CAD model prepared for FEA",
+        "2023 machine: forces on the bicycle with a 100 kg rider (981 N)",
+        "2023 machine: support structure, with its parts, applied loads and fixed points",
+        "2023 machine: support structure, another view",
+        "2023 machine: 3D model, the whole charger",
+        "2023 machine: 3D model, the rear wheel on its support",
+        "2023 machine: 3D model, the box where the phones charge",
+        "2023 machine: rear mount assembly",
+        "2023 machine: total weight on the stand, 100 kg rider and 10 kg bicycle",
       ],
       "beans-unwrapping-machine": [
-        "Explanation drawing — component layout and assembly",
-        "Explanation drawing — power transmission and shaft",
-        "Kinematic scheme of the drive",
-        "Kinematic scheme — component legend",
-        "3D CAD assembly — alternate perspective",
-        "3D CAD assembly — perspective view",
-        "Shaft 3D CAD assembly — alternate perspective",
-        "Performance testing and validation results",
+        "3D model: the side where the straw and the beans come out",
+        "3D model: the beans outlet",
+        "3D model: the fan and its shaft",
+        "3D model: the trough, its fixed rods and its grid",
+        "3D model: the cover",
+        "The bean varieties found around Maroua",
+        "How the pods were opened before: by hand, or beaten in a bag",
+        "Kinematic scheme of the first machine",
+        "Key to the kinematic scheme",
+        "Bench test of 2023: the load that cracks one dry pod",
       ],
     } as Record<string, string[]>,
   },
 
   services: {
-    eyebrow: "Engineering Services",
-    title: "Engineering that gets built, not just drawn.",
-    subtitle:
-      "Mechanical design, simulation and reverse engineering for companies, teams and entrepreneurs — grounded in what can actually be manufactured and maintained, across Cameroon and beyond.",
-    primaryCta: "Request a consultation",
-    secondaryCta: "See the work",
-    jumpLabel: "Jump to a service",
-
-    brief: {
-      eyebrow: "Starting a job",
-      title: "What to send us, and what comes back.",
-      bringTitle: "You bring",
-      bring: [
-        "A drawing, a CAD file or a photo of the part",
-        "The conditions it works in: load, environment, budget",
-        "Who will build it, and where",
-      ],
-      getTitle: "You get",
-      get: [
-        "Drawings and models a local workshop can build from",
-        "A written check that the design holds, when simulation is in scope",
-        "A clear recommendation: build it, change it or stop",
-      ],
-    },
-
-    offeringsEyebrow: "What we do",
-    offeringsTitle: "Four ways we turn a brief into hardware.",
-    offeringsIntro:
-      "Each service ends in something real — a machine, an analysis, a set of manufacturing drawings.",
-    proofLabel: "See the project",
-
+    /** The home page's tile keeps its own line. */
+    tile: "Engineering that gets built, not just drawn.",
+    title: "Send us the part, the drawing or the idea.",
+    lead: "We tell you how we would do it, and what it takes.",
+    reply: "We reply within 48 hours.",
+    sendTitle: "Put this in your message",
+    send: [
+      "A drawing, a CAD file or a photo of the part",
+      "The conditions: load, environment, budget",
+      "Who will build it, and where",
+    ],
+    cta: "Write to us",
+    doTitle: "What we do with it.",
     offerings: {
+      "reverse-engineering": {
+        kind: "Reverse engineering",
+        title: "A part you can no longer buy",
+        body: "We measure the old one, draw it again, and prepare what a local workshop needs to remake it.",
+      },
       "mechanical-design": {
-        title: "Mechanical design & fabrication",
-        outcome:
-          "From a brief to a machine that can actually be built and maintained locally — full 2D and 3D drawings, part sizing and material selection.",
-        who: "For companies and entrepreneurs who need custom equipment designed for real, on-the-ground conditions.",
+        kind: "Mechanical design",
+        title: "A machine that does not exist yet",
+        body: "From your need to complete drawings: parts sized, materials chosen, made for local repair.",
       },
       simulation: {
-        title: "FEA & simulation",
-        outcome:
-          "We test strength, stress and airflow in software and catch failure points before anything is cut — FEA (finite-element analysis) means validating a design on screen, not on the workshop floor.",
-        who: "For teams who want confidence in a design before committing budget to fabrication.",
-      },
-      "reverse-engineering": {
-        title: "Reverse engineering",
-        outcome:
-          "We rebuild accurate drawings and models of parts that no longer have documentation or spares, so they can be re-made locally.",
-        who: "For operators keeping ageing equipment running when the original parts are off the market.",
+        kind: "Simulation",
+        title: "A design you are not sure about",
+        body: "We calculate strength, stress or airflow before the metal is cut, and tell you where it could fail.",
       },
       "energy-consulting": {
-        title: "Renewable energy & consulting",
-        outcome:
-          "Energy-systems analysis and engineering guidance for sustainable, off-grid-friendly solutions.",
-        who: "For organisations working on renewable energy and sustainability in energy-scarce settings.",
+        kind: "Energy",
+        title: "A place without reliable power",
+        body: "We study the energy you need and what can supply it on site.",
       },
-    } as Record<string, { title: string; outcome: string; who: string }>,
-
-    process: {
-      eyebrow: "How we work",
-      title: "A clear path from brief to delivery.",
-      steps: [
-        {
-          title: "Discover",
-          desc: "We map the real problem and its constraints — budget, materials, and who will build and maintain the result.",
-        },
-        {
-          title: "Design",
-          desc: "Concepts first, then detailed 2D and 3D drawings with part sizing and material choices.",
-        },
-        {
-          title: "Validate",
-          desc: "Simulation and analysis to confirm the design holds up — before anything is fabricated.",
-        },
-        {
-          title: "Deliver",
-          desc: "Manufacturing-ready documentation, iterated with the people actually building it.",
-        },
-      ],
-    },
-
-    proof: {
-      eyebrow: "Proof",
-      title: "Services, shipped as real projects.",
-      intro: "Every offering here has already produced something real.",
-      cta: "Browse all projects",
-    },
-
-    models: {
-      eyebrow: "Ways to engage",
-      title: "How we can work together.",
-      items: [
-        { title: "Freelance", desc: "Ongoing design and simulation support, remote or on-site." },
-        { title: "Project", desc: "A defined deliverable — a machine, an analysis, a documentation set — scoped end to end." },
-        { title: "Advisory", desc: "Technical review and guidance on your own engineering work." },
-      ],
-    },
-
-    cta: {
-      title: "Have something that needs engineering?",
-      subtitle:
-        "Tell us what you're building. We'll tell you how we'd approach it — and what it takes.",
-      primary: "Request a consultation",
-      secondary: "See the projects",
-    },
+    } as Record<string, { kind: string; title: string; body: string }>,
+    getTitle: "What you get back.",
+    get: [
+      "Drawings and models a local workshop can build from",
+      "A written check of the design, when simulation is included",
+      "Clear advice: build it, change it or stop",
+    ],
+    howTitle: "How it goes.",
+    how: [
+      { title: "We talk.", body: "What the machine must do, the budget, and who will repair it." },
+      { title: "We design and check.", body: "Drawings, sizes, materials and calculations, before anything is cut." },
+      { title: "We deliver.", body: "Files ready for the workshop, corrected with the people who build." },
+    ],
+    ways: "One project, long-term support, or a review of your own work: all three are possible.",
   },
 
   contact: {
-    eyebrow: "Contact",
-    title: "Let's talk about what you're building.",
-    subtitle:
-      "Whether it's a machine to design, a part to reverse-engineer, an analysis to run, or a class to teach — tell us the essentials and we'll come back with how we'd approach it.",
-    slaBadge: "Replies within 48 hours",
+    title: "What do you need?",
+    subtitle: "A machine, a part, a calculation or a class. A few sentences are enough.",
+    sla: "We reply within 48 hours.",
+    write: "Then write a few sentences.",
 
     form: {
-      heading: "Send a message",
       name: { label: "Your name", placeholder: "Jane Doe" },
       email: { label: "Email", placeholder: "you@company.com" },
-      topic: {
-        label: "What's this about?",
-        placeholder: "Choose a topic",
-        options: {
-          services: "Engineering services",
-          simulation: "Simulation & FEA",
-          energy: "Renewable energy",
-          training: "Training & education",
-          research: "Research collaboration",
-          other: "Something else",
-        } as Record<string, string>,
-      },
+      topics: {
+        services: { title: "A machine or a part", body: "Design, drawing, repair part" },
+        simulation: { title: "A calculation", body: "Strength, stress, airflow" },
+        training: { title: "A class or training", body: "SOLIDWORKS, simulation, GD&T" },
+        other: { title: "Something else", body: "Research, a partnership, a question" },
+      } as Record<string, { title: string; body: string }>,
       message: {
         label: "Message",
-        placeholder: "Tell us what you're working on, the context, and any constraints — budget, timeline, materials.",
-        hint: "A few sentences is plenty. The more concrete, the better we can help.",
+        placeholder: "What you need, for where, and by when.",
+        hint: "This form takes no files. Say what you have, and we will ask for it by email.",
       },
       submit: "Send message",
       submitting: "Sending…",
@@ -665,7 +767,7 @@ const en = {
         emailInvalid: "Enter a valid email address.",
         topicRequired: "Please choose a topic.",
         messageTooShort: "Please add a little more detail.",
-        messageTooLong: "That's a bit too long — please shorten it.",
+        messageTooLong: "That's a bit too long, please shorten it.",
         botCheck: "We could not confirm that you are not a robot, so this was not sent. Your text is kept: wait a few seconds and send it again, or send it by email.",
         rateLimited: "Too many messages from this connection. Please wait a moment and try again.",
         offline: "The connection dropped, so your message may not have been sent. Your text is still here: check your connection and send it again.",
@@ -678,195 +780,200 @@ const en = {
 
     success: {
       title: "Message sent.",
-      body: "Thanks for reaching out — we'll get back to you within 48 hours. For anything urgent, email works fastest.",
+      body: "Thanks for writing. We'll get back to you within 48 hours.",
       again: "Send another message",
     },
 
     channels: {
-      eyebrow: "Direct channels",
-      title: "Or reach us directly.",
-      intro: "Prefer email or a quick message? Use whichever is easiest.",
+      title: "Or directly",
       email: "Email",
-      whatsapp: "WhatsApp community",
-      whatsappNote: "Open group — engineers, students and makers.",
+      whatsapp: "WhatsApp group",
+      whatsappNote: "Open to everyone",
       linkedin: "LinkedIn",
       location: "Based in",
     },
   },
 
   about: {
-    eyebrow: "About 4TUNHub",
-    title: "An engineering ecosystem, built from real practice.",
-    lead: "4TUNHub exists to bring engineering services, education, research and products together in one place — and to make world-class engineering practical in the Cameroonian and wider African context.",
-    missionEyebrow: "Mission",
-    mission:
-      "To turn engineering knowledge into solutions that can actually be built, maintained and taught where they're needed most.",
-    visionEyebrow: "Vision",
-    vision:
-      "To become a recognisable engineering hub — the first place engineers, students and companies think of for engineering knowledge, services and collaboration across Cameroon and beyond.",
-    principlesEyebrow: "What we stand for",
-    principlesTitle: "Principles behind the work.",
-    principles: [
-      { title: "Built for reality", desc: "Designed for local materials, budgets and the people who maintain the result — not an idealised workshop." },
-      { title: "Proof over promises", desc: "Every claim is backed by a real project, a real number, a real outcome." },
-      { title: "Knowledge that spreads", desc: "Engineering only compounds when it's taught — so teaching is part of the mission, not an afterthought." },
+    title: "Engineering that gets built.",
+    lead: "4TUNHub is an engineering hub in Dschang, Cameroon. We design machines, check them by calculation, and teach the method.",
+    primary: "Work with us",
+    projectsCta: "See the projects",
+    /** Four machines that were built. Order and pictures: about/page.tsx. */
+    machinesLabel: "Machines that were built",
+    machines: {
+      "pedal-power-charger": "Phone charger with pedals",
+      "beans-unwrapping-machine": "Beans machine",
+      "motorised-wheelbarrow": "Motorised wheelbarrow",
+      "banana-pseudostem-shredder": "Banana stem shredder",
+    } as Record<string, string>,
+    photos: "Real photos. Each machine has its own page.",
+    doTitle: "What we do.",
+    does: [
+      { title: "Design", body: "Machines, parts and drawings that a workshop can build from.", cta: "Services", href: "/services" },
+      { title: "Check", body: "Strength and flow, calculated before the metal is cut.", cta: "Services", href: "/services" },
+      { title: "Teach", body: "CAD and simulation, step by step.", cta: "Academy", href: "/academy" },
+      { title: "Research", body: "Energy and engineering questions from the field.", cta: "Research", href: "/research" },
     ],
-    founderEyebrow: "The founder",
-    founderTitle: "The engineer behind the ecosystem.",
-    founderCta: "Read his story",
+    missionLabel: "Why we exist",
+    mission: "To turn engineering knowledge into machines that can be built, repaired and taught where they are needed most.",
+    howTitle: "How we work.",
+    how: [
+      { title: "Built for reality", body: "We design for local materials, real budgets, and the people who will repair the machine." },
+      { title: "Proof first", body: "Each project page says what was built, what was tested, and what was not." },
+      { title: "Pass it on", body: "Tutorials, recorded sessions and an open group. What we learn, we teach." },
+    ],
+    founderTitle: "Who started it.",
+    founderBody: "Donfack Fortune, mechanical engineer and teacher. He worked on locomotive brakes and compressors at CAMRAIL, and he holds two state teaching diplomas.",
+    founderCta: "Meet the founder",
+    /** Also closes the founder page and the CAMRAIL page. */
+    endTitle: "Have a machine to design?",
+    endBody: "Tell us the problem. We reply by email.",
   },
 
   founderPage: {
     back: "About",
+    role: "Mechanical engineer and teacher, in Dschang, Cameroon.",
+    intro: "He designs machines, checks them by calculation, and teaches others to do the same.",
     contactCta: "Work with Donfack",
-    resumeCta: "Download résumé",
-    sections: {
-      experience: "Experience",
-      education: "Education",
-      skills: "Skills & tools",
-      certifications: "Certifications",
-      awards: "Awards & honours",
-      connect: "Connect",
+    resumeCta: "Download a CV",
+    /** {hosted} and {cohosted} are counted from src/lib/talks.ts. */
+    whatTitle: "What he does",
+    what: [
+      { title: "Engineer", body: "Seven projects, from a locomotive brake to a gear reducer. Four of the machines were built." },
+      { title: "Teacher", body: "Two state diplomas in technical teaching, and lessons given in Douala's engineering schools." },
+      { title: "Organiser", body: "Public sessions with the Douala City SOLIDWORKS User Group: {hosted} organised, {cohosted} more co-hosted." },
+    ],
+    railTitle: "On the national railway.",
+    railBody: "At CAMRAIL he worked on locomotive brakes and on the bench that tests their compressors.",
+    railCta: "Read the CAMRAIL story",
+    pathTitle: "The path.",
+    recordTitle: "The full record.",
+    record: {
+      education: "Diplomas",
+      certifications: "Certificates",
+      talks: "Talks and sessions",
+      awards: "Awards",
+      places: "Where he has worked and taught",
+      skills: "Software and workshop",
     },
-    affiliations: "Where he has worked and taught",
-    projectsIntro: "The machines and analyses have their own section, with one page for each project.",
-    projectsCta: "See all projects",
-
-    /** Every entry links to the event that proves it — see src/lib/talks.ts. */
+    /** Every entry links to the event that proves it: src/lib/talks.ts. */
     talks: {
-      title: "Talks & conferences",
-      intro:
-        "Sessions run for the Douala City SOLIDWORKS User Group and its sister chapters across Africa, and panels he has been invited onto. Every one is public, and every one links to its own page.",
       roles: { hosted: "Organised", cohosted: "Co-hosted", spoke: "Speaker" },
       archive: "The full programme on SWUGN",
       videos: "Watch the sessions",
     },
     skillGroups: { software: "Software", technical: "Technical", workshop: "Workshop" },
+    connect: "Find him online.",
   },
 
   community: {
-    // Shared micro-copy — also used by the home outlook + route placeholder.
-    join: "Join the WhatsApp community",
+    // Also used by the home page, the menu and the route placeholder.
+    join: "Join the WhatsApp group",
     note: "Open group · engineers, students and makers",
     live: "Live now",
+    invite: "Come build with us.",
 
-    eyebrow: "Community · Live now",
-    title: "Engineers, students and makers — already building together.",
-    subtitle:
-      "4TUNHub isn't only a studio. It's a growing community across Cameroon and beyond — an open WhatsApp group, a 3,200-reader engineering newsletter and a SolidWorks user group. Everyone's welcome.",
-    primaryCta: "Join the WhatsApp community",
-    secondaryCta: "Follow on LinkedIn",
+    title: "Bring your engineering questions.",
+    intro: "Our WhatsApp group is open to engineers, students and makers. Joining is free.",
+    cta: "Join on WhatsApp",
+    other: "Other ways to follow us",
+    phone: "Other members may see your phone number.",
+    group: "WhatsApp group",
+    scan: "On a computer? Scan it with your phone.",
+    qrAlt: "QR code that opens the WhatsApp group",
 
-    channelsEyebrow: "Where we gather",
-    channelsTitle: "Ways to plug in.",
-    channelsIntro: "Pick the space that fits — every one of them is active today.",
-    channels: {
-      whatsapp: {
-        title: "WhatsApp community",
-        desc: "The day-to-day hub — questions, feedback, project help and announcements. An open group for engineers, students and makers.",
-        action: "Join the group",
-      },
-      rem: {
-        title: "The REM newsletter",
-        desc: "Renewable Energy Mall & Engineering Review — first-principles energy and engineering analysis, read by 3,200+ engineers and policymakers.",
-        action: "Read The REM",
-      },
-      linkedin: {
-        title: "LinkedIn",
-        desc: "Follow 4TUNHub for project write-ups, engineering insight and community updates.",
-        action: "Follow on LinkedIn",
-      },
-    } as Record<string, { title: string; desc: string; action: string }>,
-
-    whoEyebrow: "Who's here",
-    whoTitle: "A community grounded in real practice.",
-    whoBody:
-      "Students sharpening CAD and simulation skills, working engineers comparing notes, and makers turning ideas into hardware — all in one place, from Dschang outward.",
-    whoStats: [
-      { value: "3,200+", label: "readers of The REM newsletter" },
-      { value: "300+", label: "in the Douala SolidWorks user group" },
-      { value: "Open", label: "WhatsApp group, free to join" },
+    useTitle: "What the group is for.",
+    use: [
+      { title: "Ask", body: "Stuck on a drawing, a calculation or a simulation? Write your question and send a picture." },
+      { title: "Show", body: "Share what you are building, finished or not, and ask for precise remarks." },
+      { title: "Pass it on", body: "If you know the answer, give it. Explaining is also a way to learn." },
     ],
+    rule: "One rule: respect. Students, professionals and hobbyists share the same group.",
 
-    ethosEyebrow: "How it works",
-    ethosTitle: "A few simple principles.",
-    ethos: [
-      { title: "Real help, real work", desc: "Share what you're building and get concrete engineering feedback — not vague encouragement." },
-      { title: "Everyone teaches", desc: "The community compounds when people pass on what they know. Ask freely, answer generously." },
-      { title: "Respect first", desc: "Students, professionals and hobbyists share the space. Keep it welcoming and on-topic." },
-    ],
+    membersTitle: "In the words of two members.",
+    // In the order of `members` in src/lib/community.ts. Their sentences are printed as written.
+    roles: ["Mechanical engineering student", "Accredited state educator"],
 
-    cta: {
-      title: "Come build with us.",
-      subtitle:
-        "The group is open and active. Join the conversation and introduce what you're working on.",
-      primary: "Join the WhatsApp community",
-      secondary: "Reach out directly",
+    placesTitle: "Follow our work elsewhere.",
+    places: {
+      youtube: { name: "YouTube", body: "LS-DYNA and LS-PrePost tutorials, step by step. In English.", action: "Watch" },
+      linkedin: { name: "LinkedIn", body: "4TUNHub's page: projects and news.", action: "Follow" },
+      rem: { name: "The REM", body: "Energy and engineering analysis, in long articles.", action: "Read" },
+      sessions: { name: "Recorded sessions", body: "SOLIDWORKS sessions, on our Academy page.", action: "Watch" },
+      swug: { name: "Douala City SOLIDWORKS User Group", body: "An independent group, with more than 490 members. Free to join.", action: "See the group" },
     },
+
+    endTitle: "A question before you join?",
+    endBody: "Write to us. We reply by email.",
+    endCta: "Write to us",
   },
 
   academy: {
-    eyebrow: "4TUNHub Academy",
-    title: "Learn engineering that actually ships.",
     subtitle:
-      "Practical training in CAD, simulation and energy systems — taught from real delivered projects, built for engineers and students across Cameroon and beyond.",
-    primaryCta: "Join the waitlist",
-    secondaryCta: "Start free",
+      "Learn mechanical engineering on a real machine design, with short lessons, exercises, recorded SOLIDWORKS sessions and LS-DYNA videos. Free, no account.",
+
+    // The question on the first screen; its other words are in `board`.
+    kick: "4TUNHub Academy. Free, no account.",
+    lead: "Answer it here. The first lesson explains it.",
+    skip: "Go straight to the lessons",
+    back: "Welcome back.",
+    cont: "Continue the lesson",
+    all: "See all the lessons",
+
+    jump: {
+      label: "On this page",
+      school: { title: "Learn on a machine", body: "{n} lessons, {m} proofs" },
+      lessons: { title: "Calculate a part", body: "{n} short lessons" },
+      sessions: { title: "Draw in SOLIDWORKS", body: "{n} recorded sessions" },
+      "ls-dyna": { title: "Simulate with LS-DYNA", body: "{n} videos" },
+    },
+
+    /** The machine school: its part of this page, and its own page. */
+    school: {
+      title: "Learn on one machine, part by part.",
+      lead: "A charger that turns pedalling into power for two phones. It starts white. Prove that you understand a part, and it gets its colour.",
+      steps: [
+        { title: "Short lessons", body: "A few questions each, on the real numbers of the design." },
+        { title: "Then a proof", body: "Five questions with no help. Four right, and the part is yours." },
+        { title: "Your own notebook", body: "One page for each lesson, with what is still not sure." },
+      ],
+      cta: "Start with the charger",
+      cont: "Continue with the charger",
+      note: "The machine is calculated and drawn. It is not built yet.",
+      alt: "The pedal-power phone charger with the parts of three stages in colour and the rest still white",
+      metaTitle: "Machine school: the phone charger",
+      metaDescription:
+        "Learn mechanical engineering on a pedal-power phone charger: 16 short lessons and 8 proofs, from the power a phone needs to the drawing of a part. Free, no account.",
+      parts: "The eight parts of the course",
+      noscript: "The lessons need JavaScript. Switch it on in your browser to start.",
+    },
+
+    path: {
+      title: "From a hanging load to a finished part.",
+      lead: "Thirteen short lessons, then one real part to size yourself: a wall bracket. School maths and a calculator are enough.",
+      bracket: "The wall bracket",
+      cta: "Open the lessons",
+      note: "About 1 h 25 in all. Your progress stays on this device.",
+    },
 
     sessions: {
-      eyebrow: "Hosted in public",
-      title: "Sessions we hosted, on video.",
-      intro:
-        "Before any course opens, these live sessions were run for the Douala City SOLIDWORKS User Group: each led by a certified speaker, hosted by Donfack Fortune, and recorded. Press one to watch it here, with what it covers and its chapters.",
-      open: "See the session",
+      title: "Learn SOLIDWORKS in five sessions.",
+      intro: "Recorded live for the Douala City SOLIDWORKS User Group, hosted by Donfack Fortune. Each one has its own guest speaker.",
       archive: "The full programme",
     },
 
-    start: {
-      eyebrow: "Start here",
-      title: "Pick what you want to do.",
-      intro:
-        "Three ways in, all free, none needs an account.",
-      items: {
-        path: {
-          goal: "I want to think like an engineer",
-          title: "Engineering Thinking.",
-          body: "Thirteen short lessons from the 4TUNHub Lab: turn a hanging load into a force and a moment, then size a steel plate for strength and stiffness. A check at every step, then practice on numbers of your own.",
-          cta: "Start the path",
-          alt: "The first page of the Engineering Thinking path",
-        },
-        library: {
-          goal: "I want a good book",
-          title: "The Library.",
-          body: "Engineering books, free to read, in English and French. Press a cover to open it: who it is for, what is inside and where to read it.",
-          cta: "Open the Library",
-          alt: "Four book covers from the Library",
-        },
-        free: {
-          goal: "I want to go further, for free",
-          title: "Free places to learn.",
-          body: "The best free courses, software and textbooks for SolidWorks, simulation and mechanics, CSWA preparation included. Each links to its owner's own page.",
-          cta: "Open the list",
-          alt: "Covers of four of the resources on the list",
-        },
-      },
-    },
-
     videos: {
-      eyebrow: "On YouTube",
-      title: "Watch how it is done.",
-      intro:
-        "The newest simulation tutorials from the @4TUNHUB channel. Each one plays here, with its chapters and the model files used on camera.",
-      watch: "Watch",
-      all: "See all {n} videos",
+      title: "Simulate with LS-DYNA.",
+      intro: "Thirteen videos from our YouTube channel, in the order to take them. Each plays here, with its chapters and, when there are some, the model files.",
+      count: "{n} videos",
+      all: "See the {n} videos",
     },
 
-    cta: {
-      title: "Hear when a course opens.",
-      subtitle:
-        "The Academy is opening in stages. Join the waitlist and we'll reach out as each track goes live.",
-      primary: "Join the waitlist",
-      secondary: "See the projects",
+    later: {
+      title: "Courses with a teacher are not open yet.",
+      body: "Leave an address and we write once, when one opens.",
+      cta: "Keep me posted",
     },
   },
 
@@ -913,13 +1020,12 @@ const en = {
     metaTitle: "Free places to learn engineering",
     metaDescription:
       "Free courses, software and textbooks for SolidWorks, LS-DYNA and simulation, mechanics, drawing and CAD, free only.",
-    eyebrow: "Academy · Free resources",
-    title: "Free places to learn engineering.",
-    intro:
-      "The best free courses, software and textbooks we know for SolidWorks, simulation and mechanics. Every link goes to the owner's own page; we never host anyone's course.",
-    rule: "Free offers change. If a link has moved or an offer has ended, tell us and we will fix it.",
-    open: "Open",
-    langLabel: "Taught in",
+    title: "Free places to learn.",
+    intro: "Courses, software and guides we chose, all free. Each link opens its owner's own page.",
+    jump: "Subjects",
+    gift: { title: "SOLIDWORKS, free for students", body: "One year, on a Windows PC. Parts, assemblies and drawings.", cta: "See the offer" },
+    rule: "Tell us if a link has moved or an offer has ended.",
+    contact: "Write to us",
     costs: {
       free: "Free",
       account: "Free account",
@@ -956,11 +1062,6 @@ const en = {
         body: "Python and MATLAB for engineers, and free courses on working with AI.",
       },
     } as Record<string, { title: string; body: string }>,
-    ctaTitle: "Want to learn it with us?",
-    ctaSubtitle:
-      "These are free to take alone. For the Academy's own material, start at the Academy.",
-    ctaPrimary: "See the Academy",
-    ctaSecondary: "YouTube videos",
   },
 
   /** Session cards: a session we hosted, with its picture, speaker and a pop-up player. */
@@ -980,13 +1081,11 @@ const en = {
     metaTitle: "YouTube videos: tutorials and files",
     metaDescription:
       "Every LS-DYNA and LS-PrePost tutorial from the @4TUNHUB channel, in order, with the keyword decks and model files used on camera. Free.",
-    eyebrow: "Academy · YouTube videos",
-    title: "Every tutorial, with the files used on camera.",
-    intro:
-      "Every tutorial from the @4TUNHUB YouTube channel, in the order to take them, with the files used on camera so you can build the model alongside. Physics first, software second. Free.",
+    title: "From the first click to a result you can trust.",
+    intro: "Thirteen LS-DYNA videos, in the order to take them. Files are ready to download beside most of them.",
     languageNote: "",
     subscribe: "Subscribe on YouTube",
-    startHere: "Start with the first episode",
+    startHere: "Start with the first video",
     series: {
       setup: {
         title: "Getting started",
@@ -1002,7 +1101,7 @@ const en = {
       },
     } as Record<string, { title: string; body: string }>,
     episode: "Episode",
-    withFiles: "Files",
+    withFiles: "With its files",
     back: "All episodes",
     play: "Play the video",
     playerNote: "The video loads from YouTube only when you press play.",
@@ -1036,14 +1135,10 @@ const en = {
     metaTitle: "Engineering Thinking: a guided path",
     metaDescription:
       "Free, guided lessons from the 4TUNHUB Lab: turn a hanging load into a force and a moment, then size a steel plate for strength and stiffness. Every formula with its picture, its trap and a check.",
-    eyebrow: "Academy · Guided path",
     title: "Engineering Thinking",
-    tagline: "From a load to a part.",
-    intro:
-      "Short lessons, one part at a time. Every formula comes with a drawing, where it comes from, the trap, a worked example and a check you answer yourself. No account: your progress stays on this device.",
-    free: "Free",
-    need: "You need",
-    able: "You will be able to",
+    intro: "From a load to a part, in thirteen short lessons. Every formula comes with a drawing, the trap to avoid and an exercise.",
+    need: "What you need",
+    able: "What you will be able to do",
     bossBody: "Size the wall bracket on numbers of your own: eight answers. Checking an uploaded part file is not available here yet.",
     start: "Start the path",
     resume: "Continue where you stopped",
@@ -1072,17 +1167,14 @@ const en = {
       moreBody: "Challenges beyond the bracket, open any time. Each is worth 30 XP the first time you clear it.",
       challenges: "{n} challenges · 30 XP each",
       window: "The path, unit by unit",
+      device: "Your progress lives on this device only.",
       steps: "{n} steps",
       cleared: "Cleared",
-      device: "Your progress lives on this device only.",
     },
     courses: {
-      label: "Courses",
-      et: "Engineering Thinking",
-      gdt: "GD&T",
-      sw: "SOLIDWORKS",
-      soon: "Soon",
-      soonNote: "{c} is being written. It will open here, on the same path.",
+      othersTitle: "GD&T and SOLIDWORKS",
+      othersBody: "These two courses are not open yet.",
+      othersCta: "Keep me posted",
       streak: "{n}-day streak",
       streakBody: "A day counts when you finish a lesson part or a practice step. One missed day in any 7 is forgiven.",
       streakToday: "Today already counts.",
@@ -1228,20 +1320,22 @@ const en = {
 
   /** The home board of Engineering Thinking: first visit, return, stamps, backup. */
   board: {
-    tryNow: "Try one now",
     question: "An 18 kg motor hangs from a hook. How hard does it pull?",
     given: "Take g = 9.81 m/s². A calculator is enough.",
     answer: "Your answer",
     check: "Check",
-    miss: "Not yet. A mass is not a force: what turns one into the other?",
-    right: "In tolerance.",
-    rightBody: "That was your first check. The lessons build from it to a real part.",
+    miss: "Not yet.",
+    missBody: "A mass is not a force: what turns one into the other?",
+    right: "Right: 18 × 9.81 = 176.6 N.",
+    rightBody: "That was your first exercise.",
     cardBar: "Exercises done on card {c}: {n} of {t}",
     start: "Start the first lesson",
-    skip: "Or go straight to the first lesson",
+    skip: "Go straight to the first lesson",
     welcome: "Continue where you stopped",
     newStamp: "New stamp: {s}",
     stampName: "Card {c}, {level}",
+    lessonNext: "Lesson {i} of {l}.",
+    lessonPart: "Lesson {i} of {l}. You stopped at part {n} of {t}.",
     part: "Part {n} of {t}",
     challenge: "Practice challenge in progress",
     allRead: "Every lesson is read",
@@ -1256,6 +1350,7 @@ const en = {
     stampsEarned: "Stamps earned",
     of: "{n} of {t}",
     days: "Days you worked here",
+    details: "Your bracket and your stamps",
     levels: { seen: "Seen", practised: "Practised", proven: "Proven" },
     assembly: "Your bracket: {n} of {t} pieces fitted",
     stamps: {
@@ -1281,78 +1376,21 @@ const en = {
   },
 
   research: {
-    eyebrow: "Research & R&D",
-    title: "Research with industrial purpose.",
-    subtitle:
-      "Applied engineering research in renewable energy, sustainability and industrial systems — grounded in West and Central African infrastructure realities, not abstractions.",
-    primaryCta: "Collaborate on research",
-    secondaryCta: "See the projects",
-    jumpLabel: "Jump to a focus area",
-
-    approach: {
-      eyebrow: "How we work",
-      steps: [
-        {
-          title: "Start in the field",
-          desc: "A real gap: a part that cannot be bought, waste that is burned, power that is not there.",
-        },
-        {
-          title: "Build and test",
-          desc: "A design, a lab trial or an analysis that someone else can check.",
-        },
-        {
-          title: "Publish and reuse",
-          desc: "Results go to The REM, then back into services, machines and courses.",
-        },
-      ],
-      ledBy: "Led by 4TUNHub's founder, a mechanical engineer and lecturer.",
-      ledByLink: "Meet the founder",
-    },
-
-    focusEyebrow: "Focus areas",
-    focusTitle: "Where we put the work.",
-    focusIntro:
-      "Three fronts where engineering research changes what actually gets built and used.",
-    whyLabel: "Why it matters",
-    doingLabel: "What we're doing",
-    proofLabel: "See related work",
-    areas: {
-      "renewable-energy": {
-        title: "Renewable & off-grid energy",
-        why: "Across West and Central Africa, unreliable and off-grid power shapes every engineering decision. Getting energy systems right is the difference between a design that works on paper and one that works in the field.",
-        doing: "Technical analysis of solar, storage and off-grid systems — translated into policy-relevant insight through The REM newsletter.",
-      },
-      "sustainable-machinery": {
-        title: "Sustainable agricultural machinery",
-        why: "Post-harvest waste and unaffordable imported equipment hold back small producers. Locally buildable machines turn waste into value and effort into output.",
-        doing: "Designing and lab-validating machines — like the banana-pseudostem shredder — built from locally available materials and tooling.",
-      },
-      "industrial-rd": {
-        title: "Industrial R&D & reverse engineering",
-        why: "Ageing industrial equipment fails when spares leave the market. Reproducing parts locally keeps critical infrastructure running.",
-        doing: "Reverse-engineering and re-manufacturing components — like locomotive brake triangles at CAMRAIL — to original tolerances.",
-      },
-    } as Record<string, { title: string; why: string; doing: string }>,
-
-    pubEyebrow: "Publications",
-    pubTitle: "The REM — Renewable Energy Mall & Engineering Review.",
-    pubBody:
-      "A newsletter read by 3,200+ engineers and policymakers, translating technical energy research into insight for West and Central Africa. Detailed, first-principles analysis, published regularly.",
-    pubReadRem: "Read The REM on Medium",
-    pubFollow: "Follow the newsletter on LinkedIn",
-
-    initiativesEyebrow: "Initiatives",
-    initiativesTitle: "Research that leaves the page.",
-    initiativesBody:
-      "Findings feed straight back into 4TUNHub's services, machines and courses — so research earns its keep in real deliverables, not just publications.",
-
-    cta: {
-      title: "Have a research problem worth solving?",
-      subtitle:
-        "We collaborate with researchers, partners and industry on energy and sustainability work. Tell us what you're working on.",
-      primary: "Collaborate on research",
-      secondary: "See the projects",
-    },
+    /** The home page's tile keeps its own line. */
+    tile: "Research with industrial purpose.",
+    fullName: "Renewable Energy Mall & Engineering Review",
+    lead: "Our newsletter on energy: solar, storage and power where the grid does not reach. One written episode at a time.",
+    read: "Read it on Medium",
+    follow: "Follow on LinkedIn",
+    topicsTitle: "What we work on.",
+    topics: {
+      energy: { title: "Energy off the grid", body: "Studied in The REM" },
+      farm: { title: "Machines for farmers", body: "Banana stem shredder, beans machine" },
+      parts: { title: "Parts nobody sells any more", body: "Locomotive brake triangles" },
+    } as Record<string, { title: string; body: string }>,
+    endTitle: "Have a question worth studying?",
+    endBody: "Researcher, school or company: tell us what you are working on.",
+    endCta: "Write to us",
   },
 
   products: {
@@ -1469,7 +1507,7 @@ const en = {
     items: {
       rem: {
         title: "The REM newsletter",
-        desc: "Renewable Energy Mall & Engineering Review — first-principles energy and engineering analysis, read by 3,200+ engineers and policymakers.",
+        desc: "Renewable Energy Mall & Engineering Review — first-principles energy and engineering analysis.",
       },
       grabcad: {
         title: "CAD models on GrabCAD",
@@ -1515,22 +1553,30 @@ const en = {
 
   catalog: {
     title: "Catalog",
-    intro: "The files of our machines, and our ebooks to come.",
+    intro: "The files to study our machines, change them and build them.",
+    payment: "Payment is not open yet.",
     machines: "Machines",
-    ebooks: "Ebooks",
     soon: "Coming soon",
+    /** On a machine card, above the first lines of its file list. */
+    holds: "The pack will hold",
+    more: "and {n} more",
+    seePack: "See the pack",
     /** Under a machine with a page of its own; its price is in src/lib/packs.ts. */
     machineKind: "Machine pack",
     see3d: "Turn it in 3D",
     seeProject: "See the project",
     ebook: {
-      title: "4TUNHub ebooks",
-      body: "Practical guides on CAD, simulation (FEA) and design for manufacture, taken from our own work.",
+      soon: "Coming soon",
+      title: "Our resources.",
+      body: "Ebooks and other practical resources on CAD, simulation (FEA) and design for manufacture, taken from our own work.",
+      cta: "Tell me when they are out",
+      /** On the drawn covers. Subjects, not titles: no book is announced yet. */
+      subjects: ["CAD", "Simulation", "Design for manufacture"],
     },
     product: {
       back: "Catalog",
       onePayment: "One payment for the whole pack.",
-      project: "See how it was designed and built",
+      project: "See the project",
       filesTitle: "What the pack will hold",
       locked: "In the pack",
       sample: "Free, soon",
@@ -1548,38 +1594,64 @@ const en = {
       failed: "The 3D model could not start on this device.",
       open: "Open it", close: "Close it", stop: "Stop turning", turn: "Turn", zoomIn: "Zoom in", zoomOut: "Zoom out",
       playFilm: "Play the animation", stopFilm: "Stop the animation",
-      model: "3D model", film: "Animation: the machine turns and opens into its parts", views: "Views of the machine",
+      model: "3D model", film: "Animation: the machine turns once", views: "Views of the machine",
     },
     items: {
       "beans-unwrapping-machine": {
         name: "Beans unwrapping machine",
         lead: "The full pack of a machine for small farmers: the files to study it, change it and build it.",
-        pictures: ["3D model: seen from behind", "3D model: the shaft and its blades", "3D model: the machine opened into its parts"],
+        note:
+          "The first machine was built in 2023. This pack holds the 2026 redesign: designed and calculated, not built or tested yet. The weld at the foot of the 8 mm blades must be made stronger before building; the calculation report explains how. Not in the pack: SOLIDWORKS files, wiring diagram, part prices, French drawings.",
+        pictures: [
+          "3D model: the cover open, with the rotor inside",
+          "3D model: the machine opened into its parts",
+          "3D model: the belt drive, with the guard removed",
+          "3D model: the beans outlet",
+        ],
         files: [
-          { name: "All the 2D drawings", format: "PDF, DWG", free: false },
-          { name: "One drawing to judge our work", format: "PDF", free: true },
-          { name: "Complete 3D model", format: "SOLIDWORKS, STEP", free: false },
-          { name: "Parts list", format: "PDF, Excel", free: false },
-          { name: "How we designed it", format: "Video", free: false },
+          { name: "31 drawing sheets, and one PDF with all of them", format: "PDF, DWG", free: false },
+          { name: "Complete 3D model, and one file for each of the 57 parts", format: "STEP", free: false },
+          { name: "Calculation report, 4 pages", format: "PDF", free: false },
+          { name: "Parts list", format: "CSV", free: false },
+          { name: "Safety sheet, model check and licence", format: "Markdown", free: false },
+          { name: "15 pictures of the 3D model", format: "PNG", free: false },
+          { name: "Film in English and in French, and a turning view", format: "MP4", free: false },
+          { name: "Interactive 3D model, opens in a browser", format: "HTML", free: false },
         ],
         programs: [
-          "The STEP model opens in most CAD programs, free ones included.",
-          "The SOLIDWORKS files need SOLIDWORKS 2021 or newer.",
+          "The STEP model opens in most CAD programs, SOLIDWORKS and free ones included.",
+          "The DWG drawings open in AutoCAD and most CAD programs.",
           "The PDF drawings open on any phone or computer.",
+          "The pack is one ZIP file of 70 MB.",
         ],
-        figures: [{ label: "Size, cover open", value: "1.7 × 1.7 × 2.1 m" }],
+        figures: [
+          { label: "Motor", value: "2.2 kW" },
+          { label: "Rotor speed, calculated", value: "459 rpm" },
+          { label: "Length × width × height, closed", value: "1.67 × 1.16 × 1.45 m" },
+          { label: "Mass, from the 3D model", value: "243 kg" },
+          { label: "Output in kg per hour", value: "not measured yet" },
+        ],
       },
       "pedal-power-charger": {
         name: "Pedal-power phone charger",
         lead: "The full pack of a stationary bicycle that charges two phones: the files to study it, change it and build it.",
-        note: "Designed and calculated for an adult bicycle. This version has not been built yet. The roller and the chain have no guard.",
-        pictures: [],
+        note: "Designed and calculated for an adult bicycle. This version has not been built yet. The roller and the chain have no guard. Not in the pack: guard drawings, part prices, French drawings, AR files.",
+        pictures: [
+          "3D model: the parts moved apart",
+          "3D model: the cabinet where two phones charge",
+          "3D model: the pedals, the chain and the roller on the tyre",
+          "3D model: the electronics, seen from above without the shelf",
+        ],
         files: [
-          { name: "34 drawing sheets", format: "PDF, DWG", free: false },
-          { name: "Complete 3D model", format: "SOLIDWORKS", free: false },
-          { name: "Build and user manual", format: "PDF", free: false },
-          { name: "Calculations", format: "Word", free: false },
+          { name: "34 drawing sheets, and one PDF with all of them", format: "PDF, DWG", free: false },
+          { name: "Complete 3D model: 330 components, 112 files", format: "SOLIDWORKS 2023", free: false },
+          { name: "Build and user manual, 64 pages", format: "PDF", free: false },
+          { name: "Calculations: the document and the calculation files", format: "Word, Python, text", free: false },
           { name: "Parts list", format: "CSV", free: false },
+          { name: "Design notes, and credits of the 3D models made by others", format: "Markdown, text", free: false },
+          { name: "10 pictures of the 3D model", format: "PNG", free: false },
+          { name: "Interactive 3D model, opens in a browser", format: "HTML", free: false },
+          { name: "Scripts used for the model and the drawings", format: "Python", free: false },
         ],
         programs: [
           "The SOLIDWORKS files need SOLIDWORKS 2023 or newer.",
@@ -1588,9 +1660,46 @@ const en = {
         ],
         figures: [
           { label: "Charges", value: "2 phones" },
-          { label: "Electrical output", value: "5 V, 10 W" },
+          { label: "Electrical output, design value", value: "5 V, 10 W" },
           { label: "Base length", value: "2.29 m" },
-          { label: "Mass", value: "95 kg" },
+          { label: "Mass, from the 3D model", value: "95.3 kg" },
+        ],
+      },
+      "helical-gear-reducer": {
+        name: "Coaxial helical gear reducer",
+        lead: "The full pack of a two-stage reducer with its input and output on one axis: the files to study it, change it and build it.",
+        note: "It began as a student project I mentored; the model was then corrected and every drawing redrawn. Designed and calculated. It has not been built or tested yet. The pictures and the film show the revision before this one: the eye bolts, the dowel pins and some ring grooves are missing from them. Not in the pack: guards, motor, couplings, simulation of the housing, part prices, French drawings.",
+        pictures: [
+          "3D model: the unit open, with its two shaft lines",
+          "3D model: every part, laid out along its shaft",
+          "3D model, cut open: the two helical stages in mesh",
+          "3D model, cut open: the shafts and bearings in place",
+        ],
+        files: [
+          { name: "17 drawing sheets, and one PDF with all of them", format: "PDF, DWG", free: false },
+          { name: "Complete 3D model: 66 components, 33 files", format: "SOLIDWORKS 2023", free: false },
+          { name: "The same 3D model for other CAD programs", format: "STEP", free: false },
+          { name: "Calculation report, 4 pages", format: "PDF", free: false },
+          { name: "Parts list", format: "CSV", free: false },
+          { name: "Safety sheet, model check and licence", format: "Markdown", free: false },
+          { name: "5 pictures of the 3D model", format: "PNG", free: false },
+          { name: "Film in English and in French, and a turning view", format: "MP4", free: false },
+          { name: "Interactive 3D model, opens in a browser", format: "HTML", free: false },
+        ],
+        programs: [
+          "The SOLIDWORKS files need SOLIDWORKS 2023 or newer.",
+          "The STEP model opens in most CAD programs, free ones included.",
+          "The DWG drawings open in AutoCAD and most CAD programs.",
+          "The PDF drawings open on any phone or computer.",
+          "The pack is one ZIP file of 239 MB.",
+        ],
+        figures: [
+          { label: "Ratio", value: "5.837" },
+          { label: "Input, design value", value: "2.2 kW, 1500 rpm" },
+          { label: "Output, calculated", value: "257 rpm, 77.3 N·m" },
+          { label: "Shaft ends, input and output", value: "Ø50 and Ø60 mm" },
+          { label: "Length × width × height", value: "622 × 480 × 540 mm" },
+          { label: "Mass without oil, from the 3D model", value: "259 kg" },
         ],
       },
     } as Record<string, CatalogCopy>,
@@ -1755,60 +1864,30 @@ const en = {
 
 
   waitlist: {
-    eyebrow: "Waitlist",
     title: "Be told when it opens.",
-    subtitle:
-      "Most of the 4TUNHub ecosystem is still being built. Choose what you want to hear about and we'll write when it's ready — not before.",
-
+    subtitle: "Tick what interests you. We write only when it is ready.",
 
     insteadCta: "Rather talk to a person? Write to us",
 
     success: {
       title: "You're on the list.",
-      body: "You'll hear from us when there's something real to open — and nothing in between.",
+      body: "You'll hear from us when there is something real to open.",
     },
 
     form: {
-      tracksLabel: "What should we tell you about?",
-      tracksHint: "Pick as many as you like. We only email about what you tick here.",
+      tracksLabel: "What interests you?",
       tracks: {
-        lab: {
-          title: "Engineering Thinking: new lessons",
-          desc: "The next free lessons on the guided path, GD&T and SOLIDWORKS. No account: they run in your browser.",
-          when: "No date yet",
-        },
-        academy: {
-          title: "Academy courses",
-          desc: "The GD&T and technical-drawing course, and what follows it. Dates are announced once they are fixed.",
-          when: "Dates to come",
-        },
-        lsdyna: {
-          title: "YouTube videos",
-          desc: "Each new LS-DYNA tutorial on the @4TUNHUB channel, with the keyword decks and model files to follow along.",
-          when: "Running now",
-        },
-        rem: {
-          title: "REM — the engineering review",
-          desc: "Renewable Energy Mall: one written engineering episode at a time, on energy systems that have to work where the grid doesn't.",
-          when: "Running now",
-        },
-        products: {
-          title: "Tools we're building",
-          desc: "The AI tutor for the Cameroonian engineering curriculum, the mechanical-design assistant, and the digital-twin work behind them.",
-          when: "No date yet",
-        },
+        lab: { title: "New free lessons", desc: "Engineering Thinking", when: "No date yet" },
+        academy: { title: "Academy courses", desc: "GD&T first", when: "Dates to come" },
+        lsdyna: { title: "YouTube videos", desc: "LS-DYNA tutorials, with their files", when: "Running now" },
+        rem: { title: "The REM", desc: "Our newsletter on energy", when: "Running now" },
+        products: { title: "Software we are building", desc: "The AI tutor and other tools", when: "No date yet" },
       } as Record<string, { title: string; desc: string; when: string }>,
       email: { label: "Email", placeholder: "you@example.com" },
-      name: {
-        label: "Name",
-        placeholder: "Jane Doe",
-        hint: "Optional — it just lets us write to you by name.",
-      },
-      submit: "Join the waitlist",
+      submit: "Keep me posted",
       submitting: "Adding you…",
       emailInstead: "Send it by email instead",
-      promise:
-        "One address, nothing else. No newsletter you didn't choose, no sharing with anyone. To leave the list, reply “stop” to any email we send you.",
+      promise: "One address, nothing else. Reply “stop” to any email to leave.",
       privacy: "Read the privacy note",
       errors: {
         required: "This field is required.",
@@ -1863,6 +1942,13 @@ const en = {
     updated: "Last updated 22 December 2026",
     intro:
       "This site collects personal details only when you send them through a form, and stores almost nothing in your browser. This note says what we keep, why, for how long, and how to have it removed.",
+    shortTitle: "In short",
+    short: [
+      "We collect your details only when you send us a form.",
+      "No cookies and no advertising.",
+      "We do not sell your details.",
+      "Write to us to see, correct or delete them.",
+    ],
     sections: [
       {
         title: "What we collect",
@@ -1939,6 +2025,13 @@ const en = {
           refuse: "It only exists once you open a lesson or a challenge, or answer a question. “Start over” on that page, or clearing your browser data, removes its contents.",
         },
         {
+          what: "Your place in the machine school",
+          key: "4tun.school",
+          why: "Remembers the lessons you finished, the question you stopped at, the questions to bring back, the days you worked, your notebook with your own sentences, and the first name and avatar you chose, if you chose them.",
+          kept: "Your browser, on this device. It is never sent anywhere.",
+          refuse: "It only exists once you start. “Delete my progress here”, on the Me page of the school, or clearing your browser data removes it.",
+        },
+        {
           what: "Your practice challenges",
           key: "4tun.practice",
           why: "Remembers the numbers each challenge gave you, your answers and which challenges you cleared, so they are there when you come back.",
@@ -1958,6 +2051,13 @@ const en = {
           why: "Remembers which machine packs you put in the cart, so they are still there on the next page.",
           kept: "Your browser, on this device. It is never sent anywhere.",
           refuse: "It only exists once you add a pack. Clearing your browser data removes it.",
+        },
+        {
+          what: "Which machine the home page shows",
+          key: "4tun.machine",
+          why: "Lets the home page show a different machine the next time you come back to it.",
+          kept: "Your browser, on this device, until you close the tab. It is never sent anywhere.",
+          refuse: "It holds a number only. Closing the tab removes it.",
         },
         {
           what: "That you joined the list",
@@ -2008,6 +2108,13 @@ const en = {
     updated: "Last updated 16 December 2026",
     intro:
       "The rules of this site and of the training we run. Written plainly, because terms nobody reads protect nobody.",
+    shortTitle: "In short",
+    short: [
+      "Read our pages, quote them with a link, share them. Do not resell them.",
+      "The projects show our own work. They are not plans to build from without us.",
+      "Free training comes without a warranty. Paid work has its own contract.",
+      "Cameroonian law applies.",
+    ],
     sections: [
       {
         title: "Who we are",
@@ -2080,7 +2187,7 @@ const en = {
     motto: "Engineering · Education · Innovation",
     /** The direct-contact column. */
     reach: "Reach us",
-    whatsapp: "WhatsApp community",
+    whatsapp: "WhatsApp group",
     backToTop: "Back to top",
   },
 };

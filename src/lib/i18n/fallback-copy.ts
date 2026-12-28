@@ -6,39 +6,47 @@ import type { Locale } from "./config";
  * dictionary would ship every sentence of the site with them.
  */
 type FallbackCopy = {
-  error: { eyebrow: string; title: string; body: string; reference: string; tryAgain: string };
-  notFound: { title: string; body: string; report: string };
+  error: { title: string; body: string; reference: string; tryAgain: string };
+  notFound: { title: string; body: string; rows: { title: string; body: string; href: string }[] };
   backHome: string;
 };
 
 export const fallbackCopy: Record<Locale, FallbackCopy> = {
   en: {
     error: {
-      eyebrow: "Error",
       title: "Something went wrong.",
       body: "The fault is on our side, not yours. Try again; if it keeps happening, tell us and we'll fix it.",
       reference: "Reference:",
       tryAgain: "Try again",
     },
     notFound: {
-      title: "This page isn't here.",
-      body: "It doesn't exist, or it has moved. Start again from the home page, or tell us which link brought you here.",
-      report: "Report a broken link",
+      title: "This page does not exist.",
+      body: "The address may be wrong, or the page has moved. Try one of these.",
+      rows: [
+        { title: "The projects", body: "The machines we design", href: "/projects" },
+        { title: "The catalog", body: "The complete files of our machines", href: "/catalog" },
+        { title: "The Academy", body: "Free lessons and tutorials", href: "/academy" },
+        { title: "Contact", body: "Tell us what you were looking for", href: "/contact" },
+      ],
     },
-    backHome: "Back to home",
+    backHome: "Back to the home page",
   },
   fr: {
     error: {
-      eyebrow: "Erreur",
       title: "Une erreur est survenue.",
       body: "Le problème vient de chez nous, pas de vous. Réessayez ; s'il persiste, dites-le-nous et nous le corrigerons.",
       reference: "Référence :",
       tryAgain: "Réessayer",
     },
     notFound: {
-      title: "Cette page est introuvable.",
-      body: "Elle n'existe pas ou a été déplacée. Repartez de l'accueil, ou dites-nous quel lien vous a amené ici.",
-      report: "Signaler un lien brisé",
+      title: "Cette page n'existe pas.",
+      body: "L'adresse est peut-être fausse, ou la page a changé de place. Essayez l'une de celles-ci.",
+      rows: [
+        { title: "Les projets", body: "Les machines que nous concevons", href: "/projects" },
+        { title: "Le catalogue", body: "Les dossiers complets de nos machines", href: "/catalog" },
+        { title: "L'Académie", body: "Leçons et tutoriels gratuits", href: "/academy" },
+        { title: "Contact", body: "Dites-nous ce que vous cherchiez", href: "/contact" },
+      ],
     },
     backHome: "Retour à l'accueil",
   },

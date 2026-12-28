@@ -1,6 +1,15 @@
 # Beans unwrapping machine: render brief
 
+> **Done, 2026-12-28.** The page now shows final renders of the 2026 redesign. The web model this brief
+> was written for (`model.glb`, the machine of 2023) is replaced by `model.bin`, so the cameras and
+> `scripts/stand-ins` below no longer fit. Kept as a record.
+
 _Written 2026-12-22. Page: `/projects/beans-unwrapping-machine`. Cameras: `scripts/stand-ins/shots.json`._
+
+> 2026-12-24: the page changed. The finished files now have other names and
+> sizes, and go in with `scripts/machine-pictures/import.mjs`: see "Pictures
+> still to come" in `docs/visual-experience.md`. The look, the cameras and the
+> open questions below still hold.
 
 ## What this is for
 
