@@ -24,8 +24,7 @@ _Account security status is deliberately not recorded in this public repo; it li
 
 ## Netlify credits
 Free plan, 300 per cycle, 19th to 18th, no overage: the site pauses if they run out.
-Last dashboard reading 2026-12-28: 247, just before the PR #23 merge (15), so about 232
-until 2027-01-18. Read Usage & billing before every merge.
+Read Usage & billing before every merge. The balance is not written here: this repository is public.
 
 > The sections below are the security record of November 2026. They were
 > corrected where the code shows a newer state, not re-checked one by one.
