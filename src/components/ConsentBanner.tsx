@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { usePathname } from "next/navigation";
 import { Button } from "./ui/Button";
 import { acceptAll, declineAll, useConsent } from "./consent-store";

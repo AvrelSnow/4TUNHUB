@@ -12,7 +12,9 @@ fix what they find in one batch; then the ebook page, when the owner decides its
 ## Started 2026-12-29 (on a branch, NOT live)
 
 - Scaling: `docs/scaling-and-security-plan.md`, "First results". Next: `node scripts/load-test.mjs`
-  on a quiet computer, then decide where films and 3D files live. `/waitlist` is prebuilt now.
+  on a quiet computer, then step 2 of section 7 (pictures and 3D). `/waitlist` is prebuilt now.
+- Links: always `Link` from `@/components/ui/Link`, never `next/link` (lint refuses it). After the
+  release, tap through the live site on a phone and check that pages still open quickly.
 - Ten learners: messages and results table ready in `docs/learner-test.md`.
 
 ## The Academy, 2026-12-28 (live)

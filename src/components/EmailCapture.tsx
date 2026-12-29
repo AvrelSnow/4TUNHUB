@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { useEffect, useId } from "react";
 import { BotCheck } from "@/components/BotCheck";
 import { SubmitButton, Tick, useFormAnswer } from "@/components/ui/FormParts";

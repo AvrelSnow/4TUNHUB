@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { Chevron } from "./ArrowLink";
 
 /** A short list of ways on: a name, a few words, and the whole row is the link. */

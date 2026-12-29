@@ -108,7 +108,7 @@ To add, in this order (accounts of the chain: `docs/security/10-security-gate.md
 5. Pass gates A and B, then release.
 6. Payments the same way (gate C).
 
-## 7. Where the heavy files go (proposed 2026-12-29, nothing moved)
+## 7. Where the heavy files go (proposed 2026-12-29; step 1 done on a branch, no file moved)
 
 **Measured** on a local production build, phone width (375 px, pixel ratio 1), scrolled to the end:
 home, projects, charger page and machine school load 2.4 MB in 152 files. Pictures are 72 % of the
@@ -118,9 +118,15 @@ so pictures weigh more there. The host charges for weight and for the number of 
 **Share of the hosting cost**, if one visit in ten plays a film and one in ten opens a 3D model (both
 assumed; function time not counted): pictures and 3D 49 %, preloading 25 %, films 11 %, the rest 15 %.
 
+**Step 1, done 2026-12-29.** `src/components/ui/Link.tsx` replaces Next's link everywhere (a lint rule
+keeps it so). It loads a page when the mouse, a finger or the keyboard reaches its link, not when the
+link appears. Same four pages, same method: **152 files to 54, 2.4 MB to 2.1 MB**, preloaded files 90
+to 0. The same visit made by clicking the links loads 8 preload files. Not measured: how long a page
+takes to open after a tap on a slow phone connection; the computer was too busy for timings.
+
 | Step | What | Where | Why |
 |---|---|---|---|
-| 1 | Preload fewer linked pages (footer and menus first) | Code only | No new service. Cost: the next page may open a little later |
+| 1 (done) | Preload a page only when the visitor reaches its link | Code only | No new service. Cost: the next page may open a little later |
 | 2 | Pictures and 3D models | Cloudflare Pages, own subdomain | Static requests [free and unlimited](https://developers.cloudflare.com/pages/functions/pricing/), [25 MiB a file](https://developers.cloudflare.com/pages/platform/limits/), subdomain [without moving the DNS](https://developers.cloudflare.com/pages/configuration/custom-domains/) |
 | 3 | The three walkthrough films, EN and FR | YouTube, unlisted, with our click-to-play panel | Player already on the site; quality adapts to the connection |
 

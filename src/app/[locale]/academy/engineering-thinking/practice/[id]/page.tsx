@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { Container } from "@/components/ui/Container";
 import { ChallengeRunner } from "@/components/practice/ChallengeRunner";
 import { BRACKET_ID, PRACTICE_ROOT, challengeIds, challengePath, challengeView } from "@/lib/practice/data";

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { useSyncExternalStore, type ReactNode } from "react";
 import { PRACTICE_KEY } from "@/lib/practice/progress";
 import type { Dictionary } from "@/lib/i18n/dictionaries/en";

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useProgress } from "@/lib/path-progress";
 import { usePractice } from "@/lib/practice/progress";

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useId, type RefObject } from "react";
 import { InputField } from "@/components/ui/Field";

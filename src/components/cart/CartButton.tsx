@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/lib/cart";
 import type { CartWords } from "@/lib/packs";
@@ -12,8 +12,6 @@ export function CartButton({ href, skus, t }: { href: string; skus: string[]; t:
   return (
     <Link
       href={href}
-      // On every page and seldom used: nothing is downloaded ahead for it.
-      prefetch={false}
       aria-label={!n ? t.cart : n === 1 ? t.one : t.many.replace("{n}", String(n))}
       aria-current={usePathname() === href ? "page" : undefined}
       className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground transition-colors before:absolute before:inset-1 before:rounded-full before:border-foreground hover:bg-foreground/5 aria-[current=page]:before:border-2"

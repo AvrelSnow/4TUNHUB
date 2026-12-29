@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { useEffect, useId, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/Button";
 import { BotCheck } from "@/components/BotCheck";
