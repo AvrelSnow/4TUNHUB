@@ -26,15 +26,19 @@ const USUAL = [1, 3, 4, 6, 7, 8, 9, 10] as const;
 // with its sense check · trap with the worked example.
 const FOUR_CHECKS = (hook: number) => [hook, hook + 2, hook + 4, hook + 6, hook + 7, hook + 8, hook + 9, hook + 10];
 
+// Units 1 and 2 open on a working part instead (lib/play/lessons.ts): the part
+// to try, then two questions. Their three steps are saved as the Lab lesson's
+// last three parts before its closing line, so a learner who had stopped half
+// way through the longer lesson starts with the part to try.
+const PLAY = (labParts: number) => [labParts - 3, labParts - 2, labParts - 1];
+
 export const SCREENS: Record<string, readonly number[]> = {
-  kilogram: USUAL,
-  units: USUAL,
-  "turning-force": USUAL,
-  // 1-2 hook and what the wall does · 3-4 formula · 5-6 where, sense ·
-  // 7-8 trap, worked · 9 half done · 10-11 the two-step final · 12 check · (13)
-  cantilever: FOUR_CHECKS(2),
-  stress: USUAL,
-  allowable: USUAL,
+  kilogram: PLAY(11),
+  units: PLAY(11),
+  "turning-force": PLAY(11),
+  cantilever: PLAY(13),
+  stress: PLAY(11),
+  allowable: PLAY(11),
   // 1 hook · 2-3 formula · 4-5 where, sense · 6-7 trap, worked · 8 half done ·
   // 9-10 the two-step final · 11 check · (12)
   bending: FOUR_CHECKS(1),

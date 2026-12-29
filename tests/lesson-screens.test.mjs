@@ -8,13 +8,17 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const { SCREENS, screenAt, labPartsAt, screenCount } = await import("../src/lib/lesson-screens.ts");
+const { PLAY_IDS } = await import("../src/lib/play/lessons.ts");
 const { earnedKeys } = await import("../src/lib/xp-streak.ts");
 const { readRecord } = await import("../src/lib/path-record.ts");
 
 const path = JSON.parse(readFileSync(new URL("../src/content/engineering-thinking.json", import.meta.url), "utf8")).en;
+// Units 1 and 2 have steps of their own (tests/play-lessons.test.mjs); the
+// others show the Lab lesson itself, cut into screens.
+const CUT = Object.entries(SCREENS).filter(([id]) => !PLAY_IDS.includes(id));
 const checksIn = (html) => (html.match(/data-check="/g) ?? []).length;
 
-for (const [id, ends] of Object.entries(SCREENS)) {
+for (const [id, ends] of CUT) {
   test(`${id}: the cut covers the lesson in order, 5 to 8 screens`, () => {
     const steps = path.lessons[id]?.steps;
     assert.ok(steps, `${id} is a lesson in the export`);
@@ -58,24 +62,24 @@ for (const [id, ends] of Object.entries(SCREENS)) {
   });
 }
 
-test("turning-force: saved Lab parts land on the screen that holds them", () => {
-  // Screens end at parts 1, 3, 4, 6, 7, 8, 9, 10; part 11 closes the lesson.
-  assert.equal(screenAt("turning-force", 0), 1);
-  assert.equal(screenAt("turning-force", 1), 1);
-  assert.equal(screenAt("turning-force", 2), 2, "part 2 is on the idea screen");
-  assert.equal(screenAt("turning-force", 3), 2);
-  assert.equal(screenAt("turning-force", 5), 4);
-  assert.equal(screenAt("turning-force", 10), 8);
-  assert.equal(screenAt("turning-force", 11), 9, "past the last screen");
-  assert.equal(screenCount("turning-force", 11), 8);
+test("bending: saved Lab parts land on the screen that holds them", () => {
+  const ends = SCREENS.bending;
+  const parts = path.lessons.bending.steps.length;
+  assert.equal(screenAt("bending", 0), 1);
+  ends.forEach((end, i) => assert.equal(screenAt("bending", end), i + 1));
+  assert.equal(screenAt("bending", parts), ends.length + 1, "past the last screen");
+  assert.equal(screenCount("bending", parts), ends.length);
+  assert.equal(labPartsAt("bending", ends.length + 1, parts), parts, "the end screen: every part");
 });
 
-test("turning-force: a screen saves the last Lab part on it", () => {
-  assert.equal(labPartsAt("turning-force", 1, 11), 1);
-  assert.equal(labPartsAt("turning-force", 2, 11), 3);
-  assert.equal(labPartsAt("turning-force", 8, 11), 10);
-  assert.equal(labPartsAt("turning-force", 9, 11), 11, "the end screen: every part");
-  for (let n = 1; n <= 8; n++) assert.equal(screenAt("turning-force", labPartsAt("turning-force", n, 11)), n);
+test("units 1 and 2: three steps, and whoever stopped half way starts with the first", () => {
+  for (const id of PLAY_IDS) {
+    const parts = path.lessons[id].steps.length;
+    assert.equal(screenCount(id, parts), 3, id);
+    assert.equal(screenAt(id, 1), 1, id);
+    assert.equal(screenAt(id, Math.ceil(parts / 2)), 1, id);
+    assert.equal(screenAt(id, parts), 4, `${id}: a whole lesson is past the last step`);
+  }
 });
 
 test("a lesson not cut: one Lab part is one part", () => {
@@ -86,23 +90,20 @@ test("a lesson not cut: one Lab part is one part", () => {
 });
 
 test("XP per screen for a cut lesson, per Lab part otherwise", () => {
-  const mid = earnedKeys({ seen: {}, parts: { "turning-force": 5 } }, {}, SCREENS);
-  assert.deepEqual(mid, ["part:turning-force:1", "part:turning-force:2", "part:turning-force:3"], "on screen 4: three done");
+  const mid = earnedKeys({ seen: {}, parts: { "turning-force": 10 } }, {}, SCREENS);
+  assert.deepEqual(mid, ["part:turning-force:1", "part:turning-force:2"], "on step 3: two done");
   const whole = earnedKeys({ seen: { "turning-force": true }, parts: { "turning-force": 11 } }, {}, SCREENS);
-  assert.equal(whole.filter((k) => k.startsWith("part:")).length, 8);
+  // 3 steps x 10 + 20 for the lesson: 50 XP.
+  assert.equal(whole.filter((k) => k.startsWith("part:")).length, 3);
   assert.ok(whole.includes("lesson:turning-force"));
-  // 8 screens x 10 + 20 bonus: the lesson is worth 100 XP.
   const uncut = earnedKeys({ seen: {}, parts: { "a-new-lesson": 5 } }, {}, SCREENS);
   assert.equal(uncut.length, 4);
 });
 
-test("an old record halfway through turning-force keeps its place, carried per screen", () => {
-  const old = { seen: {}, passed: { turning_faded: true }, parts: { "turning-force": 8 }, days: ["2026-11-02"] };
-  const p = readRecord(old, {});
+test("XP already earned on the longer lesson is kept", () => {
+  const xp = Object.fromEntries([1, 2, 3, 4, 5].map((n) => [`part:turning-force:${n}`, "2026-12-01"]));
+  const p = readRecord({ seen: {}, passed: {}, parts: { "turning-force": 8 }, days: ["2026-12-01"], xp }, {});
   assert.equal(p.parts["turning-force"], 8, "the saved Lab part is kept as it is");
-  assert.equal(screenAt("turning-force", p.parts["turning-force"]), 6, "they open on the half-done check");
-  const parts = Object.keys(p.xp).filter((k) => k.startsWith("part:turning-force:"));
-  assert.equal(parts.length, 5);
-  assert.ok(parts.every((k) => p.xp[k] === "carried"));
-  assert.deepEqual(p.days, ["2026-11-02"], "no day is added for carried XP");
+  assert.equal(screenAt("turning-force", 8), 1, "they open on the part to try");
+  for (const k of Object.keys(xp)) assert.equal(p.xp[k], "2026-12-01", k);
 });

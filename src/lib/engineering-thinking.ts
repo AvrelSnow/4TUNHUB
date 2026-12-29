@@ -21,6 +21,9 @@ export const PATH_ROOT = "/academy/engineering-thinking";
 
 export const lessonPath = (id: string) => `${PATH_ROOT}/${id}`;
 
+/** The Lab's whole lesson, to read, for a lesson that opens on a working part (lib/play). */
+export const fullLessonPath = (id: string) => `${lessonPath(id)}/full`;
+
 export type PathCard = {
   id: string;
   kind: "card" | "checkpoint" | "boss";

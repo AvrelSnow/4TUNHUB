@@ -9,6 +9,14 @@ Start new work from `origin/main`, on a new branch.
 **Next, in this order:** ten learners try the machine school; the owner looks at it on a real phone;
 fix what they find in one batch; then the ebook page, when the owner decides its content.
 
+## On a branch, not live: Engineering Thinking (2026-12-29)
+
+- Branch `claude/academy-page-redesign-ecb488`: the new course page, the six lessons of units 1 and 2
+  on a working part (EN, FR), and the email card on the main pages only. The owner looks at the
+  preview first. Rules: `docs/visual-experience.md`, "Engineering Thinking, the course".
+- Next, if the owner likes it: the same for units 3 to 5, then one merge.
+- Seen in the mockup, not built: "send to a friend", a bonus for coming back.
+
 ## The Academy, 2026-12-28 (live)
 
 - New Academy page, and the **machine school** at `/academy/learn`: 16 lessons, 8 proofs and a last

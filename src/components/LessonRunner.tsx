@@ -6,11 +6,12 @@ import { Container } from "@/components/ui/Container";
 import { readNumber, readProgress, updateProgress, useProgress, withToday } from "@/lib/path-progress";
 import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 
-// The lesson player is exported from here too, so the lesson and warm-up
-// pages load the same modules and share one chunk: imported from its own
-// file, it gave the lesson page a second copy of this runner and the
-// progress code (about 5.5 KB gzip).
+// The lesson players are exported from here too, so the lesson, full-lesson
+// and warm-up pages load the same modules and share one chunk: imported from
+// their own files, they gave the lesson page a second copy of this runner and
+// the progress code (about 9 KB gzip).
 export { LessonPlayer } from "./LessonPlayer";
+export { PlayLesson } from "./play/PlayLesson";
 export { ShareCard } from "./ShareCard";
 
 /**
@@ -40,6 +41,7 @@ export function LessonRunner({
   nextHref,
   pathHref,
   lang,
+  reading = false,
   t,
 }: {
   id: string;
@@ -52,14 +54,16 @@ export function LessonRunner({
   nextHref?: string;
   pathHref: string;
   lang: string;
+  /** The whole lesson on one page, to read: every part open, no dock, and no progress of its own. */
+  reading?: boolean;
   t: Words;
 }) {
   const root = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(1);
+  const [shown, setShown] = useState(reading ? steps.length : 1);
   const [ready, setReady] = useState(false);
   // `#all` opens every part at once, for reading a lesson whole or
   // reviewing it: that is not finishing it, so nothing is recorded.
-  const [review, setReview] = useState(false);
+  const [review, setReview] = useState(reading);
   // Checks answered or shown, by id: a part with an open check holds the
   // dock until it is one or the other.
   const [settled, setSettled] = useState<Record<string, true>>({});
@@ -79,7 +83,7 @@ export function LessonRunner({
   // Where this learner got to, once the page is in the browser.
   useEffect(() => {
     const p = readProgress();
-    const all = window.location.hash === "#all";
+    const all = reading || window.location.hash === "#all";
     const start = p.seen[id] || all ? steps.length : Math.max(1, p.parts[id] ?? 1);
     /* eslint-disable react-hooks/set-state-in-effect -- device storage is only readable after hydration */
     setShown(Math.min(start, steps.length));
@@ -87,7 +91,7 @@ export function LessonRunner({
     setSettled({ ...p.passed });
     setReady(true);
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, [id, steps.length]);
+  }, [id, steps.length, reading]);
 
   const done = shown >= steps.length;
 
@@ -269,7 +273,7 @@ export function LessonRunner({
         ))}
       </div>
 
-      {done && (
+      {done && !reading && (
         <section
           id={`end-${id}`}
           className="mt-8 scroll-mt-24 rounded-3xl bg-surface p-8 text-center shadow-e2 sm:p-10"
@@ -300,50 +304,54 @@ export function LessonRunner({
         </section>
       )}
 
-      {/* Room for the dock, so the last part is never under it. */}
-      <div aria-hidden="true" className="h-32" />
+      {!reading && (
+        <>
+          {/* Room for the dock, so the last part is never under it. */}
+          <div aria-hidden="true" className="h-32" />
 
-      <div
-        role="region"
-        aria-label={t.back}
-        className="glass fixed inset-x-0 bottom-0 z-30 border-t border-border pb-[env(safe-area-inset-bottom)]"
-      >
-        <Container className="max-w-3xl py-3">
-          <div aria-hidden="true" className="mb-2.5 flex gap-1.5">
-            {cardLessons.map((lid, i) => {
-              const pct = i === index ? Math.round((100 * shown) / steps.length) : progress.seen[lid] ? 100 : 0;
-              return (
-                <span key={lid} className="lab-dock-seg">
-                  <i style={{ width: `${pct}%` }} />
-                </span>
-              );
-            })}
+          <div
+            role="region"
+            aria-label={t.back}
+            className="glass fixed inset-x-0 bottom-0 z-30 border-t border-border pb-[env(safe-area-inset-bottom)]"
+          >
+            <Container className="max-w-3xl py-3">
+              <div aria-hidden="true" className="mb-2.5 flex gap-1.5">
+                {cardLessons.map((lid, i) => {
+                  const pct = i === index ? Math.round((100 * shown) / steps.length) : progress.seen[lid] ? 100 : 0;
+                  return (
+                    <span key={lid} className="lab-dock-seg">
+                      <i style={{ width: `${pct}%` }} />
+                    </span>
+                  );
+                })}
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <p aria-live="polite" className="min-w-0 text-sm text-muted">
+                  {done ? (
+                    <strong className="font-semibold text-foreground">{t.done}</strong>
+                  ) : (
+                    <>
+                      <strong className="font-semibold text-foreground">
+                        {fmt(t.part, { n: shown, t: steps.length })}
+                      </strong>
+                      {status && ` · ${status}`}
+                    </>
+                  )}
+                </p>
+                {done ? (
+                  <Button as="a" href={nextHref ?? pathHref} size="md" className="min-w-32 shrink-0 bg-success text-white hover:bg-success">
+                    {nextHref ? t.next : t.toPath}
+                  </Button>
+                ) : (
+                  <Button type="button" size="md" onClick={advance} disabled={waiting} className="min-w-32 shrink-0">
+                    {t.continue}
+                  </Button>
+                )}
+              </div>
+            </Container>
           </div>
-          <div className="flex items-center justify-between gap-3">
-            <p aria-live="polite" className="min-w-0 text-sm text-muted">
-              {done ? (
-                <strong className="font-semibold text-foreground">{t.done}</strong>
-              ) : (
-                <>
-                  <strong className="font-semibold text-foreground">
-                    {fmt(t.part, { n: shown, t: steps.length })}
-                  </strong>
-                  {status && ` · ${status}`}
-                </>
-              )}
-            </p>
-            {done ? (
-              <Button as="a" href={nextHref ?? pathHref} size="md" className="min-w-32 shrink-0 bg-success text-white hover:bg-success">
-                {nextHref ? t.next : t.toPath}
-              </Button>
-            ) : (
-              <Button type="button" size="md" onClick={advance} disabled={waiting} className="min-w-32 shrink-0">
-                {t.continue}
-              </Button>
-            )}
-          </div>
-        </Container>
-      </div>
+        </>
+      )}
     </>
   );
 }

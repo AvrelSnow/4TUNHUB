@@ -405,6 +405,20 @@ One lead, then pairs. `src/app/[locale]/projects/page.tsx`, no client code.
 - Progress stays on the device (`4tun.school`). A saved copy carries the basics and the school.
 - The player downloads only on that page and has its own budget line (`schoolGzipKB`).
 
+## Engineering Thinking, the course (owner, 2026-12-29; on a branch, not live)
+
+- **One unit at a time**: a row of unit tabs, then the steps of that unit only. Locked steps say
+  why. Below: the practice bracket, all white at first; each finished unit makes one more piece real.
+- **For adults**: white page, black type, one amber. Parts are rendered in 3D with the live values
+  on top. No flat drawing of a part, no cartoon, no confetti, no colour panels.
+- **Units 1 and 2 are playable** (`src/lib/play/`, `src/components/play/`): one part to change,
+  then two questions, about 3 minutes, 50 XP. A wrong answer costs nothing and says what to look
+  at. The Lab's whole lesson stays one link away, at `/full`.
+- Units 3 to 5 still show the Lab lesson cut into screens.
+- At most 200 KB of pictures per lesson; `tests/play-lessons.test.mjs` checks it, and works every
+  answer out again.
+- Progress stays in `4tun.path`, in the Lab's part numbers: nothing earned before is lost.
+
 ## Link-preview card and home-screen icon
 
 - `src/lib/og-card.tsx`: drafting paper, indigo ink, the claim in Mona Sans
