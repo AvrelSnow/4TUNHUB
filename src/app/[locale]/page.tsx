@@ -28,6 +28,7 @@ import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
 import { cn } from "@/lib/cn";
+import { asset } from "@/lib/assets";
 
 /**
  * The home page is one continuous experience (docs/visual-experience.md):
@@ -42,11 +43,11 @@ import { cn } from "@/lib/cn";
  * simulated and built. The founder is on his own page only (owner, 2026-12-16).
  */
 const HERO_SHOTS = [
-  { src: "/images/projects/banana-hero.webp", key: "banana-pseudostem-shredder", offset: "lg:mt-20", mobile: false },
-  { src: "/images/projects/pedal-hero.webp", key: "pedal-power-charger", offset: "mt-8 lg:mt-8", mobile: true },
-  { src: "/images/projects/braking-hero.webp", key: "locomotive-braking-analysis", offset: "mt-0", mobile: true },
-  { src: "/images/projects/beans-hero.webp", key: "beans-unwrapping-machine", offset: "mt-8 lg:mt-8", mobile: true },
-  { src: "/images/projects/fsae-hero.webp", key: "fsae-race-car", offset: "lg:mt-20", mobile: false },
+  { src: asset("/images/projects/banana-hero.webp"), key: "banana-pseudostem-shredder", offset: "lg:mt-20", mobile: false },
+  { src: asset("/images/projects/pedal-hero.webp"), key: "pedal-power-charger", offset: "mt-8 lg:mt-8", mobile: true },
+  { src: asset("/images/projects/braking-hero.webp"), key: "locomotive-braking-analysis", offset: "mt-0", mobile: true },
+  { src: asset("/images/projects/beans-hero.webp"), key: "beans-unwrapping-machine", offset: "mt-8 lg:mt-8", mobile: true },
+  { src: asset("/images/projects/fsae-hero.webp"), key: "fsae-race-car", offset: "lg:mt-20", mobile: false },
 ] as const;
 
 /** The marquee's dots alternate the logo's amber and black. */
@@ -57,7 +58,7 @@ const DOTS = ["bg-dot-red", "bg-dot-blue", "bg-dot-green", "bg-brand-500", "bg-d
  * with a finished 3D model (owner, 2026-12-16); add the next one here.
  */
 const SHOWN = [
-  { slug: "pedal-power-charger", src: "/3d/pedal-power-charger/front.webp", ground: "#ffffff", dark: false, whole: true },
+  { slug: "pedal-power-charger", src: asset("/3d/pedal-power-charger/front.webp"), ground: "#ffffff", dark: false, whole: true },
 ];
 
 export default async function Home({
@@ -224,7 +225,7 @@ export default async function Home({
                 {/* The school's machine, three parts proven (owner, 2026-12-28: the
                     machine school here, no longer the Engineering Thinking path). */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/school/m3.webp" alt={dict.academy.school.alt} width={985} height={636} loading="lazy" decoding="async" className="my-auto h-auto w-full px-4 pb-8 sm:px-8" />
+                <img src={asset("/images/school/m3.webp")} alt={dict.academy.school.alt} width={985} height={636} loading="lazy" decoding="async" className="my-auto h-auto w-full px-4 pb-8 sm:px-8" />
               </Link>
             </Reveal>
             <PillarTile
@@ -233,7 +234,7 @@ export default async function Home({
               title={dict.research.tile}
               body={t.pillars.research}
               cta={t.learnMore}
-              image="/images/projects/banana-2.webp"
+              image={asset("/images/projects/banana-2.webp")}
               alt={dict.projects.galleries["banana-pseudostem-shredder"]?.[1] ?? ""}
             />
 

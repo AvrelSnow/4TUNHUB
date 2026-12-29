@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n/config";
+import { asset } from "@/lib/assets";
 
 /** Machines with an interactive 3D model, by project slug. */
 type Machine3D = {
@@ -15,9 +16,9 @@ type Machine3D = {
   names: Record<Locale, Record<string, string>>;
 };
 
-const CHARGER = "/3d/pedal-power-charger";
-const REDUCER = "/3d/helical-gear-reducer";
-const BEANS = "/3d/beans-unwrapping-machine";
+const CHARGER = asset("/3d/pedal-power-charger");
+const REDUCER = asset("/3d/helical-gear-reducer");
+const BEANS = asset("/3d/beans-unwrapping-machine");
 
 /** Gives the same name to every part of one kind: brg-1, brg-2... */
 const each = (kind: string, count: number, name: string) => Object.fromEntries(Array.from({ length: count }, (_, i) => [`${kind}-${i + 1}`, name]));

@@ -12,6 +12,7 @@
  */
 
 import { MEDIUM_URL } from "@/lib/site";
+import { asset } from "@/lib/assets";
 
 /**
  * The founder's verifiable professional network — real, attributed.
@@ -29,7 +30,7 @@ export const founderAffiliations: Affiliation[] = [
   {
     name: "CAMRAIL",
     role: "Former Senior Engineer",
-    logo: "/images/logos/camrail.webp",
+    logo: asset("/images/logos/camrail.webp"),
     // camrail.net serves an incomplete certificate chain (checked 2 Oct
     // 2026): browsers warn before opening it. The company's own LinkedIn
     // page is official and opens cleanly. Swap back once the site is fixed.
@@ -38,31 +39,31 @@ export const founderAffiliations: Affiliation[] = [
   {
     name: "University of Douala",
     role: "Lecturer",
-    logo: "/images/logos/univ-douala.webp",
+    logo: asset("/images/logos/univ-douala.webp"),
     href: "https://www.univ-douala.cm",
   },
   {
     name: "ENSET Douala",
     role: "Lecturer",
-    logo: "/images/logos/enset.webp",
+    logo: asset("/images/logos/enset.webp"),
     href: "https://enset-douala.cm",
   },
   {
     name: "Institut Universitaire de la Côte",
     role: "Lecturer",
-    logo: "/images/logos/iuc.webp",
+    logo: asset("/images/logos/iuc.webp"),
     href: "https://myiuc.com",
   },
   {
     name: "Douala City SolidWorks User Group",
     role: "Facilitator",
-    logo: "/images/logos/solidworks-ug.webp",
+    logo: asset("/images/logos/solidworks-ug.webp"),
     href: "https://community.swugn.org/douala-city-solidworks-user-group/",
   },
   {
     name: "Renewable Energy Mall & Engineering Reviews",
     role: "Renewable-energy analyst",
-    logo: "/images/logos/rem.webp",
+    logo: asset("/images/logos/rem.webp"),
     href: MEDIUM_URL,
   },
 ];
@@ -74,7 +75,7 @@ export const founderAffiliations: Affiliation[] = [
  * never among the founder's affiliations.
  */
 export const partners: Affiliation[] = [
-  { name: "MKV Academy", role: "Training partner", logo: "/images/logos/mkv-academy.webp", href: "https://www.mkvacademy.online" },
+  { name: "MKV Academy", role: "Training partner", logo: asset("/images/logos/mkv-academy.webp"), href: "https://www.mkvacademy.online" },
 ];
 export const awards: Affiliation[] = [];
 export const memberships: Affiliation[] = [];

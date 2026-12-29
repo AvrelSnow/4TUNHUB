@@ -25,6 +25,7 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
 import { ACADEMY_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./academy.css";
+import { asset } from "@/lib/assets";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -161,7 +162,7 @@ export default async function AcademyPage({ params }: Params) {
         <div className="mt-10 grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
           <Link href={to("/academy/learn")} aria-hidden="true" tabIndex={-1} className="block rounded-3xl bg-background p-4 shadow-e2 sm:p-8">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/school/m3.webp" alt="" width={MACHINE.w} height={MACHINE.h} loading="lazy" decoding="async" className="h-auto w-full" />
+            <img src={asset("/images/school/m3.webp")} alt="" width={MACHINE.w} height={MACHINE.h} loading="lazy" decoding="async" className="h-auto w-full" />
           </Link>
           <div>
             <ol className="grid gap-6">
@@ -242,7 +243,7 @@ export default async function AcademyPage({ params }: Params) {
                 >
                   <span className="relative block self-start">
                     <Media
-                      src={`/images/youtube/${list[Math.min(4, list.length - 1)].slug}.webp`}
+                      src={asset(`/images/youtube/${list[Math.min(4, list.length - 1)].slug}.webp`)}
                       alt=""
                       className="aspect-video rounded-xl sm:rounded-2xl"
                     />

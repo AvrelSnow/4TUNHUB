@@ -23,6 +23,7 @@
  * for you?" A general compliment is worth nothing; a specific before and
  * after is worth everything.
  */
+import { asset } from "@/lib/assets";
 export type Testimonial = {
   /**
    * What the card shows: one sentence, taken whole from the top of what
@@ -67,7 +68,7 @@ export const testimonials: Testimonial[] = [
     name: "Mikel K. Ngueajio",
     role:
       "LLM evaluation, safety & content-moderation researcher · PhD (ABD), Howard University · Amazon AWS Fellow, Apple AIML Scholar",
-    photo: "/images/people/mikel-ngueajio.webp",
+    photo: asset("/images/people/mikel-ngueajio.webp"),
   },
   {
     quote:
@@ -79,7 +80,7 @@ export const testimonials: Testimonial[] = [
     ].join("\n\n"),
     name: "Tanga Jatsa Lewouhdem Françoise Maelle",
     role: "Mechanical engineering student · 4TUNHub member",
-    photo: "/images/people/tanga-jatsa-maelle.webp",
+    photo: asset("/images/people/tanga-jatsa-maelle.webp"),
   },
   {
     quote:
@@ -90,6 +91,6 @@ export const testimonials: Testimonial[] = [
     ].join("\n\n"),
     name: "Tatsinda Mathias Allan",
     role: "Accredited state educator · 4TUNHub member",
-    photo: "/images/people/tatsinda-mathias-allan.webp",
+    photo: asset("/images/people/tatsinda-mathias-allan.webp"),
   },
 ];

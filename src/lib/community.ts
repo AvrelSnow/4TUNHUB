@@ -8,12 +8,13 @@ import type { GlyphName } from "@/components/ui/Glyph";
 import { HUB_LINKEDIN_URL, MEDIUM_URL, WHATSAPP_COMMUNITY_URL, YOUTUBE_URL } from "@/lib/site";
 import { TALKS_ARCHIVE_URL } from "@/lib/talks";
 import { testimonials } from "@/lib/testimonials";
+import { asset } from "@/lib/assets";
 
 /** The name the group carries in WhatsApp: what a visitor sees after the link. */
 export const GROUP_NAME = "4TUNhub Design";
 
 /** Named after the invitation, so a new invitation cannot keep the old code (a test checks the file). */
-export const groupQr = `/images/community/whatsapp-${new URL(WHATSAPP_COMMUNITY_URL).pathname.slice(1)}.svg`;
+export const groupQr = asset(`/images/community/whatsapp-${new URL(WHATSAPP_COMMUNITY_URL).pathname.slice(1)}.svg`);
 
 /** Those who said they are members, in their own words. */
 export const members = testimonials.filter((t) => t.role.endsWith("4TUNHub member"));

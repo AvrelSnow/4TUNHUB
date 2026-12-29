@@ -14,6 +14,7 @@
 import type { Locale } from "@/lib/i18n/config";
 import { pictureSizes } from "@/lib/project-pictures";
 import machinePoints from "./machine-points.json" with { type: "json" };
+import { asset } from "@/lib/assets";
 
 export type ProjectCategory =
   | "simulation"
@@ -119,7 +120,7 @@ export const projectCategories: ProjectCategory[] = [
   "user-centered",
 ];
 
-const IMG = "/images/projects";
+const IMG = asset("/images/projects");
 
 /**
  * One page per project, inside the Projects section. Until 2026-12-14 they

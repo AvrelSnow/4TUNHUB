@@ -15,6 +15,7 @@ import { MEDIUM_URL } from "@/lib/site";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary, type Dictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
+import { asset } from "@/lib/assets";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -116,7 +117,7 @@ export default async function ResourcesPage({ params }: Params) {
                   {/* A plain img: next/image would add 5.5 KB of script for this one logo. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/logos/solidworks-3ds-red.png"
+                    src={asset("/images/logos/solidworks-3ds-red.png")}
                     alt="SOLIDWORKS, a Dassault Systèmes brand"
                     width={790}
                     height={147}

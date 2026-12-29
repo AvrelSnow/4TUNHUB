@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n/config";
+import { asset } from "@/lib/assets";
 
 /**
  * What can go in the cart. `price` is in CFA francs; while it is null the
@@ -10,17 +11,17 @@ export type Pack = { image: string; name: Record<Locale, string>; price: number 
 
 export const packs: Record<string, Pack> = {
   "beans-machine-pack": {
-    image: "/3d/beans-unwrapping-machine/front-sm.webp",
+    image: asset("/3d/beans-unwrapping-machine/front-sm.webp"),
     name: { en: "Beans machine, full pack", fr: "Machine à haricots, pack complet" },
     price: 99999,
   },
   "charger-machine-pack": {
-    image: "/3d/pedal-power-charger/front-sm.webp",
+    image: asset("/3d/pedal-power-charger/front-sm.webp"),
     name: { en: "Pedal-power charger, full pack", fr: "Chargeur à pédales, pack complet" },
     price: 99999,
   },
   "reducer-machine-pack": {
-    image: "/3d/helical-gear-reducer/front-sm.webp",
+    image: asset("/3d/helical-gear-reducer/front-sm.webp"),
     name: { en: "Coaxial gear reducer, full pack", fr: "Réducteur coaxial, pack complet" },
     price: 99999,
   },

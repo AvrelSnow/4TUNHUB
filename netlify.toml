@@ -35,6 +35,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # The switch for pictures and 3D models (src/lib/assets.ts). Off: they come
+  # from this site. Remove the # only after this answers with no problem:
+  #   node scripts/assets-site.mjs check https://files.4tunhub.com
+  # NEXT_PUBLIC_ASSETS_URL = "https://files.4tunhub.com"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"

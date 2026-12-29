@@ -1987,6 +1987,11 @@ const en = {
         body: "Some of what we teach is taught to secondary-school students. If you are under 18, ask a parent or guardian before sending us your name, email or WhatsApp number — and if something was sent without that, tell us and we will delete it.",
       },
     ],
+    /** Shown after "Where it goes" when pictures come from Cloudflare (src/lib/assets.ts). */
+    pictures: {
+      title: "Pictures and 3D models",
+      body: "The pictures and 3D models of this site are kept by Cloudflare, an American company. To send them, it receives your internet address and technical details about your browser, on every page that shows one. It receives nothing you write in a form.",
+    },
     /** Shown after "Where it goes" when the bot check is on (src/lib/bot-check.ts). */
     botCheck: {
       title: "Robot check",

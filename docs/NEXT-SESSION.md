@@ -13,6 +13,9 @@ fix what they find in one batch; then the ebook page, when the owner decides its
 
 - Scaling: `docs/scaling-and-security-plan.md`, "First results". Next: `node scripts/load-test.mjs`
   on a quiet computer, then step 2 of section 7 (pictures and 3D). `/waitlist` is prebuilt now.
+- Pictures and 3D on Cloudflare: code ready, switched off. The owner creates the project with
+  `docs/cloudflare-files.md`. Every new picture or model path goes through `asset()` (`src/lib/assets.ts`);
+  a test refuses one that does not.
 - Links: always `Link` from `@/components/ui/Link`, never `next/link` (lint refuses it). After the
   release, tap through the live site on a phone and check that pages still open quickly.
 - Ten learners: messages and results table ready in `docs/learner-test.md`.

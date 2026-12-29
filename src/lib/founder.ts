@@ -7,6 +7,7 @@
  */
 import type { Locale } from "./i18n/config";
 import { CONTACT_EMAIL } from "./site";
+import { asset } from "@/lib/assets";
 
 export type Loc = { en: string; fr: string };
 export const pick = (l: Loc, locale: Locale): string => l[locale];
@@ -18,7 +19,7 @@ export const founder = {
     fr: "Ingénieur mécanicien · Spécialiste FEA · Formateur technique",
   } as Loc,
   location: { en: "Dschang, Cameroon", fr: "Dschang, Cameroun" } as Loc,
-  portrait: "/images/founder-portrait.webp",
+  portrait: asset("/images/founder-portrait.webp"),
   /** Search engines and link previews. */
   bio: {
     en: "Mechanical engineer and teacher in Dschang, Cameroon. He designs machines, checks them by calculation, worked on locomotives at CAMRAIL, and founded 4TUNHub.",

@@ -29,6 +29,7 @@
  * host; the speaker is usually someone else, and the page says both.
  */
 import type { Chapter } from "@/lib/lsdyna";
+import { asset } from "@/lib/assets";
 
 export type TalkRole = "hosted" | "cohosted" | "spoke";
 
@@ -98,7 +99,7 @@ export const talks: Talk[] = [
     recording: {
       videoId: "tuub0Tcbv7I",
       length: "2:09:19",
-      poster: "/images/sessions/cswe.webp",
+      poster: asset("/images/sessions/cswe.webp"),
       learn: [
         "How the CSWE exam is structured and what examiners expect",
         "Techniques to increase modelling speed and accuracy",
@@ -134,7 +135,7 @@ export const talks: Talk[] = [
     recording: {
       videoId: "ea48vDC7egc",
       length: "1:05:56",
-      poster: "/images/sessions/cswp-sheet-metal.webp",
+      poster: asset("/images/sessions/cswp-sheet-metal.webp"),
       learn: [
         "How the CSWP sheet metal exam is structured",
         "The sheet metal features to master: base flange, edge flange, miter flange, sketched bend, jog, convert to sheet metal",
@@ -160,7 +161,7 @@ export const talks: Talk[] = [
     recording: {
       videoId: "T_9mtjD07RU",
       length: "1:16:29",
-      poster: "/images/sessions/topology.webp",
+      poster: asset("/images/sessions/topology.webp"),
       learn: [
         "What topology optimisation is, and why it matters",
         "How to set up a topology study in SOLIDWORKS Simulation",
@@ -192,7 +193,7 @@ export const talks: Talk[] = [
     recording: {
       videoId: "U0bChpkaVnI",
       length: "1:15:26",
-      poster: "/images/sessions/assembly.webp",
+      poster: asset("/images/sessions/assembly.webp"),
       learn: [
         "How to apply and manage basic mates",
         "Advanced mate types, and when to use them",
@@ -223,7 +224,7 @@ export const talks: Talk[] = [
     recording: {
       videoId: "rkupNZhloCo",
       length: "35:23",
-      poster: "/images/sessions/essentials.webp",
+      poster: asset("/images/sessions/essentials.webp"),
       learn: [
         "Why sketch-driven geometry beats random modelling",
         "How to set up a parametric part that survives a change of dimension",

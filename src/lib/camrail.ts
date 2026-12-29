@@ -4,8 +4,9 @@
  * /about/founder/camrail. Bilingual via Loc { en, fr }.
  */
 import type { Loc } from "./founder";
+import { asset } from "@/lib/assets";
 
-const IMG = "/images/camrail";
+const IMG = asset("/images/camrail");
 
 /** The picture of a case, its three short lines, and the project page if one exists. */
 export type CamrailCase = {

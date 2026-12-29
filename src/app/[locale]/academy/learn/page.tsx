@@ -10,6 +10,7 @@ import { FR } from "@/lib/school/fr";
 import { STAGES } from "@/lib/school/lessons";
 import { ACADEMY_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./school.css";
+import { asset } from "@/lib/assets";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -55,7 +56,7 @@ export default async function LearnPage({ params }: Params) {
           <div className="mid">
             <div className="pic">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/school/m0.webp" width={985} height={636} alt={say("A pedal-power phone charger, all in white")} fetchPriority="high" />
+              <img src={asset("/images/school/m0.webp")} width={985} height={636} alt={say("A pedal-power phone charger, all in white")} fetchPriority="high" />
             </div>
             <h1>{say("Learn mechanical engineering on a machine we designed.")}</h1>
             <noscript>

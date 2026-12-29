@@ -124,6 +124,11 @@ link appears. Same four pages, same method: **152 files to 54, 2.4 MB to 2.1 MB*
 to 0. The same visit made by clicking the links loads 8 preload files. Not measured: how long a page
 takes to open after a tap on a slow phone connection; the computer was too busy for timings.
 
+**Step 2, code ready 2026-12-29, switched off.** Setup and switch: `docs/cloudflare-files.md`. Tested
+against a local stand-in, not yet against Cloudflare: home page, charger page, machine school and the 3D
+charger load every picture and model from the other address, none broken. On the home page our own
+host sends 15 files instead of 28.
+
 | Step | What | Where | Why |
 |---|---|---|---|
 | 1 (done) | Preload a page only when the visitor reaches its link | Code only | No new service. Cost: the next page may open a little later |

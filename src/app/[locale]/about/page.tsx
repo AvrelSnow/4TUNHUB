@@ -11,6 +11,7 @@ import { getProject, projectDetailPath } from "@/lib/projects";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
+import { asset } from "@/lib/assets";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -62,7 +63,7 @@ export default async function AboutPage({ params }: Params) {
               <li key={slug}>
                 <Link href={localizeHref(locale, projectDetailPath(slug))} className="group block rounded-2xl sm:rounded-3xl">
                   <Media
-                    src={`/images/projects/${photo}.webp`}
+                    src={asset(`/images/projects/${photo}.webp`)}
                     alt=""
                     zoom
                     responsive

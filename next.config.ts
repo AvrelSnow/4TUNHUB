@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import { analyticsConfig } from "./src/lib/analytics";
+import { ASSETS_URL } from "./src/lib/assets";
 import { BOT_CHECK_ORIGIN, SITE_KEY } from "./src/lib/bot-check";
 
 const isProd = process.env.NODE_ENV === "production";
@@ -27,6 +28,13 @@ const botCheck = SITE_KEY ? ` ${BOT_CHECK_ORIGIN}` : "";
 const analyticsOrigin = analytics ? ` ${analytics.origin}` : "";
 // Where the script posts its hits; for some providers not where it loads from.
 const analyticsEndpoint = analytics ? ` ${analytics.endpoint}` : "";
+
+// Pictures and 3D models, when they are served from their own address. A
+// mistyped address would break every picture, so it stops the build instead.
+if (ASSETS_URL && (!URL.canParse(ASSETS_URL) || new URL(ASSETS_URL).origin !== ASSETS_URL)) {
+  throw new Error(`NEXT_PUBLIC_ASSETS_URL must look like https://files.example.com, not "${ASSETS_URL}"`);
+}
+const assetsOrigin = ASSETS_URL ? ` ${ASSETS_URL}` : "";
 
 /**
  * `wasm` adds 'wasm-unsafe-eval' for the 3D pages alone: the model's
@@ -57,9 +65,9 @@ const securityHeaders = (wasm = false) => [
             "default-src 'self'",
             `script-src 'self' 'unsafe-inline'${wasm ? " 'wasm-unsafe-eval'" : ""}${analyticsOrigin}${botCheck}`,
             "style-src 'self' 'unsafe-inline'",
-            "img-src 'self' data:",
+            `img-src 'self' data:${assetsOrigin}`,
             "font-src 'self'",
-            `connect-src 'self'${analyticsEndpoint}`,
+            `connect-src 'self'${analyticsEndpoint}${assetsOrigin}`,
             // The LS-DYNA library's player, loaded only when someone presses
             // play (src/components/VideoPlayer.tsx), from YouTube's
             // no-cookie domain.

@@ -16,6 +16,7 @@ import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
 import { cn } from "@/lib/cn";
+import { asset } from "@/lib/assets";
 
 /**
  * The bar floats: a glass pill held 12px off the top and sides. As the page
@@ -75,7 +76,7 @@ export function Navbar({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/projects/braking-hero-sm.webp"
+                    src={asset("/images/projects/braking-hero-sm.webp")}
                     alt=""
                     loading="lazy"
                     className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"

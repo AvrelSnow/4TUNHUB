@@ -1910,6 +1910,10 @@ const fr: Dictionary = {
         body: "Une partie de ce que nous enseignons s'adresse à des élèves du secondaire. Si vous avez moins de 18 ans, demandez l'accord d'un parent ou d'un tuteur avant de nous transmettre votre nom, votre e-mail ou votre numéro WhatsApp — et si quelque chose a été envoyé sans cet accord, dites-le-nous : nous l'effacerons.",
       },
     ],
+    pictures: {
+      title: "Images et modèles 3D",
+      body: "Les images et les modèles 3D de ce site sont conservés par Cloudflare, une entreprise américaine. Pour les envoyer, elle reçoit votre adresse internet et des informations techniques sur votre navigateur, sur chaque page qui en affiche. Elle ne reçoit rien de ce que vous écrivez dans un formulaire.",
+    },
     botCheck: {
       title: "Contrôle anti-robot",
       body: "Quand vous commencez à remplir un formulaire, un outil de Cloudflare, une entreprise américaine, vérifie que vous êtes une personne et non un robot. Il lit votre adresse internet et des informations techniques sur votre navigateur, et s'en sert aussi pour mieux détecter les robots. Il ne reçoit pas ce que vous écrivez dans le formulaire. Si vous préférez l'éviter, écrivez-nous plutôt par e-mail.",
