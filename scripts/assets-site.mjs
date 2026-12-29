@@ -51,6 +51,7 @@ function build(out = "assets-site") {
 }
 
 const sha = (data) => createHash("sha256").update(data).digest("hex");
+const noCR = (data) => Buffer.from(data).toString("utf8").replaceAll("\r\n", "\n");
 
 /** Every file: right answer, right bytes, readable from another site, cached. */
 async function check(address) {
@@ -58,14 +59,37 @@ async function check(address) {
   const queue = assetFiles();
   const total = queue.length;
   const wrong = [];
+  let retries = 0;
+  // A dropped line or a 5xx gets two more tries, and the total is printed.
+  const get = async (url, tries = 3) => {
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(15_000) });
+      if (r.status < 500 || tries === 1) return r;
+    } catch (e) {
+      if (tries === 1) throw e;
+    }
+    retries++;
+    await new Promise((next) => setTimeout(next, 2000));
+    return get(url, tries - 1);
+  };
   const one = async (f) => {
-    const r = await fetch(`${base}/${f}`, { signal: AbortSignal.timeout(30_000) });
+    const r = await get(`${base}/${f}`);
     const body = Buffer.from(await r.arrayBuffer());
     if (r.status !== 200) return `answers ${r.status}`;
-    if (sha(body) !== sha(readFileSync(`public/${f}`))) return "is not the same file as ours";
+    const ours = readFileSync(`public/${f}`);
+    // Git on Windows writes CRLF in text files; Cloudflare builds on Linux.
+    const same = f.endsWith(".svg") ? noCR(body) === noCR(ours) : sha(body) === sha(ours);
+    if (!same) return "is not the same file as ours";
     if (r.headers.get("access-control-allow-origin") !== "*") return "cannot be read from another site";
     if (!r.headers.get("cache-control")?.includes("max-age=86400")) return `has cache rule "${r.headers.get("cache-control")}"`;
   };
+  // One file first: an address that is not ready yet fails in seconds.
+  const first = await one(queue[0]).catch((e) => `did not answer (${e.cause?.code ?? e.message})`);
+  if (first) {
+    console.log(`✗ ${queue[0]} ${first}. Stopped there: is ${base} ready?`);
+    process.exitCode = 1;
+    return;
+  }
   await Promise.all(
     Array.from({ length: 8 }, async () => {
       for (let f; (f = queue.shift()); ) {
@@ -74,10 +98,10 @@ async function check(address) {
       }
     }),
   );
-  const missing = await fetch(`${base}/images/no-such-file.webp`).then((r) => r.status, () => 0);
+  const missing = await get(`${base}/images/no-such-file.webp`).then((r) => r.status, () => 0);
   if (missing !== 404) wrong.push(`a missing file answers ${missing}, not 404`);
   for (const w of wrong) console.log(`✗ ${w}`);
-  console.log(wrong.length ? `${wrong.length} problem(s). Leave the switch off.` : `✓ ${total} files at ${base}: all present and identical.`);
+  console.log(wrong.length ? `${wrong.length} problem(s). Leave the switch off.` : `✓ ${total} files at ${base}: all present and identical. Retries: ${retries}.`);
   process.exitCode = wrong.length ? 1 : 0;
 }
 

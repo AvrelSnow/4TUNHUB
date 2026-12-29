@@ -1,7 +1,8 @@
 # Pictures and 3D models on Cloudflare Pages
 
-Why: `docs/scaling-and-security-plan.md`, section 7. The code is ready and **switched off**: the
-site still serves everything itself. The files stay in `public/`, so switching back is one line.
+Why: `docs/scaling-and-security-plan.md`, section 7. Steps 1 and 2 were done on 2026-12-29, the check
+passed (213 files, all identical) and the switch is **on** in `netlify.toml`. It reaches visitors at the
+next merge to `main`. The files stay in `public/`, so switching back is one line.
 
 ## 1. Create the project (owner, once)
 
@@ -30,8 +31,9 @@ The build log must end with a line like `assets-site: 213 files, 15.7 MB`.
 1. `node scripts/assets-site.mjs check https://files.4tunhub.com` compares every file online with ours.
 2. No problem: remove the `#` before `NEXT_PUBLIC_ASSETS_URL` in `netlify.toml`.
 3. Look at the free deploy preview: home, a project, a 3D model, `/privacy`. Then merge once.
-4. After the merge: Cloudflare, **Settings, Build, Branch control**: production branch `main`,
-   preview branches **None**.
+4. **After the merge, before the branch is deleted:** Cloudflare, **Settings, Build, Branch control**:
+   production branch `main`. Until then new pictures on `main` do not reach Cloudflare. Preview
+   branches are already **None**.
 
 ## Afterwards
 
