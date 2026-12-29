@@ -95,6 +95,11 @@ To add, in this order (accounts of the chain: `docs/security/10-security-gate.md
 4. OWASP ZAP baseline scan against the local build.
 5. Weekly database dump, stored **outside** this public repository; restore it once to prove it works.
 6. A free uptime monitor and a weekly look at hosting credits.
+   Three plain HTTP checks, every 5 minutes: `https://4tunhub.com/en`,
+   `https://4tunhub.com/fr/academy/learn` and
+   `https://files.4tunhub.com/3d/pedal-power-charger/qr.svg`. They ask for headers only, so each
+   Netlify page costs about 1.7 credits a month (8,640 requests). Do not use a "keyword" check: it
+   downloads the whole page (173 KB before compression) and could reach about 30 credits a month.
 7. Personal data: Cameroon's law 2024/017 has applied since 23 June 2026
    ([summary](https://www.dlapiperdataprotection.com/?c=CM&t=law)). It provides for prior
    authorisation of processing. Check the current procedure before the first account.

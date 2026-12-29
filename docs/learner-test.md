@@ -38,3 +38,16 @@ only engineers. Do not help them while they play: note where they stop.
 **Good enough to continue:** 7 finish, 6 pass the proof, 5 come back the next day. These limits are
 our own choice, and ten people show what is broken, not a statistic. Two people stuck at the same
 place: repair that place first. The phone column also covers part of the real-phone check.
+
+## Message for a group
+
+Bonjour à tous. J'ai mis en ligne des leçons gratuites où l'on apprend à concevoir une vraie machine : un chargeur de téléphones à pédales. Je cherche dix personnes pour les essayer et me dire ce qui ne va pas.
+
+1. Ouvrez https://4tunhub.com/fr/academy/learn sur votre téléphone. Pas de compte à créer.
+2. Faites les deux premières leçons, puis « La preuve ».
+3. Revenez demain, sur le même téléphone, pour les questions du jour.
+4. Écrivez-moi en privé : où avez-vous bloqué ? Qu'avez-vous appris, avec vos mots ? Quel téléphone avez-vous ?
+
+Si vous essayez, répondez « moi » ici.
+
+English: I need ten people to try my free lessons on designing a real machine, a pedal-power phone charger, and tell me what goes wrong. Open https://4tunhub.com/en/academy/learn on your phone, do the first two lessons and "Prove it", come back tomorrow, then message me privately where you got stuck. No account needed. Reply "me" here if you will try.
