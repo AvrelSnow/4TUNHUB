@@ -1,11 +1,11 @@
 # Project state — security and payment-readiness programme
 
-_Last updated 2026-12-22._
+_Last updated 2026-12-29._
 
 _Account security status is deliberately not recorded in this public repo; it lives in the owner's private notes._
 
 - **Identity:** 4TUNHub, https://4tunhub.com (apex canonical, www → apex).
-- **Live:** PR #19, released 2026-12-22. What it carries: `docs/NEXT-SESSION.md`.
+- **Live:** PR #23, released 2026-12-28. What it carries: `docs/NEXT-SESSION.md`.
 - **Stack:** Next 16.5.3, React 19.3.1, TypeScript, npm; Node 22 on Netlify.
 - **Repo:** GitHub `AvrelSnow/4TUNHUB` (**public**: never write account status, keys or client files here).
 - **Architecture:** SSR/SSG site with three Server Actions that email through Resend. No database, no accounts, no payments yet. Lesson progress stays on the visitor's device.
@@ -20,11 +20,12 @@ _Account security status is deliberately not recorded in this public repo; it li
 | 2026-12-13 | #17 | Design steps 1 to 4, the Library, 15-day refund rule |
 | 2026-12-16 | #18 | New project pages, drawings on request |
 | 2026-12-22 | #19 | Catalog, machine pages, new home page, forms bot check; Cohorts removed |
+| 2026-12-28 | #23 | Every section redesigned, machine school, reducer in 3D, films, beans machine of 2026; PRs #11, #21 and #22 inside |
 
 ## Netlify credits
 Free plan, 300 per cycle, 19th to 18th, no overage: the site pauses if they run out.
-Last dashboard reading 2026-12-22: 292. Two production deploys since (the PR #19 merge and a
-redeploy), so about 262 until 2027-01-18. Read Usage & billing before every merge.
+Last dashboard reading 2026-12-28: 247, just before the PR #23 merge (15), so about 232
+until 2027-01-18. Read Usage & billing before every merge.
 
 > The sections below are the security record of November 2026. They were
 > corrected where the code shows a newer state, not re-checked one by one.

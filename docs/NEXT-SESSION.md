@@ -1,8 +1,15 @@
 # Next session: start here
 
-_Last updated 2026-12-28. State of the project: `docs/PROJECT-STATE.md`. Plan and decisions: `/blueprint`._
+_Last updated 2026-12-29. State of the project: `docs/PROJECT-STATE.md`. Plan and decisions: `/blueprint`._
 
-## The Academy, 2026-12-28 (on the preview branch, NOT live)
+**Everything below is LIVE since 2026-12-28**: PR #23 merged on the owner's word (`main` = 8688650),
+one deploy. Checked after it: 138 pages, 121 pictures and videos and 34 code files answer.
+Start new work from `origin/main`, on a new branch.
+
+**Next, in this order:** ten learners try the machine school; the owner looks at it on a real phone;
+fix what they find in one batch; then the ebook page, when the owner decides its content.
+
+## The Academy, 2026-12-28 (live)
 
 - New Academy page, and the **machine school** at `/academy/learn`: 16 lessons, 8 proofs and a last
   challenge on the pedal-power charger, English and French. Rules: `docs/visual-experience.md`,
@@ -10,9 +17,10 @@ _Last updated 2026-12-28. State of the project: `docs/PROJECT-STATE.md`. Plan an
 - Code: `src/components/school/` (the player), `src/lib/school/` (lessons, French, saved record).
 - Out of the Academy for now, by the owner's choice: books, free places, SOLIDWORKS student offer.
   An ebook page will open later, outside the Academy, when its content is decided.
-- No learner has tried the lessons yet. Next: ten learners, then the merge on the owner's word.
+- No learner has tried the lessons yet.
+- To make lessons on another machine: the owner's `engineering-course-engine` skill, "machine school".
 
-## The beans machine of 2026, and the resources, 2026-12-28 (on the preview branch, NOT live)
+## The beans machine of 2026, and the resources, 2026-12-28 (live)
 
 - Project page, catalog page, 3D page, films (EN, FR): the 2026 redesign. It is **not built or
   tested**: captions say "3D model", and the photo is the machine of 2023. The warning about the
@@ -22,17 +30,16 @@ _Last updated 2026-12-28. State of the project: `docs/PROJECT-STATE.md`. Plan an
 - Home page: the Academy tile shows the machine school and leads to `/academy/learn` (owner, 2026-12-28).
 - Never in this repo: the pack, CAD files, readable drawings.
 
-## One preview for everything, 2026-12-26 (NOT live)
+## One preview for everything, 2026-12-26 (live 2026-12-28)
 
 Owner's request: all open previews merged into PR #23. It now carries the section redesign,
 PR #22 (privacy entry, CI pinning, JS limit 252 KB), the dependency updates of PR #21 and
 PR #11, the coaxial gear reducer pack in the catalog, and since 2026-12-28 the redesigned Academy
-and the beans machine of 2026. Merge PR #23 only: 11, 21 and 22 are inside it. Payment is closed and the site does not deliver pack files yet.
+and the beans machine of 2026. PRs 11, 21 and 22 are inside it. Payment is closed and the site does not deliver pack files yet.
 
-## Section redesign, 2026-12-24 (on the preview branch, NOT live)
+## Section redesign, 2026-12-24 (live 2026-12-28)
 
 Order set by the owner: Projects, home page, catalog, then About and the rest, Academy last.
-Branch: `claude/pedal-power-walkthrough-video-ad06df` (PR #23). `main` is untouched.
 
 Done, English and French:
 
@@ -58,7 +65,7 @@ Done, English and French:
 - **Services, Research, Contact, waitlist, Privacy, Terms, page not found and error page**: rules in
   the same document. The forms now keep the typed text when the send limit is reached.
 - Resources, Blog, Careers and Products stay hidden (owner, 2026-12-25). The SOLIDWORKS offer for
-  students in Resources moves to the Academy when that section is redesigned.
+  students left the site with the free places; its words are in `docs/parked/`.
 
 The Academy came last: see the top of this page.
 
@@ -66,7 +73,7 @@ The open questions for the owner are in his private notes, not here.
 
 ## Where things stand
 
-- **Live:** PR #19, merged 2026-12-22 with the owner's yes (`main` = 15502f5): catalog,
+- **Live:** PR #23 (2026-12-28, see the top). Before it, PR #19, merged 2026-12-22: catalog,
   beans machine page, adult-bicycle charger in 3D, rebuilt home page, reducer mentoring
   page, forms bot check. Cohort 0 and Cohort 1 are gone. Payment is closed.
   The contact form was tested on the live site and delivers; the waitlist form was not.

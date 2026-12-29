@@ -10,13 +10,29 @@ Read these before drafting. Each one is the source of truth for its topic.
 | File | What's in it |
 |---|---|
 | `docs/content-engine.md` | The system: pillars, funnel, audiences, photo rules, platform adaptation, timing, metrics, template, pipeline, repurposing, visual system |
-| `docs/launch-campaign.md` | The campaign that is running now, and the partner asset gate (§6) |
+| `docs/launch-campaign.md` | The autumn 2026 campaign (finished; Cohort 0 is over). Still in force: the partner asset gate (§6) |
 | `docs/content/postcard-library.md` | Ideas that are ready to script |
 | `docs/content/tracker.csv` | What was published and how it performed. Append a row per postcard |
 | `docs/content/postcards/` | Full packages for scripted postcards (`P01-…` is the example) |
 | `scripts/make-postcards.mjs` | Generates on-brand cards at 1080×1350 and 1080×1920. Add cards here instead of designing them by hand |
-| `docs/cohort-0-campaign.md` | Cohort 0 captions and card copy (its schedule is replaced by launch-campaign.md) |
-| `docs/launch-plan.md`, `src/lib/cohort.ts` | Cohort 0 facts of record |
+| `docs/cohort-0-campaign.md`, `docs/launch-plan.md` | History only. Cohorts 0 and 1 left the site on 2026-12-16: never announce a seat or a date from these files |
+| `docs/NEXT-SESSION.md`, `/blueprint` | What is live today, and the decisions |
+
+## What can be shown today (live since 2026-12-28)
+
+Check the live page before you write; this list ages.
+
+| Subject | Page | Say | Never say |
+|---|---|---|---|
+| Machine school | `/academy/learn` | 16 short lessons, 8 proofs and a last challenge on the pedal-power phone charger. Free, no account, English and French | A number of learners, a certificate, "proven": nobody has reported a result yet |
+| Academy | `/academy` | The school, 13 basic lessons, 5 SOLIDWORKS sessions, 13 LS-DYNA videos | Books, free places, the student offer: they are not in the Academy |
+| Pedal-power charger | `/projects/pedal-power-charger` | The 2023 machine was built. The adult version is calculated and drawn | That the adult version was built or tested |
+| Beans machine | `/projects/beans-unwrapping-machine` | Built in 2023, redesigned in 2026 | That the 2026 version was built or tested, or a result of one version for the other |
+| Reducer | `/projects/helical-gear-reducer` | A 3D model that opens, and a film | That the site sells or delivers its files today |
+| Catalog | `/catalog` | The machine packs and their price | "Buy now": payment is closed |
+
+Links start with `4tunhub.com/en/…` or `4tunhub.com/fr/…`, in the language of the post. A picture made from the 3D
+model is called a 3D model, not a photo.
 
 ## Principles
 
@@ -51,17 +67,20 @@ Read these before drafting. Each one is the source of truth for its topic.
    are working together, not a wall of logos. **No partner visual is made
    until the required assets are in hand and the partner has approved, in
    writing, the sentence describing their contribution.**
-9. **Cohort promotion grows out of the ecosystem story.** A cohort is the
-   first thing 4TUNHub *does*, presented as proof, not as an interruption.
+9. **Cohort promotion grows out of the ecosystem story.** A cohort is
+   something 4TUNHub *does*, presented as proof, not as an interruption.
+   No cohort is open now.
 10. **Never invent** partner details, dates, prices, seat counts, curricula,
     links, numbers, testimonials or claims. Every fact must be on record in
     the repo or confirmed by the person it concerns. If a fact is missing,
     leave a visible gap and ask. A build-in-public post that reports small
     real numbers is fine; an inflated one is not.
 11. **Mobile-first, light mode by default, and professionally designed**, in the site's identity:
-    Instrument Sans, ink and white, amber only as a fill for the one thing
+    Mona Sans, ink and white, amber only as a fill for the one thing
     that must not be missed, real photographs, no stock. Details are in
-    `content-engine.md` §12 and `docs/art-direction.md`.
+    `docs/visual-experience.md`, which wins over the older `content-engine.md`
+    §12 and `docs/art-direction.md`. (The card generator still draws in
+    Instrument Sans, the site's old font: not changed yet.)
 12. **The channels are LinkedIn and X in English, and Facebook in French**,
     plus WhatsApp and YouTube for distribution. **No TikTok.** The French
     Facebook text is written for French readers, not translated line by

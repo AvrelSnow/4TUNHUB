@@ -1,5 +1,8 @@
 # 4TUNHub launch campaign: 27 September → first session
 
+> **Finished.** Cohort 0 is over and Cohorts 0 and 1 left the site on 2026-12-16.
+> Kept as history; the partner asset gate (§6) still applies.
+
 > Written 27 September 2026. Replaces the **schedule** in
 > `docs/cohort-0-campaign.md`, which assumed posting started on 25 September.
 > The captions and cards in that file are still valid and are reused below.

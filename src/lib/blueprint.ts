@@ -416,7 +416,21 @@ export const phases: Phase[] = [
       "Project texts checked against their own documents (questions with Fortune)",
       "Home page with fewer choices: five or six proposals from real websites first",
       "Later: 3D renders of the charger, a photo-to-project transition, an exploded view",
-      "2026-12-22, on the preview branch: the adult-size charger in 3D, and both machine packs priced on the catalog",
+      "The adult-size charger in 3D, and both machine packs priced on the catalog (pull request 19, live 2026-12-22)",
+      "Every section redesigned, reducer in 3D, films, beans machine of 2026 (pull request 23, live 2026-12-28)",
+    ],
+  },
+  {
+    id: "13",
+    name: "The machine school",
+    status: "active",
+    goal:
+      "Teach mechanical engineering on one real machine at a time, in short lessons on a phone, and prove that people learn from it.",
+    items: [
+      "The pedal-power charger ✓: 16 lessons, 8 proofs, a last challenge, English and French (live 2026-12-28)",
+      "Next: ten learners try it, and their mistakes change the lessons",
+      "Not tested yet: a real phone, Safari, Firefox, a screen reader",
+      "Later: a second machine; the ebook page, outside the Academy",
     ],
   },
 ];
