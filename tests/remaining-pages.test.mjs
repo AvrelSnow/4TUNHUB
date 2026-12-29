@@ -31,6 +31,11 @@ test("the waitlist describes every subject the server accepts", () => {
   for (const d of [en, fr]) assert.deepEqual(Object.keys(d.waitlist.form.tracks).sort(), [...TRACK_VALUES].sort());
 });
 
+test("the waitlist page stays prebuilt: the browser reads ?track=, not the server", () => {
+  const page = readFileSync(new URL("../src/app/[locale]/waitlist/page.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(page, /searchParams/);
+});
+
 test("research makes no claim about the number of readers", () => {
   for (const d of [en, fr]) assert.doesNotMatch(text(d.research).join(" "), /\d/);
 });

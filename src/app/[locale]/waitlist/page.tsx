@@ -3,21 +3,17 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { WaitlistForm } from "@/components/WaitlistForm";
-import { TRACK_VALUES } from "@/lib/waitlist";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
 
 type Params = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
 export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+}: Params): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = await getDictionary(locale);
@@ -28,17 +24,11 @@ export async function generateMetadata({
   };
 }
 
-export default async function WaitlistPage({ params, searchParams }: Params) {
+export default async function WaitlistPage({ params }: Params) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = await getDictionary(locale);
   const t = dict.waitlist;
-
-  // `/waitlist?track=lab` arrives from a Lab post or a pillar page and
-  // ticks that box. Anything unrecognised is simply ignored.
-  const raw = (await searchParams).track;
-  const asked = Array.isArray(raw) ? raw[0] : raw;
-  const defaultTrack = TRACK_VALUES.find((k) => k === asked);
 
   return (
     <section className="pb-20 pt-10 sm:pb-28 sm:pt-16">
@@ -51,7 +41,7 @@ export default async function WaitlistPage({ params, searchParams }: Params) {
           </ArrowLink>
         </div>
         <div className="rounded-3xl bg-surface p-5 sm:p-10">
-          <WaitlistForm t={t} privacyHref={localizeHref(locale, "/privacy")} defaultTrack={defaultTrack} />
+          <WaitlistForm t={t} privacyHref={localizeHref(locale, "/privacy")} />
         </div>
         <ArrowLink href={localizeHref(locale, "/contact")} className="min-h-11 font-semibold lg:hidden">
           {t.insteadCta}

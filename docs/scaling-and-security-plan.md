@@ -70,8 +70,9 @@ separate free Supabase project, within its published limits.
 
 ### First results, 2026-12-29
 
-- **Checked in the build:** every page is prebuilt except `/waitlist`, which runs on the server only
-  to read `?track=`. The language redirect also runs for addresses without `/en` or `/fr`.
+- **Checked in the build:** every page is prebuilt. `/waitlist` was the one exception; since this day the
+  browser reads its `?track=`. Code still runs for the forms, and for the language redirect of
+  addresses without `/en` or `/fr`.
 - **Weighed in the build:** HTML, CSS and JavaScript come to about 210 to 245 KB a page, compressed,
   before pictures and fonts. The films weigh 4.3 to 7.9 MB each and the 3D models 0.8 to 3.4 MB. Heavy files first.
 - **Load test: no valid result yet.** `scripts/load-test.mjs` (localhost only, about one minute, no

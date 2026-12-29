@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useId, type RefObject } from "react";
 import { InputField } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
 import { BotCheck } from "@/components/BotCheck";
@@ -17,6 +18,22 @@ import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 type WaitlistCopy = Dictionary["waitlist"];
 
 /**
+ * `/waitlist?track=lab` arrives from a Lab post or a pillar page and ticks
+ * that box. Read here, in the browser, so the page itself stays prebuilt; in
+ * its own Suspense boundary, so only this empty piece waits for the address
+ * and the form is in the HTML. Anything unrecognised is simply ignored.
+ */
+function TickAskedTrack({ form }: { form: RefObject<HTMLFormElement | null> }) {
+  const asked = useSearchParams().get("track");
+  useEffect(() => {
+    if (!TRACK_VALUES.some((key) => key === asked)) return;
+    const box = form.current?.querySelector<HTMLInputElement>(`input[name="tracks"][value="${asked}"]`);
+    if (box) box.checked = true;
+  }, [asked, form]);
+  return null;
+}
+
+/**
  * The waitlist form. The server action is the gate; this is presentation.
  *
  * The tracks are the heart of it: each one says what is coming and when,
@@ -27,12 +44,9 @@ type WaitlistCopy = Dictionary["waitlist"];
 export function WaitlistForm({
   t,
   privacyHref,
-  defaultTrack,
 }: {
   t: WaitlistCopy;
   privacyHref: string;
-  /** Pre-ticked when the visitor arrived from that pillar's page. */
-  defaultTrack?: string;
 }) {
   const [state, formAction, pending, form] = useFormAnswer(submitWaitlist, initialWaitlistState, waitlistLost);
   // `form: "page"` separates this from the one-field blocks, so we can
@@ -60,13 +74,16 @@ export function WaitlistForm({
   )}`;
 
   const tracksError = err(state.fieldErrors?.tracks);
-  // First render has no submitted values, so the pillar the visitor came
-  // from decides. After an error, their own choices win.
-  const ticked = (key: string) =>
-    state.status === "idle" ? key === defaultTrack : (v.tracks ?? []).includes(key as never);
+  // After an error, the visitor's own choices come back ticked.
+  const ticked = (key: string) => (v.tracks ?? []).includes(key as never);
 
   return (
     <form ref={form} action={formAction} noValidate className="flex flex-col gap-8">
+      {state.status === "idle" && (
+        <Suspense fallback={null}>
+          <TickAskedTrack form={form} />
+        </Suspense>
+      )}
       <fieldset className="flex flex-col gap-3">
         <legend className="mb-3 text-lg font-semibold tracking-tight text-foreground">{f.tracksLabel}</legend>
         <div
