@@ -6,11 +6,10 @@ import { Container } from "@/components/ui/Container";
 import { readNumber, readProgress, updateProgress, useProgress, withToday } from "@/lib/path-progress";
 import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 
-// The lesson players are exported from here too, so the lesson, full-lesson
+// The lesson player is exported from here too, so the lesson, full-lesson
 // and warm-up pages load the same modules and share one chunk: imported from
 // their own files, they gave the lesson page a second copy of this runner and
 // the progress code (about 9 KB gzip).
-export { LessonPlayer } from "./LessonPlayer";
 export { PlayLesson } from "./play/PlayLesson";
 export { ShareCard } from "./ShareCard";
 

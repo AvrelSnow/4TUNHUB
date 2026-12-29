@@ -13,41 +13,9 @@ const { earnedKeys } = await import("../src/lib/xp-streak.ts");
 const { readRecord } = await import("../src/lib/path-record.ts");
 
 const path = JSON.parse(readFileSync(new URL("../src/content/engineering-thinking.json", import.meta.url), "utf8")).en;
-// Units 1 and 2 have steps of their own (tests/play-lessons.test.mjs); the
-// others show the Lab lesson itself, cut into screens.
-const CUT = Object.entries(SCREENS).filter(([id]) => !PLAY_IDS.includes(id));
-const checksIn = (html) => (html.match(/data-check="/g) ?? []).length;
 
-for (const [id, ends] of CUT) {
-  test(`${id}: the cut covers the lesson in order, 5 to 8 screens`, () => {
-    const steps = path.lessons[id]?.steps;
-    assert.ok(steps, `${id} is a lesson in the export`);
-    assert.ok(ends.length >= 5 && ends.length <= 8, `${ends.length} screens`);
-    assert.ok(ends[0] >= 1);
-    for (let i = 1; i < ends.length; i++) assert.ok(ends[i] > ends[i - 1], "each screen ends after the one before");
-    assert.ok(ends.at(-1) <= steps.length);
-  });
-
-  test(`${id}: one check at most per screen, none on the closing screen`, () => {
-    const steps = path.lessons[id].steps;
-    let from = 0;
-    for (const end of ends) {
-      const checks = steps.slice(from, end).reduce((n, h) => n + checksIn(h), 0);
-      assert.ok(checks <= 1, `screen ending at part ${end} holds ${checks} checks`);
-      from = end;
-    }
-    assert.equal(steps.slice(from).reduce((n, h) => n + checksIn(h), 0), 0, "the closing parts hold no check");
-  });
-
-  test(`${id}: every check of the lesson is on a screen`, () => {
-    const steps = path.lessons[id].steps;
-    const all = steps.reduce((n, h) => n + checksIn(h), 0);
-    const onScreens = steps.slice(0, ends.at(-1)).reduce((n, h) => n + checksIn(h), 0);
-    assert.equal(onScreens, all);
-  });
-}
-
-test("every lesson of the export is cut", () => {
+test("every lesson of the export is cut, and has a working part", () => {
+  assert.deepEqual([...PLAY_IDS], Object.keys(path.lessons));
   assert.deepEqual(Object.keys(SCREENS).sort(), Object.keys(path.lessons).sort());
 });
 
@@ -62,17 +30,17 @@ for (const [id, ends] of Object.entries(SCREENS)) {
   });
 }
 
-test("bending: saved Lab parts land on the screen that holds them", () => {
-  const ends = SCREENS.bending;
-  const parts = path.lessons.bending.steps.length;
-  assert.equal(screenAt("bending", 0), 1);
-  ends.forEach((end, i) => assert.equal(screenAt("bending", end), i + 1));
-  assert.equal(screenAt("bending", parts), ends.length + 1, "past the last screen");
-  assert.equal(screenCount("bending", parts), ends.length);
-  assert.equal(labPartsAt("bending", ends.length + 1, parts), parts, "the end screen: every part");
+test("cantilever: saved Lab parts land on the screen that holds them", () => {
+  const ends = SCREENS.cantilever;
+  const parts = path.lessons.cantilever.steps.length;
+  assert.equal(screenAt("cantilever", 0), 1);
+  ends.forEach((end, i) => assert.equal(screenAt("cantilever", end), i + 1));
+  assert.equal(screenAt("cantilever", parts), ends.length + 1, "past the last screen");
+  assert.equal(screenCount("cantilever", parts), ends.length);
+  assert.equal(labPartsAt("cantilever", ends.length + 1, parts), parts, "the end screen: every part");
 });
 
-test("units 1 and 2: three steps, and whoever stopped half way starts with the first", () => {
+test("every lesson: three steps, and whoever stopped half way starts with the first", () => {
   for (const id of PLAY_IDS) {
     const parts = path.lessons[id].steps.length;
     assert.equal(screenCount(id, parts), 3, id);

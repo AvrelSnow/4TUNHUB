@@ -176,8 +176,8 @@ test("storage that throws: the page keeps working for this visit", () => {
     },
   };
   try {
-    // Section at Lab part 3 is on screen 2: one screen done.
-    updateProgress((p) => ({ ...p, parts: { ...p.parts, section: 3 } }));
+    // Section at Lab part 9 is on step 2: one step done.
+    updateProgress((p) => ({ ...p, parts: { ...p.parts, section: 9 } }));
     assert.equal(xpTotal(readProgress().xp), 10);
   } finally {
     globalThis.localStorage = real;

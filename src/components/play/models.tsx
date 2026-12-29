@@ -9,7 +9,7 @@ import { DimH, DimV, Display, Lines, Pointer, Tag } from "./draw";
 import { Picture } from "./Picture";
 
 /**
- * The working models of units 1 and 2: change one thing, and the part and its
+ * The working models of the lessons: change one thing, and the part and its
  * numbers answer. Each calls `onWin` when the learner has found what the
  * question asks; the lesson counts only the first time.
  *
@@ -19,7 +19,7 @@ import { Picture } from "./Picture";
 
 export const G = 9.81;
 
-export type ModelName = "scale" | "torque" | "turn" | "cantilever" | "area" | "yield";
+export type ModelName = "scale" | "torque" | "turn" | "cantilever" | "area" | "yield" | "edge" | "flat" | "stock" | "arm" | "both" | "start" | "file";
 
 type Row = [label: string, value?: string, tone?: "ok" | "no" | ""];
 
@@ -114,6 +114,17 @@ function Meter({ label, value, part, limit, bad, note }: { label: string; value:
     </p>
   );
 }
+
+/** One size out of a few, in millimetres. */
+const Choices = ({ label, options, now, pick }: { label: string; options: number[]; now: number; pick: (v: number) => void }) => (
+  <div className="choose" role="group" aria-label={label}>
+    {options.map((v) => (
+      <button key={v} type="button" aria-pressed={v === now} onClick={() => pick(v)}>
+        {v} mm
+      </button>
+    ))}
+  </div>
+);
 
 const nameOf = (s: string) => s as ShotName;
 
@@ -371,6 +382,285 @@ function Yield({ t, onWin, children }: ModelProps) {
   );
 }
 
+/** The practice plate cut at the bolts: where across its depth the steel works. */
+const BENDING = 107910;
+function Edge({ lang, t, onWin, children }: ModelProps) {
+  const [y, setY] = useState(15);
+  const [found, setFound] = useState(false);
+  const stress = ((BENDING / 1200) * Math.abs(y)) / 15;
+  useHeld(y === 0, 450, () => {
+    setFound(true);
+    onWin();
+  });
+  const { tl, bl, tr, br } = SHOTS.ed0;
+  const down = (15 - y) / 30;
+  const l: Point = [tl[0] + (bl[0] - tl[0]) * down, tl[1] + (bl[1] - tl[1]) * down];
+  const r: Point = [tr[0] + (br[0] - tr[0]) * down, tr[1] + (br[1] - tr[1]) * down];
+  const mpa = (v: number) => `${dec(v, lang, 1)} MPa`;
+  return children(
+    <>
+      <Picture names={["ed0", "ed1"]} on={found ? "ed1" : "ed0"} alt={t.alt}>
+        <Lines tone="amber" d={[[[l[0] - 5, l[1]], [r[0] + 12, r[1]]]]} />
+        <Tag at={[r[0] + 22, r[1]]} tone="amber">
+          {mpa(stress)}
+        </Tag>
+      </Picture>
+      <Meter label={t.here} value={mpa(stress)} part={stress / 125} limit={110 / 125} note={t.limit} />
+      <Slider label={t.height} says={y ? fmt(y > 0 ? t.up : t.down, { n: Math.abs(y) }) : t.middle} value={y} min={-15} max={15} step={3} set={setY} />
+    </>,
+    <Working
+      rows={[
+        [t.here, mpa(stress), y ? "" : "ok"],
+        [t.edge, mpa(BENDING / 1200)],
+        [y ? (Math.abs(y) === 15 ? t.atEdge : t.less) : t.none],
+      ]}
+    />,
+  );
+}
+
+/** One plate, two ways to stand. Lying flat it yields, so it drops more than the elastic 25.9 mm. */
+function Flat({ lang, t, onWin, children }: ModelProps) {
+  const [edge, setEdge] = useState(false);
+  const { tip0, tip } = SHOTS.bend05;
+  const stress = Math.round(BENDING / (edge ? 1200 : 320));
+  return children(
+    <>
+      <Picture names={["bend05", "bend15"]} on={edge ? "bend15" : "bend05"} alt={t.alt}>
+        {!edge && <DimV a={tip0} b={tip} off={9} tone="hot" />}
+      </Picture>
+      <div className="choose" role="group" aria-label={t.set}>
+        {[false, true].map((v) => (
+          <button
+            key={String(v)}
+            type="button"
+            aria-pressed={v === edge}
+            onClick={() => {
+              setEdge(v);
+              if (v) onWin();
+            }}
+          >
+            {v ? t.edge : t.flat}
+          </button>
+        ))}
+      </div>
+    </>,
+    <Working
+      rows={[
+        [edge ? t.sizeEdge : t.sizeFlat],
+        [t.drops, edge ? `${dec(1.84, lang, 2)} mm` : "> 25 mm", edge ? "ok" : "no"],
+        [t.stress, `${stress} MPa`, edge ? "ok" : "no"],
+        [edge ? t.stiff : t.bent],
+      ]}
+    />,
+  );
+}
+
+/** The plates a shop sells: the sum gives a size, the rack gives another. */
+const RACK = ["st0", "st6", "st8", "st10", "st12", "st15"] as const;
+const PLATES = [6, 8, 10, 12, 15];
+function Stock({ lang, t, onWin, children }: ModelProps) {
+  const [mm, setMm] = useState(0);
+  const modulus = 150 * mm;
+  const ok = modulus >= 981;
+  const now = nameOf(`st${mm}`) as "st0";
+  const top = SHOTS[now][`p${mm}` as "p6"];
+  return children(
+    <>
+      <Picture names={RACK} on={now} alt={t.alt}>
+        {mm > 0 && (
+          <Tag at={[top[0], top[1] - 6]} tone="amber">
+            {mm} mm
+          </Tag>
+        )}
+      </Picture>
+      <Meter label={t.modulus} value={mm ? `${dec(modulus, lang, 0)} mm³` : "–"} part={modulus / 2400} limit={981 / 2400} bad={!ok} note={t.limit} />
+      <Choices
+        label={t.set}
+        options={PLATES}
+        now={mm}
+        pick={(v) => {
+          setMm(v);
+          if (v === 8) onWin();
+        }}
+      />
+    </>,
+    <Working
+      rows={
+        mm
+          ? [
+              [`${mm} × 30² ÷ 6`, `${dec(modulus, lang, 0)} mm³`, ok ? "ok" : "no"],
+              [t.needed, `${dec(981, lang, 0)} mm³`],
+              [ok ? (mm === 8 ? t.best : t.heavy) : t.weak],
+            ]
+          : [[t.needed, `${dec(981, lang, 0)} mm³`]]
+      }
+    />,
+  );
+}
+
+/** Millimetres the end of the practice bracket drops: 25 kg, a plate 30 mm deep. */
+const sagOf = (length: number, thick: number) => (25 * G * length ** 3) / (3 * 210000 * ((thick * 30 ** 3) / 12));
+
+const ARMS = ["sg200", "sg250", "sg300", "sg350", "sg400", "sg450"] as const;
+function Arm({ lang, t, onWin, children }: ModelProps) {
+  const [mm, setMm] = useState(200);
+  const sag = sagOf(mm, 8);
+  const shown = useCount(sag);
+  const ok = sag < 1;
+  useHeld(mm === 350, 500, onWin);
+  const says = `${dec(sag, lang, 2)} mm`;
+  return children(
+    <>
+      <Picture names={ARMS} on={nameOf(`sg${mm}`)} alt={t.alt}>
+        <Display on="sg200">{dec(shown, lang, 2)}</Display>
+      </Picture>
+      <Meter label={t.sag} value={says} part={sag / 2} limit={0.5} bad={!ok} />
+      <Slider label={t.length} says={fmt(t.mm, { n: mm })} value={mm} min={200} max={450} step={50} set={setMm} />
+    </>,
+    <Working
+      rows={[
+        [t.sag, says, ok ? "ok" : "no"],
+        [t.limit, "1 mm"],
+        [ok ? (mm === 350 ? t.best : t.stiff) : fmt(t.counts, { n: mm })],
+      ]}
+    />,
+  );
+}
+
+/** Strong and stiff are two questions; the plate must answer both. */
+const THICK = ["lt6", "lt8", "lt10", "lt12", "lt15"] as const;
+function Both({ lang, t, onWin, children }: ModelProps) {
+  const [mm, setMm] = useState(6);
+  const stress = BENDING / (150 * mm);
+  const sag = sagOf(440, mm);
+  const shown = useCount(sag);
+  const most = 440 / 300;
+  const strong = stress <= 110;
+  const stiff = sag <= most;
+  const mpa = `${dec(stress, lang, 1)} MPa`;
+  const drop = `${dec(sag, lang, 3)} mm`;
+  return children(
+    <>
+      <Picture names={THICK} on={nameOf(`lt${mm}`)} alt={t.alt}>
+        <Display on="lt6">{dec(shown, lang, 3)}</Display>
+      </Picture>
+      <Meter label={t.strong} value={mpa} part={stress / 130} limit={110 / 130} bad={!strong} />
+      <Meter label={t.stiff} value={drop} part={sag / 2.6} limit={most / 2.6} bad={!stiff} />
+      <Choices
+        label={t.set}
+        options={PLATES}
+        now={mm}
+        pick={(v) => {
+          setMm(v);
+          if (v === 12) onWin();
+        }}
+      />
+    </>,
+    <Working
+      rows={[
+        [t.strong, mpa, strong ? "ok" : "no"],
+        [t.stiff, drop, stiff ? "ok" : "no"],
+        [{ 6: t.weak, 8: t.soft, 10: t.hair, 12: t.best }[mm] ?? t.heavy],
+      ]}
+    />,
+  );
+}
+
+/** One hole, three distances: a dimension means nothing until it says where it starts. */
+const STARTS = [
+  { at: "ende", mm: 515 },
+  { at: "neare", mm: 400 },
+  { at: "oe", mm: 440 },
+] as const;
+function Start({ t, onWin, children }: ModelProps) {
+  const [k, setK] = useState(0);
+  const { at, mm } = STARTS[k];
+  const names = [t.end, t.near, t.middle];
+  return children(
+    <>
+      <Picture names={["lay"]} on="lay" alt={t.alt}>
+        <DimH a={SHOTS.lay[at]} b={SHOTS.lay.loade} off={-9} tone="amber">
+          {mm} mm
+        </DimH>
+      </Picture>
+      <div className="choose" role="group" aria-label={t.set}>
+        {names.map((name, i) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={i === k}
+            onClick={() => {
+              setK(i);
+              if (i === 2) onWin();
+            }}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+    </>,
+    <Working
+      rows={[
+        [t.measured, `${mm} mm`, k === 2 ? "ok" : "no"],
+        [t.drawing, "440 mm"],
+        [[t.long, t.short, t.same][k]],
+      ]}
+    />,
+  );
+}
+
+/** 440 mm, written in three units and read as millimetres. */
+const UNITS = [
+  { u: "in", per: 25.4 },
+  { u: "cm", per: 10 },
+  { u: "mm", per: 1 },
+] as const;
+function FileUnit({ lang, t, onWin, children }: ModelProps) {
+  const [k, setK] = useState(0);
+  const { u, per } = UNITS[k];
+  const size = 440 / per;
+  const n = dec(size, lang, size % 1 ? 1 : 0);
+  const { o, l } = SHOTS.mkmm;
+  const small = SHOTS[`mk${u}`].m;
+  return children(
+    <>
+      <Picture names={["mkin", "mkcm", "mkmm"]} on={`mk${u}`} alt={t.alt}>
+        {per === 1 ? (
+          <DimH a={o} b={l} off={-7} tone="amber">
+            {n} mm
+          </DimH>
+        ) : (
+          <Pointer from={[small[0], small[1] - 21]} to={[small[0], small[1] - 3]} tone="amber">
+            {n} mm
+          </Pointer>
+        )}
+      </Picture>
+      <div className="choose" role="group" aria-label={t.set}>
+        {UNITS.map((v, i) => (
+          <button
+            key={v.u}
+            type="button"
+            aria-pressed={i === k}
+            onClick={() => {
+              setK(i);
+              if (v.per === 1) onWin();
+            }}
+          >
+            {t[v.u]}
+          </button>
+        ))}
+      </div>
+    </>,
+    <Working
+      rows={[
+        [t.file, `${n} ${u}`],
+        [t.made, `${n} mm`, per === 1 ? "ok" : "no"],
+        [per === 1 ? t.same : fmt(t.small, { n: dec(per, lang, per % 1 ? 1 : 0) })],
+      ]}
+    />,
+  );
+}
+
 export const MODELS: Record<ModelName, (p: ModelProps) => ReactNode> = {
   scale: Scale,
   torque: Torque,
@@ -378,4 +668,11 @@ export const MODELS: Record<ModelName, (p: ModelProps) => ReactNode> = {
   cantilever: Cantilever,
   area: Area,
   yield: Yield,
+  edge: Edge,
+  flat: Flat,
+  stock: Stock,
+  arm: Arm,
+  both: Both,
+  start: Start,
+  file: FileUnit,
 };

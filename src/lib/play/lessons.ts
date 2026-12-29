@@ -3,7 +3,7 @@ import { nb } from "./text";
 import type { PlayLesson, PlayStep } from "./types";
 
 /**
- * The lessons of units 1 and 2: a working part to try, then two questions.
+ * The lessons of the course: a working part to try, then two questions.
  * Written on the server in the reader's language, so the page carries one
  * lesson and one language.
  *
@@ -16,8 +16,8 @@ import type { PlayLesson, PlayStep } from "./types";
  * stays one tap away at /full. The pictures are in figures.tsx.
  */
 
-/** Lessons that open on a working part. The others still use the Lab's screens. */
-export const PLAY_IDS = ["kilogram", "units", "turning-force", "cantilever", "stress", "allowable"] as const;
+/** The lessons, in the order of the course. */
+export const PLAY_IDS = ["kilogram", "units", "turning-force", "cantilever", "stress", "allowable", "bending", "section", "thickness", "sag", "limit", "datums", "export"] as const;
 export type PlayId = (typeof PLAY_IDS)[number];
 /** Three steps take about this long. */
 export const PLAY_MINUTES = 3;
@@ -406,6 +406,406 @@ export function playLesson(id: PlayId, locale: Locale): PlayLesson {
           ],
           hint: L("Divide the yield strength by the safety factor.", "Divisez la limite d'élasticité par le coefficient de sécurité."),
           right: L("275 ÷ 3 = 91.7 MPa.", "275 ÷ 3 = 91,7 MPa."),
+        },
+      ],
+    }),
+
+    bending: () => ({
+      can: L("You can find the section modulus a plate needs.", "Vous savez trouver le module de flexion qu'il faut à une plaque."),
+      keep: {
+        sum: L("107,910 ÷ 110", "107 910 ÷ 110"),
+        gives: "981 mm³",
+        says: L(
+          "Moment ÷ allowed stress gives the section modulus the plate needs.",
+          "Le moment ÷ la contrainte admise donne le module de flexion qu'il faut à la plaque.",
+        ),
+      },
+      steps: [
+        {
+          kind: "model",
+          model: "edge",
+          q: L("Find the height where the bent plate feels nothing.", "Trouvez la hauteur où la plaque fléchie ne sent rien."),
+          p: L("This is the practice plate, cut at the bolts, with 25 kg on it.", "Voici la plaque d'exercice, coupée aux boulons, avec 25 kg au bout."),
+          t: {
+            alt: L("The cut end of the steel plate, 30 mm deep", "Le bout coupé de la plaque d'acier, haute de 30 mm"),
+            height: L("Height in the plate", "Hauteur dans la plaque"),
+            up: L("{n} mm above the middle", "{n} mm au-dessus du milieu"),
+            down: L("{n} mm below the middle", "{n} mm au-dessous du milieu"),
+            middle: L("In the middle", "Au milieu"),
+            here: L("Stress at this height", "Contrainte à cette hauteur"),
+            limit: L("the steel may carry 110 MPa", "l'acier peut porter 110 MPa"),
+            edge: L("At the edge: 107,910 ÷ 1,200", "Au bord : 107 910 ÷ 1 200"),
+            atEdge: L("The edges work hardest. They break first.", "Les bords travaillent le plus. Ils cassent en premier."),
+            less: L("Closer to the middle, less stress.", "Plus près du milieu, moins de contrainte."),
+            none: L("Nothing in the middle, everything at the two edges.", "Rien au milieu, tout aux deux bords."),
+          },
+          right: L("The middle carries nothing. So we check the edges.", "Le milieu ne porte rien. On vérifie donc les bords."),
+        },
+        {
+          kind: "choice",
+          q: L("The load pulls the end down. Which edge gets longer?", "La charge tire le bout vers le bas. Quel bord s'allonge ?"),
+          options: [L("A, the top edge", "A, le bord du haut"), L("B, the bottom edge", "B, le bord du bas")],
+          answer: 0,
+          wrong: [
+            "",
+            L("Bend a ruler down at one end: its underside gets shorter.", "Pliez une règle vers le bas : son dessous raccourcit."),
+          ],
+          right: L(
+            "The top is stretched and the bottom is squeezed, just as hard.",
+            "Le haut est tendu et le bas est comprimé, aussi fort l'un que l'autre.",
+          ),
+        },
+        {
+          kind: "number",
+          q: L("What section modulus does this shelf arm need?", "Quel module de flexion faut-il à ce bras d'étagère ?"),
+          p: L(
+            "The moment is 64,000 N·mm. The steel may carry 125 MPa.",
+            "Le moment est de 64 000 N·mm. L'acier peut porter 125 MPa.",
+          ),
+          unit: "mm³",
+          value: 512,
+          slips: [
+            [8000000, L("You multiplied. Divide the moment by the stress.", "Vous avez multiplié. Divisez le moment par la contrainte.")],
+            [0.001953, L("That is upside down. The moment goes on top.", "C'est à l'envers. Le moment va en haut.")],
+            [0.512, L("Keep the moment in N·mm, not in N·m.", "Gardez le moment en N·mm, pas en N·m.")],
+          ],
+          hint: L("Divide the moment by the stress the steel may carry.", "Divisez le moment par la contrainte que l'acier peut porter."),
+          right: L("64,000 ÷ 125 = 512 mm³.", "64 000 ÷ 125 = 512 mm³."),
+        },
+      ],
+    }),
+
+    section: () => ({
+      can: L("You can say why depth counts twice.", "Vous savez dire pourquoi la hauteur compte deux fois."),
+      keep: {
+        sum: "8 × 30² ÷ 6",
+        gives: L("1,200 mm³", "1 200 mm³"),
+        says: L("Thickness × depth × depth ÷ 6. The depth is multiplied by itself.", "Épaisseur × hauteur × hauteur ÷ 6. La hauteur se multiplie par elle-même."),
+      },
+      steps: [
+        {
+          kind: "model",
+          model: "flat",
+          q: L("The same plate, the same 25 kg. How should it stand?", "La même plaque, les mêmes 25 kg. Dans quel sens la poser ?"),
+          p: L("Nothing changes but the direction.", "Rien ne change, sauf le sens."),
+          t: {
+            alt: L("A steel plate bolted to a post, with 25 kg hanging from its end", "Une plaque d'acier boulonnée à un poteau, avec 25 kg au bout"),
+            set: L("How the plate stands", "Le sens de la plaque"),
+            flat: L("Lying flat", "Posée à plat"),
+            edge: L("On its edge", "Sur la tranche"),
+            sizeFlat: L("8 mm deep, 30 mm wide", "Haute de 8 mm, large de 30 mm"),
+            sizeEdge: L("30 mm deep, 8 mm thick", "Haute de 30 mm, épaisse de 8 mm"),
+            drops: L("The end drops", "Le bout descend de"),
+            stress: L("Stress at the bolts", "Contrainte aux boulons"),
+            bent: L("Steel S275 yields at 275 MPa: this plate stays bent.", "L'acier S275 cède à 275 MPa : cette plaque reste pliée."),
+            stiff: L("14 times stiffer, with the same steel.", "14 fois plus rigide, avec le même acier."),
+          },
+          right: L("You changed nothing but the direction. The steel is the same.", "Vous n'avez changé que le sens. L'acier est le même."),
+        },
+        {
+          kind: "choice",
+          q: L("The second plate is twice as deep. How many times stronger is it?", "La seconde plaque est deux fois plus haute. Combien de fois plus résistante ?"),
+          options: [L("2 times", "2 fois"), L("4 times", "4 fois"), L("8 times", "8 fois")],
+          answer: 1,
+          wrong: [
+            L("That would be true for the thickness. The depth does more.", "Ce serait vrai pour l'épaisseur. La hauteur fait plus."),
+            "",
+            L("That is how much stiffer it gets. Its strength grows less.", "C'est ce qu'elle gagne en rigidité. Sa résistance augmente moins."),
+          ],
+          right: L("The depth counts twice: 2 × 2 = 4.", "La hauteur compte deux fois : 2 × 2 = 4."),
+        },
+        {
+          kind: "number",
+          q: L("What is the section modulus of this plate?", "Quel est le module de flexion de cette plaque ?"),
+          p: L("It stands 40 mm deep and is 6 mm thick.", "Elle a 40 mm de haut et 6 mm d'épaisseur."),
+          unit: "mm³",
+          value: 1600,
+          slips: [
+            [40, L("You used the depth once. It counts twice: 40 × 40.", "Vous avez compté la hauteur une fois. Elle compte deux fois : 40 × 40.")],
+            [9600, L("Almost: you still have to divide by 6.", "Presque : il reste à diviser par 6.")],
+            [240, L("That is the plate lying flat. Here the 40 mm stands up.", "C'est la plaque posée à plat. Ici, les 40 mm sont debout.")],
+          ],
+          hint: L("Take thickness × depth × depth, then divide by 6.", "Prenez épaisseur × hauteur × hauteur, puis divisez par 6."),
+          right: L("6 × 40 × 40 ÷ 6 = 1,600 mm³.", "6 × 40 × 40 ÷ 6 = 1 600 mm³."),
+        },
+      ],
+    }),
+
+    thickness: () => ({
+      can: L("You can choose a plate that a shop really sells.", "Vous savez choisir une plaque que l'on trouve vraiment."),
+      keep: {
+        sum: "6 × 981 ÷ 30²",
+        gives: L("6.54 mm", "6,54 mm"),
+        says: L("Then buy the next plate up that exists: 8 mm.", "Achetez ensuite la plaque du dessus qui existe : 8 mm."),
+      },
+      steps: [
+        {
+          kind: "model",
+          model: "stock",
+          q: L("Pull out the thinnest plate that is strong enough.", "Sortez la plaque la plus mince qui est assez résistante."),
+          p: L("The practice bracket needs 981 mm³. All the plates are 30 mm deep.", "La console d'exercice a besoin de 981 mm³. Toutes les plaques ont 30 mm de haut."),
+          t: {
+            alt: L("Five steel plates of different thickness on a rack", "Cinq plaques d'acier d'épaisseurs différentes sur un râtelier"),
+            set: L("Thickness of the plate", "Épaisseur de la plaque"),
+            modulus: L("Section modulus", "Module de flexion"),
+            limit: L("needs 981 mm³", "il faut 981 mm³"),
+            needed: L("Needed", "Requis"),
+            weak: L("Not enough: this plate is overloaded.", "Pas assez : cette plaque est surchargée."),
+            heavy: L("Strong enough, but you pay for steel you do not need.", "Assez résistante, mais vous payez de l'acier en trop."),
+            best: L("Strong enough, and the thinnest of the five.", "Assez résistante, et la plus mince des cinq."),
+          },
+          right: L("8 mm. The sum asks for 6.54 mm, and no shop sells that.", "8 mm. Le calcul demande 6,54 mm, et personne n'en vend."),
+        },
+        {
+          kind: "choice",
+          q: L("Another bracket needs 8.1 mm. Which plate do you buy?", "Une autre console a besoin de 8,1 mm. Quelle plaque achetez-vous ?"),
+          options: ["8 mm", "10 mm", "12 mm"],
+          answer: 1,
+          wrong: [
+            L("8 mm is less than 8.1 mm. Close is not enough.", "8 mm, c'est moins que 8,1 mm. Presque ne suffit pas."),
+            "",
+            L("It holds, but it is heavier and costs more. The safety is already counted.", "Elle tient, mais elle est plus lourde et plus chère. La sécurité est déjà comptée."),
+          ],
+          right: L("Always the next size up, never the nearest one.", "Toujours la taille du dessus, jamais la plus proche."),
+        },
+        {
+          kind: "number",
+          q: L("How thick must this plate be, exactly?", "Quelle épaisseur exacte faut-il à cette plaque ?"),
+          p: L("It is 40 mm deep and needs a section modulus of 3,000 mm³.", "Elle a 40 mm de haut et il lui faut un module de flexion de 3 000 mm³."),
+          unit: "mm",
+          value: 11.25,
+          slips: [
+            [450, L("You divided by 40 once. Divide by 40 × 40.", "Vous avez divisé par 40 une fois. Divisez par 40 × 40.")],
+            [1.875, L("You forgot the 6: start with 6 × 3,000.", "Vous avez oublié le 6 : commencez par 6 × 3 000.")],
+            [12, L("12 mm is the plate you buy. The question asks for the exact thickness.", "12 mm est la plaque à acheter. On demande l'épaisseur exacte.")],
+          ],
+          hint: L("Take 6 × the section modulus, then divide by depth × depth.", "Prenez 6 × le module de flexion, puis divisez par hauteur × hauteur."),
+          right: L("6 × 3,000 ÷ 40² = 11.25 mm. You would buy 12 mm.", "6 × 3 000 ÷ 40² = 11,25 mm. Vous achèteriez du 12 mm."),
+        },
+      ],
+    }),
+
+    sag: () => ({
+      can: L("You can work out how far a bracket sags.", "Vous savez calculer de combien une console fléchit."),
+      keep: {
+        sum: "245 × 440³ ÷ (3 × E × I)",
+        gives: L("1.84 mm", "1,84 mm"),
+        says: L("Twice as long, eight times the sag. A stronger steel does not help.", "Deux fois plus long, huit fois plus de flèche. Un acier plus résistant n'y change rien."),
+      },
+      steps: [
+        {
+          kind: "model",
+          model: "arm",
+          q: L("Find the longest arm that sags less than 1 mm.", "Trouvez le bras le plus long qui fléchit de moins de 1 mm."),
+          p: L("The gauge shows how far 25 kg pulls the end down.", "Le comparateur montre de combien 25 kg font descendre le bout."),
+          t: {
+            alt: L("The bracket with 25 kg on it and a digital gauge that measures how far it sags", "La console avec 25 kg et un comparateur numérique qui mesure sa flèche"),
+            length: L("Length of the arm", "Longueur du bras"),
+            mm: L("Length: {n} mm", "Longueur : {n} mm"),
+            sag: L("Sag", "Flèche"),
+            limit: L("Limit", "Limite"),
+            counts: L("The length counts three times: {n} × {n} × {n}.", "La longueur compte trois fois : {n} × {n} × {n}."),
+            stiff: L("Stiff enough. Could it be longer?", "Assez rigide. Peut-il être plus long ?"),
+            best: L("Under 1 mm, and the longest of the six.", "Moins de 1 mm, et le plus long des six."),
+          },
+          right: L("350 mm sags 0.93 mm. Only 50 mm more and it passes 1 mm.", "À 350 mm, il fléchit de 0,93 mm. Avec 50 mm de plus, il dépasse 1 mm."),
+        },
+        {
+          kind: "choice",
+          q: L("The top arm is twice as long. How much more does it sag?", "Le bras du haut est deux fois plus long. Combien de fois plus fléchit-il ?"),
+          p: L("The plate and the load are the same.", "La plaque et la charge sont les mêmes."),
+          options: [L("2 times", "2 fois"), L("4 times", "4 fois"), L("8 times", "8 fois")],
+          answer: 2,
+          wrong: [
+            L("The moment doubles, but the plate also bends over twice the length.", "Le moment double, mais la plaque fléchit aussi sur deux fois la longueur."),
+            L("Almost. The end is also twice as far, so it swings down further.", "Presque. Le bout est aussi deux fois plus loin, donc il descend encore plus."),
+            "",
+          ],
+          right: L("The length counts three times: 2 × 2 × 2 = 8.", "La longueur compte trois fois : 2 × 2 × 2 = 8."),
+        },
+        {
+          kind: "number",
+          q: L("The hoist pulls with 300 N. How far does the end drop?", "Le palan tire avec 300 N. De combien le bout descend-il ?"),
+          p: L(
+            "Force × length³ ÷ (3 × E × I), with E = 210,000 MPa and I = 42,667 mm⁴.",
+            "Force × longueur³ ÷ (3 × E × I), avec E = 210 000 MPa et I = 42 667 mm⁴.",
+          ),
+          unit: "mm",
+          value: 0.7143,
+          slips: [
+            [714.3, L("E is 210,000 MPa here, not 210.", "Ici, E vaut 210 000 MPa, pas 210.")],
+            [2.143, L("You forgot the 3 under the line.", "Vous avez oublié le 3 sous la barre.")],
+            [0.001786, L("The length counts three times: 400 × 400 × 400.", "La longueur compte trois fois : 400 × 400 × 400.")],
+          ],
+          hint: L("Work out 300 × 400 × 400 × 400 first, then divide by 3 × 210,000 × 42,667.", "Calculez d'abord 300 × 400 × 400 × 400, puis divisez par 3 × 210 000 × 42 667."),
+          right: L("The end drops 0.71 mm.", "Le bout descend de 0,71 mm."),
+        },
+      ],
+    }),
+
+    limit: () => ({
+      can: L("You can choose a plate that is strong and stiff enough.", "Vous savez choisir une plaque assez résistante et assez rigide."),
+      keep: {
+        sum: "440 ÷ 300",
+        gives: L("1.47 mm", "1,47 mm"),
+        says: L("Length ÷ 300 is the most this bracket may sag. The plate must pass both checks.", "Longueur ÷ 300 est la plus grande flèche admise ici. La plaque doit passer les deux contrôles."),
+      },
+      steps: [
+        {
+          kind: "model",
+          model: "both",
+          q: L("Find the thinnest plate that passes both checks.", "Trouvez la plaque la plus mince qui passe les deux contrôles."),
+          p: L("Strong: at most 110 MPa. Stiff: at most 1.467 mm of sag.", "Résistante : au plus 110 MPa. Rigide : au plus 1,467 mm de flèche."),
+          t: {
+            alt: L("The bracket with 25 kg on it and a digital gauge that measures how far it sags", "La console avec 25 kg et un comparateur numérique qui mesure sa flèche"),
+            set: L("Thickness of the plate", "Épaisseur de la plaque"),
+            strong: L("Strong: stress", "Résistance : contrainte"),
+            stiff: L("Stiff: sag", "Rigidité : flèche"),
+            weak: L("Too weak, and it sags too much.", "Trop faible, et elle fléchit trop."),
+            soft: L("Strong enough, but it still sags too much.", "Assez résistante, mais elle fléchit encore trop."),
+            hair: L("Over the limit by a hair is still over.", "Un cheveu de trop, c'est encore trop."),
+            best: L("Both checks pass, with the thinnest plate that can.", "Les deux contrôles passent, avec la plaque la plus mince possible."),
+            heavy: L("Both checks pass, but the plate is heavier than it must be.", "Les deux contrôles passent, mais la plaque est plus lourde qu'il ne faut."),
+          },
+          right: L("12 mm. Strength asked for 8 mm, but stiffness decides.", "12 mm. La résistance demandait 8 mm, mais c'est la rigidité qui décide."),
+        },
+        {
+          kind: "choice",
+          q: L("For another bracket, strength asks for 8 mm and stiffness for 12 mm. Which plate do you fit?", "Pour une autre console, la résistance demande 8 mm et la rigidité 12 mm. Quelle plaque montez-vous ?"),
+          options: ["8 mm", L("10 mm, in between", "10 mm, entre les deux"), "12 mm"],
+          answer: 2,
+          wrong: [
+            L("It holds the load, but it sags too much.", "Elle porte la charge, mais elle fléchit trop."),
+            L("There is no halfway: it still sags too much.", "Il n'y a pas de milieu : elle fléchit encore trop."),
+            "",
+          ],
+          right: L("The plate must pass both checks, so the thicker one wins.", "La plaque doit passer les deux contrôles : la plus épaisse gagne."),
+        },
+        {
+          kind: "number",
+          q: L("This arm is 450 mm long. How far may its end sag?", "Ce bras mesure 450 mm. De combien son bout peut-il descendre ?"),
+          p: L("The rule for this bracket is length ÷ 300.", "La règle pour cette console est longueur ÷ 300."),
+          unit: "mm",
+          value: 1.5,
+          slips: [
+            [135000, L("You multiplied. Divide the length by 300.", "Vous avez multiplié. Divisez la longueur par 300.")],
+            [0.6667, L("That is upside down. The length goes on top.", "C'est à l'envers. La longueur va en haut.")],
+          ],
+          hint: L("Divide the length by 300.", "Divisez la longueur par 300."),
+          right: L("450 ÷ 300 = 1.5 mm.", "450 ÷ 300 = 1,5 mm."),
+        },
+      ],
+    }),
+
+    datums: () => ({
+      can: L("You can say where a dimension starts.", "Vous savez dire d'où part une cote."),
+      keep: {
+        sum: "440 − 80 ÷ 2",
+        gives: "400 mm",
+        says: L("Every dimension starts somewhere. Here, 440 mm starts in the middle of the four bolts.", "Chaque cote part de quelque part. Ici, 440 mm partent du milieu des quatre boulons."),
+      },
+      steps: [
+        {
+          kind: "model",
+          model: "start",
+          q: L("The drawing says 440 mm to the load hole. From where?", "Le dessin indique 440 mm jusqu'au trou de charge. Depuis où ?"),
+          p: L("Try the three places. The four holes on the left are for the bolts.", "Essayez les trois endroits. Les quatre trous à gauche sont pour les boulons."),
+          t: {
+            alt: L("A steel plate with four bolt holes on the left and one load hole on the right", "Une plaque d'acier avec quatre trous de boulons à gauche et un trou de charge à droite"),
+            set: L("Where the measure starts", "D'où part la mesure"),
+            end: L("The end", "Le bout"),
+            near: L("The nearest holes", "Les trous les plus proches"),
+            middle: L("The middle of the four", "Le milieu des quatre"),
+            measured: L("You measure", "Vous mesurez"),
+            drawing: L("On the drawing", "Sur le dessin"),
+            long: L("Too long. Another workshop could cut this end differently.", "Trop long. Un autre atelier peut couper ce bout autrement."),
+            short: L("Too short. The bracket does not turn about these two.", "Trop court. La console ne tourne pas autour de ces deux-là."),
+            same: L("The bracket turns about this point, so the arm is measured from it.", "La console tourne autour de ce point : le bras se mesure d'ici."),
+          },
+          right: L("The middle of the four bolts. On a drawing, this start is called a datum.", "Le milieu des quatre boulons. Sur un dessin, ce départ s'appelle une référence."),
+        },
+        {
+          kind: "choice",
+          q: L("Which view shows how thick the plate is?", "Quelle vue montre l'épaisseur de la plaque ?"),
+          options: [L("A, the front view", "A, la vue de face"), L("B, the edge view", "B, la vue de la tranche")],
+          answer: 1,
+          wrong: [
+            L("From the front you see the length, the depth and the holes, never the thickness.", "De face, on voit la longueur, la hauteur et les trous, jamais l'épaisseur."),
+            "",
+          ],
+          right: L("The edge view. A drawing needs both to be complete.", "La vue de la tranche. Il faut les deux pour un dessin complet."),
+        },
+        {
+          kind: "number",
+          q: L("How far is the load hole from the nearest bolt holes?", "À quelle distance des trous de boulons les plus proches est le trou de charge ?"),
+          p: L("It is 440 mm from the middle of the four. The two columns are 80 mm apart.", "Il est à 440 mm du milieu des quatre. Les deux colonnes sont à 80 mm l'une de l'autre."),
+          unit: "mm",
+          value: 400,
+          slips: [
+            [360, L("You took off all 80. The middle is only 40 mm from the near holes.", "Vous avez retiré les 80. Le milieu n'est qu'à 40 mm des trous proches.")],
+            [480, L("The near holes are closer to the load, not further.", "Les trous proches sont plus près de la charge, pas plus loin.")],
+          ],
+          hint: L("Take half of 80 off 440.", "Retirez la moitié de 80 à 440."),
+          right: L("440 − 40 = 400 mm.", "440 − 40 = 400 mm."),
+        },
+      ],
+    }),
+
+    export: () => ({
+      can: L("You can send a file that a workshop can use.", "Vous savez envoyer un fichier qu'un atelier peut utiliser."),
+      keep: {
+        sum: L("1 inch", "1 pouce"),
+        gives: L("25.4 mm", "25,4 mm"),
+        says: L("Model in millimetres. Send one part, as a STEP file.", "Modélisez en millimètres. Envoyez une seule pièce, en fichier STEP."),
+      },
+      steps: [
+        {
+          kind: "model",
+          model: "file",
+          q: L("Your plate came back far too small. Choose the right unit.", "Votre plaque revient beaucoup trop petite. Choisissez la bonne unité."),
+          p: L("This workshop reads every number as millimetres.", "Cet atelier lit tous les nombres en millimètres."),
+          t: {
+            alt: L("The part the workshop made, beside a 500 mm steel rule", "La pièce faite par l'atelier, à côté d'une règle en acier de 500 mm"),
+            set: L("Unit of your model", "Unité de votre modèle"),
+            mm: L("Millimetres", "Millimètres"),
+            cm: L("Centimetres", "Centimètres"),
+            in: L("Inches", "Pouces"),
+            file: L("In your file", "Dans votre fichier"),
+            made: L("The workshop makes", "L'atelier fait"),
+            small: L("{n} times too small.", "{n} fois trop petit."),
+            same: L("The part has its true size.", "La pièce a sa vraie taille."),
+          },
+          right: L("Set the model to millimetres before you draw, and check again before you send it.", "Réglez le modèle en millimètres avant de dessiner, et vérifiez encore avant l'envoi."),
+        },
+        {
+          kind: "choice",
+          q: L("The workshop must cut the plate. What do you send?", "L'atelier doit découper la plaque. Qu'envoyez-vous ?"),
+          options: [
+            L("The whole bracket, with its post and bolts", "Toute la console, avec le poteau et les boulons"),
+            L("The plate alone, as a STEP file", "La plaque seule, en fichier STEP"),
+            L("A photo of the drawing", "Une photo du dessin"),
+          ],
+          answer: 1,
+          wrong: [
+            L("Then the workshop must guess which part to cut.", "L'atelier doit alors deviner quelle pièce découper."),
+            "",
+            L("A machine cannot measure a photo. It needs the solid part.", "Une machine ne peut pas mesurer une photo. Il lui faut la pièce en volume."),
+          ],
+          right: L("One part, one solid. Nearly every CAD program can read a STEP file.", "Une pièce, un volume. Presque tous les logiciels de CAO lisent un fichier STEP."),
+        },
+        {
+          kind: "number",
+          q: L("The caliper reads 0.500 inch. How many millimetres is that?", "Le pied à coulisse affiche 0,500 pouce. Combien de millimètres cela fait-il ?"),
+          p: L("One inch is 25.4 mm.", "Un pouce vaut 25,4 mm."),
+          unit: "mm",
+          value: 12.7,
+          slips: [
+            [0.019685, L("You divided. A millimetre is smaller, so the number must grow.", "Vous avez divisé. Un millimètre est plus petit, donc le nombre doit grandir.")],
+            [5, L("That is × 10, for centimetres. One inch is 25.4 mm.", "C'est × 10, pour des centimètres. Un pouce vaut 25,4 mm.")],
+            [25.4, L("That is one whole inch. Here you have half of it.", "C'est un pouce entier. Ici, vous en avez la moitié.")],
+          ],
+          hint: L("Multiply by 25.4.", "Multipliez par 25,4."),
+          right: L("0.500 × 25.4 = 12.7 mm.", "0,500 × 25,4 = 12,7 mm."),
         },
       ],
     }),

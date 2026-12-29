@@ -114,12 +114,12 @@ test("XP by day leaves carried-over work out of every day", () => {
 });
 
 test("settle dates new XP today and counts the day; nothing new changes nothing", () => {
-  const before = { ...EMPTY, parts: { section: 2 }, days: ["2026-12-09"] };
+  const before = { ...EMPTY, parts: { section: 9 }, days: ["2026-12-09"] };
   const after = settle(before, {}, "2026-12-11");
   assert.deepEqual(after.xp, { "part:section:1": "2026-12-11" });
   assert.deepEqual(after.days, ["2026-12-09", "2026-12-11"]);
   assert.equal(settle(after, {}, "2026-12-11"), after);
-  // Opening a lesson (part 1) earns nothing, so it does not count a day.
+  // Section at Lab part 9 is on step 2: one step done. Opening a lesson (part 1) earns nothing, so it does not count a day.
   const opened = settle({ ...EMPTY, parts: { kilogram: 1 } }, {}, "2026-12-11");
   assert.deepEqual(opened.days, []);
 });

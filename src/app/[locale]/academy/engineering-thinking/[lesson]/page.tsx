@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { LessonPlayer, LessonRunner, PlayLesson, ShareCard } from "@/components/LessonRunner";
+import { LessonRunner, PlayLesson, ShareCard } from "@/components/LessonRunner";
 import { GLYPH } from "@/components/trail/icons";
-import { SCREENS } from "@/lib/lesson-screens";
 import { playFigures } from "@/lib/play/figures";
 import { isPlay, playLesson } from "@/lib/play/lessons";
 import { NAME_SLOT, unitCardSvg, unitSteps } from "@/lib/share-card";
@@ -66,7 +65,6 @@ export default async function LessonPage({ params }: Params) {
       : undefined;
   const nextLabel = warmup ? t.player.toWarmup : t.lesson.next;
   const pathHref = localizeHref(locale, `${PATH_ROOT}#trail`);
-  const ends = SCREENS[id];
   const shareCard = !nextInCard && (
     <ShareCard
       steps={unitSteps(card.id)}
@@ -113,6 +111,7 @@ export default async function LessonPage({ params }: Params) {
     );
   }
 
+  // A new lesson from the Lab, until it has a working part of its own.
   return (
     <article className="pt-10 sm:pt-14">
       <Container className="max-w-3xl">
@@ -135,20 +134,6 @@ export default async function LessonPage({ params }: Params) {
           </div>
         </header>
 
-        {ends ? (
-          <LessonPlayer
-            id={id}
-            steps={lesson.steps}
-            ends={ends}
-            nextHref={nextHref}
-            nextLabel={nextLabel}
-            teaser={warmup ? undefined : t.player.teasers[nextInCard ?? next ?? ""]}
-            pathHref={pathHref}
-            lang={locale}
-            glyph={{ bolt: GLYPH.bolt, flame: GLYPH.flame }}
-            t={{ ...t.player, check: t.check, part: t.lesson.part, toPath: t.lesson.toPath, next: t.lesson.next }}
-          />
-        ) : (
         <LessonRunner
           id={id}
           steps={lesson.steps}
@@ -160,7 +145,6 @@ export default async function LessonPage({ params }: Params) {
           lang={locale}
           t={{ ...t.lesson, check: t.check }}
         />
-        )}
         {shareCard}
       </Container>
     </article>

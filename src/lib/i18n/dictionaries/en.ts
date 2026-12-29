@@ -954,7 +954,7 @@ const en = {
       lead: "Thirteen short lessons, then one real part to size yourself: a wall bracket. School maths and a calculator are enough.",
       bracket: "The wall bracket",
       cta: "Open the lessons",
-      note: "About an hour in all. Your progress stays on this device.",
+      note: "About 40 minutes of lessons. Your progress stays on this device.",
     },
 
     sessions: {
@@ -1207,42 +1207,8 @@ const en = {
       close: "Close the lesson: your place is kept",
       progress: "Lesson progress",
       xpNow: "XP earned in this lesson today",
-      checkLabel: "Check",
-      continue: "Continue",
-      tryAgain: "Try again",
-      praise: ["Right.", "Exactly.", "Spot on."],
-      notYet: "Not yet",
-      notYetBody: "Have another look, then try again.",
-      workTitle: "Let's work it through",
-      workNote: "Type the answer to go on.",
-      pickNote: "The right answer is marked. Pick it to go on.",
       review: "Review: XP was earned the first time",
-      complete: "Lesson complete",
-      xp: "XP",
-      firstTry: "First try",
-      time: "Time",
-      tally: "{n} parts × 10",
-      bonus: "Lesson bonus",
-      total: "This lesson",
-      streak: "day streak!",
-      // From two days on; French needs the plural.
-      streakMany: "day streak!",
-      streakBody: "Today counts. Come back tomorrow to make it {n}.",
       toWarmup: "Next: the warm-up",
-      // One question the next lesson answers, keyed by that lesson. A lesson
-      // reached through a warm-up has none: the warm-up comes first.
-      teaserLabel: "A question for the next lesson",
-      teasers: {
-        units: "Why can engineers divide newtons by square millimetres and never convert the answer?",
-        "turning-force": "Why does a door open with one finger at the handle, and barely move when you push beside the hinge?",
-        cantilever: "A diving board is held at one end only. What does the wall have to do to keep it there?",
-        allowable: "Bend a paper clip a little and it springs back. Bend it a lot and it stays bent. What changed?",
-        bending: "When a plate bends, one edge is stretched and the other is squeezed. What happens in the middle?",
-        section: "A ruler lying flat bends easily. Stand it on its edge and it hardly moves. Why?",
-        thickness: "Your calculation gives a thickness that no shop sells. Which plate do you buy?",
-        limit: "Your bracket is strong, but it sags. How far is too far?",
-        export: "Your model is right. What can still go wrong in the file you send?",
-      } as Record<string, string>,
     },
     // The lessons that open on a working part (components/play).
     play: {

@@ -80,7 +80,7 @@ export function DimV({ a, b, off, tone, children }: { a: Point; b: Point; off: n
 }
 
 /** The number on the display of a scale or a wrench. */
-export function Display({ on, children }: { on: "w1" | "motor" | "motor50" | "torq" | "cell"; children: ReactNode }) {
+export function Display({ on, children }: { on: "w1" | "motor" | "motor50" | "torq" | "cell" | "sg200" | "sg450" | "lt6" | "cal"; children: ReactNode }) {
   const { d0, d1 } = SHOTS[on];
   return (
     <b

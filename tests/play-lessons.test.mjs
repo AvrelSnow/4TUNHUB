@@ -1,5 +1,5 @@
 /**
- * The lessons of units 1 and 2 (src/lib/play): every answer worked out again
+ * The lessons of the course (src/lib/play): every answer worked out again
  * from its own numbers, both languages complete, the pictures there and
  * light, and typed answers judged as a learner would expect.
  */
@@ -24,6 +24,13 @@ test("the number questions, worked out again", () => {
     cantilever: 28 * G * 520,
     stress: 1500 / (10 * 6),
     allowable: 275 / 3,
+    bending: 64000 / 125,
+    section: (6 * 40 ** 2) / 6,
+    thickness: (6 * 3000) / 40 ** 2,
+    sag: Math.round(((300 * 400 ** 3) / (3 * 210000 * ((8 * 40 ** 3) / 12))) * 1e4) / 1e4,
+    limit: 450 / 300,
+    datums: 440 - 80 / 2,
+    export: 0.5 * 25.4,
   };
   assert.deepEqual(Object.keys(right).sort(), [...PLAY_IDS].sort());
   for (const [id, value] of Object.entries(right)) assert.ok(Math.abs(numberOf(id).value - value) < 1e-6, id);
@@ -41,6 +48,29 @@ test("the practice bracket: 25 kg at 440 mm on a 30 mm deep plate in S275", () =
   assert.ok(stress(8) <= 110 && stress(6) > 110);
   assert.ok(sag(8) > 440 / 300 && sag(12) < 440 / 300);
   assert.equal(sag(12).toFixed(1), "1.2");
+});
+
+test("what the working parts of units 3 to 5 ask for", () => {
+  const F = 25 * G;
+  const M = F * 440;
+  const inertia = (t, b) => (t * b ** 3) / 12;
+  const sag = (L, I) => (F * L ** 3) / (3 * 210000 * I);
+  const stock = [6, 8, 10, 12, 15];
+  const thinnest = (ok) => stock.find(ok);
+  // The section modulus needed, and the first plate on the rack that has it.
+  assert.equal(Math.round(M / 110), 981);
+  assert.equal(((6 * 981) / 30 ** 2).toFixed(2), "6.54");
+  assert.equal(thinnest((t) => 150 * t >= M / 110), 8);
+  // Lying flat it yields and drops far more; on edge it is 14 times stiffer.
+  assert.equal(Math.round(M / 320), 337);
+  assert.ok(sag(440, inertia(30, 8)) > 25);
+  assert.equal(Math.round(inertia(8, 30) / inertia(30, 8)), 14);
+  // The longest arm under 1 mm, among those the slider offers.
+  assert.equal([450, 400, 350, 300, 250, 200].find((L) => sag(L, inertia(8, 30)) < 1), 350);
+  assert.equal(sag(350, inertia(8, 30)).toFixed(2), "0.93");
+  // Both checks: 10 mm fails the sag by a hair, 12 mm passes.
+  assert.equal(thinnest((t) => M / (150 * t) <= 110 && sag(440, inertia(t, 30)) <= 440 / 300), 12);
+  assert.equal(sag(440, inertia(10, 30)).toFixed(3), "1.474");
 });
 
 for (const id of PLAY_IDS) {
