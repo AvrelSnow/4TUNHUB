@@ -74,7 +74,7 @@ separate free Supabase project, within its published limits.
   browser reads its `?track=`. Code still runs for the forms, and for the language redirect of
   addresses without `/en` or `/fr`.
 - **Weighed in the build:** HTML, CSS and JavaScript come to about 210 to 245 KB a page, compressed,
-  before pictures and fonts. The films weigh 4.3 to 7.9 MB each and the 3D models 0.8 to 3.4 MB. Heavy files first.
+  before pictures and fonts. The films weigh 4.3 to 7.9 MB each and the 3D models 0.8 to 3.4 MB. See section 7.
 - **Load test: no valid result yet.** `scripts/load-test.mjs` (localhost only, about one minute, no
   install) was run while video renders filled the computer. It now refuses to start when the
   processor is over 40 % busy or less than 2 GB of memory is free. Run it on a quiet computer.
@@ -107,3 +107,41 @@ To add, in this order (accounts of the chain: `docs/security/10-security-gate.md
 4. Run section 4. Fix, run again.
 5. Pass gates A and B, then release.
 6. Payments the same way (gate C).
+
+## 7. Where the heavy files go (proposed 2026-12-29, nothing moved)
+
+**Measured** on a local production build, phone width (375 px, pixel ratio 1), scrolled to the end:
+home, projects, charger page and machine school load 2.4 MB in 152 files. Pictures are 72 % of the
+weight. Next.js preloading of linked pages is 90 of the 152 files. Real phones have denser screens,
+so pictures weigh more there. The host charges for weight and for the number of requests.
+
+**Share of the hosting cost**, if one visit in ten plays a film and one in ten opens a 3D model (both
+assumed; function time not counted): pictures and 3D 49 %, preloading 25 %, films 11 %, the rest 15 %.
+
+| Step | What | Where | Why |
+|---|---|---|---|
+| 1 | Preload fewer linked pages (footer and menus first) | Code only | No new service. Cost: the next page may open a little later |
+| 2 | Pictures and 3D models | Cloudflare Pages, own subdomain | Static requests [free and unlimited](https://developers.cloudflare.com/pages/functions/pricing/), [25 MiB a file](https://developers.cloudflare.com/pages/platform/limits/), subdomain [without moving the DNS](https://developers.cloudflare.com/pages/configuration/custom-domains/) |
+| 3 | The three walkthrough films, EN and FR | YouTube, unlisted, with our click-to-play panel | Player already on the site; quality adapts to the connection |
+
+**Not chosen for films**
+
+- Cloudflare static hosting: Workers static assets send the whole file and
+  [no byte ranges, which Safari needs for video](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/).
+- Cloudflare R2: free up to [10 GB, with free download traffic](https://developers.cloudflare.com/r2/pricing/),
+  but it needs a [subscription checkout](https://developers.cloudflare.com/r2/get-started/) and the
+  [domain added to Cloudflare](https://developers.cloudflare.com/r2/buckets/public-buckets/). It is the
+  way out if YouTube shows adverts on our films.
+
+**Risks to accept or check**
+
+- YouTube [may show adverts](https://www.youtube.com/static?template=terms) on any video and
+  [related videos cannot be turned off](https://developers.google.com/youtube/player_parameters), only
+  kept to our channel. Keep the music credit in each description.
+- Cloudflare's [CDN terms](https://www.cloudflare.com/service-specific-terms-application-services/) ask
+  non-Enterprise customers to use its Developer Platform for large files. Pages belongs to it; the terms
+  do not say how they treat its free plan.
+- Step 2 changes the content security policy (`img-src`, `connect-src`), needs a cross-origin header
+  for the models, and names Cloudflare as a host of files on the privacy page.
+- A changed file gets a new name, so no visitor keeps an old copy. Files go up before the site that uses them.
+- `turn.mp4` (1.7 MB) stays until tested in Safari. `public/videos/pedal-power-charger.mp4` is used nowhere.
