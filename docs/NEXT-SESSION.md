@@ -9,6 +9,12 @@ Start new work from `origin/main`, on a new branch.
 **Next, in this order:** ten learners try the machine school; the owner looks at it on a real phone;
 fix what they find in one batch; then the ebook page, when the owner decides its content.
 
+## Started 2026-12-29 (on a branch, NOT live)
+
+- Scaling: `docs/scaling-and-security-plan.md`, "First results". Next: `node scripts/load-test.mjs`
+  on a quiet computer, then make `/waitlist` static, then decide where films and 3D files live.
+- Ten learners: messages and results table ready in `docs/learner-test.md`.
+
 ## The Academy, 2026-12-28 (live)
 
 - New Academy page, and the **machine school** at `/academy/learn`: 16 lessons, 8 proofs and a last
