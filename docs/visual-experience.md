@@ -318,7 +318,10 @@ and equal tiles (nothing tells what is for sale from what is coming).
 - Resources, ebooks included (owner, 2026-12-28): one block, `src/components/catalog/Ebooks.tsx`, on the home page and
   in the catalog. The covers are drawn in code and carry subjects, never
   titles, dates or reader numbers: no book is announced before it exists. Its
-  link goes to the sign-up form of the footer (`KEEP_POSTED`).
+  link goes to the email card (`KEEP_POSTED`, `src/components/KeepPosted.tsx`).
+- The email card (owner, 2026-12-29) closes the home page, the Academy and the
+  catalog only, never the footer or a sub page. It carries the small 4, not the
+  full logo.
 - Home page: same layout and order. The five photographs lead to their
   projects and say which one on hover; photographs have a fine edge; white
   bands hand over to grey ones without a line; the catalog machine opens.

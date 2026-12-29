@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { ArrowLink, Chevron } from "@/components/ui/ArrowLink";
+import { KeepPosted } from "@/components/KeepPosted";
 import { CtaPanel } from "@/components/ui/CtaPanel";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
@@ -349,6 +350,8 @@ export default async function Home({
         secondary={{ label: t.conversion.secondaryCta, href: localizeHref(locale, "/services") }}
         quote={false}
       />
+
+      <KeepPosted locale={locale} dict={dict} />
 
       <TourCard locale={locale} t={dict.tour} />
     </>

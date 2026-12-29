@@ -969,12 +969,6 @@ const en = {
       count: "{n} videos",
       all: "See the {n} videos",
     },
-
-    later: {
-      title: "Courses with a teacher are not open yet.",
-      body: "Leave an address and we write once, when one opens.",
-      cta: "Keep me posted",
-    },
   },
 
   /** The Library: engineering books, shown by their covers. */

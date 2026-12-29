@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
+import { KeepPosted } from "@/components/KeepPosted";
 import { CtaPanel } from "@/components/ui/CtaPanel";
 import { Media } from "@/components/ui/Media";
 import { PageHero } from "@/components/ui/PageHero";
@@ -125,6 +126,8 @@ export default async function CatalogPage({ params }: Params) {
         primary={{ label: t.product.cta, href: localizeHref(locale, "/contact") }}
         quote={false}
       />
+
+      <KeepPosted locale={locale} dict={dict} />
     </>
   );
 }

@@ -7,7 +7,6 @@ import { CartView, type CartLine } from "@/components/cart/CartView";
 import { Button } from "@/components/ui/Button";
 import { Chevron } from "@/components/ui/ArrowLink";
 import { Container } from "@/components/ui/Container";
-import { KEEP_POSTED } from "@/components/catalog/Ebooks";
 import { CATALOG, productPath, products } from "@/lib/catalog";
 import { CART_PATH, cartPageWords, cartWords, packs, priceText } from "@/lib/packs";
 import { isLocale } from "@/lib/i18n/config";
@@ -80,7 +79,7 @@ export default async function CartPage({ params }: Params) {
             <p className="font-semibold">{closed}</p>
             <p className="mt-1 text-sm">{closedBody}</p>
           </div>
-          <Button as="a" href={`#${KEEP_POSTED}`} size="lg" variant="ink" className="mt-5 w-full">{tell}</Button>
+          <Button as="a" href={localizeHref(locale, "/waitlist")} size="lg" variant="ink" className="mt-5 w-full">{tell}</Button>
           <p className="mt-2 text-center">
             <Link href={toCatalog} className="inline-flex min-h-11 items-center font-semibold underline decoration-brand-500 decoration-2 underline-offset-4">{back}</Link>
           </p>

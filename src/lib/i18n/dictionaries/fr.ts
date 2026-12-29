@@ -907,12 +907,6 @@ const fr: Dictionary = {
       count: "{n} vidéos",
       all: "Voir les {n} vidéos",
     },
-
-    later: {
-      title: "Les cours avec un enseignant ne sont pas encore ouverts.",
-      body: "Laissez une adresse : nous écrivons une fois, à l'ouverture.",
-      cta: "Me tenir au courant",
-    },
   },
 
   /** La bibliothèque : des livres d'ingénierie, montrés par leur couverture. */
