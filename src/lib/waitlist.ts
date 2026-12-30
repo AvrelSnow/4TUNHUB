@@ -32,6 +32,8 @@ export type WaitlistError =
   | "emailInvalid"
   | "tracksRequired"
   | "rateLimited"
+  /** The sender has not agreed to the message shown on arrival (lib/consent.ts). */
+  | "consent"
   /** The bot check did not pass: try again, or write by email. */
   | "botCheck"
   | "failed"

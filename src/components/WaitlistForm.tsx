@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useId, type RefObject } from "react";
 import { InputField } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
+import { FormClosed, useFormsClosed } from "@/components/Agreement";
 import { BotCheck } from "@/components/BotCheck";
 import { SubmitButton, Thanks, useFormAnswer } from "@/components/ui/FormParts";
 import { markJoined } from "@/components/joined-store";
@@ -55,6 +56,7 @@ export function WaitlistForm({
   useEffect(() => {
     if (state.status === "success") markJoined();
   }, [state.status]);
+  const closed = useFormsClosed();
   const f = t.form;
   const err = (code?: string) => (code ? f.errors[code] : undefined);
   const v = state.values ?? {};
@@ -62,6 +64,14 @@ export function WaitlistForm({
 
   if (state.status === "success") {
     return <Thanks as="h2" title={t.success.title} body={t.success.body} />;
+  }
+
+  if (closed) {
+    return (
+      <div className="rounded-3xl bg-surface p-6 sm:p-10">
+        <FormClosed t={f.closed} />
+      </div>
+    );
   }
 
   // Delivery can fail — no key on the host, a provider outage. When it

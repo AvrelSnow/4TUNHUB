@@ -28,8 +28,15 @@ owner's yes.
   email card on the main pages only. Rules: `docs/visual-experience.md`, "Engineering Thinking, the course".
   The old lesson player (`LessonPlayer.tsx`) is gone; `LessonRunner.tsx` shows the full lessons.
   Seen in the mockup, not built: "send to a friend", a bonus for coming back.
+- **The message on arrival** (owner, 2026-12-30): what we do with a visitor's information, before anything
+  else. No answer: the message stays. "I do not agree": reading and lessons stay open, every form is closed,
+  and the server refuses it too. The visit count is its own box, never ticked for the visitor. The answer
+  can be changed on the privacy page. Any change to what the message promises: raise `CONSENT_VERSION`
+  (`src/lib/consent.ts`), and everyone is asked again. A test script must set `4tun.consent` first.
+- **Accounts**: plan approved, `docs/accounts-plan.md`. Step 1 done: `src/lib/account/join.ts`. Next is step 2,
+  which needs the owner's Supabase account and a test project.
 - Ten learners: messages and results table ready in `docs/learner-test.md`.
-- The page code is at 265.0 KB of 268 (the course page no longer downloads the table of every lesson picture; keep that table out of `draw.tsx` and `Picture.tsx`).
+- The page code is at 266.2 KB of 268 (the course page no longer downloads the table of every lesson picture; keep that table out of `draw.tsx` and `Picture.tsx`).
 - Keyboard only: all 13 lessons play to the end without a mouse, and a wrong choice keeps the place. The axe rules were run on 51 pages at two widths. Left: heading order and empty table corners in the full lessons, the lists of `/blueprint`.
 
 ## The Academy, 2026-12-28 (live)

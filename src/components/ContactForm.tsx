@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { InputField, TextareaField } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
+import { FormClosed, useFormsClosed } from "@/components/Agreement";
 import { BotCheck } from "@/components/BotCheck";
 import { SubmitButton, Thanks, useFormAnswer } from "@/components/ui/FormParts";
 import { submitContact } from "@/lib/contact-action";
@@ -34,6 +35,7 @@ const lost = (data: FormData): ContactState => ({
 function ContactFormFields({ t, aside, onReset }: { t: ContactCopy; aside: React.ReactNode; onReset: () => void }) {
   const [state, formAction, pending, form] = useFormAnswer(submitContact, initialContactState, lost);
   useTrackOnce(state.status === "success", ANALYTICS_EVENTS.contact);
+  const closed = useFormsClosed();
   const f = t.form;
   const err = (code?: string) => (code ? f.errors[code] : undefined);
 
@@ -49,6 +51,17 @@ function ContactFormFields({ t, aside, onReset }: { t: ContactCopy; aside: React
             {t.success.again}
           </button>
         </Thanks>
+      </div>
+    );
+  }
+
+  if (closed) {
+    return (
+      <div className="grid gap-x-16 gap-y-8 lg:grid-cols-2">
+        <div className="rounded-3xl bg-surface p-6 sm:p-10">
+          <FormClosed t={f.closed} />
+        </div>
+        <div>{aside}</div>
       </div>
     );
   }

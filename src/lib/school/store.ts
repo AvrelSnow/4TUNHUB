@@ -1,7 +1,7 @@
 "use client";
 
 import { rawSchool, writeSchool } from "./key";
-import { readSchool, type School } from "./record";
+import { readSchool, stamp, type School } from "./record";
 
 /**
  * The machine school's record, on this device only. Listed in the privacy
@@ -15,5 +15,6 @@ export function readSaved(): School {
   }
 }
 
-export const saveSchool = (next: School) => writeSchool(JSON.stringify(next));
+export const saveSchool = (next: School) =>
+  writeSchool(JSON.stringify(stamp(readSaved(), next, new Date().toISOString())));
 export const forgetSchool = () => writeSchool(null);

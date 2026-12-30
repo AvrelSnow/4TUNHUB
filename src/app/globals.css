@@ -493,6 +493,9 @@
   initial-value: 0px;
 }
 
+/* The page behind the message on arrival does not scroll. */
+html:has([data-agreement][open]) { overflow: hidden; scrollbar-gutter: stable; }
+
 @keyframes edge-fade {
   0% { --fade-start: 0px; --fade-end: 40px; }
   12%, 88% { --fade-start: 40px; --fade-end: 40px; }

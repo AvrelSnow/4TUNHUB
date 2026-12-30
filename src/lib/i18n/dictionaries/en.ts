@@ -96,19 +96,22 @@ const en = {
   },
 
 
-  /** The privacy bar, and the permanent version of it on /privacy. */
+  /** Asked once, on arrival, before anything else (components/Agreement.tsx). */
   consent: {
-    banner: {
-      label: "Privacy choices",
-      title: "We count visits. That's all.",
-      body:
-        "This site sets no cookies and builds no profile of you. With your permission we count page views anonymously — the page, the country, the kind of device, and the site you arrived from — so we know which channels actually reach engineers. Nothing that identifies you, nothing sold, nothing shared with advertisers.",
-      short:
-        "No cookies, and no profile of you. May we count this visit anonymously?",
-      accept: "Accept",
-      decline: "Decline",
-      more: "What we store",
-    },
+    title: "Before you start",
+    intro: "This is what we do with your information. Please read it and choose.",
+    points: [
+      "Your lessons and progress stay on your device. They are not sent to us.",
+      "When you send a form, we receive what you write, such as your name, your email and your message. We use it only to answer you, or to send you the news you asked for.",
+      "Companies outside Cameroon carry it for us: Resend, Google and Netlify.",
+      "You can ask us at any time to show, correct or delete it. It is free.",
+      "If you are under 18, a parent or guardian must agree too.",
+    ],
+    count: "Also count my visits, without my name (optional)",
+    refuse: "If you do not agree, you can still read and learn, but our forms stay closed.",
+    accept: "I agree",
+    decline: "I do not agree",
+    more: "Read the privacy page",
   },
 
   home: {
@@ -768,6 +771,7 @@ const en = {
         topicRequired: "Please choose a topic.",
         messageTooShort: "Please add a little more detail.",
         messageTooLong: "That's a bit too long, please shorten it.",
+        consent: "First agree to the message about your information, then send this again. Your text is kept.",
         botCheck: "We could not confirm that you are not a robot, so this was not sent. Your text is kept: wait a few seconds and send it again, or send it by email.",
         rateLimited: "Too many messages from this connection. Please wait a moment and try again.",
         offline: "The connection dropped, so your message may not have been sent. Your text is still here: check your connection and send it again.",
@@ -775,6 +779,7 @@ const en = {
         unavailable:
           "Our message service isn't switched on yet, so this didn't send. Your text is kept: send it by email instead.",
       } as Record<string, string>,
+      closed: { body: "You did not agree to share your information, so this form is closed.", button: "Change my answer" },
       emailInstead: "Send it by email",
     },
 
@@ -1854,6 +1859,7 @@ const en = {
       email: { label: "Email", placeholder: "you@example.com" },
       submit: "Keep me posted",
       submitting: "Adding you…",
+      closed: { body: "You did not agree to share your information, so this form is closed.", button: "Change my answer" },
       emailInstead: "Send it by email instead",
       promise: "One address, nothing else. Reply “stop” to any email to leave.",
       privacy: "Read the privacy note",
@@ -1861,6 +1867,7 @@ const en = {
         required: "This field is required.",
         emailInvalid: "Enter a valid email address.",
         tracksRequired: "Choose at least one thing to hear about.",
+        consent: "First agree to the message about your information, then send this again. Your text is kept.",
         botCheck: "We could not confirm that you are not a robot, so you are not on the list yet. Wait a few seconds and try again, or email us.",
         rateLimited: "Too many attempts. Please try again in a few minutes.",
         offline: "The connection dropped, so you may not be on the list yet. Check your connection and try again.",
@@ -1907,7 +1914,7 @@ const en = {
 
   privacy: {
     title: "Privacy",
-    updated: "Last updated 22 December 2026",
+    updated: "Last updated 30 December 2026",
     intro:
       "This site collects personal details only when you send them through a form, and stores almost nothing in your browser. This note says what we keep, why, for how long, and how to have it removed.",
     shortTitle: "In short",
@@ -1941,6 +1948,10 @@ const en = {
       {
         title: "Cookies",
         body: "None. Not an advertising cookie, not an analytics cookie, not one of our own. The full list of what is stored in your browser, all of which stays on your device, is at the bottom of this page, with the switch that controls the one optional thing we do.",
+      },
+      {
+        title: "Your agreement",
+        body: "When you arrive, a message says what we do with your information and asks if you agree. If you do not agree, you can read and learn as usual, but our forms stay closed and our server refuses them. Counting your visits is a separate question. You can change both answers at any time, at the bottom of this page.",
       },
       {
         title: "Your rights",
@@ -1979,8 +1990,8 @@ const en = {
         {
           what: "Your answer to this question",
           key: "4tun.consent",
-          why: "Remembers whether you accepted or declined, so you are not asked again on every page.",
-          kept: "Your browser, on this device. It is never sent anywhere.",
+          why: "Remembers whether you agreed, whether we may count your visits, and the date, so you are not asked again on every page.",
+          kept: "Your browser, on this device. When you send a form, we receive the version of the message you agreed to, with the form.",
           refuse: "Without it we would have to ask the same question on every page. Clearing your browser data removes it.",
         },
         {
@@ -2000,7 +2011,7 @@ const en = {
         {
           what: "Your place in the machine school",
           key: "4tun.school",
-          why: "Remembers the lessons you finished, the question you stopped at, the questions to bring back, the days you worked, your notebook with your own sentences, and the first name and avatar you chose, if you chose them.",
+          why: "Remembers the lessons you finished, the question you stopped at, the questions to bring back, the days you worked, your notebook with your own sentences, the first name and avatar you chose, if you chose them, and when each of these last changed.",
           kept: "Your browser, on this device. It is never sent anywhere.",
           refuse: "It only exists once you start. “Delete my progress here”, on the Me page of the school, or clearing your browser data removes it.",
         },
@@ -2057,6 +2068,10 @@ const en = {
       control: {
         label: "Privacy choices",
         categories: {
+          info: {
+            name: "Using what you send us",
+            desc: "Lets you use our forms. We receive what you write in them, to answer you or to send you the news you asked for. If you refuse, the forms stay closed.",
+          },
           analytics: {
             name: "Anonymous visit counting",
             desc: "Lets us see which pages are read and which channels bring engineers here. No cookie, no profile, nothing that identifies you.",
@@ -2069,8 +2084,8 @@ const en = {
         allow: "Allow",
         refuse: "Refuse",
         chosenOn: "You chose this on",
-        notChosen: "You have not answered yet, so nothing optional is running.",
-        gpc: "Your browser is sending a Global Privacy Control signal. We treat that as a refusal: everything optional is off, and you will not be asked again.",
+        notChosen: "You have not answered yet, so nothing optional is running and the forms ask for your agreement first.",
+        gpc: "Your browser is sending a Global Privacy Control signal. We treat that as a refusal: your visits are not counted.",
       },
     },
     contact: "Write to",

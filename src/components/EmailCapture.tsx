@@ -2,6 +2,7 @@
 
 import { Link } from "@/components/ui/Link";
 import { useEffect, useId } from "react";
+import { FormClosed, useFormsClosed } from "@/components/Agreement";
 import { BotCheck } from "@/components/BotCheck";
 import { SubmitButton, Tick, useFormAnswer } from "@/components/ui/FormParts";
 import { markJoined } from "@/components/joined-store";
@@ -49,6 +50,7 @@ export function EmailCapture({
     if (done) markJoined();
   }, [done]);
 
+  const closed = useFormsClosed();
   const f = t.inline;
   const id = useId();
   const dark = tone === "dark";
@@ -73,6 +75,14 @@ export function EmailCapture({
         <Tick small />
         {f.done}
       </p>
+    );
+  }
+
+  if (closed) {
+    return (
+      <div className={cn("w-full", className)}>
+        <FormClosed t={t.form.closed} dark={dark} />
+      </div>
     );
   }
 

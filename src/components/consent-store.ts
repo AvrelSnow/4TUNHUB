@@ -4,7 +4,6 @@ import { useSyncExternalStore } from "react";
 import {
   CONSENT_DENIED,
   CONSENT_EVENT,
-  CONSENT_GRANTED,
   CONSENT_STORAGE_KEY,
   type ConsentCategory,
   type ConsentRecord,
@@ -72,13 +71,24 @@ export function writeConsent(state: ConsentState): ConsentRecord {
   return record;
 }
 
-export const acceptAll = () => writeConsent(CONSENT_GRANTED);
-export const declineAll = () => writeConsent(CONSENT_DENIED);
+/** The message is open again because someone wants to change their answer. */
+let asking = false;
+
+export function askAgain() {
+  asking = true;
+  window.dispatchEvent(new Event(CONSENT_EVENT));
+}
+
+/** The answer to the message on arrival. A refusal refuses everything. */
+export function answer(info: boolean, analytics: boolean) {
+  asking = false;
+  return writeConsent({ ...CONSENT_DENIED, info, analytics: info && analytics && !globalPrivacyControl() });
+}
 
 export function setCategory(category: ConsentCategory, allowed: boolean) {
   const current = readConsent();
   const base: ConsentState = current
-    ? { analytics: current.analytics, embeds: current.embeds }
+    ? { info: current.info, analytics: current.analytics, embeds: current.embeds }
     : CONSENT_DENIED;
   return writeConsent({ ...base, [category]: allowed });
 }
@@ -97,9 +107,9 @@ function subscribe(onChange: () => void) {
 /**
  * Global Privacy Control: a browser-level "do not sell or share my data"
  * signal, which several jurisdictions treat as a legally binding refusal.
- * We honour it as a decline, and we do not argue with it by showing a
- * banner over the top of a choice the visitor has already made once, for
- * every site they visit.
+ * We honour it as a refusal of the visit count, whose box is then not shown.
+ * It says nothing about a form someone chooses to send, so the message on
+ * arrival is still asked.
  */
 export function globalPrivacyControl(): boolean {
   if (typeof navigator === "undefined") return false;
@@ -114,8 +124,10 @@ export type ConsentView = {
   /** Null until the visitor answers. Never assume "no answer" means yes. */
   record: ConsentRecord | null;
   state: ConsentState;
-  /** True once there is an answer, or a browser-level refusal. */
+  /** True once there is an answer. */
   answered: boolean;
+  /** The message must be shown again, to change the answer. */
+  asking: boolean;
   gpc: boolean;
   /** False during the server render and the first paint. */
   ready: boolean;
@@ -128,10 +140,11 @@ export function useConsent(): ConsentView {
     () => true,
     () => false,
   );
+  const again = useSyncExternalStore(subscribe, () => asking, () => false);
   const gpc = ready && globalPrivacyControl();
   const state: ConsentState = record
-    ? { analytics: record.analytics, embeds: record.embeds }
+    ? { info: record.info, analytics: record.analytics && !gpc, embeds: record.embeds }
     : CONSENT_DENIED;
 
-  return { record, state, answered: Boolean(record) || gpc, gpc, ready };
+  return { record, state, answered: Boolean(record), asking: again, gpc, ready };
 }

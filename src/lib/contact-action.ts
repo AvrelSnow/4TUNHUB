@@ -8,6 +8,7 @@ import {
   type TopicValue,
 } from "./contact";
 import { blockedAsBot, rateLimited, clientIp, str, text, EMAIL_RE } from "./form-guard";
+import { agreed, CONSENT_VERSION } from "./consent";
 import { sendMail, MailNotConfigured } from "./mailer";
 
 /**
@@ -32,7 +33,10 @@ export async function submitContact(
   const message = text(formData, "message");
   const values: Record<FieldName, string> = { name, email, topic, message };
 
-  // 3) Rate limit per IP, then validate.
+  // 3) No agreement, nothing is used: not the message, not the address.
+  if (!agreed(formData)) return { status: "error", formError: "consent", values };
+
+  // 4) Rate limit per IP, then validate.
   if (await rateLimited(await clientIp())) {
     return { status: "error", formError: "rateLimited", values };
   }
@@ -50,17 +54,17 @@ export async function submitContact(
     return { status: "error", fieldErrors, values };
   }
 
-  // 4) Bot check, once everything else is right.
+  // 5) Bot check, once everything else is right.
   if (await blockedAsBot(formData, "contact")) {
     return { status: "error", formError: "botCheck", values };
   }
 
-  // 5) Deliver. Any failure is a generic code, and the values come back so
+  // 6) Deliver. Any failure is a generic code, and the values come back so
   //    the visitor can resend by email without retyping.
   try {
     await sendMail({
       subject: `[4TUNHub] ${topic}: ${name}`,
-      text: `From: ${name} <${email}>\nTopic: ${topic}\n\n${message}`,
+      text: `From: ${name} <${email}>\nTopic: ${topic}\nAgreed to the site's message: version ${CONSENT_VERSION}\n\n${message}`,
       replyTo: email,
     });
   } catch (err) {

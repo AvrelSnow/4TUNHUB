@@ -3,12 +3,16 @@
  * CONSENT — what is allowed to run on a visitor's machine.
  * ============================================================
  *
- * The honest position this file exists to keep:
+ * Two questions, asked together when someone arrives (owner, 2026-12-30,
+ * version 2; it replaces the bar that only asked about counting visits):
  *
- *   The site sets NO cookies. It stores two things in the browser — the
- *   appearance you picked and the answer you gave here — and both stay on
- *   your device. The only thing that leaves is an anonymous visit count,
- *   and it does not run until someone says yes.
+ *   1. `info`: may we use what you send us? Without a yes the forms stay
+ *      closed, and the server refuses them (`agreed`). Reading and learning
+ *      stay open: agreeing is only free if refusing is possible.
+ *   2. `analytics`: may we count visits anonymously? Its own box, not ticked,
+ *      because a yes to one is not a yes to the other.
+ *
+ * The site still sets NO cookies.
  *
  * WHY A REAL GATE AND NOT A DECORATIVE BANNER
  * A banner that says "Accept" and loads the script either way is worse
@@ -41,7 +45,7 @@
  */
 
 /** Bump when the question changes. Old answers stop counting. */
-export const CONSENT_VERSION = 1;
+export const CONSENT_VERSION = 2;
 
 /** localStorage key. Namespaced (`4tun.`) so it cannot collide. */
 export const CONSENT_STORAGE_KEY = "4tun.consent";
@@ -52,7 +56,7 @@ export const CONSENT_EVENT = "4tun:consent";
 /** Anchor for the preferences block on the privacy page. */
 export const CONSENT_ANCHOR = "storage";
 
-export type ConsentCategory = "analytics" | "embeds";
+export type ConsentCategory = "info" | "analytics" | "embeds";
 
 /** What the visitor allowed, category by category. */
 export type ConsentState = Record<ConsentCategory, boolean>;
@@ -75,6 +79,7 @@ export const CONSENT_CATEGORIES: readonly {
   id: ConsentCategory;
   active: boolean;
 }[] = [
+  { id: "info", active: true },
   { id: "analytics", active: true },
   // The LS-DYNA library's YouTube player (youtube-nocookie) loads only on
   // an explicit press of play, behind a placeholder that says so. That click
@@ -84,8 +89,7 @@ export const CONSENT_CATEGORIES: readonly {
 ];
 
 /** Nothing non-essential runs until it is asked for. */
-export const CONSENT_DENIED: ConsentState = { analytics: false, embeds: false };
-export const CONSENT_GRANTED: ConsentState = { analytics: true, embeds: true };
+export const CONSENT_DENIED: ConsentState = { info: false, analytics: false, embeds: false };
 
 export function activeCategories(): ConsentCategory[] {
   return CONSENT_CATEGORIES.filter((c) => c.active).map((c) => c.id);
@@ -98,6 +102,7 @@ export function isCurrentRecord(value: unknown): value is ConsentRecord {
   return (
     r.v === CONSENT_VERSION &&
     typeof r.at === "string" &&
+    typeof r.info === "boolean" &&
     typeof r.analytics === "boolean" &&
     typeof r.embeds === "boolean"
   );
@@ -106,3 +111,9 @@ export function isCurrentRecord(value: unknown): value is ConsentRecord {
 export function recordFrom(state: ConsentState): ConsentRecord {
   return { ...state, v: CONSENT_VERSION, at: new Date().toISOString() };
 }
+
+/** Sent with every form by someone who agreed: the version they agreed to. */
+export const AGREED_FIELD = "agreed";
+
+/** Server side: did the sender agree to the message as it reads today? */
+export const agreed = (data: FormData): boolean => data.get(AGREED_FIELD) === String(CONSENT_VERSION);

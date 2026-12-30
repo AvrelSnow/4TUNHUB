@@ -81,19 +81,21 @@ const fr: Dictionary = {
   },
 
 
-  /** Le bandeau de confidentialité, et sa version permanente sur /privacy. */
   consent: {
-    banner: {
-      label: "Choix de confidentialité",
-      title: "Nous comptons les visites. Rien d'autre.",
-      body:
-        "Ce site ne dépose aucun cookie et ne constitue aucun profil vous concernant. Avec votre accord, nous comptons les pages vues de manière anonyme — la page, le pays, le type d'appareil et le site d'où vous venez — afin de savoir quels canaux atteignent réellement les ingénieurs. Rien qui vous identifie, rien qui soit vendu, rien qui soit transmis à des annonceurs.",
-      short:
-        "Aucun cookie, aucun profil. Pouvons-nous compter cette visite de manière anonyme ?",
-      accept: "Accepter",
-      decline: "Refuser",
-      more: "Ce que nous conservons",
-    },
+    title: "Avant de commencer",
+    intro: "Voici ce que nous faisons de vos informations. Lisez, puis choisissez.",
+    points: [
+      "Vos leçons et votre progression restent sur votre appareil. Elles ne nous sont pas envoyées.",
+      "Quand vous envoyez un formulaire, nous recevons ce que vous écrivez, comme votre nom, votre e-mail et votre message. Nous nous en servons seulement pour vous répondre, ou pour vous envoyer les nouvelles demandées.",
+      "Des entreprises situées hors du Cameroun les transportent pour nous : Resend, Google et Netlify.",
+      "Vous pouvez à tout moment nous demander de les voir, de les corriger ou de les supprimer. C'est gratuit.",
+      "Si vous avez moins de 18 ans, un parent ou un tuteur doit aussi être d'accord.",
+    ],
+    count: "Compter aussi mes visites, sans mon nom (facultatif)",
+    refuse: "Si vous n'acceptez pas, vous pouvez toujours lire et apprendre, mais nos formulaires restent fermés.",
+    accept: "J'accepte",
+    decline: "Je n'accepte pas",
+    more: "Lire la page de confidentialité",
   },
 
   home: {
@@ -712,6 +714,7 @@ const fr: Dictionary = {
         topicRequired: "Veuillez choisir un sujet.",
         messageTooShort: "Veuillez ajouter un peu plus de détails.",
         messageTooLong: "C'est un peu trop long ; veuillez raccourcir.",
+        consent: "Acceptez d'abord le message sur vos informations, puis renvoyez. Votre texte est conservé.",
         botCheck: "Nous n'avons pas pu confirmer que vous n'êtes pas un robot : le message n'est pas parti. Votre texte est conservé ; patientez quelques secondes et renvoyez-le, ou envoyez-le par e-mail.",
         rateLimited: "Trop de messages depuis cette connexion. Patientez un instant et réessayez.",
         offline: "La connexion a été coupée : votre message n'est peut-être pas parti. Votre texte est toujours là ; vérifiez votre connexion et renvoyez-le.",
@@ -719,6 +722,7 @@ const fr: Dictionary = {
         unavailable:
           "Notre service de messagerie n'est pas encore activé : le message n'est pas parti. Votre texte est conservé ; envoyez-le plutôt par e-mail.",
       } as Record<string, string>,
+      closed: { body: "Vous n'avez pas accepté de partager vos informations : ce formulaire est donc fermé.", button: "Changer ma réponse" },
       emailInstead: "L'envoyer par e-mail",
     },
 
@@ -1782,6 +1786,7 @@ const fr: Dictionary = {
       email: { label: "E-mail", placeholder: "vous@exemple.com" },
       submit: "Tenez-moi au courant",
       submitting: "Inscription…",
+      closed: { body: "Vous n'avez pas accepté de partager vos informations : ce formulaire est donc fermé.", button: "Changer ma réponse" },
       emailInstead: "Envoyer plutôt par e-mail",
       promise: "Une adresse, rien d'autre. Répondez « stop » à un e-mail pour quitter la liste.",
       privacy: "Lire la note de confidentialité",
@@ -1789,6 +1794,7 @@ const fr: Dictionary = {
         required: "Ce champ est obligatoire.",
         emailInvalid: "Saisissez une adresse e-mail valide.",
         tracksRequired: "Choisissez au moins un sujet.",
+        consent: "Acceptez d'abord le message sur vos informations, puis renvoyez. Votre texte est conservé.",
         botCheck: "Nous n'avons pas pu confirmer que vous n'êtes pas un robot : vous n'êtes pas encore inscrit. Patientez quelques secondes et réessayez, ou écrivez-nous.",
         rateLimited: "Trop de tentatives. Réessayez dans quelques minutes.",
         offline: "La connexion a été coupée : vous n'êtes peut-être pas encore inscrit. Vérifiez votre connexion et réessayez.",
@@ -1831,7 +1837,7 @@ const fr: Dictionary = {
 
   privacy: {
     title: "Confidentialité",
-    updated: "Dernière mise à jour : 22 décembre 2026",
+    updated: "Dernière mise à jour : 30 décembre 2026",
     intro:
       "Ce site ne recueille de données personnelles que lorsque vous les transmettez par un formulaire, et n'enregistre presque rien dans votre navigateur. Cette note indique ce que nous conservons, pourquoi, combien de temps, et comment le faire effacer.",
     shortTitle: "En bref",
@@ -1865,6 +1871,10 @@ const fr: Dictionary = {
       {
         title: "Cookies",
         body: "Aucun. Ni cookie publicitaire, ni cookie de mesure d'audience, ni cookie de notre fait. La liste complète de ce qui est enregistré dans votre navigateur, et qui ne quitte jamais votre appareil, figure au bas de cette page, avec le réglage qui commande la seule chose facultative que nous fassions.",
+      },
+      {
+        title: "Votre accord",
+        body: "À votre arrivée, un message indique ce que nous faisons de vos informations et vous demande si vous acceptez. Si vous n'acceptez pas, vous pouvez lire et apprendre comme d'habitude, mais nos formulaires restent fermés et notre serveur les refuse. Le comptage de vos visites est une question séparée. Vous pouvez changer ces deux réponses à tout moment, en bas de cette page.",
       },
       {
         title: "Vos droits",
@@ -1901,8 +1911,8 @@ const fr: Dictionary = {
         {
           what: "Votre réponse à cette question",
           key: "4tun.consent",
-          why: "Retient si vous avez accepté ou refusé, pour ne pas vous reposer la question à chaque page.",
-          kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
+          why: "Retient si vous avez accepté, si nous pouvons compter vos visites, et la date, pour ne pas vous reposer la question à chaque page.",
+          kept: "Votre navigateur, sur cet appareil. Quand vous envoyez un formulaire, nous recevons avec lui la version du message que vous avez acceptée.",
           refuse: "Sans lui, il faudrait reposer la même question à chaque page. Effacer les données de votre navigateur le supprime.",
         },
         {
@@ -1922,7 +1932,7 @@ const fr: Dictionary = {
         {
           what: "Votre place dans l'école de la machine",
           key: "4tun.school",
-          why: "Retient les leçons terminées, la question où vous vous êtes arrêté, les questions à revoir, vos jours de travail, votre carnet avec vos propres phrases, ainsi que le prénom et l'avatar choisis, si vous en avez choisi.",
+          why: "Retient les leçons terminées, la question où vous vous êtes arrêté, les questions à revoir, vos jours de travail, votre carnet avec vos propres phrases, le prénom et l'avatar choisis, si vous en avez choisi, et la date du dernier changement de chacun.",
           kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
           refuse: "N'existe qu'une fois le cours commencé. « Effacer ma progression ici », sur la page Moi de l'école, ou l'effacement des données du navigateur, la supprime.",
         },
@@ -1979,6 +1989,10 @@ const fr: Dictionary = {
       control: {
         label: "Choix de confidentialité",
         categories: {
+          info: {
+            name: "Utiliser ce que vous nous envoyez",
+            desc: "Vous permet d'utiliser nos formulaires. Nous recevons ce que vous y écrivez, pour vous répondre ou vous envoyer les nouvelles demandées. Si vous refusez, les formulaires restent fermés.",
+          },
           analytics: {
             name: "Comptage anonyme des visites",
             desc: "Nous permet de voir quelles pages sont lues et quels canaux amènent des ingénieurs ici. Aucun cookie, aucun profil, rien qui vous identifie.",
@@ -1991,8 +2005,8 @@ const fr: Dictionary = {
         allow: "Autoriser",
         refuse: "Refuser",
         chosenOn: "Vous avez fait ce choix le",
-        notChosen: "Vous n'avez pas encore répondu : rien de facultatif ne fonctionne.",
-        gpc: "Votre navigateur émet un signal Global Privacy Control. Nous le traitons comme un refus : tout ce qui est facultatif est désactivé, et la question ne vous sera plus posée.",
+        notChosen: "Vous n'avez pas encore répondu : rien de facultatif ne fonctionne, et les formulaires demandent d'abord votre accord.",
+        gpc: "Votre navigateur émet un signal Global Privacy Control. Nous le traitons comme un refus : vos visites ne sont pas comptées.",
       },
     },
     contact: "Écrire à",

@@ -12,7 +12,7 @@ import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { Analytics } from "@/components/Analytics";
 import { PointerFX } from "@/components/PointerFX";
-import { ConsentBanner } from "@/components/ConsentBanner";
+import { Agreement } from "@/components/Agreement";
 import { CONSENT_ANCHOR } from "@/lib/consent";
 import { localizeHref } from "@/lib/i18n/routing";
 import { preconnect } from "react-dom";
@@ -101,8 +101,8 @@ export default async function LocaleLayout({
           {children}
         </main>
         <Footer locale={typedLocale} dict={dict} />
-        <ConsentBanner
-          strings={dict.consent.banner}
+        <Agreement
+          strings={dict.consent}
           privacyHref={localizeHref(typedLocale, `/privacy#${CONSENT_ANCHOR}`)}
         />
         <Analytics />
