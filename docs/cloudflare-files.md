@@ -18,7 +18,7 @@ In the Cloudflare account that has the Lab: **Workers & Pages**, create a **Page
 | Build output directory | `assets-site` |
 | Environment variable | `SKIP_DEPENDENCY_INSTALL` = `1` |
 
-The build log must end with a line like `assets-site: 213 files, 15.7 MB`.
+The build log must end with a line like `assets-site: 288 files, 17.0 MB` (2026-12-30, with the lesson pictures).
 
 ## 2. Give it its address (owner, once)
 

@@ -29,6 +29,7 @@ owner's yes.
   The old lesson player (`LessonPlayer.tsx`) is gone; `LessonRunner.tsx` shows the full lessons.
   Seen in the mockup, not built: "send to a friend", a bonus for coming back.
 - Ten learners: messages and results table ready in `docs/learner-test.md`.
+- The page code is at 267.3 KB of 268: the next feature must remove some first.
 
 ## The Academy, 2026-12-28 (live)
 
