@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { SHOTS, type ShotName } from "@/lib/play/shots";
+import type { Shot, ShotName } from "@/lib/play/shots";
 import { pictureSrc } from "./draw";
 
 /**
@@ -9,15 +9,20 @@ import { pictureSrc } from "./draw";
  * A render takes the place of the one before only once the browser has it
  * ready, so a slow connection shows the old one a little longer and never a
  * hole.
+ *
+ * It is given its size, so a page that shows one part does not download the
+ * table of all of them.
  */
 export function Picture({
   names,
+  wh: [w, h],
   on,
   alt,
   size,
   children,
 }: {
   names: readonly ShotName[];
+  wh: Shot["wh"];
   on: ShotName;
   alt: string;
   size?: "scale" | "wide" | "tall";
@@ -25,7 +30,6 @@ export function Picture({
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(on);
-  const [w, h] = SHOTS[names[0]].wh;
 
   useEffect(() => {
     if (shown === on) return;

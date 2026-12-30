@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { asset } from "@/lib/assets";
-import { SHOTS, type Point, type ShotName } from "@/lib/play/shots";
+import type { Point, ShotName } from "@/lib/play/shots";
 
 /**
  * What is written on top of a rendered part: a dimension line, a label, the
@@ -80,31 +80,4 @@ export function DimV({ a, b, off, tone, children }: { a: Point; b: Point; off: n
   );
 }
 
-/** The number on the display of a scale or a wrench. */
-export function Display({ on, children }: { on: "w1" | "motor" | "motor50" | "torq" | "cell" | "sg200" | "sg450" | "lt6" | "cal"; children: ReactNode }) {
-  const { d0, d1 } = SHOTS[on];
-  return (
-    <b
-      className="shot-lcd"
-      style={{ left: `${d0[0]}%`, top: `${d0[1]}%`, width: `${d1[0] - d0[0]}%`, height: `${d1[1] - d0[1]}%` }}
-    >
-      {children}
-    </b>
-  );
-}
-
 export const pictureSrc = (name: ShotName) => asset(`/images/play/${name}.webp`);
-
-/** One rendered part that does not change, with its labels. */
-export function Figure({ name, alt, size, children }: { name: ShotName; alt: string; size?: "scale"; children?: ReactNode }) {
-  const [w, h] = SHOTS[name].wh;
-  return (
-    <div role="img" aria-label={alt} className={size ? `shot is-${size}` : "shot"} style={{ aspectRatio: `${w}/${h}` }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={pictureSrc(name)} alt="" width={w} height={h} className="is-on" decoding="async" />
-      <div className="shot-over" aria-hidden="true">
-        {children}
-      </div>
-    </div>
-  );
-}

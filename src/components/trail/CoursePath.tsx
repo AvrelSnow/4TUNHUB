@@ -9,7 +9,7 @@ import { Place } from "@/components/practice/Place";
 import { fmt } from "@/lib/fmt";
 import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 import { useProgress } from "@/lib/path-progress";
-import { SHOTS, type Point } from "@/lib/play/shots";
+import type { Point, SHOTS } from "@/lib/play/shots";
 import { usePractice } from "@/lib/practice/progress";
 import { hasStarted, resume, type PathPages } from "@/lib/resume";
 import { trailStates, type TrailNode } from "@/lib/trail";
@@ -189,11 +189,14 @@ function useUnitsDone(lessons: string[][]) {
  * is built up to where the learner is.
  */
 export function Bracket({
+  shot: p,
   lessons,
   values,
   facts,
   t,
 }: {
+  /** Where the labels point on the finished bracket. */
+  shot: (typeof SHOTS)["br5"];
   /** The lesson ids of each unit. */
   lessons: string[][];
   /** Per unit: its value, the same with the number still to find, and what the unit after it makes of it. */
@@ -225,7 +228,6 @@ export function Bracket({
   }, [near, built, done]);
 
   const lit = picked ?? done;
-  const p = SHOTS.br5;
   // Where each value is written, and the point of the part it names.
   const marks: [Point, Point][] = [
     [[p.load[0] - 17, p.load[1]], [p.load[0] - 9, p.load[1]]],
@@ -240,7 +242,7 @@ export function Bracket({
   return (
     <div className="course-bracket">
       <div ref={box} className="studio course-studio">
-        <Picture names={STAGES.slice(0, done + 1)} on={STAGES[Math.min(built, done)]} alt={t.alt}>
+        <Picture wh={p.wh} names={STAGES.slice(0, done + 1)} on={STAGES[Math.min(built, done)]} alt={t.alt}>
           {marks.map(
             ([from, to], k) =>
               shown(k) && (

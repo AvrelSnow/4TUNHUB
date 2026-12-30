@@ -21,6 +21,7 @@ import { PATH_ROOT, lessonPath, pathIn } from "@/lib/engineering-thinking";
 import { fmt } from "@/lib/fmt";
 import { pathPages } from "@/lib/path-pages";
 import { PLAY_MINUTES, isPlay } from "@/lib/play/lessons";
+import { SHOTS } from "@/lib/play/shots";
 import { nb } from "@/lib/play/text";
 import { WARMUP_AFTER } from "@/lib/trail";
 import { screenCount } from "@/lib/lesson-screens";
@@ -143,6 +144,7 @@ export default async function PathPage({ params }: Params) {
       <div className="course-wrap">
         <UnitPath units={units} glyph={{ wrench: GLYPH.wrench, bracket: GLYPH.bracket }} t={tt} />
         <Bracket
+          shot={SHOTS.br5}
           lessons={cards.map((c) => c.lessons.map((l) => l.id))}
           values={[
             ["245 N", "? N"],

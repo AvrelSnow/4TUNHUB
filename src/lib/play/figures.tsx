@@ -1,4 +1,5 @@
-import { DimH, DimV, Display, Figure, Lines, Pointer, Tag } from "@/components/play/draw";
+import { DimH, DimV, Lines, Pointer, Tag } from "@/components/play/draw";
+import { Display, Figure } from "@/components/play/Figure";
 import type { Locale } from "@/lib/i18n/config";
 import type { PlayId } from "./lessons";
 import { SHOTS, type Point } from "./shots";

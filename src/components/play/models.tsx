@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type ComponentProps, type CSSProperties, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n/config";
 import { fmt } from "@/lib/fmt";
 import { SHOTS, type Point, type ShotName } from "@/lib/play/shots";
 import { dec } from "@/lib/play/text";
-import { DimH, DimV, Display, Lines, Pointer, Tag } from "./draw";
-import { Picture } from "./Picture";
+import { DimH, DimV, Lines, Pointer, Tag } from "./draw";
+import { Display } from "./Figure";
+import { Picture as Renders } from "./Picture";
 
 /**
  * The working models of the lessons: change one thing, and the part and its
@@ -20,6 +21,9 @@ import { Picture } from "./Picture";
 export const G = 9.81;
 
 export type ModelName = "scale" | "torque" | "turn" | "cantilever" | "area" | "yield" | "edge" | "flat" | "stock" | "arm" | "both" | "start" | "file";
+
+/** The renders of a part, at the size the table gives for the first. */
+const Picture = (p: Omit<ComponentProps<typeof Renders>, "wh">) => <Renders wh={SHOTS[p.names[0]].wh} {...p} />;
 
 type Row = [label: string, value?: string, tone?: "ok" | "no" | ""];
 
