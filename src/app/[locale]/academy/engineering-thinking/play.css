@@ -74,8 +74,8 @@ body:has(#play-lesson) > [data-consent] { position: static; z-index: auto; }
 /* questions */
 .options { display: grid; gap: 10px; margin-top: 1.3rem; }
 .options button { min-height: 54px; padding: 0.6rem 1.2rem; border-radius: 1.1rem; background: #fff; box-shadow: inset 0 0 0 1.5px var(--color-ink-300); font-weight: 620; text-align: left; transition: background 0.2s; }
-.options button:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--color-ink-900); }
-.options button:disabled { cursor: default; }
+.options button:hover:not(:disabled, [aria-disabled]) { box-shadow: inset 0 0 0 2px var(--color-ink-900); }
+.options button:is(:disabled, [aria-disabled]) { cursor: default; }
 .options .is-good { background: color-mix(in srgb, var(--color-success) 12%, #fff); box-shadow: inset 0 0 0 2px var(--color-success); }
 .options .is-bad { color: var(--color-muted); background: var(--color-ink-50); }
 .typed { margin-top: 1.5rem; }

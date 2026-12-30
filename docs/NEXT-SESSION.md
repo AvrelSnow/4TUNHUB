@@ -29,7 +29,8 @@ owner's yes.
   The old lesson player (`LessonPlayer.tsx`) is gone; `LessonRunner.tsx` shows the full lessons.
   Seen in the mockup, not built: "send to a friend", a bonus for coming back.
 - Ten learners: messages and results table ready in `docs/learner-test.md`.
-- The page code is at 267.3 KB of 268: the next feature must remove some first.
+- The page code is at 265.0 KB of 268 (the course page no longer downloads the table of every lesson picture; keep that table out of `draw.tsx` and `Picture.tsx`).
+- Keyboard only: all 13 lessons play to the end without a mouse, and a wrong choice keeps the place. The axe rules were run on 51 pages at two widths. Left: heading order and empty table corners in the full lessons, the lists of `/blueprint`.
 
 ## The Academy, 2026-12-28 (live)
 
@@ -145,4 +146,4 @@ Project facts confirmed by the owner on 2026-12-16 and corrected in EN and FR:
 - A project keeps its drawings private: add blurred files to `lockedPlans`
   in `src/lib/projects.ts`, and never put a readable sheet in `gallery`.
 - Never write account status, secrets or client files into this repo: it is public.
-- Never tested: Safari, Firefox, a screen reader, a real phone.
+- Never tested: Safari, Firefox, a real screen reader.

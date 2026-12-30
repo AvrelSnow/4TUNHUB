@@ -52,7 +52,7 @@ export default async function PrivacyPage({ params }: Params) {
             <h2 className="text-display-sm text-foreground">{s.title}</h2>
             <p className="mt-4 text-muted text-pretty">{s.intro}</p>
 
-            <div className="edge-fade mt-8 overflow-x-auto">
+            <div role="region" aria-label={s.title} tabIndex={0} className="edge-fade mt-8 overflow-x-auto">
               <table className="w-full min-w-xl border-collapse text-left text-sm">
                 <caption className="sr-only">{s.title}</caption>
                 <thead>

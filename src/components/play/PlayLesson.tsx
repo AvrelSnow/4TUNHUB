@@ -312,8 +312,11 @@ function Choice({ step, closed, right, wrong }: Answers & { step: Extract<PlaySt
             key={i}
             type="button"
             className={mark}
-            disabled={closed || tried.includes(i)}
+            disabled={closed}
+            // Off, but still there: a button that is disabled under a keyboard drops its place on the page.
+            aria-disabled={tried.includes(i) || undefined}
             onClick={() => {
+              if (tried.includes(i)) return;
               setTried([...tried, i]);
               if (good) right(step.right);
               else wrong(step.wrong[i]);
