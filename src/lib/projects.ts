@@ -93,15 +93,13 @@ export type Project = {
   /** Display year. */
   year: string;
   tools: string[];
-  /** Real photo/render (public/images/projects/…). Absent → generative visual. */
+  /** Our own photo or render (public/images/projects/…). Absent: the page is words only. */
   image?: string;
   /** Extra real documentation shots; captions live in the dictionary. */
   gallery?: string[];
   opening: Opening;
   story: StoryBlock[];
   machine?: Machine;
-  /** True when `image` illustrates the subject but isn't the engineer's own output. */
-  imageIllustrative?: boolean;
   /** Self-hosted animation (public/videos/…), one file per language when it has
       text on screen, and the still shown before it plays. */
   video?: { src: string | Record<Locale, string>; poster: string };
@@ -168,33 +166,31 @@ const wheelbarrow = studio("wheelbarrow-white");
 
 export const projects: Project[] = [
   {
+    /** In progress, and words only: no picture until there is one of our own model. */
     slug: "fsae-race-car",
-    category: "simulation",
-    year: "2025",
-    tools: ["SolidWorks", "FEA", "CFD"],
-    image: `${IMG}/fsae-hero.webp`,
-    /** The photo illustrates the vehicle class; the real work is CAD + FEA/CFD. */
-    imageIllustrative: true,
+    category: "mechanical",
+    year: "2026",
+    tools: ["SolidWorks"],
+    onPaper: true,
     opening: { layout: "cover" },
     story: [
       { kind: "chapter", part: "problem", layout: "statement" },
       { kind: "chapter", part: "approach", layout: "statement" },
       { kind: "chapter", part: "results", layout: "statement" },
     ],
-    featured: true,
   },
   {
     slug: "banana-pseudostem-shredder",
     category: "sustainability",
     year: "2025",
     tools: ["SolidWorks", "Mechanical sizing", "Lab testing"],
-    image: `${IMG}/banana-hero.webp`,
+    image: `${IMG}/shredder-photo.webp`,
     /** Sheets 1 and 7 to 14 were readable drawings: now offered on request. */
     gallery: [2, 3, 4, 5, 6].map((n) => `${IMG}/banana-${n}.webp`),
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/banana-plan-${i + 1}.webp`),
     /**
-     * Workshop photos stand in for the renders. shredder-photo is banana-hero
-     * with the names on the banner blurred.
+     * Workshop photos stand in for the renders. In shredder-photo, the names on
+     * the banner are blurred: the readable photo is never served.
      */
     video: shredder.film(),
     opening: shredder.opening({ layout: "cover", shot: "shredder-photo" }),
@@ -223,19 +219,16 @@ export const projects: Project[] = [
   },
   {
     slug: "locomotive-braking-analysis",
-    category: "simulation",
+    category: "mechanical",
     year: "2023",
-    tools: ["Reverse engineering", "2D/3D drawings", "MIG-MAG welding"],
-    image: `${IMG}/braking-hero.webp`,
-    /** No drawing, not even blurred: the one shown before carried the client's title block. */
-    gallery: [`${IMG}/braking-1.webp`, `${IMG}/braking-2.webp`],
+    tools: ["Reverse engineering", "2D drawings", "3D models"],
+    /** Words only: the photos and the data belong to the company. */
     opening: { layout: "cover" },
     story: [
       { kind: "chapter", part: "problem", layout: "statement" },
-      { kind: "chapter", part: "approach", layout: "right", shot: "braking-2", whole: true },
-      { kind: "chapter", part: "results", layout: "under", shot: "braking-1" },
+      { kind: "chapter", part: "approach", layout: "statement" },
+      { kind: "chapter", part: "results", layout: "statement" },
     ],
-    featured: true,
   },
   {
     slug: "motorised-wheelbarrow",

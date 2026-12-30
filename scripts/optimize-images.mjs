@@ -16,7 +16,7 @@ const PORTFOLIO = "C:/Users/fortu/GitHub-Projects/Portfolio-project/assets/image
 const SCRATCH = "C:/Users/fortu/AppData/Local/Temp/claude/C--4TUNHUB-com/2b1eb0dd-2fde-446e-9eac-56423fe657ee/scratchpad";
 const OUT = join(process.cwd(), "public", "images");
 
-for (const dir of [OUT, join(OUT, "projects"), join(OUT, "logos"), join(OUT, "camrail")]) {
+for (const dir of [OUT, join(OUT, "projects"), join(OUT, "logos")]) {
   mkdirSync(dir, { recursive: true });
 }
 
@@ -28,20 +28,14 @@ const JOBS = [
   // === PROJECT IMAGES — curated set, one hero + gallery per project ===
 
   // FSAE (unchanged: reference photo; CFD render is the illustrative gallery)
-  [PORTFOLIO, "Fsae-car-image.jpg", "projects/fsae-hero.webp", 1200, { q: 78 }],
 
   // Banana-pseudostem shredder (hero + 14) — full portfolio documentation set
-  [PORTFOLIO, "Machine-TOWE-3.jpg", "projects/banana-hero.webp", 1400, { q: 74 }],
   [PORTFOLIO, "Resultat-essai-TOWE.jpg", "projects/banana-2.webp", 1200, { q: 80 }],
   [PORTFOLIO, "schema-cinematique-TOWE.jpg", "projects/banana-3.webp", 1200, { q: 80 }],
   [PORTFOLIO, "Principe-de-broyage-TOWE.jpg", "projects/banana-4.webp", 1200, { q: 80 }],
   [PORTFOLIO, "l'essai-de-la-pendule-pesant-TOWE.jpg", "projects/banana-5.webp", 1200, { q: 80 }],
   [PORTFOLIO, "Diagramme-FAST-TOWE.jpg", "projects/banana-6.webp", 1200, { q: 80 }],
 
-  // Locomotive braking (hero + 2)
-  [PORTFOLIO, "CC3300-AC-LOCOMOTIVE.jpg", "projects/braking-hero.webp", 1200, { q: 78 }],
-  [PORTFOLIO, "TBS-1.jpg", "projects/braking-1.webp", 1200, { q: 78 }],
-  [PORTFOLIO, "BRAKING-SHOES-FOR-CC_2200-LOCOMOTIVES.jpg", "projects/braking-2.webp", 1200, { q: 78 }],
 
   // Motorised wheelbarrow (hero + 5; the drawings are offered on request; three motor images pre-converted from BMP)
   [PORTFOLIO, "WheelBarrow-2.jpg", "projects/wheelbarrow-hero.webp", 1200, { q: 78 }],
@@ -74,25 +68,11 @@ const JOBS = [
   [PORTFOLIO, "Bur-test-and-validation.png", "projects/beans-10.webp", 1300, { q: 82 }],
 
   // --- Affiliate logos (real marks only, full colour, trimmed to content) ---
-  [DOWNLOADS, "camrail logo.png", "logos/camrail.webp", 300, { logo: true }],
-  [DOWNLOADS, "Enset logo.jpg", "logos/enset.webp", 300, { logo: true }],
-  [DOWNLOADS, "IUC logo.jpg", "logos/iuc.webp", 300, { logo: true }],
-  [DOWNLOADS, "university of douala logo.jpg", "logos/univ-douala.webp", 300, { logo: true }],
-  [DOWNLOADS, "user group solidworks logo.jpg", "logos/solidworks-ug.webp", 300, { logo: true }],
   [PORTFOLIO, "Renewable Energy Mall & Engineering Reviews Logo.png", "logos/rem.webp", 300, { logo: true }],
 
   // --- Founder portrait (for the About/Founder pillar) ---
   [PORTFOLIO, "Donfack_Fortune_portrait.jpeg", "founder-portrait.webp", 800, { q: 80 }],
 
-  // --- CAMRAIL experience page (real on-site work) ---
-  [PORTFOLIO, "My Image 3.jpg", "camrail/portrait.webp", 900, { q: 80 }],
-  [PORTFOLIO, "Braking support for locomotive BB1100 and CC3300AC full view.jpeg", "camrail/brake-support.webp", 1200, { q: 78 }],
-  [PORTFOLIO, "compressor test bench.jpeg", "camrail/test-bench.webp", 1200, { q: 78 }],
-  [PORTFOLIO, "compressor test bench before optimisation-1.jpeg", "camrail/bench-before.webp", 1200, { q: 78 }],
-  [PORTFOLIO, "CC3300AC Compressors.jpeg", "camrail/cc3300ac-compressors.webp", 1200, { q: 78 }],
-  [PORTFOLIO, "CC2500 Compressors.jpeg", "camrail/cc2500-compressors.webp", 1200, { q: 78 }],
-  [PORTFOLIO, "intercity trains.jpeg", "camrail/intercity-trains.webp", 1200, { q: 78 }],
-  [PORTFOLIO, "Intercity trains wagons .jpeg", "camrail/train-wagons.webp", 1200, { q: 78 }],
 ];
 
 let total = 0;

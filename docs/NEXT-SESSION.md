@@ -87,8 +87,7 @@ Done, English and French:
 - **Cart page** at `/cart`, in place of the side panel, with an empty state. Payment still closed.
 - **Cart counter** in red. Rules for the three: `docs/visual-experience.md`,
   "The community page and the cart".
-- **About, founder and CAMRAIL pages**: machines first, the record folded, each case beside its
-  photo. Rules: "The About pages" in the same document.
+- **About and founder pages**: machines first, the record folded. Rules: "The About pages" in the same document.
 
 - **Project list**: one lead, then pairs, no filter. Rules: "The project list" in the same document.
 
@@ -130,8 +129,9 @@ The open questions for the owner are in his private notes, not here.
   - The Resources page no longer loads `next/image`.
   - The two dark charger pictures are not used: the page has no dark place now.
   - Open: the four blurred drawing previews on the project page are the older ones.
-- Owner, 2026-12-22: all the GrabCAD designers agreed; no guard drawings; no lawyer review of
-  terms; no terms note on the catalog pages. SOLIDWORKS licence is commercial.
+- Owner, 2026-12-30: words, pictures and credits reviewed on the whole site. Only our own pictures;
+  other organisations by name, never by logo; every project says what is built and what is not;
+  models made by others are credited. The blueprint page opens with `npm run dev` only.
 - Also released with it: `/privacy` (EN, FR) lists `4tun.machine`; CI actions pinned and the
   Gitleaks download checked; client JS limit 252 KB (owner, 2026-12-22); dependency updates
   (React 19.3.1 and others).

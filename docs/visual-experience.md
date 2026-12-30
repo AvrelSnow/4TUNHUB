@@ -350,7 +350,7 @@ One lead, then pairs. `src/app/[locale]/projects/page.tsx`, no client code.
   the locomotive takes the full width.
 - No filter for seven projects. Each project says how far it got instead: built, tested, or not built yet.
 - A 3D picture is shown whole on the band colour; a photo fills its frame.
-- A project without a picture of its own closes the page as a line of text (the race car today).
+- A project without a picture of its own closes the page as a line of text (the race car and the brake triangles today).
   Never use a picture taken from a document that is not ours.
 
 ### Services, Research, Contact and the small pages (owner, 2026-12-25)
@@ -379,9 +379,9 @@ One lead, then pairs. `src/app/[locale]/projects/page.tsx`, no client code.
   railway, the path by year. The full record (diplomas, certificates, talks,
   awards, employers, tools) is folded under it, in native `<details>`: no
   JavaScript, and nothing was dropped.
-- **CAMRAIL** gives two cases, each beside its own photo, in three short lines:
-  problem, work, result. Where the result is not known, there is no result line.
-  The full technical text is folded under the case.
+- **CAMRAIL** is a short mention, in words, and one project page without photos
+  (2026-12-30). Work done for an employer or a client is shown only with their yes.
+- Other organisations are shown by name; a logo needs its owner's written yes.
 - No number on these pages without a page that proves it. Counts of sessions are
   taken from `src/lib/talks.ts`.
 

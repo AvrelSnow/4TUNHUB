@@ -18,13 +18,12 @@ const lead = { slug: "pedal-power-charger", shot: "charger-white-whole" };
 
 /**
  * The others, in reading order. `render`: a 3D picture on white, shown whole;
- * the rest are photos. A project of ours without a picture of its own is left
- * out here, and closes the page as a line of text.
+ * the rest are photos. A project without a picture of its own is left out here,
+ * and closes the page as a line of text.
  */
-const cards: { slug: string; shot: string; size: "small" | "large" | "full"; render?: boolean }[] = [
+const cards: { slug: string; shot: string; size: "small" | "large"; render?: boolean }[] = [
   { slug: "helical-gear-reducer", shot: "reducer-12", size: "large", render: true },
   { slug: "beans-unwrapping-machine", shot: "beans-11", size: "small", render: true },
-  { slug: "locomotive-braking-analysis", shot: "braking-1", size: "full" },
   { slug: "banana-pseudostem-shredder", shot: "shredder-photo", size: "small" },
   { slug: "motorised-wheelbarrow", shot: "wheelbarrow-hero", size: "large" },
 ];
@@ -97,19 +96,19 @@ export default async function ProjectsPage({ params }: Params) {
 
           <ul className="mt-14 grid gap-x-6 gap-y-14 sm:mt-18 lg:grid-cols-12 lg:gap-y-18">
             {cards.map((c) => (
-              <li key={c.slug} className={{ small: "lg:col-span-5", large: "lg:col-span-7", full: "lg:col-span-12" }[c.size]}>
+              <li key={c.slug} className={{ small: "lg:col-span-5", large: "lg:col-span-7" }[c.size]}>
                 <Link href={href(c.slug)} className="group block rounded-3xl">
                   <Media
                     src={pictureSrc(c.shot)}
                     alt=""
                     zoom
                     responsive
-                    sizes={`(min-width: 1024px) ${{ small: 450, large: 630, full: 1088 }[c.size]}px, 100vw`}
-                    className={cn("aspect-[4/3] rounded-3xl", c.size === "full" ? "lg:aspect-[2.2]" : "lg:aspect-auto lg:h-[27rem]")}
+                    sizes={`(min-width: 1024px) ${{ small: 450, large: 630 }[c.size]}px, 100vw`}
+                    className="aspect-[4/3] rounded-3xl lg:aspect-auto lg:h-[27rem]"
                     imgClassName={c.render ? "object-contain! mix-blend-multiply" : undefined}
                   />
-                  <div className={cn("mt-5 px-1", c.size === "full" && "lg:grid lg:grid-cols-2 lg:gap-6")}>
-                    <h2 className={cn(c.size === "full" ? "text-display-sm" : "text-headline", "text-foreground", title)}>{t.names[c.slug]}</h2>
+                  <div className="mt-5 px-1">
+                    <h2 className={cn("text-headline text-foreground", title)}>{t.names[c.slug]}</h2>
                     <div className="mt-2 max-w-lg space-y-1.5">
                       {state(c.slug)}
                       <p className="text-muted">{t.items[c.slug].lead}</p>
@@ -120,18 +119,20 @@ export default async function ProjectsPage({ params }: Params) {
             ))}
           </ul>
 
-          {rest.map((p) => (
-            <Link key={p.slug} href={href(p.slug)} className="group mt-14 flex items-center justify-between gap-6 border-y border-border py-7 sm:mt-18">
-              <div>
-                <h2 className={cn("text-headline text-foreground", title)}>{t.names[p.slug]}</h2>
-                <div className="mt-2 space-y-1.5">
-                  {state(p.slug)}
-                  <p className="max-w-lg text-muted">{t.items[p.slug].lead}</p>
+          <div className="mt-14 divide-y divide-border border-y border-border sm:mt-18">
+            {rest.map((p) => (
+              <Link key={p.slug} href={href(p.slug)} className="group flex items-center justify-between gap-6 py-7">
+                <div>
+                  <h2 className={cn("text-headline text-foreground", title)}>{t.names[p.slug]}</h2>
+                  <div className="mt-2 space-y-1.5">
+                    {state(p.slug)}
+                    <p className="max-w-lg text-muted">{t.items[p.slug].lead}</p>
+                  </div>
                 </div>
-              </div>
-              <Chevron />
-            </Link>
-          ))}
+                <Chevron />
+              </Link>
+            ))}
+          </div>
         </Container>
       </section>
 

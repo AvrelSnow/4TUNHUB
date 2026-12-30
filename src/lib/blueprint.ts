@@ -48,7 +48,7 @@ export const pageSpecs: PageSpec[] = [
       "First-time visitors: practicing engineers, students, companies, and potential partners.",
     sections: [
       "Hero — one-sentence value proposition + primary CTA + supporting visual",
-      "Trust strip — credibility signals (CAMRAIL, ENSET/Dschang, projects delivered)",
+      "Trust strip — credibility signals (projects delivered)",
       "What we do — 4 pillar cards (Services, Academy, Research, Products)",
       "Proof — 2–3 featured engineering projects with outcomes",
       "Founder teaser — org-first, one line, links into /about (never the headline)",
@@ -155,7 +155,7 @@ export const pageSpecs: PageSpec[] = [
     audience: "Evaluators who want proof: clients, academic partners, recruiters, media.",
     sections: [
       "Biography — engineer, energy specialist, educator",
-      "Experience — CAMRAIL (Senior Engineer), ENSET Douala & U. Dschang (Lecturer), REM (Energy Analyst)",
+      "Experience — CAMRAIL (locomotive parts), ENSET Douala & U. Dschang (Lecturer), REM (Energy Analyst)",
       "Projects — one link to /projects, never a copy of it",
       "Certifications",
       "Awards",
@@ -164,7 +164,7 @@ export const pageSpecs: PageSpec[] = [
     ],
     primaryCTA: "Download résumé / Work with 4TUNHub → /contact",
     contentSource:
-      "donfackfortune.me: roles, CAMRAIL 319B FCFA rail modernization, teaching, SolidWorks facilitation.",
+      "donfackfortune.me: roles, teaching, SolidWorks facilitation.",
     dependencies: ["Résumé PDF asset", "/projects"],
     acceptance: [
       "Experience entries carry role, organization, and dates",
@@ -851,7 +851,7 @@ export const decisions: Decision[] = [
     decision:
       "Refund rule (2026-12-12, replaces the 7-day one of 2026-11-11): a full refund within 15 days of paying, unless the buyer has already attended two live sessions; then half until the second session; then nothing.",
     rationale:
-      "Article 20 of Cameroon's e-commerce law (2010/021) gives a buyer 15 days from the contract to withdraw from a service, so 7 days fell short. Article 22 removes that right once a service asked for early has been provided, which is the basis of the two-session limit. A lawyer still has to confirm it before the first paid seat.",
+      "Article 20 of Cameroon's e-commerce law (2010/021) gives a buyer 15 days from the contract to withdraw from a service, so 7 days fell short. Article 22 removes that right once a service asked for early has been provided, which is the basis of the two-session limit.",
     status: "proposed",
   },
   {
@@ -1287,7 +1287,7 @@ export const precisionRules: Rule[] = [
 export const craftRules: Rule[] = [
   {
     t: "Real work, not stock",
-    d: "Every visual comes from actual 4TUNHub output: FSAE CAD renders, FEA stress plots, the shredder build, CAMRAIL context — or custom diagrams drawn in the brand style. Stock photos and generic 3D illustrations are banned.",
+    d: "Every visual comes from actual 4TUNHub output: CAD renders, FEA stress plots, the shredder build — or custom diagrams drawn in the brand style. Stock photos and generic 3D illustrations are banned.",
   },
   {
     t: "Specificity over superlatives",
@@ -1379,7 +1379,7 @@ export const seoRules: Rule[] = [
   },
   {
     t: "E-E-A-T is our moat",
-    d: "Google rewards demonstrated experience: real projects with real outcomes, the founder's verifiable roles (CAMRAIL, ENSET, Dschang), consistent name-address-email across the web, and outbound links to legitimate institutions.",
+    d: "Google rewards demonstrated experience: real projects with real outcomes, the founder's verifiable roles, consistent name-address-email across the web, and outbound links to legitimate institutions.",
   },
   {
     t: "Performance is ranking",

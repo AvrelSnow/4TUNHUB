@@ -15,15 +15,15 @@ export const pick = (l: Loc, locale: Locale): string => l[locale];
 export const founder = {
   name: "Donfack Fortune",
   title: {
-    en: "Mechanical Engineer · FEA Specialist · Technical Educator",
-    fr: "Ingénieur mécanicien · Spécialiste FEA · Formateur technique",
+    en: "Machine design · Simulation · Technical teaching",
+    fr: "Conception de machines · Simulation · Enseignement technique",
   } as Loc,
   location: { en: "Dschang, Cameroon", fr: "Dschang, Cameroun" } as Loc,
   portrait: asset("/images/founder-portrait.webp"),
   /** Search engines and link previews. */
   bio: {
-    en: "Mechanical engineer and teacher in Dschang, Cameroon. He designs machines, checks them by calculation, worked on locomotives at CAMRAIL, and founded 4TUNHub.",
-    fr: "Ingénieur mécanicien et enseignant à Dschang, au Cameroun. Il conçoit des machines, les vérifie par le calcul, a travaillé sur les locomotives à CAMRAIL, et a fondé 4TUNHub.",
+    en: "Machine design and technical teaching in Dschang, Cameroon. He holds a master's degree in mechanical engineering, worked on locomotive parts at CAMRAIL, and founded 4TUNHub.",
+    fr: "Conception de machines et enseignement technique à Dschang, au Cameroun. Il est titulaire d'un master en génie mécanique, a travaillé sur des pièces de locomotives à CAMRAIL, et a fondé 4TUNHub.",
   } as Loc,
 
   /** One line a year. Each one is dated by a diploma, a certificate, a project or a public event. */
@@ -94,12 +94,8 @@ export const founder = {
     { title: { en: "Best Project Award, third Place", fr: "Prix du meilleur projet, 3ᵉ place" } as Loc, place: "ENSET Douala", year: "2022" },
   ],
 
-  /** Downloadable CVs, one per career track. `icon` selects the connect glyph. */
-  resumes: [
-    { key: "mechanical", label: { en: "Mechanical Engineering", fr: "Génie mécanique" } as Loc, href: "/resume/donfack-fortune-mechanical.pdf", external: false },
-    { key: "educator", label: { en: "Educator", fr: "Enseignant" } as Loc, href: "/resume/donfack-fortune-educator.pdf", external: false },
-    { key: "energy", label: { en: "Energy Scientist", fr: "Spécialiste énergie" } as Loc, href: "/resume/donfack-fortune-energy.pdf", external: false },
-  ],
+  /** CVs to download, one per career track. None for now: the button shows once one is listed. */
+  resumes: [] as { key: string; label: Loc; href: string; external: boolean }[],
 
   /** Connect links — each rendered as a logo tile. `icon` maps to a glyph. */
   links: [

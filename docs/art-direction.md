@@ -36,8 +36,7 @@ A generated site is recognisable by its tics. None of them are allowed:
 - Counters that animate numbers up from zero.
 - Stock photography standing in for real work.
 
-Numbers appear only where order is real (the four steps of how we work, the
-case studies on the CAMRAIL page).
+Numbers appear only where order is real (the four steps of how we work).
 
 ## Light by day, dark by night
 
@@ -107,11 +106,10 @@ Real photographs and real engineering documents only.
 2. **Documents are shown whole, on white, in both themes** (`.media-doc`),
    with a faint frame so a white sheet does not float on a white page.
 3. **Anything can be opened full size** where detail matters (`Zoomable`).
-4. **A reference image is labelled as one.** The FSAE photograph is not the
-   founder's car; it carries its note and stays out of the proof gallery.
+4. **Only our own pictures.** A project without one is told in words (2026-12-30).
 
-The home hero is a fan of five real photographs: four machines and the
-founder on site. Service, Academy and Research tiles each carry their own
+The home hero is a fan of five pictures: four photographs of machines and one
+3D model. Service, Academy and Research tiles each carry their own
 evidence: a von Mises plot, a SolidWorks render, a lab trial sheet.
 
 ## Motion

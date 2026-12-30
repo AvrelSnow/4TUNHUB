@@ -97,6 +97,11 @@ const nextConfig: NextConfig = {
       { source: "/academy/ls-dyna/:path*", destination: "/academy/youtube/:path*", permanent: true },
       { source: "/:locale(en|fr)/academy/ls-dyna", destination: "/:locale/academy/youtube", permanent: true },
       { source: "/:locale(en|fr)/academy/ls-dyna/:path*", destination: "/:locale/academy/youtube/:path*", permanent: true },
+      // Closed on 2026-12-30: the railway page (its short mention is on the
+      // founder's page) and the CVs, until new ones are ready.
+      { source: "/about/founder/camrail", destination: "/about/founder", permanent: false },
+      { source: "/:locale(en|fr)/about/founder/camrail", destination: "/:locale/about/founder", permanent: false },
+      { source: "/resume/:file*", destination: "/about/founder", permanent: false },
       // Cohort 0 left the site on 2026-12-16. Temporary, so the address can be
       // used again if a new bootcamp opens.
       { source: "/academy/cohort-0/:path*", destination: "/academy", permanent: false },

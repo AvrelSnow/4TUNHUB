@@ -36,19 +36,19 @@ import { asset } from "@/lib/assets";
  *
  *   workshop light → the claim → the evidence fanned out → the disciplines
  *   ticking past → what we do, with a machine turning and the machine school →
- *   the machines that shipped → the catalog and the ebooks to come →
+ *   the machines that were built → the catalog and the ebooks to come →
  *   what people say →
  *   the closing band and footer where every page ends.
  *
- * The hero is a fan of five real photographs: machines that were designed,
- * simulated and built. The founder is on his own page only (owner, 2026-12-16).
+ * The hero is a fan of five pictures of our own machines: four photographs
+ * of machines that were built, and one 3D model. The founder is on his own page only (owner, 2026-12-16).
  */
 const HERO_SHOTS = [
-  { src: asset("/images/projects/banana-hero.webp"), key: "banana-pseudostem-shredder", offset: "lg:mt-20", mobile: false },
+  { src: asset("/images/projects/shredder-photo.webp"), key: "banana-pseudostem-shredder", offset: "lg:mt-20", mobile: false },
   { src: asset("/images/projects/pedal-hero.webp"), key: "pedal-power-charger", offset: "mt-8 lg:mt-8", mobile: true },
-  { src: asset("/images/projects/braking-hero.webp"), key: "locomotive-braking-analysis", offset: "mt-0", mobile: true },
-  { src: asset("/images/projects/beans-hero.webp"), key: "beans-unwrapping-machine", offset: "mt-8 lg:mt-8", mobile: true },
-  { src: asset("/images/projects/fsae-hero.webp"), key: "fsae-race-car", offset: "lg:mt-20", mobile: false },
+  { src: asset("/images/projects/beans-hero.webp"), key: "beans-unwrapping-machine", offset: "mt-0", mobile: true },
+  { src: asset("/images/projects/wheelbarrow-hero.webp"), key: "motorised-wheelbarrow", offset: "mt-8 lg:mt-8", mobile: true },
+  { src: asset("/images/projects/reducer-12.webp"), key: "helical-gear-reducer", offset: "lg:mt-20", mobile: false },
 ] as const;
 
 /** The marquee's dots alternate the logo's amber and black. */
@@ -82,11 +82,10 @@ export default async function Home({
     model: machines3d[m.slug] && { href: localizeHref(locale, path3d(m.slug)), ar: machines3d[m.slug].ar },
   }));
 
-  // Featured work first, then the rest. Reference photos (a project with no
-  // photograph of its own) and designs not manufactured yet stay on their case
-  // study, out of the proof rail.
+  // Featured work first, then the rest. Projects without a picture and
+  // designs not manufactured yet stay on their case study, out of the proof rail.
   const ordered = [...featuredProjects, ...projects.filter((p) => !p.featured)].filter(
-    (p) => p.image && !p.imageIllustrative && !p.onPaper,
+    (p) => p.image && !p.onPaper,
   );
 
   return (

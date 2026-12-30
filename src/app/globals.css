@@ -357,6 +357,15 @@
     width: 148px;
   }
 
+  /* A name in place of a logo. */
+  .chip-name {
+    width: auto;
+    padding: 8px 18px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+
   .chip-logo img {
     max-width: 100%;
     max-height: 100%;

@@ -18,7 +18,7 @@ Assets that exist today:
 | WhatsApp community | live | Direct line to buyers. Converts better than any page. |
 | Students taught (IUC, ENSET, University of Douala, Lycée de Fongo-Tongo) | 300+ | Proof of teaching, and a network of future buyers. |
 | @4TUNHUB YouTube (LS-DYNA, English) | ~20 subscribers | A niche with few good tutorials. Worth building. Not an audience yet. |
-| Credentials | CSWP + 4 advanced exams (CSWE in preparation), DIPET I & II, former senior engineer at CAMRAIL | The reason a stranger would pay him rather than watch a free video. |
+| Credentials | CSWP + 4 advanced exams (CSWE in preparation), DIPET I & II, work on locomotive parts at CAMRAIL | The reason a stranger would pay him rather than watch a free video. |
 | Six documented projects | drawings, FEA, test results | Teaching material nobody else has. |
 
 **The bottleneck is audience and trust, not the number of products.** A
@@ -88,8 +88,7 @@ this order. Do not start the next rung until the one before has sold.**
   if 10 people pay. If fewer do, ask them why. That answer is worth more
   than the course.
 
-**B. Services.** Open to any client since he left CAMRAIL. With the
-Fongo-Tongo salary as his only fixed income, one client job is the fastest
+**B. Services.** Open to any client. One client job is the fastest
 route to cash while the Academy grows.
 
 ### Rung 2: months 3–6
@@ -129,9 +128,7 @@ subscribers). The channel is where that demand shows up first.
 **G. Training for institutions and companies.** License the curriculum to
 technical schools and give in-house SolidWorks/GD&T training to industrial
 companies. The highest ticket, but it needs a track record (rungs 1–2)
-first. He has left CAMRAIL, so rail clients are open; only a
-confidentiality clause in his old contract, if there was one, still limits
-what he shows publicly.
+first. Work done for an employer or a client is shown only with their yes.
 
 ### Deliberately NOT now
 
@@ -230,11 +227,6 @@ starting proposals.)*
 
 1. Is the CSWA cohort the right first product, or does the GD&T course
    have buyers already asking for it?
-2. ~~Hours per week?~~ **Answered 2026-09-18:** he no longer works at
-   CAMRAIL. His fixed commitment is Lycée Technique de Fongo-Tongo, Mon +
-   Tue 8:00–16:05. Wed–Fri are free, and 4TUNHub work goes in their
-   mornings (the Tier A slot in `D:\todoist`). The IUC timetable is still
-   unknown.
-3. ~~CAMRAIL contract?~~ **Resolved:** he has left. Services are open to
-   any client.
+2. ~~Hours per week?~~ **Answered 2026-09-18.**
+3. ~~Open to any client?~~ **Yes.**
 4. Is there a registered business entity? Payment providers will ask.

@@ -63,9 +63,7 @@ const fr: Dictionary = {
       aboutOrg: "À propos de 4TUNHub",
       aboutOrgDesc: "Ce que nous faisons, comment, et qui est à l'origine.",
       founder: "Le fondateur",
-      founderDesc: "Donfack Fortune : ingénieur, spécialiste de l'énergie, enseignant.",
-      camrail: "L'histoire CAMRAIL",
-      camrailDesc: "Son travail d'ingénieur mécanique principal au chemin de fer national du Cameroun.",
+      founderDesc: "Donfack Fortune : conception de machines, simulation et enseignement.",
       contact: "Contact",
       contactDesc: "Parlez-nous du problème. Réponse sous 48 heures.",
       projectsDesc: "Sept projets d'ingénierie, du problème au résultat : la preuve.",
@@ -101,7 +99,7 @@ const fr: Dictionary = {
   home: {
     title: "Nous concevons des machines. Apprenez à le faire.",
     subtitle:
-      "Conception mécanique, simulation par éléments finis et formation pratique en CAO, depuis Dschang au Cameroun. Chaque leçon vient d'une machine réellement construite.",
+      "Conception mécanique, simulation par éléments finis et formation pratique en CAO, depuis Dschang au Cameroun. Les leçons suivent une machine que nous avons conçue.",
 
     primaryCta: "Travailler avec nous",
     secondaryCta: "Découvrir les services",
@@ -112,7 +110,7 @@ const fr: Dictionary = {
 
     catalog: {
       eyebrow: "Catalogue",
-      title: "Nos machines, en fichiers prêts à construire.",
+      title: "Nos machines, en fichiers à étudier.",
       body: "Voyez nos machines en 3D et ce qu'un pack contiendra.",
       cta: "Voir le catalogue",
     },
@@ -142,9 +140,9 @@ const fr: Dictionary = {
 
     proof: {
       eyebrow: "Preuve",
-      title: "De l'ingénierie livrée, pas des diapositives.",
+      title: "Des machines construites.",
       intro:
-        "Quelques-uns des projets derrière 4TUNHub — conçus, simulés et construits.",
+        "Quelques projets de 4TUNHub. Chaque page dit ce qui a été construit, ce qui a été testé et ce qui ne l'a pas été.",
       viewAll: "Voir tous les projets",
     },
 
@@ -198,7 +196,7 @@ const fr: Dictionary = {
       "locomotive-braking-analysis": "Triangles de frein de locomotive",
       "banana-pseudostem-shredder": "Broyeur de troncs de bananier",
       "motorised-wheelbarrow": "Brouette motorisée",
-      "fsae-race-car": "Voiture de course Formule SAE",
+      "fsae-race-car": "Voiture de course, conception en cours",
     },
     categories: {
       simulation: "Pilotée par la simulation",
@@ -219,7 +217,6 @@ const fr: Dictionary = {
       ctaBody: "Dites-nous ce que vous construisez. Nous vous dirons comment nous l'aborderions.",
       cta: "Discuter d'un projet",
       visualNote: "Photographies du projet à venir",
-      illustrativeNote: "Illustration de référence — le travail de conception est en CAO et en analyse FEA/CFD.",
       zoom: "Voir en grand",
       close: "Fermer",
       explode: "Voir les pièces",
@@ -227,7 +224,7 @@ const fr: Dictionary = {
       plansTitle: "Les plans",
       plansHint: "Un aperçu flouté. Pour voir les plans, écrivez-moi.",
       plansBadge: "Écrire pour voir",
-      engineer: "Ingénieur",
+      engineer: "Par",
     },
     machine: {
       nav: "Sections de cette page",
@@ -246,38 +243,28 @@ const fr: Dictionary = {
     },
     items: {
       "fsae-race-car": {
-        title: "Conception d'une voiture Formule FSAE",
+        title: "Conception d'une voiture de course, en cours",
         outcome:
-          "Une voiture Formule SAE complète menée du concept à la simulation — huit sous-systèmes, en solo, en pleine conformité avec le règlement de la compétition.",
-        lead: "Une voiture Formule SAE complète, du concept à la simulation.",
-        state: ["Vérifiée en simulation.", "Pas encore construite."],
+          "Une voiture de course virtuelle, conçue étape par étape sur le règlement Formula SAE. Le châssis en acier est dessiné ; le reste est en cours.",
+        lead: "Une voiture de course sur ordinateur seulement, conçue étape par étape sur le règlement Formula SAE.",
+        state: ["Conception en cours.", "Virtuelle seulement, pas construite."],
         headlines: [
-          "Une voiture de course complète, conçue en solo.",
-          "Huit systèmes, un par un.",
-          "Chaque système majeur, vérifié en simulation.",
+          "Une voiture de course, sur ordinateur seulement.",
+          "Une pièce à la fois, en commençant par le châssis.",
+          "Le châssis est dessiné. Le reste est en cours.",
         ],
         facts: [
-          { label: "Systèmes", value: "8" },
-          { label: "Équipe", value: "Solo" },
-          { label: "Vérifié par", value: "FEA et CFD" },
-          { label: "Statut", value: "Pas encore fabriquée" },
-        ],
-        systems: [
-          "Règlement FSAE",
-          "Châssis",
-          "Analyse de crash",
-          "Aérodynamique",
-          "Suspension",
-          "Motopropulseur",
-          "Freinage",
-          "Direction",
+          { label: "Statut", value: "En cours" },
+          { label: "Déjà dessiné", value: "Châssis en tubes d'acier" },
+          { label: "Règlement suivi", value: "Formula SAE 2027" },
+          { label: "Construite", value: "Non, virtuelle seulement" },
         ],
         problem:
-          "Concevoir de A à Z une voiture Formule SAE prête à concourir, respectant l'intégralité du règlement FSAE — en projet solo indépendant, avec un financement limité excluant toute fabrication physique.",
+          "Concevoir une voiture selon le règlement Formula SAE, en modèle 3D et en calculs. C'est un exercice de conception : il n'est pas prévu de la construire.",
         approach:
-          "Traitement de huit sous-systèmes en modules indépendants — conformité au règlement FSAE, châssis, analyse de crash, aérodynamique, suspension, groupe motopropulseur, freinage et direction — chacun modélisé sous SolidWorks et validé en structure, sécurité et écoulement par FEA et CFD plutôt que par prototypes physiques.",
+          "Le travail part d'un modèle de châssis existant, pris comme référence et modifié étape par étape. Les tubes sont comparés au règlement 2027. Toutes les pièces ne sont pas de nous : le pédalier est un modèle 3D de Phil Jordan, publié sur GrabCAD, utilisé pour sa taille et sa place.",
         results:
-          "Un dossier d'ingénierie complet pour un véhicule prêt à concourir : chaque système majeur modélisé, analysé et vérifié vis-à-vis du règlement, en simulation et avec une rigueur professionnelle. La fabrication est l'étape suivante, une fois financée.",
+          "Le châssis est dessiné, et nous l'avons comparé nous-mêmes au règlement : aucun officiel ne l'a examiné. La direction, le réservoir et la cloison pare-feu, entre autres, restent à dessiner. Rien n'a été construit ni testé. Formula SAE est une marque de SAE International, qui n'a aucun lien avec ce projet.",
       },
       "banana-pseudostem-shredder": {
         title: "Broyeur de pseudo-tronc de bananier",
@@ -318,34 +305,34 @@ const fr: Dictionary = {
           "J'ai encadré le projet aux côtés du Dr Betene Achille à l'Université de Douala, guidant les étudiants de l'analyse des contraintes jusqu'au prototype. Nous avons retenu une architecture mono-disque à courroie pour sa construction simplifiée, sa transmission souple, son encombrement réduit et sa faible maintenance, puis l'avons dimensionnée rigoureusement — arbre, géométrie des lames, choix des roulements et rigidité du châssis — pour traiter du pseudo-tronc réel.",
         results:
           "La machine a été validée par des essais en laboratoire confirmant son efficacité de broyage sur du pseudo-tronc réel, et entièrement documentée — nomenclature, plans A2 et schéma cinématique — en vue d'une fabrication et d'une reproduction locales. Elle a prouvé qu'une machine agricole à fort impact n'exige ni outillage industriel ni pièces importées, seulement une ingénierie rigoureuse appliquée à des moyens accessibles.",
-        ctaTitle: "Vous voulez les plans ?",
+        ctaTitle: "Une question sur cette machine ?",
         ctaBody:
-          "Les plans 2D ne sont pas publiés ici. Si vous les voulez, écrivez-moi directement et nous conviendrons du paiement.",
+          "C'était un projet universitaire : les plans 2D ne sont donc pas publiés ici. Si vous avez une question, écrivez-moi directement.",
         cta: "M'écrire",
       },
       "locomotive-braking-analysis": {
-        title: "Rétro-ingénierie de systèmes de freinage ferroviaire",
+        title: "Triangles de frein de locomotive, redessinés d'après l'ancienne pièce",
         outcome:
-          "Triangles de frein reproduits localement pour les locomotives CC2200 et CC3300-AC chez CAMRAIL — rétro-conçus à partir d'originaux usés.",
-        lead: "Des triangles de frein pour les locomotives CC2200 et CC3300-\u2060AC, refaits localement à partir d'originaux usés.",
-        state: ["Construits en 2023.", "L'un a fait tout le trajet Douala\u2060–\u2060Yaoundé."],
+          "Deux triangles de frein pour locomotives, mesurés sur des pièces usagées, redessinés et refaits par une équipe de quatre à CAMRAIL.",
+        lead: "Deux triangles de frein pour locomotives, mesurés sur des pièces usagées, redessinés et refaits.",
+        state: ["Faits par une équipe de quatre.", "Ma part : les plans et les modèles 3D."],
         headlines: [
-          "Les pièces d'origine n'étaient plus vendues.",
-          "Mesuré à la main, dessiné pour être fabriqué.",
-          "Validé sur tout le trajet Douala\u2060–\u2060Yaoundé.",
+          "Une pièce à refaire, à partir de la pièce elle-même.",
+          "Mesurée à la main, dessinée pour être fabriquée.",
+          "Deux pièces faites, et une leçon retenue.",
         ],
         facts: [
-          { label: "Unités reproduites", value: "2" },
+          { label: "Pièces faites", value: "2" },
           { label: "Équipe", value: "4 personnes" },
-          { label: "Locomotives", value: "CC2200 et CC3300-\u2060AC" },
-          { label: "Essai en service", value: "Douala–Yaoundé" },
+          { label: "Ma part", value: "Plans et modèles 3D" },
+          { label: "Où", value: "CAMRAIL, Cameroun" },
         ],
         problem:
-          "Les CC2200 et CC3300-AC sont des locomotives vétérans du parc de CAMRAIL, et leurs pièces d'origine ne sont plus sur le marché — chaque triangle de frein défaillant devenait une crise de maintenance. Une équipe de quatre devait reproduire deux unités fonctionnelles à partir de matériaux et d'outillages disponibles localement, suffisamment fidèles aux originaux pour s'intégrer directement en service, tout en passant du soudage SMAW au soudage MIG-MAG pour des exigences structurelles plus élevées.",
+          "À CAMRAIL, la compagnie des chemins de fer du Cameroun, une équipe de quatre devait refaire deux triangles de frein avec des matériaux et des outils locaux, assez proches des originaux pour prendre leur place.",
         approach:
-          "Ma responsabilité : l'ensemble des plans 2D et modèles 3D détaillés — maintenir cotes et tolérances dans les limites du fabricable tout en garantissant la compatibilité avec les interfaces d'origine. Pour le CC3300, profilés UPN pliés et coupés avec embouts pour atteindre la masse et le diamètre voulus ; pour le CC3300-AC, barres de fer rectangulaires usinées en formes circulaires. Tout du long, rétro-ingénierie traditionnelle — pieds à coulisse, mètres, analyse géométrique, vérification des tolérances — en itérant étroitement avec les usineurs pour que ce qui était dessiné soit réellement réalisable avec les machines disponibles.",
+          "Ma part : les plans 2D et les modèles 3D. Nous avons mesuré les pièces au pied à coulisse et au mètre, retrouvé leur géométrie, et choisi des cotes et des tolérances que l'atelier pouvait tenir. J'ai échangé sans cesse avec les usineurs, pour que ce qui était dessiné puisse se faire sur nos machines.",
         results:
-          "Les deux triangles de frein ont été fabriqués, assemblés et validés — l'unité CC3300-AC a parcouru l'intégralité de l'itinéraire Douala–Yaoundé via Eséka en conditions réelles d'exploitation. La leçon durable a porté sur les limites de la pensée du bureau d'études : des tolérances supposant des capacités d'atelier indisponibles ont coûté des reprises, et consulter le fabricant avant de figer les cotes a tout résolu rapidement. Le concepteur et le fabricant ne sont pas des adversaires dans une négociation de tolérances — ce sont des collaborateurs sur le même problème.",
+          "Les deux pièces ont été fabriquées et assemblées. La leçon retenue : parler avec ceux qui fabriqueront la pièce avant de figer les tolérances. Cette page ne montre ni photo ni donnée technique, car ce travail appartient à l'entreprise.",
       },
       "motorised-wheelbarrow": {
         title: "Brouette motorisée",
@@ -432,10 +419,10 @@ const fr: Dictionary = {
           "La machine de 2023. Le support a été dimensionné pour un cycliste de 100 kg sur un vélo de 10 kg : 1 079,1 N au total. La FEA a montré des concentrations de contraintes aux jonctions critiques au-delà de 800 N ; j'y ai donc ajouté des goussets.\n\nLa version adulte. J'ai ensuite repensé toute la machine autour d'un vélo d'adulte normal. D'après le modèle 3D, sa masse est de 95,3 kg.",
         results:
           "La photo montre le prototype de 2023, présenté au Festival de l'HTTTC. La version adulte n'a pas été construite : ses chiffres sont des valeurs de conception, pas des mesures.",
-        videoNote: "Modèle 3D de la version adulte, avec des valeurs calculées. Musique : « Inspired », Kevin MacLeod (incompetech.com), CC BY 4.0, raccourcie.",
+        videoNote: "Modèle 3D de la version adulte, avec des valeurs calculées. Le moteur, les maillons de chaîne, le porte-fusible et les diodes utilisent des modèles 3D de Sachin Kumar, Nikhil Chavan, Dawson Dueck et Hieu Nguyen, sur GrabCAD. Musique : « Inspired », Kevin MacLeod (incompetech.com), CC BY 4.0, raccourcie.",
         ctaTitle: "Les fichiers complets sont dans le catalogue.",
         ctaBody:
-          "Les fichiers de la version adulte : pour l'étudier, la modifier, la construire. Le paiement n'est pas encore ouvert.",
+          "Les fichiers de la version adulte, pour l'étudier et la modifier. Elle n'est ni construite ni testée. Le paiement n'est pas encore ouvert.",
         cta: "M'écrire",
       },
       "beans-unwrapping-machine": {
@@ -483,7 +470,7 @@ const fr: Dictionary = {
           "La machine reconçue, au ralenti. Musique : « Inspired », Kevin MacLeod (incompetech.com), CC BY 4.0, raccourcie.",
         ctaTitle: "Les fichiers complets sont dans le catalogue.",
         ctaBody:
-          "Les fichiers de la nouvelle version de 2026 : pour l'étudier, la modifier, la construire. Le paiement n'est pas encore ouvert.",
+          "Les fichiers de la nouvelle version de 2026, pour l'étudier et la modifier. Elle n'est ni construite ni testée. Le paiement n'est pas encore ouvert.",
         cta: "M'écrire",
       },
       "helical-gear-reducer": {
@@ -568,7 +555,6 @@ const fr: Dictionary = {
       "wheelbarrow-white-whole": "Modèle 3D : la brouette complète, vue de trois quarts",
       "wheelbarrow-white-approach": "Modèle 3D : le châssis, la benne et les poignées",
       "banana-3": "Comment la puissance arrive au disque à lames",
-      "braking-1": "Le triangle de frein CC3300-AC, après le trajet Douala–Yaoundé",
       "beans-13": "Modèle 3D : le couvercle ouvert, avec le rotor à l'intérieur",
       "beans-14": "Modèle 3D : le rotor, ses 30 lames et ses 3 palettes",
       "beans-15": "Modèle 3D : la transmission par courroies, carter retiré",
@@ -589,17 +575,12 @@ const fr: Dictionary = {
       "reducer-15": "Modèle 3D en coupe : le réducteur reconçu, avec ses arbres et ses roulements en place",
     },
     galleries: {
-      "fsae-race-car": ["Champ de pression CFD — illustratif"],
       "banana-pseudostem-shredder": [
         "Résultats des essais en laboratoire — pseudo-tronc broyé",
         "Schéma cinématique de la transmission de puissance",
         "Diagramme du principe de broyage",
         "Essai au pendule pesant — mesure de l'énergie d'impact",
         "Diagramme d'analyse fonctionnelle FAST",
-      ],
-      "locomotive-braking-analysis": [
-        "Le triangle de frein assemblé",
-        "Sabots de frein fabriqués (CC2200)",
       ],
       "motorised-wheelbarrow": [
         "Moteur de scooter — vue éclatée",
@@ -637,7 +618,7 @@ const fr: Dictionary = {
   },
 
   services: {
-    tile: "De l'ingénierie qui se construit, pas seulement qui se dessine.",
+    tile: "De l'idée au plan d'atelier.",
     title: "Envoyez la pièce, le plan ou l'idée.",
     lead: "Nous vous disons comment nous ferions, et ce qu'il faut.",
     reply: "Nous répondons sous 48 heures.",
@@ -663,7 +644,7 @@ const fr: Dictionary = {
       simulation: {
         kind: "Simulation",
         title: "Une conception dont vous doutez",
-        body: "Nous calculons la résistance, les contraintes ou l'écoulement d'air avant de couper le métal, et nous disons où elle peut céder.",
+        body: "Nous calculons la résistance, les contraintes ou l'écoulement d'air avant de couper le métal, et nous disons où elle semble faible. Un calcul ne remplace pas un essai.",
       },
       "energy-consulting": {
         kind: "Énergie",
@@ -673,7 +654,7 @@ const fr: Dictionary = {
     },
     getTitle: "Ce que vous recevez.",
     get: [
-      "Des plans et modèles utilisables par un atelier local",
+      "Des plans et modèles préparés pour un atelier local",
       "Une vérification écrite, quand la simulation est comprise",
       "Un avis clair : construire, modifier ou arrêter",
     ],
@@ -681,9 +662,9 @@ const fr: Dictionary = {
     how: [
       { title: "Nous discutons.", body: "Ce que la machine doit faire, le budget, et qui la réparera." },
       { title: "Nous concevons et vérifions.", body: "Plans, dimensions, matériaux et calculs, avant toute découpe." },
-      { title: "Nous livrons.", body: "Des fichiers prêts pour l'atelier, corrigés avec ceux qui fabriquent." },
+      { title: "Nous livrons.", body: "Des fichiers pour l'atelier, corrigés avec ceux qui fabriquent." },
     ],
-    ways: "Un projet, un appui sur la durée, ou la relecture de votre propre travail : les trois sont possibles.",
+    ways: "Un projet, un appui sur la durée, ou la relecture de votre propre travail : les trois sont possibles. Chaque travail payant commence par un accord écrit : ce que nous faisons, ce que nous ne faisons pas, et ce qui reste à tester.",
   },
 
   contact: {
@@ -743,7 +724,7 @@ const fr: Dictionary = {
   },
 
   about: {
-    title: "Une ingénierie qui se construit.",
+    title: "Des machines, de l'idée à l'atelier.",
     lead: "4TUNHub est un pôle d'ingénierie à Dschang, au Cameroun. Nous concevons des machines, nous les vérifions par le calcul, et nous enseignons la méthode.",
     primary: "Travailler avec nous",
     projectsCta: "Voir les projets",
@@ -757,7 +738,7 @@ const fr: Dictionary = {
     photos: "De vraies photos. Chaque machine a sa page.",
     doTitle: "Ce que nous faisons.",
     does: [
-      { title: "Concevoir", body: "Des machines, des pièces et des plans qu'un atelier peut fabriquer.", cta: "Services", href: "/services" },
+      { title: "Concevoir", body: "Des machines et des pièces, jusqu'aux plans pour l'atelier.", cta: "Services", href: "/services" },
       { title: "Vérifier", body: "La résistance et les écoulements, calculés avant de couper le métal.", cta: "Services", href: "/services" },
       { title: "Enseigner", body: "La CAO et la simulation, étape par étape.", cta: "Académie", href: "/academy" },
       { title: "Chercher", body: "Des questions d'énergie et d'ingénierie venues du terrain.", cta: "Recherche", href: "/research" },
@@ -771,7 +752,7 @@ const fr: Dictionary = {
       { title: "Transmettre", body: "Des tutoriels, des séances enregistrées et un groupe ouvert. Ce que nous apprenons, nous l'enseignons." },
     ],
     founderTitle: "À l'origine du projet.",
-    founderBody: "Donfack Fortune, ingénieur mécanicien et enseignant. Il a travaillé sur les freins et les compresseurs de locomotives à CAMRAIL, et il est titulaire de deux diplômes d'État d'enseignement technique.",
+    founderBody: "Donfack Fortune conçoit des machines et enseigne. Il est titulaire d'un master en génie mécanique et de deux diplômes d'État d'enseignement technique, et il a travaillé sur des pièces de locomotives à CAMRAIL.",
     founderCta: "Découvrir le fondateur",
     endTitle: "Une machine à concevoir ?",
     endBody: "Décrivez-nous le problème. Nous répondons par e-mail.",
@@ -779,19 +760,19 @@ const fr: Dictionary = {
 
   founderPage: {
     back: "À propos",
-    role: "Ingénieur mécanicien et enseignant, à Dschang, au Cameroun.",
+    role: "Conception de machines, simulation et enseignement, à Dschang, au Cameroun.",
     intro: "Il conçoit des machines, les vérifie par le calcul, et apprend aux autres à faire de même.",
     contactCta: "Travailler avec Donfack",
     resumeCta: "Télécharger un CV",
     whatTitle: "Ce qu'il fait",
     what: [
-      { title: "Ingénieur", body: "Sept projets, d'un frein de locomotive à un réducteur. Quatre des machines ont été construites." },
+      { title: "Concepteur", body: "Sept projets, d'une pièce de locomotive à un réducteur. Quatre des machines ont été construites." },
       { title: "Enseignant", body: "Deux diplômes d'État d'enseignement technique, et des cours donnés dans les écoles d'ingénierie de Douala." },
       { title: "Organisateur", body: "Des séances publiques avec le groupe d'utilisateurs SOLIDWORKS de Douala : {hosted} organisées, {cohosted} autres coorganisées." },
     ],
     railTitle: "Au chemin de fer national.",
-    railBody: "À CAMRAIL, il a travaillé sur les freins des locomotives et sur le banc qui teste leurs compresseurs.",
-    railCta: "Lire l'histoire CAMRAIL",
+    railBody: "À CAMRAIL, il a travaillé en équipe sur des pièces de locomotives : les mesurer, les redessiner et les fabriquer avec l'atelier.",
+    railCta: "Voir le projet",
     pathTitle: "Le parcours.",
     recordTitle: "Le dossier complet.",
     record: {
@@ -1288,7 +1269,7 @@ const fr: Dictionary = {
     topics: {
       energy: { title: "L'énergie hors réseau", body: "Étudiée dans The REM" },
       farm: { title: "Des machines pour les agriculteurs", body: "Broyeur de troncs de bananier, machine à haricots" },
-      parts: { title: "Les pièces que plus personne ne vend", body: "Triangles de frein de locomotive" },
+      parts: { title: "Des pièces redessinées d'après l'ancienne", body: "Réducteur à engrenages hélicoïdaux" },
     },
     endTitle: "Une question à étudier ?",
     endBody: "Chercheur, école ou entreprise : dites-nous sur quoi vous travaillez.",
@@ -1455,7 +1436,7 @@ const fr: Dictionary = {
 
   catalog: {
     title: "Catalogue",
-    intro: "Les fichiers pour étudier nos machines, les modifier et les construire.",
+    intro: "Les fichiers pour étudier nos machines et les modifier. Elles sont calculées, pas testées : faites vérifier et tester une conception avant de la construire ou de l'utiliser.",
     payment: "Le paiement n'est pas encore ouvert.",
     machines: "Machines",
     soon: "Bientôt disponible",
@@ -1499,9 +1480,9 @@ const fr: Dictionary = {
       "beans-unwrapping-machine": {
         name: "Machine à décortiquer les haricots",
         lead:
-          "Le pack complet d'une machine pour petits agriculteurs : les fichiers pour l'étudier, la modifier et la construire.",
+          "Le pack complet d'une machine pour petits agriculteurs : les fichiers pour l'étudier et la modifier.",
         note:
-          "La première machine a été construite en 2023. Ce pack contient la nouvelle version de 2026 : conçue et calculée, pas encore construite ni essayée. La soudure au pied des lames de 8 mm doit être renforcée avant la construction ; la note de calcul explique comment. Pas dans le pack : fichiers SOLIDWORKS, schéma électrique, prix des pièces, plans en français.",
+          "La première machine a été construite en 2023. Ce pack contient la nouvelle version de 2026 : conçue et calculée, pas encore construite ni essayée. La soudure au pied des lames de 8 mm doit être renforcée avant la construction ; la note de calcul explique comment. Faites vérifier et tester toute la conception avant de la construire ou de l'utiliser. Pas dans le pack : fichiers SOLIDWORKS, schéma électrique, prix des pièces, plans en français.",
         pictures: [
           "Modèle 3D : le couvercle ouvert, avec le rotor à l'intérieur",
           "Modèle 3D : la machine ouverte en ses pièces",
@@ -1534,8 +1515,8 @@ const fr: Dictionary = {
       },
       "pedal-power-charger": {
         name: "Chargeur de téléphone à pédales",
-        lead: "Le pack complet d'un vélo fixe qui recharge deux téléphones : les fichiers pour l'étudier, le modifier et le construire.",
-        note: "Conçu et calculé pour un vélo d'adulte. Cette version n'est pas encore construite. Le galet et la chaîne n'ont pas de protection. Pas dans le pack : plans de protections, prix des pièces, plans en français, fichiers AR.",
+        lead: "Le pack complet d'un vélo fixe qui recharge deux téléphones : les fichiers pour l'étudier et le modifier.",
+        note: "Conçu et calculé pour un vélo d'adulte. Cette version n'est pas encore construite ni testée. Le galet et la chaîne n'ont pas de protection. Faites-la vérifier et tester avant de la construire ou de l'utiliser. Quatre pièces du commerce utilisent des modèles 3D d'autres concepteurs, publiés sur GrabCAD : le moteur de Sachin Kumar, les maillons de chaîne de Nikhil Chavan, le porte-fusible de Dawson Dueck, les diodes de Hieu Nguyen. Pas dans le pack : plans de protections, prix des pièces, plans en français, fichiers AR.",
         pictures: [
           "Modèle 3D : les pièces écartées",
           "Modèle 3D : le coffret où deux téléphones se rechargent",
@@ -1567,8 +1548,8 @@ const fr: Dictionary = {
       },
       "helical-gear-reducer": {
         name: "Réducteur coaxial à engrenages hélicoïdaux",
-        lead: "Le pack complet d'un réducteur à deux étages, entrée et sortie sur le même axe : les fichiers pour l'étudier, le modifier et le construire.",
-        note: "C'est au départ un projet étudiant que j'ai encadré ; le modèle a ensuite été corrigé et tous les plans refaits. Conçu et calculé. Il n'est pas encore construit ni essayé. Les images et le film montrent la révision précédente : les anneaux de levage, les goupilles et certaines gorges de circlips n'y sont pas. Pas dans le pack : protections, moteur, accouplements, simulation du carter, prix des pièces, plans en français.",
+        lead: "Le pack complet d'un réducteur à deux étages, entrée et sortie sur le même axe : les fichiers pour l'étudier et le modifier.",
+        note: "C'est au départ un projet étudiant que j'ai encadré ; le modèle a ensuite été corrigé et tous les plans refaits. Conçu et calculé. Il n'est pas encore construit ni essayé : faites-le vérifier et tester avant de le construire ou de l'utiliser. Les images et le film montrent la révision précédente : les anneaux de levage, les goupilles et certaines gorges de circlips n'y sont pas. Pas dans le pack : protections, moteur, accouplements, simulation du carter, prix des pièces, plans en français.",
         pictures: [
           "Modèle 3D : le réducteur ouvert, avec ses deux lignes d'arbres",
           "Modèle 3D : chaque pièce, rangée le long de son arbre",
@@ -2014,24 +1995,24 @@ const fr: Dictionary = {
 
   terms: {
     title: "Conditions d'utilisation",
-    updated: "Dernière mise à jour : 16 décembre 2026",
+    updated: "Dernière mise à jour : 30 décembre 2026",
     intro:
       "Les r\u00e8gles de ce site et des formations que nous conduisons. \u00c9crites simplement, car des conditions que personne ne lit ne prot\u00e8gent personne.",
     shortTitle: "En bref",
     short: [
       "Lisez nos pages, citez-les avec un lien, partagez-les. Ne les revendez pas.",
-      "Les projets montrent notre propre travail. Ce ne sont pas des plans à construire sans nous.",
+      "Les projets montrent notre travail et nomment ceux qui y ont pris part. Ce ne sont pas des instructions de construction.",
       "Les formations gratuites sont sans garantie. Le travail payant a son propre contrat.",
       "Le droit camerounais s'applique.",
     ],
     sections: [
       {
         title: "Qui nous sommes",
-        body: "4TUNHub est une organisation d'ingénierie établie à Dschang, au Cameroun, fondée et dirigée par Donfack Fortune. Écrire à l'adresse indiquée en bas de page, c'est atteindre une personne, pas un guichet.",
+        body: "4TUNHub est tenu par Donfack Fortune, à titre personnel, depuis Dschang, au Cameroun. Ce n'est pas une société enregistrée. Écrire à l'adresse indiquée en bas de page, c'est atteindre une personne, pas un guichet.",
       },
       {
         title: "Ce qu'est ce site",
-        body: "Des informations sur nos services d'ingénierie, nos formations et nos projets, ainsi que des formulaires pour nous écrire et rejoindre une liste d'attente. Rien ici ne constitue un conseil d'ingénierie sur lequel construire sans mission : les projets décrivent des travaux menés dans des conditions qui étaient les nôtres, pas les vôtres.",
+        body: "Des informations sur nos services d'ingénierie, nos formations et nos projets, ainsi que des formulaires pour nous écrire et rejoindre une liste d'attente. Rien ici ne constitue un conseil d'ingénierie sur lequel construire sans mission : les projets décrivent des travaux menés dans des conditions qui étaient les nôtres, pas les vôtres. Les fichiers d'un pack de machine portent leurs propres notes : lisez-les, et faites vérifier et tester la conception avant de la construire ou de l'utiliser.",
       },
       {
         title: "Ce que vous nous envoyez",
@@ -2043,7 +2024,7 @@ const fr: Dictionary = {
       },
       {
         title: "Aucune affiliation, et un mot sur les noms",
-        body: "SOLIDWORKS et CSWA sont des marques de Dassault Systèmes. 4TUNHub ne fait pas partie de Dassault Systèmes, n'est pas approuvé par eux et ne délivre pas leurs certifications.",
+        body: "SOLIDWORKS, CSWA et CSWP sont des marques de Dassault Systèmes ; Ansys et LS-DYNA, d'Ansys ; AutoCAD, d'Autodesk ; MATLAB, de MathWorks ; Formula SAE, de SAE International. Tout autre nom appartient à son propriétaire. 4TUNHub ne fait partie d'aucune de ces organisations, n'est pas approuvé par elles et ne délivre pas leurs certifications. Les entreprises et les écoles nommées sur ce site indiquent seulement où quelqu'un a travaillé, enseigné ou étudié.",
       },
       {
         title: "Les sites des autres",

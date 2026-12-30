@@ -15,7 +15,6 @@ import { MEDIUM_URL } from "@/lib/site";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary, type Dictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
-import { asset } from "@/lib/assets";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -103,32 +102,12 @@ export default async function ResourcesPage({ params }: Params) {
       />
 
       {/* FREE SOFTWARE — an offer from SOLIDWORKS, not something we publish.
-          The official logotype is used as supplied (unaltered, standalone,
-          with clear space, above 115px, with the asterisk and the
-          "A Dassault Systèmes brand" line in the fine print). Dassault's
-          graphics charter asks for written permission; the owner chose to
-          proceed without it. */}
+          Named in words, without its logo: that needs written permission. */}
       <Section rhythm="compressed">
         <Reveal>
           <div className="overflow-hidden rounded-3xl bg-surface">
             <div className="grid gap-10 p-8 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:p-12">
               <div className="flex flex-col">
-                <div className="mb-10 flex items-start gap-1">
-                  {/* A plain img: next/image would add 5.5 KB of script for this one logo. */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={asset("/images/logos/solidworks-3ds-red.png")}
-                    alt="SOLIDWORKS, a Dassault Systèmes brand"
-                    width={790}
-                    height={147}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-auto w-56"
-                  />
-                  <span aria-hidden className="text-lg leading-none font-semibold text-foreground">
-                    *
-                  </span>
-                </div>
                 <p className="eyebrow">{t.studentOffer.eyebrow}</p>
                 <h2 className="mt-3 text-4xl leading-tight font-bold tracking-tight text-foreground">
                   {t.studentOffer.title}

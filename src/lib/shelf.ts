@@ -34,7 +34,11 @@ export type ShelfItem = {
   hook: Record<Locale, string>;
   /** What is inside, and how hard it is. */
   about: Record<Locale, string>;
-  /** Under /public/images/covers (the CSP allows no image from elsewhere), with its size so its place is kept. */
+  /**
+   * Under /public/images/covers (the CSP allows no image from elsewhere), with its size so its place is kept.
+   * The files left the site on 2026-12-30, because this page is closed: a cover belongs to its author or
+   * publisher, so each one needs a yes, or a free licence, before the page opens again.
+   */
   cover: { src: string; width: number; height: number };
   /** Set only for something 4TUNHub sells. */
   product?: Purchasable;

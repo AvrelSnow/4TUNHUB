@@ -3,10 +3,10 @@ import { cn } from "@/lib/cn";
 
 /** One organisation's logo on a white chip, linked to its own site. */
 export function LogoChip({ name, logo, href, wide = false }: Affiliation & { wide?: boolean }) {
-  if (!logo) return null;
+  // No logo without its owner's permission: the name, then.
   // eslint-disable-next-line @next/next/no-img-element
-  const art = <img src={logo} alt={name} loading="lazy" />;
-  const cls = cn("chip-logo lift", wide && "chip-logo-wide");
+  const art = logo ? <img src={logo} alt={name} loading="lazy" /> : name;
+  const cls = cn("chip-logo lift", logo ? wide && "chip-logo-wide" : "chip-name");
   return (
     <span className="lift-zone inline-block">
       {href ? (

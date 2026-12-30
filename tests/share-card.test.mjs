@@ -1,7 +1,7 @@
 /**
  * The share card (src/lib/share-card.ts): every unit's picture, in both
  * languages, keeps its text inside the frame, says it is not a certificate,
- * and has one place for the name. And every book of the Library has its cover.
+ * and has one place for the name. And no cover of the closed Library is served.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -36,6 +36,6 @@ for (const locale of ["en", "fr"]) {
   }
 }
 
-test("every book has its cover", () => {
-  for (const b of shelfItems) assert.ok(existsSync(`public${b.cover.src}`), b.title);
+test("the Library is closed, so no cover of its books is served", () => {
+  for (const b of shelfItems) assert.ok(!existsSync(`public${b.cover.src}`), b.title);
 });

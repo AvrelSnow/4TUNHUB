@@ -78,9 +78,7 @@ const en = {
       aboutOrg: "About 4TUNHub",
       aboutOrgDesc: "What we do, how we work, and who started it.",
       founder: "The founder",
-      founderDesc: "Donfack Fortune: engineer, energy specialist, educator.",
-      camrail: "CAMRAIL story",
-      camrailDesc: "His work as a senior mechanical engineer at Cameroon's national railway.",
+      founderDesc: "Donfack Fortune: machine design, simulation and teaching.",
       contact: "Contact",
       contactDesc: "Tell us about the problem. Replies within 48 hours.",
       projectsDesc: "Seven engineering projects, from problem to result: the proof.",
@@ -117,7 +115,7 @@ const en = {
   home: {
     title: "We design machines. And teach you how.",
     subtitle:
-      "Mechanical design, FEA simulation and hands-on CAD training from Dschang, Cameroon. Every lesson comes from a machine that was actually built.",
+      "Mechanical design, FEA simulation and hands-on CAD training from Dschang, Cameroon. The lessons follow a machine we designed.",
 
     primaryCta: "Work with us",
     secondaryCta: "Explore services",
@@ -131,7 +129,7 @@ const en = {
     /** The small section that presents the catalog. No price, no file list here. */
     catalog: {
       eyebrow: "Catalog",
-      title: "Our machines, as files you can build from.",
+      title: "Our machines, as files to study.",
       body: "See our machines in 3D and what a pack will hold.",
       cta: "See the catalog",
     },
@@ -161,9 +159,9 @@ const en = {
 
     proof: {
       eyebrow: "Proof",
-      title: "Engineering that shipped, not slideware.",
+      title: "Machines that were built.",
       intro:
-        "A few of the projects behind 4TUNHub — designed, simulated and built.",
+        "A few of the projects behind 4TUNHub. Each page says what was built, what was tested and what was not.",
       viewAll: "See all projects",
     },
 
@@ -219,7 +217,7 @@ const en = {
       "locomotive-braking-analysis": "Locomotive brake triangles",
       "banana-pseudostem-shredder": "Banana stem shredder",
       "motorised-wheelbarrow": "Motorised wheelbarrow",
-      "fsae-race-car": "Formula SAE race car",
+      "fsae-race-car": "Race car design, in progress",
     } as Record<string, string>,
     categories: {
       simulation: "Simulation-driven",
@@ -240,7 +238,6 @@ const en = {
       ctaBody: "Tell us what you're building. We'll tell you how we'd approach it.",
       cta: "Discuss a project",
       visualNote: "Project photography coming soon",
-      illustrativeNote: "Illustrative reference — the design work is CAD models and FEA/CFD analysis.",
       zoom: "View full size",
       close: "Close",
       explode: "See the parts",
@@ -248,7 +245,7 @@ const en = {
       plansTitle: "The drawings",
       plansHint: "A blurred preview. To see the drawings, write to me.",
       plansBadge: "Write to see",
-      engineer: "Engineer",
+      engineer: "By",
     },
     /** The machine page. */
     machine: {
@@ -269,38 +266,28 @@ const en = {
     },
     items: {
       "fsae-race-car": {
-        title: "Formula FSAE car design",
+        title: "Race car design, in progress",
         outcome:
-          "A complete Formula SAE vehicle taken from concept to simulation — eight sub-systems, solo, in full compliance with the competition rules.",
-        lead: "A complete Formula SAE vehicle, taken from concept to simulation.",
-        state: ["Checked in simulation.", "Not built yet."],
+          "A virtual race car, designed step by step on the Formula SAE rules. The steel frame is drawn; the rest is in progress.",
+        lead: "A race car on the computer only, designed step by step on the Formula SAE rules.",
+        state: ["Design in progress.", "Virtual only, not built."],
         headlines: [
-          "A full race car, designed alone.",
-          "Eight systems, one by one.",
-          "Every major system, checked in simulation.",
+          "A race car, on the computer only.",
+          "One part at a time, starting with the frame.",
+          "The frame is drawn. The rest is in progress.",
         ],
         facts: [
-          { label: "Systems", value: "8" },
-          { label: "Team", value: "Solo" },
-          { label: "Checked with", value: "FEA and CFD" },
-          { label: "Status", value: "Not built yet" },
-        ],
-        systems: [
-          "FSAE rules",
-          "Chassis",
-          "Crash analysis",
-          "Aerodynamics",
-          "Suspension",
-          "Powertrain",
-          "Braking",
-          "Steering",
+          { label: "Status", value: "In progress" },
+          { label: "Drawn so far", value: "Steel tube frame" },
+          { label: "Rules used", value: "Formula SAE 2027" },
+          { label: "Built", value: "No, virtual only" },
         ],
         problem:
-          "Design a competition-ready Formula SAE car from scratch, meeting the full FSAE rulebook — as an independent solo project, with limited funding that ruled out physical fabrication.",
+          "Design a car to the Formula SAE rules, as a 3D model and calculations. It is an exercise in design: there is no plan to build it.",
         approach:
-          "Worked through eight sub-systems as independent modules — FSAE-rules compliance, chassis, crash analysis, aerodynamics, suspension, powertrain, braking and steering — modelling each in SolidWorks and validating structure, safety and flow with FEA and CFD rather than physical prototypes.",
+          "The work starts from an existing chassis model, used as a reference and changed step by step. The tubes are compared with the 2027 rules. Not every part is ours: the pedal box is a 3D model by Phil Jordan, published on GrabCAD, used for its size and its place.",
         results:
-          "A complete engineering design record for a competition-ready vehicle: every major system modelled, analysed and regulation-checked in simulation with professional rigour. Fabrication is the next step once funded.",
+          "The frame is drawn, and we compared it with the rules ourselves: no official has reviewed it. The steering, the fuel tank and the firewall, among others, are still to be drawn. Nothing has been built or tested. Formula SAE is a trademark of SAE International, which has no link with this project.",
       },
       "banana-pseudostem-shredder": {
         title: "Banana-pseudostem shredding machine",
@@ -341,34 +328,34 @@ const en = {
           "I supervised the project alongside Dr. Betene Achille at the University of Douala, guiding students from constraint analysis to prototype. We chose a mono-disc, belt-driven architecture for simplified construction, flexible power transmission, a compact footprint and low maintenance, then sized it rigorously — shaft dimensioning, blade geometry, bearing selection and frame rigidity — to handle real pseudostem.",
         results:
           "The machine was validated in laboratory trials that confirmed its shredding effectiveness on actual pseudostem, and fully documented — bill of materials, A2 drawings and kinematic scheme — for local manufacture and replication. It proved that high-impact agricultural machinery doesn't need industrial tools or imported parts, only rigorous engineering applied to accessible means.",
-        ctaTitle: "Want the drawings?",
+        ctaTitle: "Questions about this machine?",
         ctaBody:
-          "The 2D drawings are not published here. If you want them, write to me directly and we will agree on the payment.",
+          "This was a university project, so the 2D drawings are not published here. If you have a question, write to me directly.",
         cta: "Write to me",
       },
       "locomotive-braking-analysis": {
-        title: "Reverse engineering of train braking systems",
+        title: "Locomotive brake triangles, drawn again from the old part",
         outcome:
-          "Brake triangles reproduced locally for CC2200 and CC3300-AC locomotives at CAMRAIL — reverse-engineered from worn originals.",
-        lead: "Brake triangles for CC2200 and CC3300-\u2060AC locomotives, remade locally from worn originals.",
-        state: ["Built in 2023.", "One ran the full Douala\u2060–\u2060Yaoundé route."],
+          "Two brake triangles for locomotives, measured on used parts, drawn again and remade by a team of four at CAMRAIL.",
+        lead: "Two brake triangles for locomotives, measured on used parts, drawn again and remade.",
+        state: ["Made by a team of four.", "My part: the drawings and the 3D models."],
         headlines: [
-          "The spare parts were no longer sold.",
-          "Measured by hand, drawn to be built.",
-          "Proven on the full Douala\u2060–\u2060Yaoundé route.",
+          "One part to remake, from the part itself.",
+          "Measured by hand, drawn to be made.",
+          "Two units made, and one lesson kept.",
         ],
         facts: [
-          { label: "Units reproduced", value: "2" },
+          { label: "Units made", value: "2" },
           { label: "Team", value: "4 people" },
-          { label: "Locomotives", value: "CC2200 and CC3300-\u2060AC" },
-          { label: "Run in service", value: "Douala–Yaoundé" },
+          { label: "My part", value: "Drawings and 3D models" },
+          { label: "Where", value: "CAMRAIL, Cameroon" },
         ],
         problem:
-          "The CC2200 and CC3300-AC are veteran locomotives in CAMRAIL's fleet, and original spare parts are no longer on the market — every failed brake triangle became a maintenance crisis. A team of four was tasked with reproducing two functional units from locally available materials and tooling, matching the originals closely enough to drop straight into service, while transitioning from SMAW to MIG-MAG welding for higher structural standards.",
+          "At CAMRAIL, Cameroon's railway company, a team of four had to remake two brake triangles with local materials and tools, close enough to the originals to take their place.",
         approach:
-          "My responsibility was every detailed 2D drawing and 3D model — holding dimensions and tolerances within manufacturable limits while guaranteeing compatibility with the original interfaces. For the CC3300 we used bent-and-cut UPN profiles with end caps to reach the right mass and diameter; for the CC3300-AC, rectangular iron bars machined into circular forms. Throughout, traditional reverse engineering — calipers, tapes, geometric analysis, tolerance verification — iterating closely with the machinists so what was drawn was actually buildable with the machines on hand.",
+          "My part was the 2D drawings and the 3D models. We measured the parts with calipers and tapes, worked out their geometry, and chose dimensions and tolerances that the workshop could hold. I went back and forth with the machinists, so that what was drawn could be made on the machines we had.",
         results:
-          "Both brake triangles were manufactured, assembled and validated — the CC3300-AC unit completed the full Douala–Yaoundé route under real operating conditions. The lasting lesson was about the limits of design-office thinking: tolerances that assumed unavailable workshop capabilities cost rework, and consulting the manufacturer before finalising dimensions resolved it fast. The designer and the manufacturer aren't opponents in a tolerance negotiation — they're collaborators on the same problem.",
+          "Both units were made and assembled. The lesson that stayed: talk with the people who will make the part before you fix the tolerances. This page shows no photo and no technical data, because that work belongs to the company.",
       },
       "motorised-wheelbarrow": {
         title: "Motorised wheelbarrow",
@@ -456,10 +443,10 @@ const en = {
           "The 2023 machine. We sized the stand for a 100 kg rider on a 10 kg bicycle: 1,079.1 N in total. FEA showed stress concentrations at critical joints above 800 N, so I added gussets there.\n\nThe adult version. I then redesigned the whole machine around a normal adult bicycle. From the 3D model, its mass is 95.3 kg.",
         results:
           "The photo shows the 2023 prototype, presented at the HTTTC Festival. The adult version has not been built, so its figures are design values, not measurements.",
-        videoNote: "3D model of the adult version, with calculated values. Music: “Inspired”, Kevin MacLeod (incompetech.com), CC BY 4.0, shortened.",
+        videoNote: "3D model of the adult version, with calculated values. The motor, the chain links, the fuse holder and the diodes use 3D models by Sachin Kumar, Nikhil Chavan, Dawson Dueck and Hieu Nguyen, on GrabCAD. Music: “Inspired”, Kevin MacLeod (incompetech.com), CC BY 4.0, shortened.",
         ctaTitle: "The complete files are in the catalog.",
         ctaBody:
-          "The files of the adult version: study it, change it, build it. Payment is not open yet.",
+          "The files of the adult version, to study it and change it. It has not been built or tested. Payment is not open yet.",
         cta: "Write to me",
       },
       "beans-unwrapping-machine": {
@@ -506,7 +493,7 @@ const en = {
           "The redesigned machine, in slow motion. Music: “Inspired”, Kevin MacLeod (incompetech.com), CC BY 4.0, shortened.",
         ctaTitle: "The complete files are in the catalog.",
         ctaBody:
-          "The files of the 2026 redesign: study it, change it, build it. Payment is not open yet.",
+          "The files of the 2026 redesign, to study it and change it. It has not been built or tested. Payment is not open yet.",
         cta: "Write to me",
       },
       "helical-gear-reducer": {
@@ -623,7 +610,6 @@ const en = {
       "wheelbarrow-white-whole": "3D model: the whole wheelbarrow, three-quarter view",
       "wheelbarrow-white-approach": "3D model: the frame, the tray and the handles",
       "banana-3": "How the power reaches the blade disc",
-      "braking-1": "The CC3300-AC brake triangle, after the Douala–Yaoundé route",
       "beans-13": "3D model: the cover open, with the rotor inside",
       "beans-14": "3D model: the rotor, with its 30 blades and 3 paddles",
       "beans-15": "3D model: the belt drive, with the guard removed",
@@ -644,17 +630,12 @@ const en = {
       "reducer-15": "3D model, cut open: the redesigned unit, with its shafts and bearings in place",
     } as Record<string, string>,
     galleries: {
-      "fsae-race-car": ["CFD pressure field — illustrative"],
       "banana-pseudostem-shredder": [
         "Laboratory trial results — shredded pseudostem output",
         "Kinematic scheme of the power transmission",
         "Shredding principle diagram",
         "Pendulum weight test — impact-energy measurement",
         "FAST functional analysis diagram",
-      ],
-      "locomotive-braking-analysis": [
-        "The assembled brake triangle",
-        "Manufactured braking shoes (CC2200)",
       ],
       "motorised-wheelbarrow": [
         "Scooter engine — exploded view",
@@ -693,7 +674,7 @@ const en = {
 
   services: {
     /** The home page's tile keeps its own line. */
-    tile: "Engineering that gets built, not just drawn.",
+    tile: "From the idea to the workshop drawing.",
     title: "Send us the part, the drawing or the idea.",
     lead: "We tell you how we would do it, and what it takes.",
     reply: "We reply within 48 hours.",
@@ -719,7 +700,7 @@ const en = {
       simulation: {
         kind: "Simulation",
         title: "A design you are not sure about",
-        body: "We calculate strength, stress or airflow before the metal is cut, and tell you where it could fail.",
+        body: "We calculate strength, stress or airflow before the metal is cut, and tell you where it looks weak. A calculation does not replace a test.",
       },
       "energy-consulting": {
         kind: "Energy",
@@ -729,7 +710,7 @@ const en = {
     } as Record<string, { kind: string; title: string; body: string }>,
     getTitle: "What you get back.",
     get: [
-      "Drawings and models a local workshop can build from",
+      "Drawings and models prepared for a local workshop",
       "A written check of the design, when simulation is included",
       "Clear advice: build it, change it or stop",
     ],
@@ -737,9 +718,9 @@ const en = {
     how: [
       { title: "We talk.", body: "What the machine must do, the budget, and who will repair it." },
       { title: "We design and check.", body: "Drawings, sizes, materials and calculations, before anything is cut." },
-      { title: "We deliver.", body: "Files ready for the workshop, corrected with the people who build." },
+      { title: "We deliver.", body: "Files for the workshop, corrected with the people who build." },
     ],
-    ways: "One project, long-term support, or a review of your own work: all three are possible.",
+    ways: "One project, long-term support, or a review of your own work: all three are possible. Each paid job starts with a written agreement: what we do, what we do not, and what must still be tested.",
   },
 
   contact: {
@@ -800,7 +781,7 @@ const en = {
   },
 
   about: {
-    title: "Engineering that gets built.",
+    title: "Machines, from the idea to the workshop.",
     lead: "4TUNHub is an engineering hub in Dschang, Cameroon. We design machines, check them by calculation, and teach the method.",
     primary: "Work with us",
     projectsCta: "See the projects",
@@ -815,7 +796,7 @@ const en = {
     photos: "Real photos. Each machine has its own page.",
     doTitle: "What we do.",
     does: [
-      { title: "Design", body: "Machines, parts and drawings that a workshop can build from.", cta: "Services", href: "/services" },
+      { title: "Design", body: "Machines and parts, down to the drawings for the workshop.", cta: "Services", href: "/services" },
       { title: "Check", body: "Strength and flow, calculated before the metal is cut.", cta: "Services", href: "/services" },
       { title: "Teach", body: "CAD and simulation, step by step.", cta: "Academy", href: "/academy" },
       { title: "Research", body: "Energy and engineering questions from the field.", cta: "Research", href: "/research" },
@@ -829,29 +810,29 @@ const en = {
       { title: "Pass it on", body: "Tutorials, recorded sessions and an open group. What we learn, we teach." },
     ],
     founderTitle: "Who started it.",
-    founderBody: "Donfack Fortune, mechanical engineer and teacher. He worked on locomotive brakes and compressors at CAMRAIL, and he holds two state teaching diplomas.",
+    founderBody: "Donfack Fortune designs machines and teaches. He holds a master's degree in mechanical engineering and two state teaching diplomas, and he worked on locomotive parts at CAMRAIL.",
     founderCta: "Meet the founder",
-    /** Also closes the founder page and the CAMRAIL page. */
+    /** Also closes the founder page. */
     endTitle: "Have a machine to design?",
     endBody: "Tell us the problem. We reply by email.",
   },
 
   founderPage: {
     back: "About",
-    role: "Mechanical engineer and teacher, in Dschang, Cameroon.",
+    role: "Machine design, simulation and teaching, in Dschang, Cameroon.",
     intro: "He designs machines, checks them by calculation, and teaches others to do the same.",
     contactCta: "Work with Donfack",
     resumeCta: "Download a CV",
     /** {hosted} and {cohosted} are counted from src/lib/talks.ts. */
     whatTitle: "What he does",
     what: [
-      { title: "Engineer", body: "Seven projects, from a locomotive brake to a gear reducer. Four of the machines were built." },
+      { title: "Designer", body: "Seven projects, from a locomotive part to a gear reducer. Four of the machines were built." },
       { title: "Teacher", body: "Two state diplomas in technical teaching, and lessons given in Douala's engineering schools." },
       { title: "Organiser", body: "Public sessions with the Douala City SOLIDWORKS User Group: {hosted} organised, {cohosted} more co-hosted." },
     ],
     railTitle: "On the national railway.",
-    railBody: "At CAMRAIL he worked on locomotive brakes and on the bench that tests their compressors.",
-    railCta: "Read the CAMRAIL story",
+    railBody: "At CAMRAIL, he worked in a team on locomotive parts: measuring them, drawing them again, and making them with the workshop.",
+    railCta: "See the project",
     pathTitle: "The path.",
     recordTitle: "The full record.",
     record: {
@@ -1359,7 +1340,7 @@ const en = {
     topics: {
       energy: { title: "Energy off the grid", body: "Studied in The REM" },
       farm: { title: "Machines for farmers", body: "Banana stem shredder, beans machine" },
-      parts: { title: "Parts nobody sells any more", body: "Locomotive brake triangles" },
+      parts: { title: "Parts drawn again from the old one", body: "Helical gear reducer" },
     } as Record<string, { title: string; body: string }>,
     endTitle: "Have a question worth studying?",
     endBody: "Researcher, school or company: tell us what you are working on.",
@@ -1456,7 +1437,7 @@ const en = {
         "No CSWA or CSWP exam voucher: exams are $99 an attempt, unless you buy the paid Premium student plan.",
         "Windows only.",
       ],
-      legal: "*A Dassault Systèmes brand. SOLIDWORKS is a registered trademark of Dassault Systèmes. 4TUNHub is not affiliated with Dassault Systèmes and does not host the software.",
+      legal: "A Dassault Systèmes brand. SOLIDWORKS is a registered trademark of Dassault Systèmes. 4TUNHub is not affiliated with Dassault Systèmes and does not host the software.",
     },
 
     availableEyebrow: "Available now",
@@ -1526,7 +1507,7 @@ const en = {
 
   catalog: {
     title: "Catalog",
-    intro: "The files to study our machines, change them and build them.",
+    intro: "The files to study our machines and change them. They are calculated, not tested: have a design checked and tested before you build it or use it.",
     payment: "Payment is not open yet.",
     machines: "Machines",
     soon: "Coming soon",
@@ -1572,9 +1553,9 @@ const en = {
     items: {
       "beans-unwrapping-machine": {
         name: "Beans unwrapping machine",
-        lead: "The full pack of a machine for small farmers: the files to study it, change it and build it.",
+        lead: "The full pack of a machine for small farmers: the files to study it and change it.",
         note:
-          "The first machine was built in 2023. This pack holds the 2026 redesign: designed and calculated, not built or tested yet. The weld at the foot of the 8 mm blades must be made stronger before building; the calculation report explains how. Not in the pack: SOLIDWORKS files, wiring diagram, part prices, French drawings.",
+          "The first machine was built in 2023. This pack holds the 2026 redesign: designed and calculated, not built or tested yet. The weld at the foot of the 8 mm blades must be made stronger before building; the calculation report explains how. Have the whole design checked and tested before you build it or use it. Not in the pack: SOLIDWORKS files, wiring diagram, part prices, French drawings.",
         pictures: [
           "3D model: the cover open, with the rotor inside",
           "3D model: the machine opened into its parts",
@@ -1607,8 +1588,8 @@ const en = {
       },
       "pedal-power-charger": {
         name: "Pedal-power phone charger",
-        lead: "The full pack of a stationary bicycle that charges two phones: the files to study it, change it and build it.",
-        note: "Designed and calculated for an adult bicycle. This version has not been built yet. The roller and the chain have no guard. Not in the pack: guard drawings, part prices, French drawings, AR files.",
+        lead: "The full pack of a stationary bicycle that charges two phones: the files to study it and change it.",
+        note: "Designed and calculated for an adult bicycle. This version has not been built or tested yet. The roller and the chain have no guard. Have it checked and tested before you build it or use it. Four bought parts use 3D models by other designers on GrabCAD: the motor by Sachin Kumar, the chain links by Nikhil Chavan, the fuse holder by Dawson Dueck, the diodes by Hieu Nguyen. Not in the pack: guard drawings, part prices, French drawings, AR files.",
         pictures: [
           "3D model: the parts moved apart",
           "3D model: the cabinet where two phones charge",
@@ -1640,8 +1621,8 @@ const en = {
       },
       "helical-gear-reducer": {
         name: "Coaxial helical gear reducer",
-        lead: "The full pack of a two-stage reducer with its input and output on one axis: the files to study it, change it and build it.",
-        note: "It began as a student project I mentored; the model was then corrected and every drawing redrawn. Designed and calculated. It has not been built or tested yet. The pictures and the film show the revision before this one: the eye bolts, the dowel pins and some ring grooves are missing from them. Not in the pack: guards, motor, couplings, simulation of the housing, part prices, French drawings.",
+        lead: "The full pack of a two-stage reducer with its input and output on one axis: the files to study it and change it.",
+        note: "It began as a student project I mentored; the model was then corrected and every drawing redrawn. Designed and calculated. It has not been built or tested yet: have it checked and tested before you build it or use it. The pictures and the film show the revision before this one: the eye bolts, the dowel pins and some ring grooves are missing from them. Not in the pack: guards, motor, couplings, simulation of the housing, part prices, French drawings.",
         pictures: [
           "3D model: the unit open, with its two shaft lines",
           "3D model: every part, laid out along its shaft",
@@ -2093,24 +2074,24 @@ const en = {
 
   terms: {
     title: "Terms of use",
-    updated: "Last updated 16 December 2026",
+    updated: "Last updated 30 December 2026",
     intro:
       "The rules of this site and of the training we run. Written plainly, because terms nobody reads protect nobody.",
     shortTitle: "In short",
     short: [
       "Read our pages, quote them with a link, share them. Do not resell them.",
-      "The projects show our own work. They are not plans to build from without us.",
+      "The projects show our work, and name the people who shared it. They are not building instructions.",
       "Free training comes without a warranty. Paid work has its own contract.",
       "Cameroonian law applies.",
     ],
     sections: [
       {
         title: "Who we are",
-        body: "4TUNHub is an engineering organisation based in Dschang, Cameroon, founded and run by Donfack Fortune. Writing to the address at the foot of this page reaches a person, not a queue.",
+        body: "4TUNHub is run by Donfack Fortune, in a personal capacity, from Dschang, Cameroon. It is not a registered company. Writing to the address at the foot of this page reaches a person, not a queue.",
       },
       {
         title: "What this site is",
-        body: "Information about our engineering services, our training and our projects, plus forms for contacting us and joining a waiting list. Nothing here is engineering advice to build from without an engagement: the projects describe work done under conditions that were ours, not yours.",
+        body: "Information about our engineering services, our training and our projects, plus forms for contacting us and joining a waiting list. Nothing here is engineering advice to build from without an engagement: the projects describe work done under conditions that were ours, not yours. The files of a machine pack carry their own notes: read them, and have the design checked and tested before you build it or use it.",
       },
       {
         title: "What you send us",
@@ -2122,7 +2103,7 @@ const en = {
       },
       {
         title: "Not affiliated, and a word about names",
-        body: "SOLIDWORKS and CSWA are trademarks of Dassault Systèmes. 4TUNHub is not part of Dassault Systèmes, is not endorsed by them, and does not award their certifications.",
+        body: "SOLIDWORKS, CSWA and CSWP are trademarks of Dassault Systèmes; Ansys and LS-DYNA, of Ansys; AutoCAD, of Autodesk; MATLAB, of MathWorks; Formula SAE, of SAE International. Every other name belongs to its owner. 4TUNHub is not part of any of them, is not endorsed by them, and does not award their certifications. The companies and schools named on this site only say where someone worked, taught or studied.",
       },
       {
         title: "Other people's sites",

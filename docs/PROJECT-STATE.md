@@ -70,6 +70,6 @@ sale would now be a machine pack, and it needs its own terms.
 The refund rule there was written for seats, not for digital files.
 
 1. Owner: Fapshi verification, its limits, a test payment and a refund, the pack's price.
-2. Owner: the seller's identity, address and phone; a lawyer on refunds and on data sent abroad.
+2. Owner: the seller's identity, address and phone, and the refund rules.
 3. Then: sale and refund terms for digital files, the payment link and the scam warning, EN and FR.
 4. Before any payment or account goes live: a security check of the whole site.

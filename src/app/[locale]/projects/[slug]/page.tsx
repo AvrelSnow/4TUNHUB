@@ -189,11 +189,7 @@ export default async function ProjectDetail({ params }: Params) {
           explodedSrc={opening.exploded && pictureSrc(opening.exploded)}
           alt={opening.shot ? (t.captions[opening.shot] ?? copy.title) : (copy.mainCaption ?? copy.title)}
           note={
-            project.imageIllustrative
-              ? t.detail.illustrativeNote
-              : opening.rendered
-                ? t.detail.renderedNote
-                : undefined
+            opening.rendered ? t.detail.renderedNote : undefined
           }
           labels={labels}
         />
