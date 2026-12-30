@@ -14,7 +14,7 @@ type Params = { params: Promise<{ locale: string }> };
 
 /** What we do, each beside a picture of it; `proof` is the project it comes from. */
 const offerings = [
-  { key: "reverse-engineering", photo: "projects/reducer-12", proof: "helical-gear-reducer" },
+  { key: "reverse-engineering", photo: "projects/braking-1", proof: "locomotive-braking-analysis" },
   { key: "mechanical-design", photo: "projects/shredder-photo", proof: "banana-pseudostem-shredder" },
   { key: "simulation", photo: "services-simulation" },
   { key: "energy-consulting", photo: "projects/pedal-workshop-2023", proof: "pedal-power-charger" },

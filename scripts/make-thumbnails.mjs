@@ -22,7 +22,10 @@ const targets = [
   // The About page: photos of machines that were built.
   ...["pedal-workshop-2023", "shredder-photo"].map((f) => join(ROOT, "projects", `${f}.webp`)),
   // The project list.
-  ...["charger-white-whole", "reducer-12", "beans-11"].map((f) => join(ROOT, "projects", `${f}.webp`)),
+  ...readdirSync(join(ROOT, "camrail"))
+    .filter((f) => /\.webp$/.test(f) && !/-sm\.webp$/.test(f))
+    .map((f) => join(ROOT, "camrail", f)),
+  ...["charger-white-whole", "reducer-12", "beans-11", "braking-1"].map((f) => join(ROOT, "projects", `${f}.webp`)),
   // The catalog: the machines' 3D pictures.
   join(ROOT, "projects", "pedal-11.webp"),
   join(ROOT, "projects", "wheelbarrow-5.webp"),

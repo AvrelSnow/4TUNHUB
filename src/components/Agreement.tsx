@@ -10,6 +10,9 @@ export type AgreementStrings = {
   title: string;
   intro: string;
   points: string[];
+  /** About the machine packs: information, kept apart from the question. */
+  packs: string;
+  terms: string;
   /** The visit count: its own question, never ticked for the visitor. */
   count: string;
   refuse: string;
@@ -17,6 +20,9 @@ export type AgreementStrings = {
   decline: string;
   more: string;
 };
+
+const linkStyle =
+  "text-accent underline decoration-brand-500 decoration-2 underline-offset-4 hover:decoration-foreground";
 
 /**
  * What we do with a visitor's information, asked before anything else on the
@@ -28,14 +34,15 @@ export type AgreementStrings = {
  *   because closing it would have to mean yes or no.
  * - Both answers are always in sight, even when the words need scrolling.
  * - Refusing is exactly as easy as agreeing: same size, same colour.
- * - It is not shown on the privacy page, so that page can be read first.
+ * - It is not shown on the privacy page or the terms, so both can be read first.
  * - The page is already there behind it, for search engines and for anyone
  *   whose script never arrives. The server still refuses a form without a yes.
  */
-export function Agreement({ strings, privacyHref }: { strings: AgreementStrings; privacyHref: string }) {
+export function Agreement({ strings, privacyHref, termsHref }: { strings: AgreementStrings; privacyHref: string; termsHref: string }) {
   const { answered, asking, gpc, ready } = useConsent();
-  const onPrivacyPage = usePathname() === privacyHref.split("#")[0];
-  const open = ready && (asking || !answered) && !onPrivacyPage;
+  const path = usePathname();
+  const reading = path === termsHref || path === privacyHref.split("#")[0];
+  const open = ready && (asking || !answered) && !reading;
   const box = useRef<HTMLDialogElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const count = useRef<HTMLInputElement>(null);
@@ -81,11 +88,14 @@ export function Agreement({ strings, privacyHref }: { strings: AgreementStrings;
         )}
         <p className="mt-4 text-sm text-muted">
           {strings.refuse}{" "}
-          <Link
-            href={privacyHref}
-            className="text-accent underline decoration-brand-500 decoration-2 underline-offset-4 hover:decoration-foreground"
-          >
+          <Link href={privacyHref} className={linkStyle}>
             {strings.more}
+          </Link>
+        </p>
+        <p className="mt-4 border-t border-border pt-4 text-sm text-muted">
+          {strings.packs}{" "}
+          <Link href={termsHref} className={linkStyle}>
+            {strings.terms}
           </Link>
         </p>
       </div>

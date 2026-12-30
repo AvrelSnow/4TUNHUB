@@ -17,7 +17,7 @@ type Params = { params: Promise<{ locale: string }> };
 const topics = [
   { key: "energy", href: MEDIUM_URL },
   { key: "farm", href: "/projects" },
-  { key: "parts", href: projectDetailPath("helical-gear-reducer") },
+  { key: "parts", href: projectDetailPath("locomotive-braking-analysis") },
 ];
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

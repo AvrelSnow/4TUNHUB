@@ -104,6 +104,7 @@ export default async function LocaleLayout({
         <Agreement
           strings={dict.consent}
           privacyHref={localizeHref(typedLocale, `/privacy#${CONSENT_ANCHOR}`)}
+          termsHref={localizeHref(typedLocale, "/terms")}
         />
         <Analytics />
         <PointerFX />

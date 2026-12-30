@@ -12,12 +12,12 @@ import { LogoChip } from "@/components/ui/LogoChip";
 import { ResumeMenu } from "@/components/ResumeMenu";
 import { founder } from "@/lib/founder";
 import { founderAffiliations } from "@/lib/trust";
-import { projectDetailPath } from "@/lib/projects";
 import { talks, TALKS_ARCHIVE_URL, TALKS_VIDEO_URL, type TalkRole } from "@/lib/talks";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
 import { SITE_URL, OG_IMAGE } from "@/lib/site";
+import { asset } from "@/lib/assets";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -79,7 +79,7 @@ export default async function FounderPage({ params }: Params) {
   const dict = await getDictionary(locale);
   const t = dict.founderPage;
   const count = (role: TalkRole) => String(talks.filter((x) => x.role === role).length);
-  const rail = localizeHref(locale, projectDetailPath("locomotive-braking-analysis"));
+  const rail = localizeHref(locale, "/about/founder/camrail");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -148,8 +148,8 @@ export default async function FounderPage({ params }: Params) {
             ))}
           </ul>
 
-          <Link href={rail} className="on-dark group mt-16 block rounded-3xl bg-foreground text-background sm:mt-24">
-            <div className="flex max-w-3xl flex-col justify-center p-7 sm:p-12 lg:p-14">
+          <Link href={rail} className="on-dark group mt-16 grid overflow-hidden rounded-3xl bg-foreground text-background sm:mt-24 lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="flex flex-col justify-center p-7 sm:p-12 lg:p-14">
               <h2 className="text-display-sm">{t.railTitle}</h2>
               <p className="mt-5 text-lead text-background/75">{t.railBody}</p>
               <span className="mt-6 inline-flex min-h-11 items-center gap-1 font-semibold underline decoration-brand-500 decoration-2 underline-offset-4">
@@ -157,6 +157,15 @@ export default async function FounderPage({ params }: Params) {
                 <Chevron />
               </span>
             </div>
+            <Media
+              src={asset("/images/camrail/portrait.webp")}
+              alt=""
+              zoom
+              responsive
+              sizes="(min-width: 1024px) 500px, 100vw"
+              position="50% 32%"
+              className="aspect-[5/4] max-lg:order-first lg:aspect-auto lg:min-h-[34rem]"
+            />
           </Link>
         </Container>
       </section>

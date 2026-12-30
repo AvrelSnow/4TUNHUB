@@ -110,6 +110,7 @@ function organizationNode() {
       "Finite Element Analysis",
       "SolidWorks,Ansys,Autocad,Matlab",
       "Renewable Energy Systems",
+      "Railway Engineering",
       "Engineering Education",
     ],
   };

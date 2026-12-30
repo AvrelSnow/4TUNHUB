@@ -221,14 +221,17 @@ export const projects: Project[] = [
     slug: "locomotive-braking-analysis",
     category: "mechanical",
     year: "2023",
-    tools: ["Reverse engineering", "2D drawings", "3D models"],
-    /** Words only: the photos and the data belong to the company. */
+    tools: ["Reverse engineering", "2D/3D drawings", "MIG-MAG welding"],
+    image: `${IMG}/braking-hero.webp`,
+    /** No drawing, not even blurred: the one shown before carried the client's title block. */
+    gallery: [`${IMG}/braking-1.webp`, `${IMG}/braking-2.webp`],
     opening: { layout: "cover" },
     story: [
       { kind: "chapter", part: "problem", layout: "statement" },
-      { kind: "chapter", part: "approach", layout: "statement" },
-      { kind: "chapter", part: "results", layout: "statement" },
+      { kind: "chapter", part: "approach", layout: "right", shot: "braking-2", whole: true },
+      { kind: "chapter", part: "results", layout: "under", shot: "braking-1" },
     ],
+    featured: true,
   },
   {
     slug: "motorised-wheelbarrow",

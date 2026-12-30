@@ -22,8 +22,8 @@ export const founder = {
   portrait: asset("/images/founder-portrait.webp"),
   /** Search engines and link previews. */
   bio: {
-    en: "Machine design and technical teaching in Dschang, Cameroon. He holds a master's degree in mechanical engineering, worked on locomotive parts at CAMRAIL, and founded 4TUNHub.",
-    fr: "Conception de machines et enseignement technique à Dschang, au Cameroun. Il est titulaire d'un master en génie mécanique, a travaillé sur des pièces de locomotives à CAMRAIL, et a fondé 4TUNHub.",
+    en: "Machine design and technical teaching in Dschang, Cameroon. He holds a master's degree in mechanical engineering, worked on locomotive brakes at CAMRAIL, and founded 4TUNHub.",
+    fr: "Conception de machines et enseignement technique à Dschang, au Cameroun. Il est titulaire d'un master en génie mécanique, a travaillé sur les freins de locomotives à CAMRAIL, et a fondé 4TUNHub.",
   } as Loc,
 
   /** One line a year. Each one is dated by a diploma, a certificate, a project or a public event. */

@@ -64,6 +64,8 @@ const fr: Dictionary = {
       aboutOrgDesc: "Ce que nous faisons, comment, et qui est à l'origine.",
       founder: "Le fondateur",
       founderDesc: "Donfack Fortune : conception de machines, simulation et enseignement.",
+      camrail: "L'histoire CAMRAIL",
+      camrailDesc: "Son travail sur les freins et les compresseurs de locomotives, au chemin de fer national.",
       contact: "Contact",
       contactDesc: "Parlez-nous du problème. Réponse sous 48 heures.",
       projectsDesc: "Sept projets d'ingénierie, du problème au résultat : la preuve.",
@@ -89,6 +91,8 @@ const fr: Dictionary = {
       "Vous pouvez à tout moment nous demander de les voir, de les corriger ou de les supprimer. C'est gratuit.",
       "Si vous avez moins de 18 ans, un parent ou un tuteur doit aussi être d'accord.",
     ],
+    packs: "Nos packs de machine sont des packs d'étude : des fichiers pour apprendre comment une machine est conçue, les mêmes pour tous.",
+    terms: "Lire les conditions",
     count: "Compter aussi mes visites, sans mon nom (facultatif)",
     refuse: "Si vous n'acceptez pas, vous pouvez toujours lire et apprendre, mais nos formulaires restent fermés.",
     accept: "J'accepte",
@@ -311,28 +315,28 @@ const fr: Dictionary = {
         cta: "M'écrire",
       },
       "locomotive-braking-analysis": {
-        title: "Triangles de frein de locomotive, redessinés d'après l'ancienne pièce",
+        title: "Rétro-ingénierie de systèmes de freinage ferroviaire",
         outcome:
-          "Deux triangles de frein pour locomotives, mesurés sur des pièces usagées, redessinés et refaits par une équipe de quatre à CAMRAIL.",
-        lead: "Deux triangles de frein pour locomotives, mesurés sur des pièces usagées, redessinés et refaits.",
-        state: ["Faits par une équipe de quatre.", "Ma part : les plans et les modèles 3D."],
+          "Triangles de frein reproduits localement pour les locomotives CC2200 et CC3300-AC chez CAMRAIL — rétro-conçus à partir d'originaux usés.",
+        lead: "Des triangles de frein pour les locomotives CC2200 et CC3300-\u2060AC, refaits localement à partir d'originaux usés.",
+        state: ["Construits en 2023.", "L'un a fait tout le trajet Douala\u2060–\u2060Yaoundé."],
         headlines: [
-          "Une pièce à refaire, à partir de la pièce elle-même.",
-          "Mesurée à la main, dessinée pour être fabriquée.",
-          "Deux pièces faites, et une leçon retenue.",
+          "Les pièces d'origine n'étaient plus vendues.",
+          "Mesuré à la main, dessiné pour être fabriqué.",
+          "Validé sur tout le trajet Douala\u2060–\u2060Yaoundé.",
         ],
         facts: [
-          { label: "Pièces faites", value: "2" },
+          { label: "Unités reproduites", value: "2" },
           { label: "Équipe", value: "4 personnes" },
-          { label: "Ma part", value: "Plans et modèles 3D" },
-          { label: "Où", value: "CAMRAIL, Cameroun" },
+          { label: "Locomotives", value: "CC2200 et CC3300-\u2060AC" },
+          { label: "Essai en service", value: "Douala–Yaoundé" },
         ],
         problem:
-          "À CAMRAIL, la compagnie des chemins de fer du Cameroun, une équipe de quatre devait refaire deux triangles de frein avec des matériaux et des outils locaux, assez proches des originaux pour prendre leur place.",
+          "J'ai fait ce travail à CAMRAIL, la compagnie des chemins de fer du Cameroun, en 2023, pendant mon stage de master. Pour les locomotives CC2200 et CC3300-AC, les triangles de frein d'origine n'étaient plus sur le marché. Une équipe de quatre devait reproduire deux unités fonctionnelles à partir de matériaux et d'outillages disponibles localement, suffisamment fidèles aux originaux pour s'intégrer directement en service, tout en passant du soudage SMAW au soudage MIG-MAG pour des exigences structurelles plus élevées.",
         approach:
-          "Ma part : les plans 2D et les modèles 3D. Nous avons mesuré les pièces au pied à coulisse et au mètre, retrouvé leur géométrie, et choisi des cotes et des tolérances que l'atelier pouvait tenir. J'ai échangé sans cesse avec les usineurs, pour que ce qui était dessiné puisse se faire sur nos machines.",
+          "Ma responsabilité : l'ensemble des plans 2D et modèles 3D détaillés — maintenir cotes et tolérances dans les limites du fabricable tout en garantissant la compatibilité avec les interfaces d'origine. Pour le CC3300, profilés UPN pliés et coupés avec embouts pour atteindre la masse et le diamètre voulus ; pour le CC3300-AC, barres de fer rectangulaires usinées en formes circulaires. Tout du long, rétro-ingénierie traditionnelle — pieds à coulisse, mètres, analyse géométrique, vérification des tolérances — en itérant étroitement avec les usineurs pour que ce qui était dessiné soit réellement réalisable avec les machines disponibles.",
         results:
-          "Les deux pièces ont été fabriquées et assemblées. La leçon retenue : parler avec ceux qui fabriqueront la pièce avant de figer les tolérances. Cette page ne montre ni photo ni donnée technique, car ce travail appartient à l'entreprise.",
+          "Les deux triangles de frein ont été fabriqués, assemblés et validés — l'unité CC3300-AC a parcouru l'intégralité de l'itinéraire Douala–Yaoundé en conditions réelles d'exploitation. La leçon durable a porté sur les limites de la pensée du bureau d'études : des tolérances supposant des capacités d'atelier indisponibles ont coûté des reprises, et consulter le fabricant avant de figer les cotes a tout résolu rapidement. Le concepteur et le fabricant ne sont pas des adversaires dans une négociation de tolérances — ce sont des collaborateurs sur le même problème.",
       },
       "motorised-wheelbarrow": {
         title: "Brouette motorisée",
@@ -555,6 +559,7 @@ const fr: Dictionary = {
       "wheelbarrow-white-whole": "Modèle 3D : la brouette complète, vue de trois quarts",
       "wheelbarrow-white-approach": "Modèle 3D : le châssis, la benne et les poignées",
       "banana-3": "Comment la puissance arrive au disque à lames",
+      "braking-1": "Le triangle de frein CC3300-AC, après le trajet Douala–Yaoundé",
       "beans-13": "Modèle 3D : le couvercle ouvert, avec le rotor à l'intérieur",
       "beans-14": "Modèle 3D : le rotor, ses 30 lames et ses 3 palettes",
       "beans-15": "Modèle 3D : la transmission par courroies, carter retiré",
@@ -581,6 +586,10 @@ const fr: Dictionary = {
         "Diagramme du principe de broyage",
         "Essai au pendule pesant — mesure de l'énergie d'impact",
         "Diagramme d'analyse fonctionnelle FAST",
+      ],
+      "locomotive-braking-analysis": [
+        "Le triangle de frein assemblé",
+        "Sabots de frein fabriqués (CC2200)",
       ],
       "motorised-wheelbarrow": [
         "Moteur de scooter — vue éclatée",
@@ -752,7 +761,7 @@ const fr: Dictionary = {
       { title: "Transmettre", body: "Des tutoriels, des séances enregistrées et un groupe ouvert. Ce que nous apprenons, nous l'enseignons." },
     ],
     founderTitle: "À l'origine du projet.",
-    founderBody: "Donfack Fortune conçoit des machines et enseigne. Il est titulaire d'un master en génie mécanique et de deux diplômes d'État d'enseignement technique, et il a travaillé sur des pièces de locomotives à CAMRAIL.",
+    founderBody: "Donfack Fortune conçoit des machines et enseigne. Il est titulaire d'un master en génie mécanique et de deux diplômes d'État d'enseignement technique, et il a travaillé sur les freins et les compresseurs de locomotives à CAMRAIL.",
     founderCta: "Découvrir le fondateur",
     endTitle: "Une machine à concevoir ?",
     endBody: "Décrivez-nous le problème. Nous répondons par e-mail.",
@@ -766,13 +775,13 @@ const fr: Dictionary = {
     resumeCta: "Télécharger un CV",
     whatTitle: "Ce qu'il fait",
     what: [
-      { title: "Concepteur", body: "Sept projets, d'une pièce de locomotive à un réducteur. Quatre des machines ont été construites." },
+      { title: "Concepteur", body: "Sept projets, d'un frein de locomotive à un réducteur. Quatre des machines ont été construites." },
       { title: "Enseignant", body: "Deux diplômes d'État d'enseignement technique, et des cours donnés dans les écoles d'ingénierie de Douala." },
       { title: "Organisateur", body: "Des séances publiques avec le groupe d'utilisateurs SOLIDWORKS de Douala : {hosted} organisées, {cohosted} autres coorganisées." },
     ],
     railTitle: "Au chemin de fer national.",
-    railBody: "À CAMRAIL, il a travaillé en équipe sur des pièces de locomotives : les mesurer, les redessiner et les fabriquer avec l'atelier.",
-    railCta: "Voir le projet",
+    railBody: "À CAMRAIL, il a travaillé sur les freins des locomotives et sur le banc qui teste leurs compresseurs.",
+    railCta: "Lire l'histoire CAMRAIL",
     pathTitle: "Le parcours.",
     recordTitle: "Le dossier complet.",
     record: {
@@ -1269,7 +1278,7 @@ const fr: Dictionary = {
     topics: {
       energy: { title: "L'énergie hors réseau", body: "Étudiée dans The REM" },
       farm: { title: "Des machines pour les agriculteurs", body: "Broyeur de troncs de bananier, machine à haricots" },
-      parts: { title: "Des pièces redessinées d'après l'ancienne", body: "Réducteur à engrenages hélicoïdaux" },
+      parts: { title: "Les pièces que plus personne ne vend", body: "Triangles de frein de locomotive" },
     },
     endTitle: "Une question à étudier ?",
     endBody: "Chercheur, école ou entreprise : dites-nous sur quoi vous travaillez.",
@@ -1436,7 +1445,7 @@ const fr: Dictionary = {
 
   catalog: {
     title: "Catalogue",
-    intro: "Les fichiers pour étudier nos machines et les modifier. Elles sont calculées, pas testées : faites vérifier et tester une conception avant de la construire ou de l'utiliser.",
+    intro: "Les fichiers pour étudier nos machines et les modifier. Certaines premières versions ont été construites et testées. Les packs contiennent de nouvelles versions, ni construites ni testées pour l'instant : faites vérifier et tester une conception avant de la construire ou de l'utiliser.",
     payment: "Le paiement n'est pas encore ouvert.",
     machines: "Machines",
     soon: "Bientôt disponible",
@@ -1482,7 +1491,7 @@ const fr: Dictionary = {
         lead:
           "Le pack complet d'une machine pour petits agriculteurs : les fichiers pour l'étudier et la modifier.",
         note:
-          "La première machine a été construite en 2023. Ce pack contient la nouvelle version de 2026 : conçue et calculée, pas encore construite ni essayée. La soudure au pied des lames de 8 mm doit être renforcée avant la construction ; la note de calcul explique comment. Faites vérifier et tester toute la conception avant de la construire ou de l'utiliser. Pas dans le pack : fichiers SOLIDWORKS, schéma électrique, prix des pièces, plans en français.",
+          "La première machine a été construite et testée en 2023 ; sa page de projet raconte l'histoire. Ce pack contient la nouvelle version de 2026 : conçue et calculée, pas encore construite ni essayée. La soudure au pied des lames de 8 mm doit être renforcée avant la construction ; la note de calcul explique comment. Faites vérifier et tester toute la conception avant de la construire ou de l'utiliser. Pas dans le pack : fichiers SOLIDWORKS, schéma électrique, prix des pièces, plans en français.",
         pictures: [
           "Modèle 3D : le couvercle ouvert, avec le rotor à l'intérieur",
           "Modèle 3D : la machine ouverte en ses pièces",
@@ -1516,7 +1525,7 @@ const fr: Dictionary = {
       "pedal-power-charger": {
         name: "Chargeur de téléphone à pédales",
         lead: "Le pack complet d'un vélo fixe qui recharge deux téléphones : les fichiers pour l'étudier et le modifier.",
-        note: "Conçu et calculé pour un vélo d'adulte. Cette version n'est pas encore construite ni testée. Le galet et la chaîne n'ont pas de protection. Faites-la vérifier et tester avant de la construire ou de l'utiliser. Quatre pièces du commerce utilisent des modèles 3D d'autres concepteurs, publiés sur GrabCAD : le moteur de Sachin Kumar, les maillons de chaîne de Nikhil Chavan, le porte-fusible de Dawson Dueck, les diodes de Hieu Nguyen. Pas dans le pack : plans de protections, prix des pièces, plans en français, fichiers AR.",
+        note: "Le premier chargeur a été construit et testé en 2023 ; ses photos sont sur la page du projet. Ce pack contient la nouvelle version, conçue et calculée pour un vélo d'adulte. Cette nouvelle version n'est pas encore construite ni testée. Le galet et la chaîne n'ont pas de protection. Faites-la vérifier et tester avant de la construire ou de l'utiliser. Quatre pièces du commerce utilisent des modèles 3D d'autres concepteurs, publiés sur GrabCAD : le moteur de Sachin Kumar, les maillons de chaîne de Nikhil Chavan, le porte-fusible de Dawson Dueck, les diodes de Hieu Nguyen. Pas dans le pack : plans de protections, prix des pièces, plans en français, fichiers AR.",
         pictures: [
           "Modèle 3D : les pièces écartées",
           "Modèle 3D : le coffret où deux téléphones se rechargent",
@@ -2002,6 +2011,7 @@ const fr: Dictionary = {
     short: [
       "Lisez nos pages, citez-les avec un lien, partagez-les. Ne les revendez pas.",
       "Les projets montrent notre travail et nomment ceux qui y ont pris part. Ce ne sont pas des instructions de construction.",
+      "Les packs de machine sont des packs d'étude. Faites vérifier et tester une conception avant de la construire.",
       "Les formations gratuites sont sans garantie. Le travail payant a son propre contrat.",
       "Le droit camerounais s'applique.",
     ],
@@ -2012,7 +2022,11 @@ const fr: Dictionary = {
       },
       {
         title: "Ce qu'est ce site",
-        body: "Des informations sur nos services d'ingénierie, nos formations et nos projets, ainsi que des formulaires pour nous écrire et rejoindre une liste d'attente. Rien ici ne constitue un conseil d'ingénierie sur lequel construire sans mission : les projets décrivent des travaux menés dans des conditions qui étaient les nôtres, pas les vôtres. Les fichiers d'un pack de machine portent leurs propres notes : lisez-les, et faites vérifier et tester la conception avant de la construire ou de l'utiliser.",
+        body: "Des informations sur nos services d'ingénierie, nos formations et nos projets, ainsi que des formulaires pour nous écrire et rejoindre une liste d'attente. Rien ici ne constitue un conseil d'ingénierie sur lequel construire sans mission : les projets décrivent des travaux menés dans des conditions qui étaient les nôtres, pas les vôtres.",
+      },
+      {
+        title: "Les packs de machine sont des packs d'étude",
+        body: "Un pack de machine contient les plans, les modèles 3D et les calculs d'une machine. Il est vendu pour l'étude : comprendre comment la machine a été conçue, et continuer votre propre apprentissage. Chaque acheteur reçoit les mêmes fichiers. Un pack n'est pas une conception faite pour vous, ni une machine terminée, ni une autorisation de construire. Faites vérifier et tester la conception avant de la construire ou de l'utiliser. Le prix et les conditions seront affichés avant le paiement. Rien ici ne retire un droit que la loi vous donne.",
       },
       {
         title: "Ce que vous nous envoyez",

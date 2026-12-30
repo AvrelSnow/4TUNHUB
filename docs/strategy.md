@@ -18,7 +18,7 @@ Assets that exist today:
 | WhatsApp community | live | Direct line to buyers. Converts better than any page. |
 | Students taught (IUC, ENSET, University of Douala, Lycée de Fongo-Tongo) | 300+ | Proof of teaching, and a network of future buyers. |
 | @4TUNHUB YouTube (LS-DYNA, English) | ~20 subscribers | A niche with few good tutorials. Worth building. Not an audience yet. |
-| Credentials | CSWP + 4 advanced exams (CSWE in preparation), DIPET I & II, work on locomotive parts at CAMRAIL | The reason a stranger would pay him rather than watch a free video. |
+| Credentials | CSWP + 4 advanced exams (CSWE in preparation), DIPET I & II, two internships on locomotive brakes and compressors at CAMRAIL | The reason a stranger would pay him rather than watch a free video. |
 | Six documented projects | drawings, FEA, test results | Teaching material nobody else has. |
 
 **The bottleneck is audience and trust, not the number of products.** A

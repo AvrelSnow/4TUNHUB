@@ -29,7 +29,7 @@ import { asset } from "@/lib/assets";
  *   Projects      — the proof, one click away
  *   Catalog       — our machines and ebooks for sale, never inside a menu
  *   Community     — live and free, so it never hides in a menu
- *   About ▾       — the organisation, the founder,
+ *   About ▾       — the organisation, the founder, the CAMRAIL record,
  *                   contact; the WhatsApp community as the featured card
  * Every menu item says in one line what is behind it. Only live pages and
  * real external channels appear: hidden pages stay out.
@@ -40,7 +40,7 @@ import { asset } from "@/lib/assets";
 export function Navbar({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const m = dict.nav.menus;
   const L = (path: string) => localizeHref(locale, path);
-  const charger = dict.projects.items["pedal-power-charger"];
+  const braking = dict.projects.items["locomotive-braking-analysis"];
 
   // The phone menu keeps the flat list of pillars.
   const items = primaryNav.map(({ key, href }) => ({
@@ -69,22 +69,22 @@ export function Navbar({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 <MenuItem href={YOUTUBE_URL} external icon="play" title={m.youtube} desc={m.youtubeDesc} />
                 <MenuItem href={MEDIUM_URL} external icon="letter" title={m.rem} desc={m.remDesc} />
               </MenuColumn>
-              {charger && (
+              {braking && (
                 <Link
-                  href={L(projectDetailPath("pedal-power-charger"))}
+                  href={L(projectDetailPath("locomotive-braking-analysis"))}
                   className="group flex flex-col overflow-hidden rounded-[calc(var(--radius-3xl)-13px)] bg-surface"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={asset("/images/projects/charger-white-whole-sm.webp")}
+                    src={asset("/images/projects/braking-hero-sm.webp")}
                     alt=""
                     loading="lazy"
                     className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   />
                   <div className="p-4">
                     <p className="text-2xs font-semibold text-accent">{m.featured}</p>
-                    <p className="mt-1 text-sm font-semibold leading-snug text-foreground">{charger.title}</p>
-                    <p className="mt-1 line-clamp-2 text-2xs text-muted">{charger.outcome}</p>
+                    <p className="mt-1 text-sm font-semibold leading-snug text-foreground">{braking.title}</p>
+                    <p className="mt-1 line-clamp-2 text-2xs text-muted">{braking.outcome}</p>
                   </div>
                 </Link>
               )}
@@ -104,6 +104,7 @@ export function Navbar({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 <ul className="grid grid-cols-2 gap-0.5">
                   <MenuItem href={L("/about")} icon="building" title={m.aboutOrg} desc={m.aboutOrgDesc} />
                   <MenuItem href={L("/about/founder")} icon="person" title={m.founder} desc={m.founderDesc} />
+                  <MenuItem href={L("/about/founder/camrail")} icon="train" title={m.camrail} desc={m.camrailDesc} />
                   <MenuItem href={L("/contact")} icon="mail" title={m.contact} desc={m.contactDesc} />
                 </ul>
               </div>

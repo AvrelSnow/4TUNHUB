@@ -79,6 +79,8 @@ const en = {
       aboutOrgDesc: "What we do, how we work, and who started it.",
       founder: "The founder",
       founderDesc: "Donfack Fortune: machine design, simulation and teaching.",
+      camrail: "CAMRAIL story",
+      camrailDesc: "His work on locomotive brakes and compressors at Cameroon's national railway.",
       contact: "Contact",
       contactDesc: "Tell us about the problem. Replies within 48 hours.",
       projectsDesc: "Seven engineering projects, from problem to result: the proof.",
@@ -105,6 +107,9 @@ const en = {
       "You can ask us at any time to show, correct or delete it. It is free.",
       "If you are under 18, a parent or guardian must agree too.",
     ],
+    /** Good to know, not part of the question above: it needs no answer. */
+    packs: "Our machine packs are study packs: files to learn how a machine is designed, the same for everyone.",
+    terms: "Read the terms",
     count: "Also count my visits, without my name (optional)",
     refuse: "If you do not agree, you can still read and learn, but our forms stay closed.",
     accept: "I agree",
@@ -334,28 +339,28 @@ const en = {
         cta: "Write to me",
       },
       "locomotive-braking-analysis": {
-        title: "Locomotive brake triangles, drawn again from the old part",
+        title: "Reverse engineering of train braking systems",
         outcome:
-          "Two brake triangles for locomotives, measured on used parts, drawn again and remade by a team of four at CAMRAIL.",
-        lead: "Two brake triangles for locomotives, measured on used parts, drawn again and remade.",
-        state: ["Made by a team of four.", "My part: the drawings and the 3D models."],
+          "Brake triangles reproduced locally for CC2200 and CC3300-AC locomotives at CAMRAIL — reverse-engineered from worn originals.",
+        lead: "Brake triangles for CC2200 and CC3300-\u2060AC locomotives, remade locally from worn originals.",
+        state: ["Built in 2023.", "One ran the full Douala\u2060–\u2060Yaoundé route."],
         headlines: [
-          "One part to remake, from the part itself.",
-          "Measured by hand, drawn to be made.",
-          "Two units made, and one lesson kept.",
+          "The spare parts were no longer sold.",
+          "Measured by hand, drawn to be built.",
+          "Proven on the full Douala\u2060–\u2060Yaoundé route.",
         ],
         facts: [
-          { label: "Units made", value: "2" },
+          { label: "Units reproduced", value: "2" },
           { label: "Team", value: "4 people" },
-          { label: "My part", value: "Drawings and 3D models" },
-          { label: "Where", value: "CAMRAIL, Cameroon" },
+          { label: "Locomotives", value: "CC2200 and CC3300-\u2060AC" },
+          { label: "Run in service", value: "Douala–Yaoundé" },
         ],
         problem:
-          "At CAMRAIL, Cameroon's railway company, a team of four had to remake two brake triangles with local materials and tools, close enough to the originals to take their place.",
+          "I did this work at CAMRAIL, Cameroon's railway company, in 2023, during my internship for my master's degree. For the CC2200 and CC3300-AC locomotives, the original brake triangles were no longer on the market. A team of four was tasked with reproducing two functional units from locally available materials and tooling, matching the originals closely enough to drop straight into service, while transitioning from SMAW to MIG-MAG welding for higher structural standards.",
         approach:
-          "My part was the 2D drawings and the 3D models. We measured the parts with calipers and tapes, worked out their geometry, and chose dimensions and tolerances that the workshop could hold. I went back and forth with the machinists, so that what was drawn could be made on the machines we had.",
+          "My responsibility was every detailed 2D drawing and 3D model — holding dimensions and tolerances within manufacturable limits while guaranteeing compatibility with the original interfaces. For the CC3300 we used bent-and-cut UPN profiles with end caps to reach the right mass and diameter; for the CC3300-AC, rectangular iron bars machined into circular forms. Throughout, traditional reverse engineering — calipers, tapes, geometric analysis, tolerance verification — iterating closely with the machinists so what was drawn was actually buildable with the machines on hand.",
         results:
-          "Both units were made and assembled. The lesson that stayed: talk with the people who will make the part before you fix the tolerances. This page shows no photo and no technical data, because that work belongs to the company.",
+          "Both brake triangles were manufactured, assembled and validated — the CC3300-AC unit completed the full Douala–Yaoundé route under real operating conditions. The lasting lesson was about the limits of design-office thinking: tolerances that assumed unavailable workshop capabilities cost rework, and consulting the manufacturer before finalising dimensions resolved it fast. The designer and the manufacturer aren't opponents in a tolerance negotiation — they're collaborators on the same problem.",
       },
       "motorised-wheelbarrow": {
         title: "Motorised wheelbarrow",
@@ -610,6 +615,7 @@ const en = {
       "wheelbarrow-white-whole": "3D model: the whole wheelbarrow, three-quarter view",
       "wheelbarrow-white-approach": "3D model: the frame, the tray and the handles",
       "banana-3": "How the power reaches the blade disc",
+      "braking-1": "The CC3300-AC brake triangle, after the Douala–Yaoundé route",
       "beans-13": "3D model: the cover open, with the rotor inside",
       "beans-14": "3D model: the rotor, with its 30 blades and 3 paddles",
       "beans-15": "3D model: the belt drive, with the guard removed",
@@ -636,6 +642,10 @@ const en = {
         "Shredding principle diagram",
         "Pendulum weight test — impact-energy measurement",
         "FAST functional analysis diagram",
+      ],
+      "locomotive-braking-analysis": [
+        "The assembled brake triangle",
+        "Manufactured braking shoes (CC2200)",
       ],
       "motorised-wheelbarrow": [
         "Scooter engine — exploded view",
@@ -810,9 +820,9 @@ const en = {
       { title: "Pass it on", body: "Tutorials, recorded sessions and an open group. What we learn, we teach." },
     ],
     founderTitle: "Who started it.",
-    founderBody: "Donfack Fortune designs machines and teaches. He holds a master's degree in mechanical engineering and two state teaching diplomas, and he worked on locomotive parts at CAMRAIL.",
+    founderBody: "Donfack Fortune designs machines and teaches. He holds a master's degree in mechanical engineering and two state teaching diplomas, and he worked on locomotive brakes and compressors at CAMRAIL.",
     founderCta: "Meet the founder",
-    /** Also closes the founder page. */
+    /** Also closes the founder page and the CAMRAIL page. */
     endTitle: "Have a machine to design?",
     endBody: "Tell us the problem. We reply by email.",
   },
@@ -826,13 +836,13 @@ const en = {
     /** {hosted} and {cohosted} are counted from src/lib/talks.ts. */
     whatTitle: "What he does",
     what: [
-      { title: "Designer", body: "Seven projects, from a locomotive part to a gear reducer. Four of the machines were built." },
+      { title: "Designer", body: "Seven projects, from a locomotive brake to a gear reducer. Four of the machines were built." },
       { title: "Teacher", body: "Two state diplomas in technical teaching, and lessons given in Douala's engineering schools." },
       { title: "Organiser", body: "Public sessions with the Douala City SOLIDWORKS User Group: {hosted} organised, {cohosted} more co-hosted." },
     ],
     railTitle: "On the national railway.",
-    railBody: "At CAMRAIL, he worked in a team on locomotive parts: measuring them, drawing them again, and making them with the workshop.",
-    railCta: "See the project",
+    railBody: "At CAMRAIL he worked on locomotive brakes and on the bench that tests their compressors.",
+    railCta: "Read the CAMRAIL story",
     pathTitle: "The path.",
     recordTitle: "The full record.",
     record: {
@@ -1340,7 +1350,7 @@ const en = {
     topics: {
       energy: { title: "Energy off the grid", body: "Studied in The REM" },
       farm: { title: "Machines for farmers", body: "Banana stem shredder, beans machine" },
-      parts: { title: "Parts drawn again from the old one", body: "Helical gear reducer" },
+      parts: { title: "Parts nobody sells any more", body: "Locomotive brake triangles" },
     } as Record<string, { title: string; body: string }>,
     endTitle: "Have a question worth studying?",
     endBody: "Researcher, school or company: tell us what you are working on.",
@@ -1507,7 +1517,7 @@ const en = {
 
   catalog: {
     title: "Catalog",
-    intro: "The files to study our machines and change them. They are calculated, not tested: have a design checked and tested before you build it or use it.",
+    intro: "The files to study our machines and change them. Some first versions were built and tested. The packs hold new versions, not built or tested yet: have a design checked and tested before you build it or use it.",
     payment: "Payment is not open yet.",
     machines: "Machines",
     soon: "Coming soon",
@@ -1555,7 +1565,7 @@ const en = {
         name: "Beans unwrapping machine",
         lead: "The full pack of a machine for small farmers: the files to study it and change it.",
         note:
-          "The first machine was built in 2023. This pack holds the 2026 redesign: designed and calculated, not built or tested yet. The weld at the foot of the 8 mm blades must be made stronger before building; the calculation report explains how. Have the whole design checked and tested before you build it or use it. Not in the pack: SOLIDWORKS files, wiring diagram, part prices, French drawings.",
+          "The first machine was built and tested in 2023; its project page tells the story. This pack holds the 2026 redesign: designed and calculated, not built or tested yet. The weld at the foot of the 8 mm blades must be made stronger before building; the calculation report explains how. Have the whole design checked and tested before you build it or use it. Not in the pack: SOLIDWORKS files, wiring diagram, part prices, French drawings.",
         pictures: [
           "3D model: the cover open, with the rotor inside",
           "3D model: the machine opened into its parts",
@@ -1589,7 +1599,7 @@ const en = {
       "pedal-power-charger": {
         name: "Pedal-power phone charger",
         lead: "The full pack of a stationary bicycle that charges two phones: the files to study it and change it.",
-        note: "Designed and calculated for an adult bicycle. This version has not been built or tested yet. The roller and the chain have no guard. Have it checked and tested before you build it or use it. Four bought parts use 3D models by other designers on GrabCAD: the motor by Sachin Kumar, the chain links by Nikhil Chavan, the fuse holder by Dawson Dueck, the diodes by Hieu Nguyen. Not in the pack: guard drawings, part prices, French drawings, AR files.",
+        note: "The first charger was built and tested in 2023; its photos are on the project page. This pack holds the new version, designed and calculated for an adult bicycle. This new version has not been built or tested yet. The roller and the chain have no guard. Have it checked and tested before you build it or use it. Four bought parts use 3D models by other designers on GrabCAD: the motor by Sachin Kumar, the chain links by Nikhil Chavan, the fuse holder by Dawson Dueck, the diodes by Hieu Nguyen. Not in the pack: guard drawings, part prices, French drawings, AR files.",
         pictures: [
           "3D model: the parts moved apart",
           "3D model: the cabinet where two phones charge",
@@ -2081,6 +2091,7 @@ const en = {
     short: [
       "Read our pages, quote them with a link, share them. Do not resell them.",
       "The projects show our work, and name the people who shared it. They are not building instructions.",
+      "Machine packs are study packs. Have a design checked and tested before you build it.",
       "Free training comes without a warranty. Paid work has its own contract.",
       "Cameroonian law applies.",
     ],
@@ -2091,7 +2102,11 @@ const en = {
       },
       {
         title: "What this site is",
-        body: "Information about our engineering services, our training and our projects, plus forms for contacting us and joining a waiting list. Nothing here is engineering advice to build from without an engagement: the projects describe work done under conditions that were ours, not yours. The files of a machine pack carry their own notes: read them, and have the design checked and tested before you build it or use it.",
+        body: "Information about our engineering services, our training and our projects, plus forms for contacting us and joining a waiting list. Nothing here is engineering advice to build from without an engagement: the projects describe work done under conditions that were ours, not yours.",
+      },
+      {
+        title: "Machine packs are study packs",
+        body: "A machine pack holds drawings, 3D models and calculations of one machine. It is sold for study: to learn how the machine was designed, and to continue your own learning. Every buyer receives the same files. A pack is not a design made for you, not a finished machine, and not an approval to build. Have the design checked and tested before you build it or use it. The price and the conditions will be shown before you pay. Nothing here takes away a right the law gives you.",
       },
       {
         title: "What you send us",

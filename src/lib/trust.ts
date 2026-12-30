@@ -28,7 +28,7 @@ export type Affiliation = { name: string; role: string; logo?: string; href?: st
 export const founderAffiliations: Affiliation[] = [
   {
     name: "CAMRAIL",
-    role: "Worked on locomotive parts",
+    role: "Two internships, 2021 and 2023",
     // camrail.net serves an incomplete certificate chain (checked 2 Oct
     // 2026): browsers warn before opening it. The company's own LinkedIn
     // page is official and opens cleanly. Swap back once the site is fixed.

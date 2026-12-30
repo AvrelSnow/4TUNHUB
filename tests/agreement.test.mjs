@@ -38,3 +38,10 @@ test("the message names the same companies as the privacy page, in both language
     assert.equal(d.consent.points.length, 5);
   }
 });
+
+test("the message calls the machine packs study packs, and the terms say the same", () => {
+  for (const [d, words] of [[en, /study packs/i], [fr, /packs d'étude/i]]) {
+    assert.match(d.consent.packs, words);
+    assert.ok(d.terms.sections.some((s) => words.test(s.title)));
+  }
+});
