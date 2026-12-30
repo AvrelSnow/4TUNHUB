@@ -1,0 +1,44 @@
+/* ============================================================
+   A rendered part, with live values on top (components/play).
+   One studio and one light for every part; the labels are type, so
+   they stay sharp and can be read out by the page's own words.
+   ============================================================ */
+
+.shot { position: relative; container-type: inline-size; width: 100%; margin-inline: auto; user-select: none; -webkit-user-select: none; }
+.shot > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; opacity: 0; pointer-events: none; transition: opacity 0.22s linear; }
+.shot > img.is-on { opacity: 1; }
+.shot.is-scale { max-width: 25rem; }
+.shot.is-wide { max-width: 32rem; }
+.shot.is-tall { max-width: 23rem; }
+
+.shot-over { position: absolute; inset: 0; pointer-events: none; }
+.shot-over svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.shot-over path { fill: none; stroke: var(--color-ink-900); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.shot-over .is-amber { stroke: var(--color-brand-600); }
+.shot-over .is-hot { stroke: var(--color-alert); }
+.shot-over .is-dashed { stroke-dasharray: 6 5; stroke-width: 1.5; }
+
+.shot-tag {
+  position: absolute; transform: translate(-50%, -50%); padding: 0.28em 0.62em; border-radius: 99px;
+  background: var(--color-ink-900); color: #fff; font-weight: 700; font-size: clamp(0.8125rem, 2.7cqw, 1.0625rem);
+  line-height: 1.2; white-space: nowrap;
+}
+.shot-tag.is-amber { background: var(--color-brand-500); color: var(--color-ink-900); }
+.shot-tag.is-hot { background: var(--color-alert); }
+.shot-lcd {
+  position: absolute; display: grid; place-items: center; color: var(--color-brand-400); font-weight: 760;
+  font-size: 5cqw; letter-spacing: 0; white-space: nowrap;
+}
+/* The wrench is wide and its display small. */
+.shot:has([data-shot="torq"]) .shot-lcd { font-size: 4cqw; }
+
+/* The studio the parts are lit in. */
+.studio { background: radial-gradient(110% 95% at 46% 8%, #fff 0, #f5f6fb 46%, #dfe3ee 100%); }
+
+@media (max-width: 700px) {
+  .shot-tag { font-size: 0.78125rem; }
+  .shot.is-scale { max-width: 15rem; }
+  .shot.is-wide { max-width: 19rem; }
+  .shot.is-tall { max-width: 15.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .shot > img { transition: none; } }

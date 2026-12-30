@@ -87,13 +87,13 @@ test("first time only: doing it again earns 0 and keeps the first date", () => {
 });
 
 test("XP never goes down when the record shrinks, and regaining earns nothing", () => {
-  // units is 8 screens: 8 x 10 + 20.
+  // units is 3 steps: 3 x 10 + 20.
   let p = settle({ ...EMPTY, seen: { units: true }, parts: { units: 11 } }, {}, "2026-12-09");
-  assert.equal(xpTotal(p.xp), 100);
+  assert.equal(xpTotal(p.xp), 50);
   p = settle({ ...p, seen: {}, parts: {} }, {}, "2026-12-10");
-  assert.equal(xpTotal(p.xp), 100);
+  assert.equal(xpTotal(p.xp), 50);
   p = settle({ ...p, seen: { units: true }, parts: { units: 11 } }, {}, "2026-12-11");
-  assert.equal(xpTotal(p.xp), 100);
+  assert.equal(xpTotal(p.xp), 50);
 });
 
 test("a damaged part count cannot flood the ledger", () => {
@@ -114,12 +114,12 @@ test("XP by day leaves carried-over work out of every day", () => {
 });
 
 test("settle dates new XP today and counts the day; nothing new changes nothing", () => {
-  const before = { ...EMPTY, parts: { stress: 2 }, days: ["2026-12-09"] };
+  const before = { ...EMPTY, parts: { section: 9 }, days: ["2026-12-09"] };
   const after = settle(before, {}, "2026-12-11");
-  assert.deepEqual(after.xp, { "part:stress:1": "2026-12-11" });
+  assert.deepEqual(after.xp, { "part:section:1": "2026-12-11" });
   assert.deepEqual(after.days, ["2026-12-09", "2026-12-11"]);
   assert.equal(settle(after, {}, "2026-12-11"), after);
-  // Opening a lesson (part 1) earns nothing, so it does not count a day.
+  // Section at Lab part 9 is on step 2: one step done. Opening a lesson (part 1) earns nothing, so it does not count a day.
   const opened = settle({ ...EMPTY, parts: { kilogram: 1 } }, {}, "2026-12-11");
   assert.deepEqual(opened.days, []);
 });
@@ -153,10 +153,10 @@ test("old saved progress keeps every field exactly", () => {
 
 test("old saved progress is carried into XP, undated", () => {
   const r = readRecord(structuredClone(OLD), OLD_PRACTICE);
-  // Counted per screen (lib/lesson-screens.ts): kilogram and units, 8 screens
-  // + bonus each; turning-force at Lab part 4 is on screen 3, so screens 1-2;
+  // Counted per step (lib/lesson-screens.ts): kilogram and units, 3 steps +
+  // bonus each; turning-force at Lab part 4 is on its first step, so none;
   // warm-up 30; one cleared practice challenge 30.
-  assert.equal(xpTotal(r.xp), 2 * (80 + 20) + 20 + 30 + 30);
+  assert.equal(xpTotal(r.xp), 2 * (30 + 20) + 30 + 30);
   assert.ok(Object.values(r.xp).every((d) => d === CARRIED));
   assert.deepEqual(xpByDay(r.xp), {}, "no fake spike in this week's chart");
 });
@@ -167,7 +167,7 @@ test("the first change after migrating dates only what is new", () => {
   assert.equal(unchanged.xp, r.xp);
   assert.deepEqual(unchanged.days, OLD.days, "migrating does not count today");
 
-  const next = settle({ ...r, parts: { ...r.parts, "turning-force": 5 } }, OLD_PRACTICE, "2026-12-11");
+  const next = settle({ ...r, parts: { ...r.parts, "turning-force": 9 } }, OLD_PRACTICE, "2026-12-11");
   assert.deepEqual(xpByDay(next.xp), { "2026-12-11": 10 });
   assert.deepEqual(next.days, [...OLD.days, "2026-12-11"]);
 });

@@ -1,13 +1,13 @@
 /**
- * The trail (src/lib/trail.ts): which node is next, what is locked, the
- * winding layout, and where the warm-ups sit. Also checks the real content:
+ * The trail (src/lib/trail.ts): which node is next, what is locked and
+ * where the warm-ups sit. Also checks the real content:
  * every warm-up has a place, after a card that exists.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const { TRAIL_W, WARMUP_AFTER, layout, partsDone, route, trailStates } = await import("../src/lib/trail.ts");
+const { WARMUP_AFTER, trailStates } = await import("../src/lib/trail.ts");
 
 const NODES = [
   { id: "kilogram", kind: "lesson", parts: 11 },
@@ -55,42 +55,6 @@ test("the bracket is done when cleared; everything done means no next node", () 
   const all = trailStates(NODES, p, { "001-bracket": { cleared: true } });
   assert.equal(all.current, -1);
   assert.ok(all.states.every((s) => s === "done"));
-});
-
-test("parts done: the open part is not finished; a seen lesson is whole", () => {
-  // units: 8 screens; saved Lab part 4 is on screen 3, so two are done.
-  assert.equal(partsDone({ id: "units", parts: 8 }, { seen: {}, parts: { units: 4 } }), 2);
-  assert.equal(partsDone({ id: "units", parts: 8 }, { seen: {}, parts: {} }), 0);
-  assert.equal(partsDone({ id: "units", parts: 8 }, { seen: { units: true }, parts: { units: 2 } }), 8);
-  assert.equal(partsDone({ id: "units", parts: 8 }, { seen: {}, parts: { units: 40 } }), 8);
-});
-
-test("layout: units stack, nodes wind inside the trail and go down", () => {
-  const units = [{ nodes: NODES.slice(0, 3) }, { nodes: NODES.slice(3, 4) }, { nodes: NODES.slice(4) }];
-  const l = layout(units);
-  assert.equal(l.nodes.length, 5);
-  assert.equal(l.units.length, 3);
-  for (let i = 1; i < l.nodes.length; i++) assert.ok(l.nodes[i].y > l.nodes[i - 1].y);
-  // Every node, with its 37 px half-width, stays inside the 320 px trail.
-  for (const n of l.nodes) assert.ok(n.x - 37 >= 0 && n.x + 37 <= TRAIL_W, `x ${n.x}`);
-  // The bracket is centred.
-  assert.equal(l.nodes[4].x, TRAIL_W / 2);
-  // Each node sits inside its own unit's box; boxes do not overlap.
-  let k = 0;
-  units.forEach((u, ui) => {
-    const box = l.units[ui];
-    for (let j = 0; j < u.nodes.length; j++, k++) {
-      assert.ok(l.nodes[k].y > box.top && l.nodes[k].y < box.top + box.height);
-    }
-    if (ui > 0) assert.ok(box.top >= l.units[ui - 1].top + l.units[ui - 1].height);
-  });
-  assert.ok(l.height >= l.units.at(-1).top + l.units.at(-1).height);
-});
-
-test("route: one curve through every point, starting at the first", () => {
-  assert.equal(route([]), "");
-  const d = route([{ x: 160, y: 180 }, { x: 204, y: 292 }]);
-  assert.match(d, /^M160 180 C160 236 204 236 204 292$/);
 });
 
 test("every warm-up in the content has a place after a card that exists", () => {

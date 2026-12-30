@@ -12,7 +12,7 @@ import { AskBoard } from "@/components/practice/AskBoard";
 import { GLYPH, TOPIC } from "@/components/trail/icons";
 import { SchoolLink } from "@/components/school/SchoolLink";
 import { SessionCard } from "@/components/SessionCard";
-import { UntilJoined } from "@/components/UntilJoined";
+import { KeepPosted } from "@/components/KeepPosted";
 import { cn } from "@/lib/cn";
 import { fmt } from "@/lib/fmt";
 import { talks, TALKS_ARCHIVE_URL, type Talk } from "@/lib/talks";
@@ -264,19 +264,7 @@ export default async function AcademyPage({ params }: Params) {
       </Part>
 
       {/* The one place the page asks for an address; gone once it has one. */}
-      <UntilJoined>
-        <section className="border-t border-border py-10 sm:py-14">
-          <Container className="flex flex-wrap items-center justify-between gap-5">
-            <div>
-              <h2 className="text-headline text-foreground">{t.later.title}</h2>
-              <p className="mt-1 text-muted">{t.later.body}</p>
-            </div>
-            <Button as="a" href={to("/waitlist?track=academy")} variant="secondary" size="lg" className="max-sm:w-full">
-              {t.later.cta}
-            </Button>
-          </Container>
-        </section>
-      </UntilJoined>
+      <KeepPosted locale={locale} dict={dict} />
     </>
   );
 }

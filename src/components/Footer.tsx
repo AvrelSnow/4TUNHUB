@@ -2,9 +2,6 @@ import { Link } from "@/components/ui/Link";
 import { Container } from "./ui/Container";
 import { Logo } from "./ui/Logo";
 import { CONSENT_ANCHOR } from "@/lib/consent";
-import { EmailCapture } from "./EmailCapture";
-import { UntilJoined } from "./UntilJoined";
-import { KEEP_POSTED } from "./catalog/Ebooks";
 import { flattenTree } from "@/lib/sitemap";
 import {
   CONTACT_EMAIL,
@@ -27,8 +24,9 @@ import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
 
 /**
- * Footer — the closing scene on the white page, its cards in Ghost White:
- * the list, the map, the partners, and the fine print.
+ * Footer — the closing scene on the white page, the map, the
+ * partners and the fine print. The email card is not here: it closes the
+ * home page, the Academy and the catalog only (KeepPosted.tsx).
  * Trust content is REAL-ONLY: partner/award/membership rows render only
  * when populated.
  */
@@ -86,35 +84,12 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const byKey = new Map(flattenTree().map((n) => [n.key, n]));
 
   return (
-    <footer className="mt-auto overflow-hidden bg-background text-2xs text-muted">
-      <Container size="wide" className="pt-6 sm:pt-10">
-        {/* The list, first, as a card: the one thing we ask for on every
-            page. The track is fixed to `academy` because the line above
-            the field promises course dates, nothing else. Gone once the
-            visitor has joined. */}
-        <div id={KEEP_POSTED} className="scroll-mt-28">
-        <UntilJoined>
-          <div className="spotlight flex flex-col gap-6 rounded-3xl bg-surface p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
-            <div className="max-w-md">
-              <p className="text-headline text-foreground">{dict.waitlist.inline.footer.title}</p>
-              <p className="mt-2 text-sm leading-6">{dict.waitlist.inline.footer.body}</p>
-            </div>
-            <EmailCapture
-              t={dict.waitlist}
-              track="academy"
-              tone="footer"
-              privacyHref={localizeHref(locale, "/privacy")}
-              moreHref={localizeHref(locale, "/waitlist")}
-              className="lg:w-[28rem] lg:shrink-0"
-            />
-          </div>
-        </UntilJoined>
-        </div>
-
+    <footer className="mt-auto overflow-hidden border-t border-border bg-background text-2xs text-muted">
+      <Container size="wide" className="pt-14 sm:pt-16">
         {/* Who we are, the map, and how to reach us. */}
-        <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <Logo href={localizeHref(locale, "/")} size="md" />
+            <Logo href={localizeHref(locale, "/")} variant="mark" size="lg" />
             <p className="mt-5 max-w-xs text-sm leading-6">{dict.footer.blurb}</p>
             <ul className="mt-6 flex gap-2">
               {socials.map((x) => (

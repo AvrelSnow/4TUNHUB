@@ -1,6 +1,6 @@
 # Next session: start here
 
-_Last updated 2026-12-29. State of the project: `docs/PROJECT-STATE.md`. Plan and decisions: `/blueprint`._
+_Last updated 2026-12-30. State of the project: `docs/PROJECT-STATE.md`. Plan and decisions: `/blueprint`._
 
 **Everything below is LIVE since 2026-12-28**: PR #23 merged on the owner's word (`main` = 8688650),
 one deploy. Checked after it: 138 pages, 121 pictures and videos and 34 code files answer.
@@ -9,16 +9,25 @@ Start new work from `origin/main`, on a new branch.
 **Next, in this order:** ten learners try the machine school; the owner looks at it on a real phone;
 fix what they find in one batch; then the ebook page, when the owner decides its content.
 
-## Started 2026-12-29 (on a branch, NOT live)
+## One branch for the next release (2026-12-30, NOT live)
+
+`claude/academy-launch-checklist-818bbb` now holds everything that waits: scaling, pictures from
+Cloudflare, Engineering Thinking on working parts, and the email card. Pull request 24 is inside it.
+Keep this branch name until the merge: the picture server builds from it. One merge, only on the
+owner's yes.
 
 - Scaling: `docs/scaling-and-security-plan.md`, "First results". Next: `node scripts/load-test.mjs`
-  on a quiet computer, then step 2 of section 7 (pictures and 3D). `/waitlist` is prebuilt now.
+  on a quiet computer. `/waitlist` is prebuilt now.
 - Pictures and 3D on Cloudflare: `files.4tunhub.com` is up and checked, and the switch is on in
   `netlify.toml`. After the merge, set Cloudflare's production branch to `main` before deleting this
   branch (`docs/cloudflare-files.md`, step 3). Every new picture or model path goes through `asset()` (`src/lib/assets.ts`);
   a test refuses one that does not.
 - Links: always `Link` from `@/components/ui/Link`, never `next/link` (lint refuses it). After the
   release, tap through the live site on a phone and check that pages still open quickly.
+- Engineering Thinking: the new course page, all thirteen lessons on a working part (EN, FR), and the
+  email card on the main pages only. Rules: `docs/visual-experience.md`, "Engineering Thinking, the course".
+  The old lesson player (`LessonPlayer.tsx`) is gone; `LessonRunner.tsx` shows the full lessons.
+  Seen in the mockup, not built: "send to a friend", a bonus for coming back.
 - Ten learners: messages and results table ready in `docs/learner-test.md`.
 
 ## The Academy, 2026-12-28 (live)

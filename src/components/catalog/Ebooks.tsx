@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/Badge";
 import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 import { cn } from "@/lib/cn";
 
-/** Where the sign-up block of the footer starts, on every page. */
+/** Where the email card starts (KeepPosted.tsx): home page, Academy, catalog. */
 export const KEEP_POSTED = "keep-posted";
 
 /**

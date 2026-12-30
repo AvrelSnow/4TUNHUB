@@ -49,7 +49,7 @@ export default async function ChallengePage({ params }: Params) {
           href={localizeHref(locale, id === BRACKET_ID ? `${PATH_ROOT}#trail` : PRACTICE_ROOT)}
           className="readout transition-colors hover:text-accent"
         >
-          ← {id === BRACKET_ID ? dict.path.lesson.back : dict.path.trail.more}
+          ← {id === BRACKET_ID ? dict.path.lesson.back : t.back}
         </Link>
         <p className="eyebrow mt-6">{id.slice(0, 1) === "p" ? id.slice(0, 4).toUpperCase() : t.finalEyebrow}</p>
         <h1 className="mt-2 text-display-sm text-foreground">{challenge.title}</h1>

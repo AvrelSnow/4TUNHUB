@@ -104,6 +104,8 @@ Real phones (especially the window inside the page on iOS Safari: how a swipe pa
 
 ## Step 3: the lesson player, one lesson (2026-12-12)
 
+_Replaced on 2026-12-29 by the working parts (`src/components/play/`); kept here as history._
+
 Model lesson: `turning-force` (Card 1, lesson 3). The other 12 lessons still use the old runner until Fortune approves this one.
 
 ### What was built

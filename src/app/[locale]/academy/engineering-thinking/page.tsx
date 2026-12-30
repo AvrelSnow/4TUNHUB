@@ -1,39 +1,38 @@
 import type { Metadata } from "next";
+import { Link } from "@/components/ui/Link";
 import { notFound } from "next/navigation";
-import { Container } from "@/components/ui/Container";
-import { ArrowLink } from "@/components/ui/ArrowLink";
-import { HomeBoard } from "@/components/practice/HomeBoard";
 import { ProgressTools } from "@/components/practice/ProgressTools";
+import { Bracket, FinalLink, NextUp, UnitPath, type UnitView } from "@/components/trail/CoursePath";
 import { Tally } from "@/components/trail/Tally";
-import { Trail, type TrailUnitView } from "@/components/trail/Trail";
 import { GLYPH, TOPIC } from "@/components/trail/icons";
+import { ArrowLink } from "@/components/ui/ArrowLink";
 import {
   BRACKET_ID,
   GROUPS,
   PRACTICE_ROOT,
   challengePath,
+  challengeView,
   summaries,
   warmupPath,
   warmupUnits,
 } from "@/lib/practice/data";
-import { PATH_ROOT, assembly, lessonPath, pathIn } from "@/lib/engineering-thinking";
+import { asset } from "@/lib/assets";
+import { PATH_ROOT, lessonPath, pathIn } from "@/lib/engineering-thinking";
 import { fmt } from "@/lib/fmt";
-import { firstQuestion, pathPages } from "@/lib/path-pages";
-import { WARMUP_AFTER, layout, route } from "@/lib/trail";
+import { pathPages } from "@/lib/path-pages";
+import { PLAY_MINUTES, isPlay } from "@/lib/play/lessons";
+import { nb } from "@/lib/play/text";
+import { WARMUP_AFTER } from "@/lib/trail";
 import { screenCount } from "@/lib/lesson-screens";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
 import { ACADEMY_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 
-import "./alive.css";
+import "./course.css";
 import "./trail.css";
 
 type Params = { params: Promise<{ locale: string }> };
-
-/** The check ids in a lesson's markup. */
-const checksIn = (steps: string[]) =>
-  Array.from(steps.join("").matchAll(/data-check="([^"]+)"/g), (m) => m[1]);
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
@@ -55,24 +54,13 @@ export default async function PathPage({ params }: Params) {
   if (!isLocale(locale)) notFound();
   const dict = await getDictionary(locale);
   const t = dict.path;
-  const path = pathIn(locale);
-  const hrefs = Object.fromEntries(
-    path.cards.flatMap((c) => c.lessons.map((l) => [l.id, localizeHref(locale, lessonPath(l.id))])),
-  );
-
-  const markCards = path.cards
-    .filter((c) => c.kind === "card")
-    .map((c) => ({
-      id: c.id,
-      number: c.number!,
-      feeds: c.feeds,
-      lessons: c.lessons.map((l) => ({ id: l.id, checks: checksIn(path.lessons[l.id].steps) })),
-    }));
-  const names = summaries(locale);
-
-  // The trail: each card's lessons, then the warm-up that tests them, then
-  // the bracket. A warm-up the Lab adds must be placed before it can show.
   const tt = t.trail;
+  const path = pathIn(locale);
+  const names = summaries(locale);
+  const to = (href: string) => localizeHref(locale, href);
+
+  // Each card's lessons, then the warm-up that tests them, then the wall
+  // bracket. A warm-up the Lab adds must be placed before it can show.
   const warmups = warmupUnits(locale);
   const cards = path.cards.filter((c) => c.kind === "card" && c.open);
   for (const w of warmups) {
@@ -80,78 +68,127 @@ export default async function PathPage({ params }: Params) {
       throw new Error(`The warm-up "${w.id}" has no place on the trail: add it to WARMUP_AFTER in lib/trail.ts`);
     }
   }
-  const boss = path.cards.find((c) => c.kind === "boss");
-  const units: TrailUnitView[] = [
-    ...cards.map((c, i) => ({
+  const boss = { id: BRACKET_ID, kind: "boss" as const, title: names[BRACKET_ID].title, href: to(challengePath(BRACKET_ID)) };
+  const units: UnitView[] = [
+    ...cards.map((c) => ({
       id: c.id,
-      label: `${fmt(tt.unit, { n: c.number! })} · ${c.lessons.length === 1 ? tt.oneLesson : fmt(tt.lessons, { n: c.lessons.length })}`,
+      label: fmt(tt.unit, { n: c.number! }),
       title: c.title,
-      dark: i % 2 === 1,
+      able: nb(c.able.join(" ")),
       nodes: [
-        ...c.lessons.map((l) => ({
-          id: l.id,
-          kind: "lesson" as const,
-          title: l.title,
-          href: hrefs[l.id],
-          minutes: l.minutes,
-          parts: screenCount(l.id, path.lessons[l.id].steps.length),
-          icon: TOPIC[l.id] ?? GLYPH.star,
-        })),
+        ...c.lessons.map((l) => {
+          const minutes = isPlay(l.id) ? PLAY_MINUTES : l.minutes;
+          return {
+            id: l.id,
+            kind: "lesson" as const,
+            title: l.title,
+            href: to(lessonPath(l.id)),
+            minutes,
+            parts: screenCount(l.id, path.lessons[l.id].steps.length),
+            icon: TOPIC[l.id] ?? GLYPH.star,
+            note: nb(fmt(tt.minutes, { m: minutes })),
+          };
+        }),
         ...warmups
           .filter((w) => WARMUP_AFTER[w.id] === c.id)
           .map((w) => ({
             id: w.id,
             kind: "warmup" as const,
-            title: w.title,
-            href: localizeHref(locale, warmupPath(w.id)),
+            title: nb(fmt(tt.practise, { t: w.title })),
+            href: to(warmupPath(w.id)),
             minutes: w.minutes,
             parts: w.steps.length,
             icon: null,
+            note: nb(fmt(tt.minutes, { m: w.minutes })),
           })),
       ],
     })),
     {
       id: "boss",
       label: tt.final,
-      title: boss?.title ?? names[BRACKET_ID].title,
-      dark: true,
+      title: boss.title,
+      able: tt.own,
       nodes: [
-        {
-          id: BRACKET_ID,
-          kind: "boss" as const,
-          title: names[BRACKET_ID].title,
-          href: localizeHref(locale, challengePath(BRACKET_ID)),
-          minutes: 0,
-          parts: names[BRACKET_ID].steps.length,
-          icon: null,
-        },
+        { ...boss, minutes: 0, parts: names[BRACKET_ID].steps.length, icon: null, note: fmt(tt.steps, { n: names[BRACKET_ID].steps.length }) },
       ],
     },
   ];
-  const placed = layout(units);
+
+  const bracket = challengeView(BRACKET_ID, locale);
+  const { m, L } = bracket.params as Record<string, { min: number; max: number }>;
+  const more = [...GROUPS.calculator, ...GROUPS.cad].map((id) => ({
+    id,
+    title: names[id].title,
+    href: to(challengePath(id)),
+    steps: fmt(tt.steps, { n: names[id].steps.length }),
+  }));
+
   return (
-    <section className="pt-8 pb-20 sm:pt-12 sm:pb-28">
-      <Container>
-        {/* What to do now on the left, the whole path in its window on the
-            right; on a phone, one after the other. */}
-        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:gap-16">
-          <div className="lg:sticky lg:top-24">
-            <h1 className="text-display-sm text-foreground">{t.title}</h1>
-            <Tally glyph={{ flame: GLYPH.flame, bolt: GLYPH.bolt }} t={t.courses} />
-            <p className="mt-3 max-w-xl text-lead text-muted">{t.intro}</p>
-            <div className="mt-6">
-              <HomeBoard
-                pages={pathPages(locale)}
-                cards={markCards}
-                bracketId={BRACKET_ID}
-                allReadHref="#trail"
-                assembly={assembly}
-                question={firstQuestion()}
-                lang={locale}
-                t={dict.board}
-                check={dict.path.check}
-              />
+    <div className="course">
+      <div className="course-wrap course-top">
+        <div>
+          <h1 className="text-display-sm text-foreground lg:text-6xl">{t.title}</h1>
+          <Tally glyph={{ flame: GLYPH.flame, bolt: GLYPH.bolt }} t={t.courses} />
+        </div>
+        <NextUp
+          pages={pathPages(locale)}
+          lead={t.intro}
+          needs={t.needs}
+          start={dict.board.start}
+          allReadHref={boss.href}
+          board={dict.board}
+        />
+      </div>
+
+      <div className="course-wrap">
+        <UnitPath units={units} glyph={{ wrench: GLYPH.wrench, bracket: GLYPH.bracket }} t={tt} />
+        <Bracket
+          lessons={cards.map((c) => c.lessons.map((l) => l.id))}
+          values={[
+            ["245 N", "? N"],
+            ["110 MPa", "? MPa"],
+            // Strong enough at 8 mm; unit 4 finds that it bends too much.
+            ["30 × 8 mm", "30 × ? mm", "30 × 12 mm"],
+            [tt.bracket.sag, "? mm"],
+            ["440 mm", "440 mm"],
+          ]}
+          facts={tt.bracket.facts.map(([q, a]) => [nb(q), nb(a)])}
+          t={tt.bracket}
+        />
+
+        <section className="course-own on-dark">
+          <div>
+            <h2 className="text-display-sm">{nb(tt.own)}</h2>
+            <p className="soft">{nb(fmt(tt.ownBody, { m0: m.min, m1: m.max, l0: L.min, l1: L.max }))}</p>
+            <p className="soft">{nb(tt.ownTest)}</p>
+            <FinalLink nodes={units.flatMap((u) => u.nodes.map(({ id, kind }) => ({ id, kind })))} id={BRACKET_ID} href={boss.href} t={tt} />
+          </div>
+          <ol>
+            {bracket.steps.map((s, i) => (
+              <li key={s.id}>
+                <b>{i + 1}</b>
+                {/* The titles carry their own number ("3 · The allowable stress"). */}
+                <span>{bracket.strings.step[s.id].replace(/^\d+ · /, "")}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <div className="course-more">
+          <section>
+            <h2 className="text-display-sm text-foreground">{tt.more}</h2>
+            <p className="mt-3 text-muted">{nb(tt.moreBody)}</p>
+            <div className="course-list">
+              {more.map((c) => (
+                <Link key={c.id} href={c.href}>
+                  <span>{c.title}</span>
+                  <span>{c.steps}</span>
+                </Link>
+              ))}
             </div>
+            <ArrowLink href={to(PRACTICE_ROOT)} className="mt-3 min-h-11">
+              {tt.moreAll}
+            </ArrowLink>
             <div className="mt-6 divide-y divide-border border-y border-border">
               {[
                 { title: t.need, items: path.need },
@@ -167,35 +204,21 @@ export default async function PathPage({ params }: Params) {
                 </details>
               ))}
             </div>
-          </div>
-          <Trail
-            units={units}
-            layout={placed}
-            full={route(placed.nodes)}
-            bossBody={t.bossBody}
-            glyph={{ check: GLYPH.check, lock: GLYPH.lock, wrench: GLYPH.wrench, bracket: GLYPH.bracket }}
-            t={tt}
-          />
-        </div>
-
-        <div className="mt-14 grid gap-5 sm:mt-20 lg:grid-cols-3">
-          <div className="rounded-2xl bg-surface p-6 sm:p-7">
-            <h2 className="text-headline text-foreground">{tt.more}</h2>
-            <p className="mt-2 text-muted">{tt.moreBody}</p>
-            <ArrowLink href={localizeHref(locale, PRACTICE_ROOT)} className="mt-3 min-h-11">
-              {fmt(tt.challenges, { n: GROUPS.calculator.length + GROUPS.cad.length })}
-            </ArrowLink>
-          </div>
-          <ProgressTools t={dict.board.keep} />
-          <div className="rounded-2xl bg-surface p-6 sm:p-7">
-            <h2 className="text-headline text-foreground">{t.courses.othersTitle}</h2>
-            <p className="mt-2 text-muted">{t.courses.othersBody}</p>
-            <ArrowLink href={localizeHref(locale, "/waitlist?track=academy")} className="mt-3 min-h-11">
-              {t.courses.othersCta}
-            </ArrowLink>
+          </section>
+          <div className="grid gap-5">
+            <section className="course-machine">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={asset("/images/school/m3.webp")} alt="" width={985} height={636} loading="lazy" decoding="async" />
+              <h2 className="text-headline text-foreground">{tt.machine}</h2>
+              <p className="mt-2 text-muted">{tt.machineBody}</p>
+              <ArrowLink href={to("/academy/learn")} className="mt-3 min-h-11">
+                {tt.machineCta}
+              </ArrowLink>
+            </section>
+            <ProgressTools t={dict.board.keep} />
           </div>
         </div>
-      </Container>
-    </section>
+      </div>
+    </div>
   );
 }
