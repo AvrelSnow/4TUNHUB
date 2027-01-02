@@ -78,9 +78,9 @@ const en = {
       aboutOrg: "About 4TUNHub",
       aboutOrgDesc: "What we do, how we work, and who started it.",
       founder: "The founder",
-      founderDesc: "Donfack Fortune: engineer, energy specialist, educator.",
+      founderDesc: "Donfack Fortune: machine design, simulation and teaching.",
       camrail: "CAMRAIL story",
-      camrailDesc: "His work as a senior mechanical engineer at Cameroon's national railway.",
+      camrailDesc: "His work on locomotive brakes and compressors at Cameroon's national railway.",
       contact: "Contact",
       contactDesc: "Tell us about the problem. Replies within 48 hours.",
       projectsDesc: "Seven engineering projects, from problem to result: the proof.",
@@ -96,25 +96,31 @@ const en = {
   },
 
 
-  /** The privacy bar, and the permanent version of it on /privacy. */
+  /** Asked once, on arrival, before anything else (components/Agreement.tsx). */
   consent: {
-    banner: {
-      label: "Privacy choices",
-      title: "We count visits. That's all.",
-      body:
-        "This site sets no cookies and builds no profile of you. With your permission we count page views anonymously — the page, the country, the kind of device, and the site you arrived from — so we know which channels actually reach engineers. Nothing that identifies you, nothing sold, nothing shared with advertisers.",
-      short:
-        "No cookies, and no profile of you. May we count this visit anonymously?",
-      accept: "Accept",
-      decline: "Decline",
-      more: "What we store",
-    },
+    title: "Before you start",
+    intro: "This is what we do with your information. Please read it and choose.",
+    points: [
+      "Your lessons and progress stay on your device. They are not sent to us.",
+      "When you send a form, we receive what you write, such as your name, your email and your message. We use it only to answer you, or to send you the news you asked for.",
+      "Companies outside Cameroon carry it for us: Resend, Google and Netlify.",
+      "You can ask us at any time to show, correct or delete it. It is free.",
+      "If you are under 18, a parent or guardian must agree too.",
+    ],
+    /** Good to know, not part of the question above: it needs no answer. */
+    packs: "Our machine packs are study packs: files to learn how a machine is designed, the same for everyone.",
+    terms: "Read the terms",
+    count: "Also count my visits, without my name (optional)",
+    refuse: "If you do not agree, you can still read and learn, but our forms stay closed.",
+    accept: "I agree",
+    decline: "I do not agree",
+    more: "Read the privacy page",
   },
 
   home: {
     title: "We design machines. And teach you how.",
     subtitle:
-      "Mechanical design, FEA simulation and hands-on CAD training from Dschang, Cameroon. Every lesson comes from a machine that was actually built.",
+      "Mechanical design, FEA simulation and hands-on CAD training from Dschang, Cameroon. The lessons follow a machine we designed.",
 
     primaryCta: "Work with us",
     secondaryCta: "Explore services",
@@ -128,7 +134,7 @@ const en = {
     /** The small section that presents the catalog. No price, no file list here. */
     catalog: {
       eyebrow: "Catalog",
-      title: "Our machines, as files you can build from.",
+      title: "Our machines, as files to study.",
       body: "See our machines in 3D and what a pack will hold.",
       cta: "See the catalog",
     },
@@ -158,9 +164,9 @@ const en = {
 
     proof: {
       eyebrow: "Proof",
-      title: "Engineering that shipped, not slideware.",
+      title: "Machines that were built.",
       intro:
-        "A few of the projects behind 4TUNHub — designed, simulated and built.",
+        "A few of the projects behind 4TUNHub. Each page says what was built, what was tested and what was not.",
       viewAll: "See all projects",
     },
 
@@ -216,7 +222,7 @@ const en = {
       "locomotive-braking-analysis": "Locomotive brake triangles",
       "banana-pseudostem-shredder": "Banana stem shredder",
       "motorised-wheelbarrow": "Motorised wheelbarrow",
-      "fsae-race-car": "Formula SAE race car",
+      "fsae-race-car": "Race car design, in progress",
     } as Record<string, string>,
     categories: {
       simulation: "Simulation-driven",
@@ -237,7 +243,6 @@ const en = {
       ctaBody: "Tell us what you're building. We'll tell you how we'd approach it.",
       cta: "Discuss a project",
       visualNote: "Project photography coming soon",
-      illustrativeNote: "Illustrative reference — the design work is CAD models and FEA/CFD analysis.",
       zoom: "View full size",
       close: "Close",
       explode: "See the parts",
@@ -245,7 +250,7 @@ const en = {
       plansTitle: "The drawings",
       plansHint: "A blurred preview. To see the drawings, write to me.",
       plansBadge: "Write to see",
-      engineer: "Engineer",
+      engineer: "By",
     },
     /** The machine page. */
     machine: {
@@ -266,38 +271,28 @@ const en = {
     },
     items: {
       "fsae-race-car": {
-        title: "Formula FSAE car design",
+        title: "Race car design, in progress",
         outcome:
-          "A complete Formula SAE vehicle taken from concept to simulation — eight sub-systems, solo, in full compliance with the competition rules.",
-        lead: "A complete Formula SAE vehicle, taken from concept to simulation.",
-        state: ["Checked in simulation.", "Not built yet."],
+          "A virtual race car, designed step by step on the Formula SAE rules. The steel frame is drawn; the rest is in progress.",
+        lead: "A race car on the computer only, designed step by step on the Formula SAE rules.",
+        state: ["Design in progress.", "Virtual only, not built."],
         headlines: [
-          "A full race car, designed alone.",
-          "Eight systems, one by one.",
-          "Every major system, checked in simulation.",
+          "A race car, on the computer only.",
+          "One part at a time, starting with the frame.",
+          "The frame is drawn. The rest is in progress.",
         ],
         facts: [
-          { label: "Systems", value: "8" },
-          { label: "Team", value: "Solo" },
-          { label: "Checked with", value: "FEA and CFD" },
-          { label: "Status", value: "Not built yet" },
-        ],
-        systems: [
-          "FSAE rules",
-          "Chassis",
-          "Crash analysis",
-          "Aerodynamics",
-          "Suspension",
-          "Powertrain",
-          "Braking",
-          "Steering",
+          { label: "Status", value: "In progress" },
+          { label: "Drawn so far", value: "Steel tube frame" },
+          { label: "Rules used", value: "Formula SAE 2027" },
+          { label: "Built", value: "No, virtual only" },
         ],
         problem:
-          "Design a competition-ready Formula SAE car from scratch, meeting the full FSAE rulebook — as an independent solo project, with limited funding that ruled out physical fabrication.",
+          "Design a car to the Formula SAE rules, as a 3D model and calculations. It is an exercise in design: there is no plan to build it.",
         approach:
-          "Worked through eight sub-systems as independent modules — FSAE-rules compliance, chassis, crash analysis, aerodynamics, suspension, powertrain, braking and steering — modelling each in SolidWorks and validating structure, safety and flow with FEA and CFD rather than physical prototypes.",
+          "The work starts from an existing chassis model, used as a reference and changed step by step. The tubes are compared with the 2027 rules. Not every part is ours: the pedal box is a 3D model by Phil Jordan, published on GrabCAD, used for its size and its place.",
         results:
-          "A complete engineering design record for a competition-ready vehicle: every major system modelled, analysed and regulation-checked in simulation with professional rigour. Fabrication is the next step once funded.",
+          "The frame is drawn, and we compared it with the rules ourselves: no official has reviewed it. The steering, the fuel tank and the firewall, among others, are still to be drawn. Nothing has been built or tested. Formula SAE is a trademark of SAE International, which has no link with this project.",
       },
       "banana-pseudostem-shredder": {
         title: "Banana-pseudostem shredding machine",
@@ -338,9 +333,9 @@ const en = {
           "I supervised the project alongside Dr. Betene Achille at the University of Douala, guiding students from constraint analysis to prototype. We chose a mono-disc, belt-driven architecture for simplified construction, flexible power transmission, a compact footprint and low maintenance, then sized it rigorously — shaft dimensioning, blade geometry, bearing selection and frame rigidity — to handle real pseudostem.",
         results:
           "The machine was validated in laboratory trials that confirmed its shredding effectiveness on actual pseudostem, and fully documented — bill of materials, A2 drawings and kinematic scheme — for local manufacture and replication. It proved that high-impact agricultural machinery doesn't need industrial tools or imported parts, only rigorous engineering applied to accessible means.",
-        ctaTitle: "Want the drawings?",
+        ctaTitle: "Questions about this machine?",
         ctaBody:
-          "The 2D drawings are not published here. If you want them, write to me directly and we will agree on the payment.",
+          "This was a university project, so the 2D drawings are not published here. If you have a question, write to me directly.",
         cta: "Write to me",
       },
       "locomotive-braking-analysis": {
@@ -361,7 +356,7 @@ const en = {
           { label: "Run in service", value: "Douala–Yaoundé" },
         ],
         problem:
-          "The CC2200 and CC3300-AC are veteran locomotives in CAMRAIL's fleet, and original spare parts are no longer on the market — every failed brake triangle became a maintenance crisis. A team of four was tasked with reproducing two functional units from locally available materials and tooling, matching the originals closely enough to drop straight into service, while transitioning from SMAW to MIG-MAG welding for higher structural standards.",
+          "I did this work at CAMRAIL, Cameroon's railway company, in 2023, during my internship for my master's degree. For the CC2200 and CC3300-AC locomotives, the original brake triangles were no longer on the market. A team of four was tasked with reproducing two functional units from locally available materials and tooling, matching the originals closely enough to drop straight into service, while transitioning from SMAW to MIG-MAG welding for higher structural standards.",
         approach:
           "My responsibility was every detailed 2D drawing and 3D model — holding dimensions and tolerances within manufacturable limits while guaranteeing compatibility with the original interfaces. For the CC3300 we used bent-and-cut UPN profiles with end caps to reach the right mass and diameter; for the CC3300-AC, rectangular iron bars machined into circular forms. Throughout, traditional reverse engineering — calipers, tapes, geometric analysis, tolerance verification — iterating closely with the machinists so what was drawn was actually buildable with the machines on hand.",
         results:
@@ -369,46 +364,53 @@ const en = {
       },
       "motorised-wheelbarrow": {
         title: "Motorised wheelbarrow",
-        outcome:
-          "A motorised wheelbarrow built by hand in three weeks — reconditioned petrol scooter engine, comfortable for users from 1.5 m to 1.9 m.",
-        lead: "Built by hand, with a reconditioned petrol scooter engine.",
+        outcome: "A motorised wheelbarrow built by hand in three weeks in 2024, with a reconditioned petrol scooter engine. Then checked part by part and redesigned in 3D.",
+        lead: "Built by hand in 2024 with a reconditioned petrol scooter engine. Then redesigned in 3D.",
         headlines: [
           "A manual wheelbarrow tires people fast.",
-          "Weld, cut, try it, correct it.",
-          "Three weeks of work, and less effort for the operator.",
+          "Built by hand first. Checked part by part after.",
+          "Redesigned and drawn. The next step is to build it.",
         ],
-        state: ["Built in 2024.", "Tried by its users."],
+        state: [
+          "Built in 2024.",
+          "The new version is in 3D, not built yet.",
+        ],
         facts: [
-          { label: "Time to build", value: "3 weeks" },
-          { label: "Fits users from", value: "1.5 to 1.9 m" },
-          { label: "Engine", value: "Reconditioned petrol scooter" },
-          { label: "Made", value: "Entirely by hand" },
+          { label: "Tray", value: "93 litres" },
+          { label: "Load limit, calculated", value: "145 kg" },
+          { label: "Mass without the engine", value: "111 kg" },
+          { label: "Status", value: "New version, not built yet" },
         ],
         machine: {
-          factsTitle: "The wheelbarrow as built",
+          factsTitle: "New version, design values",
           parts: [
-            { name: "Handles", value: "For users from 1.5 to 1.9 m" },
-            { name: "Tray", value: "Welded by hand" },
-            { name: "Scooter engine", value: "Petrol, reconditioned" },
-            { name: "Engine wheel", value: "35 to 40 cm, it came with the engine" },
-            { name: "Rolling support", value: "Two wheels behind the frame" },
+            { name: "Handles", value: "Grips 0.93 m above the ground" },
+            { name: "Tray", value: "93 litres, tips to 76°" },
+            { name: "Scooter engine", value: "Petrol, not modified" },
+            { name: "Engine wheel", value: "It drives and brakes the machine" },
+            { name: "Trolley", value: "The operator rides on it. It turns 30° to each side" },
           ],
-          steps: ["Made after the build", "None: sized by trial", "Made after the build", "By hand, in three weeks", "By users from 1.50 to 1.90 m"],
+          steps: [
+            "257 parts, complete machine",
+            "Three points must be settled before building",
+            "28 sheets",
+            "The 2024 machine only",
+            "New version: not yet",
+          ],
           files: [
-            { name: "Drawings", value: "Assembly, frame, wheels" },
-            { name: "3D model", value: "Made after the build" },
+            { name: "Drawings", value: "28 sheets, PDF and DWG" },
+            { name: "3D model", value: "STEP" },
+            { name: "Calculation document", value: "7 pages, PDF" },
+            { name: "Parts list", value: "CSV" },
           ],
         },
-        problem:
-          "On Cameroon's building sites and farms, a manual wheelbarrow demands heavy, sustained effort — it tires workers fast and excludes anyone with less upper-body strength. The brief: a motorised wheelbarrow that's easy and comfortable to use across heights from 1.5 m to 1.9 m, on a tight budget, and with no 3D modelling or simulation tools available.",
-        approach:
-          "Purely hands-on engineering — welding, cutting and assembling the frame from measurement and iteration, with no CAD or FEA to fall back on; every decision made physically and corrected in the workshop. A three-week sourcing hunt landed a reconditioned petrol scooter engine with a pre-mounted 35–40 cm wheel, ideal for the height range. When a collaborator, Badou, flagged that shorter users were poorly served and an adjustable mechanism blew the budget, the fix was to enlarge the wheel diameter — raising the whole frame just enough. A constraint became a design principle.",
-        results:
-          "Completed in three weeks and validated as comfortable for men from 1.75–1.90 m and women from 1.50–1.90 m, the engine cutting operator effort and extending working time well beyond a manual barrow. The real lesson was about tool scope: a CAD-and-simulation route would have added four to six weeks here for no proportional gain. The 3D models and drawings on this page were made after the build, to document it. The right tool is the one the job actually needs.",
-        mainCaption: "Photo: the wheelbarrow as built",
-        ctaTitle: "Want the drawings?",
-        ctaBody:
-          "The 2D drawings are not published here. If you want them, write to me directly and we will agree on the payment.",
+        problem: "On Cameroon's building sites and farms, a manual wheelbarrow asks for heavy, constant effort. It tires workers fast and leaves out anyone with less strength in the arms and shoulders. The goal: a motorised wheelbarrow, easy to use for people from 1.5 m to 1.9 m tall, on a tight budget, and at that time with no 3D or simulation tools.",
+        approach: "The first machine was made entirely by hand: weld, cut, try it, correct it. After three weeks of searching, I found a reconditioned petrol scooter engine with its wheel. Badou, who worked with me, saw that shorter users were badly served, so we used a larger wheel. Later I made a 3D model of it and checked that model part by part. In the model, the tray held 213 litres: full of damp sand, almost twice what the tyre should carry. The bar that pulls the trolley was too thin. In the new version the tray holds 93 litres, the bar and its joint are stronger, and a stop with two rollers carries the side load. The engine is held at its own fixing points and has a guard. The engine itself is not modified.",
+        results: "The machine of 2024 was finished in three weeks and tried by users from 1.50 to 1.90 m tall. The photo shows it. The new version is complete in 3D, with 28 drawing sheets, and nothing touches when the tray tips or the trolley turns. It has not been built or tested yet. Three points come first: the trolley wheel hubs, the hold of the engine on its rod, and the load on the drive tyre.",
+        mainCaption: "Photo: the wheelbarrow built in 2024",
+        videoNote: "The new version, a 3D model. Music: “Sauropod Spotting”, Kevin MacLeod (incompetech.com), CC BY 4.0, shortened. The joint and the latches use Ganter's 3D models. Some bought parts use models from GrabCAD: the wheels by J. Ismael, the brake lever by Stephane Meunier, the switches by Glen Preuss.",
+        ctaTitle: "The complete files are in the catalog.",
+        ctaBody: "The files of the new version, to study it and change it. It has not been built or tested. Payment is not open yet.",
         cta: "Write to me",
       },
       "pedal-power-charger": {
@@ -453,10 +455,10 @@ const en = {
           "The 2023 machine. We sized the stand for a 100 kg rider on a 10 kg bicycle: 1,079.1 N in total. FEA showed stress concentrations at critical joints above 800 N, so I added gussets there.\n\nThe adult version. I then redesigned the whole machine around a normal adult bicycle. From the 3D model, its mass is 95.3 kg.",
         results:
           "The photo shows the 2023 prototype, presented at the HTTTC Festival. The adult version has not been built, so its figures are design values, not measurements.",
-        videoNote: "3D model of the adult version, with calculated values. Music: “Inspired”, Kevin MacLeod (incompetech.com), CC BY 4.0, shortened.",
+        videoNote: "3D model of the adult version, with calculated values. The motor, the chain links, the fuse holder and the diodes use 3D models by Sachin Kumar, Nikhil Chavan, Dawson Dueck and Hieu Nguyen, on GrabCAD. Music: “Inspired”, Kevin MacLeod (incompetech.com), CC BY 4.0, shortened.",
         ctaTitle: "The complete files are in the catalog.",
         ctaBody:
-          "The files of the adult version: study it, change it, build it. Payment is not open yet.",
+          "The files of the adult version, to study it and change it. It has not been built or tested. Payment is not open yet.",
         cta: "Write to me",
       },
       "beans-unwrapping-machine": {
@@ -503,7 +505,7 @@ const en = {
           "The redesigned machine, in slow motion. Music: “Inspired”, Kevin MacLeod (incompetech.com), CC BY 4.0, shortened.",
         ctaTitle: "The complete files are in the catalog.",
         ctaBody:
-          "The files of the 2026 redesign: study it, change it, build it. Payment is not open yet.",
+          "The files of the 2026 redesign, to study it and change it. It has not been built or tested. Payment is not open yet.",
         cta: "Write to me",
       },
       "helical-gear-reducer": {
@@ -641,7 +643,6 @@ const en = {
       "reducer-15": "3D model, cut open: the redesigned unit, with its shafts and bearings in place",
     } as Record<string, string>,
     galleries: {
-      "fsae-race-car": ["CFD pressure field — illustrative"],
       "banana-pseudostem-shredder": [
         "Laboratory trial results — shredded pseudostem output",
         "Kinematic scheme of the power transmission",
@@ -654,11 +655,11 @@ const en = {
         "Manufactured braking shoes (CC2200)",
       ],
       "motorised-wheelbarrow": [
-        "Scooter engine — exploded view",
-        "3D model — full assembly",
-        "3D model — the engine under the tray",
-        "Scooter engine — carburettor parts",
-        "Scooter engine — transmission parts",
+        "Scooter engine: exploded view",
+        "First 3D model, made after the 2024 build: the whole machine",
+        "First 3D model: the engine under the tray",
+        "Scooter engine: carburettor parts",
+        "Scooter engine: transmission parts",
       ],
       "pedal-power-charger": [
         "2023 machine: power-transmission calculations and gear-ratio optimisation",
@@ -690,7 +691,7 @@ const en = {
 
   services: {
     /** The home page's tile keeps its own line. */
-    tile: "Engineering that gets built, not just drawn.",
+    tile: "From the idea to the workshop drawing.",
     title: "Send us the part, the drawing or the idea.",
     lead: "We tell you how we would do it, and what it takes.",
     reply: "We reply within 48 hours.",
@@ -716,7 +717,7 @@ const en = {
       simulation: {
         kind: "Simulation",
         title: "A design you are not sure about",
-        body: "We calculate strength, stress or airflow before the metal is cut, and tell you where it could fail.",
+        body: "We calculate strength, stress or airflow before the metal is cut, and tell you where it looks weak. A calculation does not replace a test.",
       },
       "energy-consulting": {
         kind: "Energy",
@@ -726,7 +727,7 @@ const en = {
     } as Record<string, { kind: string; title: string; body: string }>,
     getTitle: "What you get back.",
     get: [
-      "Drawings and models a local workshop can build from",
+      "Drawings and models prepared for a local workshop",
       "A written check of the design, when simulation is included",
       "Clear advice: build it, change it or stop",
     ],
@@ -734,9 +735,9 @@ const en = {
     how: [
       { title: "We talk.", body: "What the machine must do, the budget, and who will repair it." },
       { title: "We design and check.", body: "Drawings, sizes, materials and calculations, before anything is cut." },
-      { title: "We deliver.", body: "Files ready for the workshop, corrected with the people who build." },
+      { title: "We deliver.", body: "Files for the workshop, corrected with the people who build." },
     ],
-    ways: "One project, long-term support, or a review of your own work: all three are possible.",
+    ways: "One project, long-term support, or a review of your own work: all three are possible. Each paid job starts with a written agreement: what we do, what we do not, and what must still be tested.",
   },
 
   contact: {
@@ -768,6 +769,7 @@ const en = {
         topicRequired: "Please choose a topic.",
         messageTooShort: "Please add a little more detail.",
         messageTooLong: "That's a bit too long, please shorten it.",
+        consent: "First agree to the message about your information, then send this again. Your text is kept.",
         botCheck: "We could not confirm that you are not a robot, so this was not sent. Your text is kept: wait a few seconds and send it again, or send it by email.",
         rateLimited: "Too many messages from this connection. Please wait a moment and try again.",
         offline: "The connection dropped, so your message may not have been sent. Your text is still here: check your connection and send it again.",
@@ -775,6 +777,7 @@ const en = {
         unavailable:
           "Our message service isn't switched on yet, so this didn't send. Your text is kept: send it by email instead.",
       } as Record<string, string>,
+      closed: { body: "You did not agree to share your information, so this form is closed.", button: "Change my answer" },
       emailInstead: "Send it by email",
     },
 
@@ -795,7 +798,7 @@ const en = {
   },
 
   about: {
-    title: "Engineering that gets built.",
+    title: "Machines, from the idea to the workshop.",
     lead: "4TUNHub is an engineering hub in Dschang, Cameroon. We design machines, check them by calculation, and teach the method.",
     primary: "Work with us",
     projectsCta: "See the projects",
@@ -810,7 +813,7 @@ const en = {
     photos: "Real photos. Each machine has its own page.",
     doTitle: "What we do.",
     does: [
-      { title: "Design", body: "Machines, parts and drawings that a workshop can build from.", cta: "Services", href: "/services" },
+      { title: "Design", body: "Machines and parts, down to the drawings for the workshop.", cta: "Services", href: "/services" },
       { title: "Check", body: "Strength and flow, calculated before the metal is cut.", cta: "Services", href: "/services" },
       { title: "Teach", body: "CAD and simulation, step by step.", cta: "Academy", href: "/academy" },
       { title: "Research", body: "Energy and engineering questions from the field.", cta: "Research", href: "/research" },
@@ -824,7 +827,7 @@ const en = {
       { title: "Pass it on", body: "Tutorials, recorded sessions and an open group. What we learn, we teach." },
     ],
     founderTitle: "Who started it.",
-    founderBody: "Donfack Fortune, mechanical engineer and teacher. He worked on locomotive brakes and compressors at CAMRAIL, and he holds two state teaching diplomas.",
+    founderBody: "Donfack Fortune designs machines and teaches. He holds a master's degree in mechanical engineering and two state teaching diplomas, and he worked on locomotive brakes and compressors at CAMRAIL.",
     founderCta: "Meet the founder",
     /** Also closes the founder page and the CAMRAIL page. */
     endTitle: "Have a machine to design?",
@@ -833,14 +836,14 @@ const en = {
 
   founderPage: {
     back: "About",
-    role: "Mechanical engineer and teacher, in Dschang, Cameroon.",
+    role: "Machine design, simulation and teaching, in Dschang, Cameroon.",
     intro: "He designs machines, checks them by calculation, and teaches others to do the same.",
     contactCta: "Work with Donfack",
     resumeCta: "Download a CV",
     /** {hosted} and {cohosted} are counted from src/lib/talks.ts. */
     whatTitle: "What he does",
     what: [
-      { title: "Engineer", body: "Seven projects, from a locomotive brake to a gear reducer. Four of the machines were built." },
+      { title: "Designer", body: "Seven projects, from a locomotive brake to a gear reducer. Four of the machines were built." },
       { title: "Teacher", body: "Two state diplomas in technical teaching, and lessons given in Douala's engineering schools." },
       { title: "Organiser", body: "Public sessions with the Douala City SOLIDWORKS User Group: {hosted} organised, {cohosted} more co-hosted." },
     ],
@@ -954,7 +957,7 @@ const en = {
       lead: "Thirteen short lessons, then one real part to size yourself: a wall bracket. School maths and a calculator are enough.",
       bracket: "The wall bracket",
       cta: "Open the lessons",
-      note: "About 1 h 25 in all. Your progress stays on this device.",
+      note: "About 40 minutes of lessons. Your progress stays on this device.",
     },
 
     sessions: {
@@ -968,12 +971,6 @@ const en = {
       intro: "Thirteen videos from our YouTube channel, in the order to take them. Each plays here, with its chapters and, when there are some, the model files.",
       count: "{n} videos",
       all: "See the {n} videos",
-    },
-
-    later: {
-      title: "Courses with a teacher are not open yet.",
-      body: "Leave an address and we write once, when one opens.",
-      cta: "Keep me posted",
     },
   },
 
@@ -1136,45 +1133,57 @@ const en = {
     metaDescription:
       "Free, guided lessons from the 4TUNHUB Lab: turn a hanging load into a force and a moment, then size a steel plate for strength and stiffness. Every formula with its picture, its trap and a check.",
     title: "Engineering Thinking",
-    intro: "From a load to a part, in thirteen short lessons. Every formula comes with a drawing, the trap to avoid and an exercise.",
+    intro: "From a load to a part, in thirteen short lessons. One unit at a time, then a wall bracket to size yourself.",
+    needs: "You need school maths and a calculator. Free, no account.",
     need: "What you need",
     able: "What you will be able to do",
-    bossBody: "Size the wall bracket on numbers of your own: eight answers. Checking an uploaded part file is not available here yet.",
     start: "Start the path",
     resume: "Continue where you stopped",
     trail: {
       unit: "Unit {n}",
+      units: "Units",
       lessons: "{n} lessons",
       oneLesson: "1 lesson",
       final: "Final challenge",
-      boss: "Boss",
       progress: "{n} of {t} done",
-      kinds: { lesson: "Lesson", warmup: "Warm-up", boss: "Final challenge" },
       states: { done: "Done", current: "Next up", open: "Started", locked: "Locked" },
-      node: "{k}: {t}. {s}",
-      part: "Part {n} of {t}",
       minutes: "~{m} min",
       start: "Start",
       continue: "Continue",
-      review: "Review",
-      open: "Open",
-      lockedBody: "Finish the steps above to open it.",
-      bossLocked: "Opens when every unit above is done.",
-      doneBody: "Done. Open it any time: XP counts the first time only.",
-      warmupBody: "The practice bracket, worked step by step, then a few checks.",
-      xp: "+{n} XP",
-      more: "More practice",
-      moreBody: "Challenges beyond the bracket, open any time. Each is worth 30 XP the first time you clear it.",
-      challenges: "{n} challenges · 30 XP each",
-      window: "The path, unit by unit",
-      device: "Your progress lives on this device only.",
+      lockedBody: "Finish the steps before it to open it.",
+      bossLocked: "Opens when the five units are done.",
+      practise: "Practise: {t}",
+      bracket: {
+        titleFirst: "Your bracket starts white.",
+        title: "Your bracket so far.",
+        body: "The lessons work on this one part. Finish a unit, and one more piece of it becomes real.",
+        alt: "The practice bracket: a steel plate bolted to a post, carrying 25 kg",
+        sag: "1.2 mm",
+        facts: [
+          ["What pulls on it?", "245 N, turning the bolts with 107,910 N·mm"],
+          ["How much may the steel take?", "110 MPa: S275 steel, safety factor 2.5"],
+          ["How thick must it be?", "8 mm is strong enough"],
+          ["Does it bend too much?", "At 8 mm, yes. The plate becomes 12 mm"],
+          ["Can a workshop make it?", "Dimensions and tolerances, ready to send"],
+        ],
+      },
+      own: "Now size your own.",
+      ownBody:
+        "You get your own load, from {m0} to {m1} kg, your own arm, from {l0} to {l1} mm, and a safety factor. Eight answers take you from the load to the plate you buy.",
+      ownTest: "Then you see your bracket loaded: its stress, and how far it sags.",
+      openBracket: "Open the wall bracket",
       steps: "{n} steps",
+      xp: "+{n} XP",
+      more: "Six more problems",
+      moreBody: "Open any time. Three need only a calculator, three are best with SOLIDWORKS. Each is worth 30 XP the first time you clear it.",
+      moreAll: "See them all",
+      machine: "Learn on a whole machine",
+      machineBody: "A charger that turns pedalling into power for two phones. You learn it part by part, on the real numbers of the design.",
+      machineCta: "Open the machine",
+      device: "Your progress lives on this device only.",
       cleared: "Cleared",
     },
     courses: {
-      othersTitle: "GD&T and SOLIDWORKS",
-      othersBody: "These two courses are not open yet.",
-      othersCta: "Keep me posted",
       streak: "{n}-day streak",
       streakBody: "A day counts when you finish a lesson part or a practice step. One missed day in any 7 is forgiven.",
       streakToday: "Today already counts.",
@@ -1201,42 +1210,26 @@ const en = {
       close: "Close the lesson: your place is kept",
       progress: "Lesson progress",
       xpNow: "XP earned in this lesson today",
+      review: "Review: XP was earned the first time",
+      toWarmup: "Next: the warm-up",
+    },
+    // The lessons that open on a working part (components/play).
+    play: {
+      answer: "Your answer",
       checkLabel: "Check",
       continue: "Continue",
-      tryAgain: "Try again",
-      praise: ["Right.", "Exactly.", "Spot on."],
-      notYet: "Not yet",
-      notYetBody: "Have another look, then try again.",
-      workTitle: "Let's work it through",
-      workNote: "Type the answer to go on. This check no longer counts toward the “Practised” stamp.",
-      pickNote: "The right answer is marked. Pick it to go on. This check no longer counts toward the “Practised” stamp.",
-      review: "Review: XP was earned the first time",
-      complete: "Lesson complete",
-      xp: "XP",
-      firstTry: "First try",
-      time: "Time",
-      tally: "{n} parts × 10",
-      bonus: "Lesson bonus",
-      total: "This lesson",
-      streak: "day streak!",
-      // From two days on; French needs the plural.
-      streakMany: "day streak!",
-      streakBody: "Today counts. Come back tomorrow to make it {n}.",
-      toWarmup: "Next: the warm-up",
-      // One question the next lesson answers, keyed by that lesson. A lesson
-      // reached through a warm-up has none: the warm-up comes first.
-      teaserLabel: "A question for the next lesson",
-      teasers: {
-        units: "Why can engineers divide newtons by square millimetres and never convert the answer?",
-        "turning-force": "Why does a door open with one finger at the handle, and barely move when you push beside the hinge?",
-        cantilever: "A diving board is held at one end only. What does the wall have to do to keep it there?",
-        allowable: "Bend a paper clip a little and it springs back. Bend it a lot and it stays bent. What changed?",
-        bending: "When a plate bends, one edge is stretched and the other is squeezed. What happens in the middle?",
-        section: "A ruler lying flat bends easily. Stand it on its edge and it hardly moves. Why?",
-        thickness: "Your calculation gives a thickness that no shop sells. Which plate do you buy?",
-        limit: "Your bracket is strong, but it sags. How far is too far?",
-        export: "Your model is right. What can still go wrong in the file you send?",
-      } as Record<string, string>,
+      right: "Right.",
+      notYet: "Not yet.",
+      finished: "Lesson finished",
+      oneDay: "1 day in a row",
+      days: "{n} days in a row",
+      // Monday first.
+      week: "MTWTFSS",
+      full: "Read the full lesson",
+      fullBody: "The formula, where it comes from, the trap to avoid and a worked example.",
+      fullTitle: "Full lesson",
+      fullBack: "Back to the short lesson",
+      noscript: "This lesson needs JavaScript. The full lesson can be read without it.",
     },
     lesson: {
       back: "The path",
@@ -1267,6 +1260,7 @@ const en = {
   },
 
   practice: {
+    back: "All the problems",
     metaTitle: "Practice: Engineering Thinking",
     metaDescription:
       "Free practice on numbers of your own: limits and fits, position at MMC, a solver hand check, CAD mass properties and the wall bracket. Each answer is checked, and a known slip is named.",
@@ -1318,7 +1312,7 @@ const en = {
     },
   },
 
-  /** The home board of Engineering Thinking: first visit, return, stamps, backup. */
+  /** The first question, the way back to a place in the lessons, and the backup. */
   board: {
     question: "An 18 kg motor hangs from a hook. How hard does it pull?",
     given: "Take g = 9.81 m/s². A calculator is enough.",
@@ -1328,12 +1322,8 @@ const en = {
     missBody: "A mass is not a force: what turns one into the other?",
     right: "Right: 18 × 9.81 = 176.6 N.",
     rightBody: "That was your first exercise.",
-    cardBar: "Exercises done on card {c}: {n} of {t}",
     start: "Start the first lesson",
     skip: "Go straight to the first lesson",
-    welcome: "Continue where you stopped",
-    newStamp: "New stamp: {s}",
-    stampName: "Card {c}, {level}",
     lessonNext: "Lesson {i} of {l}.",
     lessonPart: "Lesson {i} of {l}. You stopped at part {n} of {t}.",
     part: "Part {n} of {t}",
@@ -1341,25 +1331,6 @@ const en = {
     allRead: "Every lesson is read",
     allReadBody: "Practise on numbers of your own.",
     continue: "Continue",
-    nextStamp: "Next stamp",
-    oneLesson: "1 lesson to “Seen” on card {c}",
-    lessons: "{n} lessons to “Seen” on card {c}",
-    oneCheck: "1 check to “Practised” on card {c}",
-    checks: "{n} checks to “Practised” on card {c}",
-    allStamps: "All cards Practised",
-    stampsEarned: "Stamps earned",
-    of: "{n} of {t}",
-    days: "Days you worked here",
-    details: "Your bracket and your stamps",
-    levels: { seen: "Seen", practised: "Practised", proven: "Proven" },
-    assembly: "Your bracket: {n} of {t} pieces fitted",
-    stamps: {
-      label: "Stamps",
-      seen: "Seen",
-      practised: "Practised",
-      proven: "Proven",
-      notYet: "not yet",
-    },
     keep: {
       title: "Keep your progress",
       body: "Your work is kept in this browser only. Clearing its data, or using another device, starts from nothing: save a file to carry it with you.",
@@ -1370,7 +1341,7 @@ const en = {
       loaded: "Your saved progress is back.",
       notOurs: "That is not a progress file from this page.",
       confirmLoad: "Replace the progress on this device with the file's?",
-      confirmReset: "Erase your lessons, answers and stamps on this device? A saved file is not affected.",
+      confirmReset: "Erase your lessons, answers and XP on this device? A saved file is not affected.",
       reset: "Progress erased. You are starting fresh.",
     },
   },
@@ -1483,7 +1454,7 @@ const en = {
         "No CSWA or CSWP exam voucher: exams are $99 an attempt, unless you buy the paid Premium student plan.",
         "Windows only.",
       ],
-      legal: "*A Dassault Systèmes brand. SOLIDWORKS is a registered trademark of Dassault Systèmes. 4TUNHub is not affiliated with Dassault Systèmes and does not host the software.",
+      legal: "A Dassault Systèmes brand. SOLIDWORKS is a registered trademark of Dassault Systèmes. 4TUNHub is not affiliated with Dassault Systèmes and does not host the software.",
     },
 
     availableEyebrow: "Available now",
@@ -1553,7 +1524,7 @@ const en = {
 
   catalog: {
     title: "Catalog",
-    intro: "The files to study our machines, change them and build them.",
+    intro: "The files to study our machines and change them. Some first versions were built and tested. The packs hold new versions, not built or tested yet: have a design checked and tested before you build it or use it.",
     payment: "Payment is not open yet.",
     machines: "Machines",
     soon: "Coming soon",
@@ -1599,9 +1570,9 @@ const en = {
     items: {
       "beans-unwrapping-machine": {
         name: "Beans unwrapping machine",
-        lead: "The full pack of a machine for small farmers: the files to study it, change it and build it.",
+        lead: "The full pack of a machine for small farmers: the files to study it and change it.",
         note:
-          "The first machine was built in 2023. This pack holds the 2026 redesign: designed and calculated, not built or tested yet. The weld at the foot of the 8 mm blades must be made stronger before building; the calculation report explains how. Not in the pack: SOLIDWORKS files, wiring diagram, part prices, French drawings.",
+          "The first machine was built and tested in 2023; its project page tells the story. This pack holds the 2026 redesign: designed and calculated, not built or tested yet. The weld at the foot of the 8 mm blades must be made stronger before building; the calculation report explains how. Have the whole design checked and tested before you build it or use it. Not in the pack: SOLIDWORKS files, wiring diagram, part prices, French drawings.",
         pictures: [
           "3D model: the cover open, with the rotor inside",
           "3D model: the machine opened into its parts",
@@ -1634,8 +1605,8 @@ const en = {
       },
       "pedal-power-charger": {
         name: "Pedal-power phone charger",
-        lead: "The full pack of a stationary bicycle that charges two phones: the files to study it, change it and build it.",
-        note: "Designed and calculated for an adult bicycle. This version has not been built yet. The roller and the chain have no guard. Not in the pack: guard drawings, part prices, French drawings, AR files.",
+        lead: "The full pack of a stationary bicycle that charges two phones: the files to study it and change it.",
+        note: "The first charger was built and tested in 2023; its photos are on the project page. This pack holds the new version, designed and calculated for an adult bicycle. This new version has not been built or tested yet. The roller and the chain have no guard. Have it checked and tested before you build it or use it. Four bought parts use 3D models by other designers on GrabCAD: the motor by Sachin Kumar, the chain links by Nikhil Chavan, the fuse holder by Dawson Dueck, the diodes by Hieu Nguyen. Not in the pack: guard drawings, part prices, French drawings, AR files.",
         pictures: [
           "3D model: the parts moved apart",
           "3D model: the cabinet where two phones charge",
@@ -1667,8 +1638,8 @@ const en = {
       },
       "helical-gear-reducer": {
         name: "Coaxial helical gear reducer",
-        lead: "The full pack of a two-stage reducer with its input and output on one axis: the files to study it, change it and build it.",
-        note: "It began as a student project I mentored; the model was then corrected and every drawing redrawn. Designed and calculated. It has not been built or tested yet. The pictures and the film show the revision before this one: the eye bolts, the dowel pins and some ring grooves are missing from them. Not in the pack: guards, motor, couplings, simulation of the housing, part prices, French drawings.",
+        lead: "The full pack of a two-stage reducer with its input and output on one axis: the files to study it and change it.",
+        note: "It began as a student project I mentored; the model was then corrected and every drawing redrawn. Designed and calculated. It has not been built or tested yet: have it checked and tested before you build it or use it. The pictures and the film show the revision before this one: the eye bolts, the dowel pins and some ring grooves are missing from them. Not in the pack: guards, motor, couplings, simulation of the housing, part prices, French drawings.",
         pictures: [
           "3D model: the unit open, with its two shaft lines",
           "3D model: every part, laid out along its shaft",
@@ -1700,6 +1671,40 @@ const en = {
           { label: "Shaft ends, input and output", value: "Ø50 and Ø60 mm" },
           { label: "Length × width × height", value: "622 × 480 × 540 mm" },
           { label: "Mass without oil, from the 3D model", value: "259 kg" },
+        ],
+      },
+      "motorised-wheelbarrow": {
+        name: "Motorised wheelbarrow",
+        lead: "The full pack of a wheelbarrow driven by a scooter engine: the files to study it and change it.",
+        note: "The first wheelbarrow was built by hand in 2024; its project page tells the story. This pack holds the new version: designed and calculated, not built or tested yet. Three points must be settled before building: the trolley wheel hubs, the hold of the engine on its rod, and the load on the drive tyre. Have the whole design checked and tested before you build it or use it. Not in the pack: the 3D files of the engine and the bought parts (a list says where to find them), SOLIDWORKS files, wiring diagram, part prices, French drawings. 3D models by others in the pictures: Ganter (joint, latches); on GrabCAD, J. Ismael (wheels), Stephane Meunier (brake lever), Glen Preuss (switches).",
+        pictures: [
+          "3D model: the parts moved apart",
+          "3D model: the engine and its wheel, under the tray",
+          "3D model: the frame, the tray and the handles",
+          "3D model: the whole wheelbarrow, three-quarter view",
+        ],
+        files: [
+          { name: "28 drawing sheets, and one PDF with all of them", format: "PDF, DWG", free: false },
+          { name: "3D model without the engine and the bought parts, and 127 part files", format: "STEP", free: false },
+          { name: "Calculation document, 7 pages", format: "PDF", free: false },
+          { name: "Parts list", format: "CSV", free: false },
+          { name: "Bought parts and where to find them, safety sheet, model check and licence", format: "Markdown", free: false },
+          { name: "6 pictures of the 3D model", format: "PNG", free: false },
+          { name: "Film in English and in French", format: "MP4", free: false },
+          { name: "Interactive 3D model, opens in a browser", format: "HTML", free: false },
+        ],
+        programs: [
+          "The STEP model opens in most CAD programs, SOLIDWORKS and free ones included.",
+          "The DWG drawings open in AutoCAD and most CAD programs.",
+          "The PDF drawings open on any phone or computer.",
+          "The pack is one ZIP file of 39 MB.",
+        ],
+        figures: [
+          { label: "Tray", value: "93 litres" },
+          { label: "Load limit, calculated", value: "145 kg" },
+          { label: "Length × width × height", value: "1.97 × 0.85 × 0.99 m" },
+          { label: "Mass without the engine, from the 3D model", value: "111 kg" },
+          { label: "Speed the design allows", value: "6 to 8 km/h" },
         ],
       },
     } as Record<string, CatalogCopy>,
@@ -1886,6 +1891,7 @@ const en = {
       email: { label: "Email", placeholder: "you@example.com" },
       submit: "Keep me posted",
       submitting: "Adding you…",
+      closed: { body: "You did not agree to share your information, so this form is closed.", button: "Change my answer" },
       emailInstead: "Send it by email instead",
       promise: "One address, nothing else. Reply “stop” to any email to leave.",
       privacy: "Read the privacy note",
@@ -1893,6 +1899,7 @@ const en = {
         required: "This field is required.",
         emailInvalid: "Enter a valid email address.",
         tracksRequired: "Choose at least one thing to hear about.",
+        consent: "First agree to the message about your information, then send this again. Your text is kept.",
         botCheck: "We could not confirm that you are not a robot, so you are not on the list yet. Wait a few seconds and try again, or email us.",
         rateLimited: "Too many attempts. Please try again in a few minutes.",
         offline: "The connection dropped, so you may not be on the list yet. Check your connection and try again.",
@@ -1939,7 +1946,7 @@ const en = {
 
   privacy: {
     title: "Privacy",
-    updated: "Last updated 22 December 2026",
+    updated: "Last updated 30 December 2026",
     intro:
       "This site collects personal details only when you send them through a form, and stores almost nothing in your browser. This note says what we keep, why, for how long, and how to have it removed.",
     shortTitle: "In short",
@@ -1975,6 +1982,10 @@ const en = {
         body: "None. Not an advertising cookie, not an analytics cookie, not one of our own. The full list of what is stored in your browser, all of which stays on your device, is at the bottom of this page, with the switch that controls the one optional thing we do.",
       },
       {
+        title: "Your agreement",
+        body: "When you arrive, a message says what we do with your information and asks if you agree. If you do not agree, you can read and learn as usual, but our forms stay closed and our server refuses them. Counting your visits is a separate question. You can change both answers at any time, at the bottom of this page.",
+      },
+      {
         title: "Your rights",
         body: "Ask us at any time to see, correct, delete or export what we hold about you, or to object to our holding it. Write to the address below; we answer within thirty days, and there is no charge.",
       },
@@ -1987,6 +1998,11 @@ const en = {
         body: "Some of what we teach is taught to secondary-school students. If you are under 18, ask a parent or guardian before sending us your name, email or WhatsApp number — and if something was sent without that, tell us and we will delete it.",
       },
     ],
+    /** Shown after "Where it goes" when pictures come from Cloudflare (src/lib/assets.ts). */
+    pictures: {
+      title: "Pictures and 3D models",
+      body: "The pictures and 3D models of this site are kept by Cloudflare, an American company. To send them, it receives your internet address and technical details about your browser, on every page that shows one. It receives nothing you write in a form.",
+    },
     /** Shown after "Where it goes" when the bot check is on (src/lib/bot-check.ts). */
     botCheck: {
       title: "Robot check",
@@ -2006,8 +2022,8 @@ const en = {
         {
           what: "Your answer to this question",
           key: "4tun.consent",
-          why: "Remembers whether you accepted or declined, so you are not asked again on every page.",
-          kept: "Your browser, on this device. It is never sent anywhere.",
+          why: "Remembers whether you agreed, whether we may count your visits, and the date, so you are not asked again on every page.",
+          kept: "Your browser, on this device. When you send a form, we receive the version of the message you agreed to, with the form.",
           refuse: "Without it we would have to ask the same question on every page. Clearing your browser data removes it.",
         },
         {
@@ -2020,14 +2036,14 @@ const en = {
         {
           what: "Your place on the guided path",
           key: "4tun.path",
-          why: "Remembers which lessons of Engineering Thinking you finished, which checks you passed, the page you were on, the days you worked, the stamps you were shown and the XP you earned, with the day you earned it, so it picks up where you stopped and can count your streak.",
+          why: "Remembers which lessons of Engineering Thinking you finished, which checks you passed, the page you were on, the days you worked, the stamps an earlier version showed you and the XP you earned, with the day you earned it, so it picks up where you stopped and can count your streak.",
           kept: "Your browser, on this device. It is never sent anywhere.",
           refuse: "It only exists once you open a lesson or a challenge, or answer a question. “Start over” on that page, or clearing your browser data, removes its contents.",
         },
         {
           what: "Your place in the machine school",
           key: "4tun.school",
-          why: "Remembers the lessons you finished, the question you stopped at, the questions to bring back, the days you worked, your notebook with your own sentences, and the first name and avatar you chose, if you chose them.",
+          why: "Remembers the lessons you finished, the question you stopped at, the questions to bring back, the days you worked, your notebook with your own sentences, the first name and avatar you chose, if you chose them, and when each of these last changed.",
           kept: "Your browser, on this device. It is never sent anywhere.",
           refuse: "It only exists once you start. “Delete my progress here”, on the Me page of the school, or clearing your browser data removes it.",
         },
@@ -2084,6 +2100,10 @@ const en = {
       control: {
         label: "Privacy choices",
         categories: {
+          info: {
+            name: "Using what you send us",
+            desc: "Lets you use our forms. We receive what you write in them, to answer you or to send you the news you asked for. If you refuse, the forms stay closed.",
+          },
           analytics: {
             name: "Anonymous visit counting",
             desc: "Lets us see which pages are read and which channels bring engineers here. No cookie, no profile, nothing that identifies you.",
@@ -2096,8 +2116,8 @@ const en = {
         allow: "Allow",
         refuse: "Refuse",
         chosenOn: "You chose this on",
-        notChosen: "You have not answered yet, so nothing optional is running.",
-        gpc: "Your browser is sending a Global Privacy Control signal. We treat that as a refusal: everything optional is off, and you will not be asked again.",
+        notChosen: "You have not answered yet, so nothing optional is running and the forms ask for your agreement first.",
+        gpc: "Your browser is sending a Global Privacy Control signal. We treat that as a refusal: your visits are not counted.",
       },
     },
     contact: "Write to",
@@ -2105,24 +2125,29 @@ const en = {
 
   terms: {
     title: "Terms of use",
-    updated: "Last updated 16 December 2026",
+    updated: "Last updated 30 December 2026",
     intro:
       "The rules of this site and of the training we run. Written plainly, because terms nobody reads protect nobody.",
     shortTitle: "In short",
     short: [
       "Read our pages, quote them with a link, share them. Do not resell them.",
-      "The projects show our own work. They are not plans to build from without us.",
+      "The projects show our work, and name the people who shared it. They are not building instructions.",
+      "Machine packs are study packs. Have a design checked and tested before you build it.",
       "Free training comes without a warranty. Paid work has its own contract.",
       "Cameroonian law applies.",
     ],
     sections: [
       {
         title: "Who we are",
-        body: "4TUNHub is an engineering organisation based in Dschang, Cameroon, founded and run by Donfack Fortune. Writing to the address at the foot of this page reaches a person, not a queue.",
+        body: "4TUNHub is run by Donfack Fortune, in a personal capacity, from Dschang, Cameroon. It is not a registered company. Writing to the address at the foot of this page reaches a person, not a queue.",
       },
       {
         title: "What this site is",
         body: "Information about our engineering services, our training and our projects, plus forms for contacting us and joining a waiting list. Nothing here is engineering advice to build from without an engagement: the projects describe work done under conditions that were ours, not yours.",
+      },
+      {
+        title: "Machine packs are study packs",
+        body: "A machine pack holds drawings, 3D models and calculations of one machine. It is sold for study: to learn how the machine was designed, and to continue your own learning. Every buyer receives the same files. A pack is not a design made for you, not a finished machine, and not an approval to build. Have the design checked and tested before you build it or use it. The price and the conditions will be shown before you pay. Nothing here takes away a right the law gives you.",
       },
       {
         title: "What you send us",
@@ -2134,7 +2159,7 @@ const en = {
       },
       {
         title: "Not affiliated, and a word about names",
-        body: "SOLIDWORKS and CSWA are trademarks of Dassault Systèmes. 4TUNHub is not part of Dassault Systèmes, is not endorsed by them, and does not award their certifications.",
+        body: "SOLIDWORKS, CSWA and CSWP are trademarks of Dassault Systèmes; Ansys and LS-DYNA, of Ansys; AutoCAD, of Autodesk; MATLAB, of MathWorks; Formula SAE, of SAE International. Every other name belongs to its owner. 4TUNHub is not part of any of them, is not endorsed by them, and does not award their certifications. The companies and schools named on this site only say where someone worked, taught or studied.",
       },
       {
         title: "Other people's sites",

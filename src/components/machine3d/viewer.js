@@ -10,6 +10,8 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 const MAT = { rim:[0xc9cbce,1,.36,.04], black:[0x202226,0,.44,.035], satin:[0x161719,0,.30,.08], yellow:[0xf2b200,0,.34,.06,1], tyre:[0x1d1d1d,0,.82,.12], grip:[0x191919,0,.62,.1], rubber:[0x191919,0,.62,.1], vinyl:[0x1b1b1c,0,.46,.1], alu:[0xd9dadb,1,.27,.12], hub:[0xd6d7d8,1,.28,.1], cast:[0xb4b5b7,1,.46,.1], zinc:[0xc4c7ca,1,.32,.12], steel:[0xaaa8a4,1,.32,.12], spoke:[0xc9c7c3,1,.24,.06], chain:[0x77736d,1,.36,.14], knurl:[0xcfd0d1,1,.42,.2], beech:[0xd8cfc4,0,.62,.06,.08], glass:[0x050506,0,.06,.03], pblack:[0x1b1b1c,0,.36,.08], pwhite:[0xe6e5e0,0,.36,.05], pgrey:[0x7d7f82,0,.4,.05], orange:[0xf06a0c,0,.18,.03], pred:[0xc01c18,0,.3,.03], wred:[0xb81d18,0,.4,.03], wblack:[0x1a1a1b,0,.42,.05], pcbg:[0x1a4f92,0,.42,.05], pcbb:[0x202225,0,.42,.05], perf:[0xb98a4c,0,.5,.05], cell:[0x3f9b5b,0,.32,.03], nylon:[0xd8d5ca,0,.46,.05], tnylon:[0x2c7a3c,0,.36,.04], copper:[0xe0a088,1,.28,.1], gold:[0xe8c56a,1,.28,.1], frame:[0x7c7f82,1,.28,.05], clear:[0xe8f2f2,0,.06,.02],
   // beans machine
   navy:[0x1a3a6b,0,.36,.06,.8], blue:[0x1b1fb4,0,.34,.06,.8], sheet:[0x9a9c9e,1,.42,.12], shaft:[0xb9bbbd,1,.34,.1], dark:[0x2a2c2f,1,.5,.1], pulley:[0x3a3c40,1,.44,.1], belt:[0x161616,0,.7,.1], motor:[0x55616e,0,.45,.06], fanw:[0xe3e3df,0,.42,.05],
+  // wheelbarrow
+  teal:[0x94bcb5,0,.34,.06,.8],
   // helical gear reducer: our choice of paint, the design is not built
   rpaint:[0x4b6474,0,.42,.05,.25], rshaft:[0xc6c6c8,1,.28,.08], rgear:[0xb4b5b8,1,.32,.08], rring:[0xd2d2d5,1,.2,.05], rball:[0xe2e2e5,1,.1,.02], rspace:[0xa3a4a6,1,.36,.08], rclip:[0x33363b,.7,.4,.05], rkey:[0xc3b68c,1,.34,.06], rglass:[0xc4ceca,.2,.12,.03], rcut:[0x8d8c89,0,.56,.04], rcut2:[0x4d5259,0,.56,.04] };
 

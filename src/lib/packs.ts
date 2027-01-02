@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n/config";
+import { asset } from "@/lib/assets";
 
 /**
  * What can go in the cart. `price` is in CFA francs; while it is null the
@@ -10,18 +11,23 @@ export type Pack = { image: string; name: Record<Locale, string>; price: number 
 
 export const packs: Record<string, Pack> = {
   "beans-machine-pack": {
-    image: "/3d/beans-unwrapping-machine/front-sm.webp",
+    image: asset("/3d/beans-unwrapping-machine/front-sm.webp"),
     name: { en: "Beans machine, full pack", fr: "Machine à haricots, pack complet" },
     price: 99999,
   },
   "charger-machine-pack": {
-    image: "/3d/pedal-power-charger/front-sm.webp",
+    image: asset("/3d/pedal-power-charger/front-sm.webp"),
     name: { en: "Pedal-power charger, full pack", fr: "Chargeur à pédales, pack complet" },
     price: 99999,
   },
   "reducer-machine-pack": {
-    image: "/3d/helical-gear-reducer/front-sm.webp",
+    image: asset("/3d/helical-gear-reducer/front-sm.webp"),
     name: { en: "Coaxial gear reducer, full pack", fr: "Réducteur coaxial, pack complet" },
+    price: 99999,
+  },
+  "wheelbarrow-machine-pack": {
+    image: asset("/3d/motorised-wheelbarrow/front-sm.webp"),
+    name: { en: "Motorised wheelbarrow, full pack", fr: "Brouette motorisée, pack complet" },
     price: 99999,
   },
 };
@@ -44,14 +50,14 @@ export const cartWords = {
 /** The words of the cart page only, so that no other page carries them. */
 export const cartPageWords = {
   en: {
-    title: "Your cart", one: "1 pack", many: "{n} packs", holds: "Files to study it, change it and build it.",
+    title: "Your cart", one: "1 pack", many: "{n} packs", holds: "Files to study it and change it.",
     remove: "Remove", removed: "{x} removed.", undo: "Put it back",
     summary: "Summary", total: "Total", closed: "Payment is not open yet.", closedBody: "You cannot buy today. Your cart stays on this device.",
     tell: "Tell me when it opens", back: "Back to the catalog",
     empty: "Your cart is empty.", emptyBody: "Add a machine pack and you will find it here.", catalog: "See the catalog", packs: "Our machine packs",
   },
   fr: {
-    title: "Votre panier", one: "1 pack", many: "{n} packs", holds: "Les fichiers pour l'étudier, la modifier et la construire.",
+    title: "Votre panier", one: "1 pack", many: "{n} packs", holds: "Les fichiers pour l'étudier et la modifier.",
     remove: "Retirer", removed: "{x} : retiré.", undo: "Le remettre",
     summary: "Récapitulatif", total: "Total", closed: "Le paiement n'est pas encore ouvert.", closedBody: "Vous ne pouvez pas acheter aujourd'hui. Votre panier reste sur cet appareil.",
     tell: "Prévenez-moi à l'ouverture", back: "Retour au catalogue",

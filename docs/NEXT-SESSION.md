@@ -1,8 +1,49 @@
 # Next session: start here
 
-_Last updated 2026-12-28. State of the project: `docs/PROJECT-STATE.md`. Plan and decisions: `/blueprint`._
+_Last updated 2026-12-30. State of the project: `docs/PROJECT-STATE.md`. Plan and decisions: `/blueprint`._
 
-## The Academy, 2026-12-28 (on the preview branch, NOT live)
+**Everything below is LIVE since 2026-12-28**: PR #23 merged on the owner's word (`main` = 8688650),
+one deploy. Checked after it: 138 pages, 121 pictures and videos and 34 code files answer.
+Start new work from `origin/main`, on a new branch.
+
+**Next, in this order:** ten learners try the machine school; the owner looks at it on a real phone;
+fix what they find in one batch; then the ebook page, when the owner decides its content.
+
+## One branch for the next release (2026-12-30, NOT live)
+
+`claude/academy-launch-checklist-818bbb` now holds everything that waits: scaling, pictures from
+Cloudflare, Engineering Thinking on working parts, and the email card. Pull request 24 is inside it.
+Keep this branch name until the merge: the picture server builds from it. One merge, only on the
+owner's yes.
+
+- Scaling: `docs/scaling-and-security-plan.md`, "First results". Next: `node scripts/load-test.mjs`
+  on a quiet computer. `/waitlist` is prebuilt now.
+- Pictures and 3D on Cloudflare: `files.4tunhub.com` is up and checked, and the switch is on in
+  `netlify.toml`. After the merge, set Cloudflare's production branch to `main` before deleting this
+  branch (`docs/cloudflare-files.md`, step 3). Every new picture or model path goes through `asset()` (`src/lib/assets.ts`);
+  a test refuses one that does not.
+- Links: always `Link` from `@/components/ui/Link`, never `next/link` (lint refuses it). After the
+  release, tap through the live site on a phone and check that pages still open quickly.
+- Engineering Thinking: the new course page, all thirteen lessons on a working part (EN, FR), and the
+  email card on the main pages only. Rules: `docs/visual-experience.md`, "Engineering Thinking, the course".
+  The old lesson player (`LessonPlayer.tsx`) is gone; `LessonRunner.tsx` shows the full lessons.
+  Seen in the mockup, not built: "send to a friend", a bonus for coming back.
+- **The message on arrival** (owner, 2026-12-30): what we do with a visitor's information, before anything
+  else. No answer: the message stays. "I do not agree": reading and lessons stay open, every form is closed,
+  and the server refuses it too. The visit count is its own box, never ticked for the visitor. The answer
+  can be changed on the privacy page. Any change to what the message promises: raise `CONSENT_VERSION`
+  (`src/lib/consent.ts`), and everyone is asked again. A test script must set `4tun.consent` first.
+- **Accounts**: plan approved, `docs/accounts-plan.md`. Step 1 done: `src/lib/account/join.ts`. Next is step 2,
+  which needs the owner's Supabase account and a test project.
+- **Motorised wheelbarrow** (2027-01-02): project page, catalog page, pack line, 3D page and films (EN, FR)
+  show the new version. It is **not built or tested**; the photo is the machine of 2024. Three open points
+  (trolley hubs, engine rod, drive tyre) stay on both pages until they are solved. The engine is petrol and
+  not modified. The credits for the music and for the 3D models of others stay under the film and in the pack note.
+- Ten learners: messages and results table ready in `docs/learner-test.md`.
+- The page code is at 266.2 KB of 268 (the course page no longer downloads the table of every lesson picture; keep that table out of `draw.tsx` and `Picture.tsx`).
+- Keyboard only: all 13 lessons play to the end without a mouse, and a wrong choice keeps the place. The axe rules were run on 51 pages at two widths. Left: heading order and empty table corners in the full lessons, the lists of `/blueprint`.
+
+## The Academy, 2026-12-28 (live)
 
 - New Academy page, and the **machine school** at `/academy/learn`: 16 lessons, 8 proofs and a last
   challenge on the pedal-power charger, English and French. Rules: `docs/visual-experience.md`,
@@ -10,9 +51,10 @@ _Last updated 2026-12-28. State of the project: `docs/PROJECT-STATE.md`. Plan an
 - Code: `src/components/school/` (the player), `src/lib/school/` (lessons, French, saved record).
 - Out of the Academy for now, by the owner's choice: books, free places, SOLIDWORKS student offer.
   An ebook page will open later, outside the Academy, when its content is decided.
-- No learner has tried the lessons yet. Next: ten learners, then the merge on the owner's word.
+- No learner has tried the lessons yet.
+- To make lessons on another machine: the owner's `engineering-course-engine` skill, "machine school".
 
-## The beans machine of 2026, and the resources, 2026-12-28 (on the preview branch, NOT live)
+## The beans machine of 2026, and the resources, 2026-12-28 (live)
 
 - Project page, catalog page, 3D page, films (EN, FR): the 2026 redesign. It is **not built or
   tested**: captions say "3D model", and the photo is the machine of 2023. The warning about the
@@ -22,24 +64,23 @@ _Last updated 2026-12-28. State of the project: `docs/PROJECT-STATE.md`. Plan an
 - Home page: the Academy tile shows the machine school and leads to `/academy/learn` (owner, 2026-12-28).
 - Never in this repo: the pack, CAD files, readable drawings.
 
-## One preview for everything, 2026-12-26 (NOT live)
+## One preview for everything, 2026-12-26 (live 2026-12-28)
 
 Owner's request: all open previews merged into PR #23. It now carries the section redesign,
 PR #22 (privacy entry, CI pinning, JS limit 252 KB), the dependency updates of PR #21 and
 PR #11, the coaxial gear reducer pack in the catalog, and since 2026-12-28 the redesigned Academy
-and the beans machine of 2026. Merge PR #23 only: 11, 21 and 22 are inside it. Payment is closed and the site does not deliver pack files yet.
+and the beans machine of 2026. PRs 11, 21 and 22 are inside it. Payment is closed and the site does not deliver pack files yet.
 
-## Section redesign, 2026-12-24 (on the preview branch, NOT live)
+## Section redesign, 2026-12-24 (live 2026-12-28)
 
 Order set by the owner: Projects, home page, catalog, then About and the rest, Academy last.
-Branch: `claude/pedal-power-walkthrough-video-ad06df` (PR #23). `main` is untouched.
 
 Done, English and French:
 
 - **Machine page** on five projects: charger, reducer, beans machine, shredder, wheelbarrow.
   The race car and the train brakes keep their page. Missing renders have fixed places, held by
   older pictures and workshop photos; `scripts/machine-pictures/import.mjs` brings the final ones in.
-- **Catalog**: two large cards for the packs with a price, one wide card for the wheelbarrow,
+- **Catalog**: large cards for the packs with a price (the wheelbarrow is one since 2027-01-02),
   then the resources to come. Payment is still closed.
 - **Home page**: same layout; photographs lead to their projects; "Our resources, coming soon"
   after the catalog band.
@@ -50,15 +91,14 @@ Done, English and French:
 - **Cart page** at `/cart`, in place of the side panel, with an empty state. Payment still closed.
 - **Cart counter** in red. Rules for the three: `docs/visual-experience.md`,
   "The community page and the cart".
-- **About, founder and CAMRAIL pages**: machines first, the record folded, each case beside its
-  photo. Rules: "The About pages" in the same document.
+- **About and founder pages**: machines first, the record folded. Rules: "The About pages" in the same document.
 
 - **Project list**: one lead, then pairs, no filter. Rules: "The project list" in the same document.
 
 - **Services, Research, Contact, waitlist, Privacy, Terms, page not found and error page**: rules in
   the same document. The forms now keep the typed text when the send limit is reached.
 - Resources, Blog, Careers and Products stay hidden (owner, 2026-12-25). The SOLIDWORKS offer for
-  students in Resources moves to the Academy when that section is redesigned.
+  students left the site with the free places; its words are in `docs/parked/`.
 
 The Academy came last: see the top of this page.
 
@@ -66,7 +106,7 @@ The open questions for the owner are in his private notes, not here.
 
 ## Where things stand
 
-- **Live:** PR #19, merged 2026-12-22 with the owner's yes (`main` = 15502f5): catalog,
+- **Live:** PR #23 (2026-12-28, see the top). Before it, PR #19, merged 2026-12-22: catalog,
   beans machine page, adult-bicycle charger in 3D, rebuilt home page, reducer mentoring
   page, forms bot check. Cohort 0 and Cohort 1 are gone. Payment is closed.
   The contact form was tested on the live site and delivers; the waitlist form was not.
@@ -93,8 +133,9 @@ The open questions for the owner are in his private notes, not here.
   - The Resources page no longer loads `next/image`.
   - The two dark charger pictures are not used: the page has no dark place now.
   - Open: the four blurred drawing previews on the project page are the older ones.
-- Owner, 2026-12-22: all the GrabCAD designers agreed; no guard drawings; no lawyer review of
-  terms; no terms note on the catalog pages. SOLIDWORKS licence is commercial.
+- Owner, 2026-12-30: words, pictures and credits reviewed on the whole site. Only our own pictures;
+  other organisations by name, never by logo; every project says what is built and what is not;
+  models made by others are credited. The blueprint page opens with `npm run dev` only.
 - Also released with it: `/privacy` (EN, FR) lists `4tun.machine`; CI actions pinned and the
   Gitleaks download checked; client JS limit 252 KB (owner, 2026-12-22); dependency updates
   (React 19.3.1 and others).
@@ -116,4 +157,4 @@ Project facts confirmed by the owner on 2026-12-16 and corrected in EN and FR:
 - A project keeps its drawings private: add blurred files to `lockedPlans`
   in `src/lib/projects.ts`, and never put a readable sheet in `gallery`.
 - Never write account status, secrets or client files into this repo: it is public.
-- Never tested: Safari, Firefox, a screen reader, a real phone.
+- Never tested: Safari, Firefox, a real screen reader.

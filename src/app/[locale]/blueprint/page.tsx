@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import {
@@ -420,6 +421,8 @@ const components = [
 /* ============================================================ */
 
 export default function BlueprintPage() {
+  // Working notes: opened with `npm run dev`, never on the public site.
+  if (process.env.NODE_ENV === "production") notFound();
   const all = flattenTree();
   const counts = {
     active: all.filter((n) => n.status === "active").length,

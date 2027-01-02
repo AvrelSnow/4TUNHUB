@@ -87,6 +87,18 @@ export function Opening({
     );
   }
 
+  // No picture of our own: the words alone.
+  if (!src) {
+    return (
+      <section className="pb-14 pt-24 sm:pb-20 sm:pt-28">
+        <Container size="wide">
+          {back}
+          <div className="mt-6 max-w-4xl sm:mt-8">{words}</div>
+        </Container>
+      </section>
+    );
+  }
+
   const stage = shape.layout === "stage";
 
   return (

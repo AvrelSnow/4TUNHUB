@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LegalPage } from "@/components/LegalPage";
 import { ConsentControl } from "@/components/ConsentControl";
+import { ASSETS_URL } from "@/lib/assets";
 import { SITE_KEY } from "@/lib/bot-check";
 import { CONSENT_ANCHOR } from "@/lib/consent";
 import { isLocale } from "@/lib/i18n/config";
@@ -37,7 +38,7 @@ export default async function PrivacyPage({ params }: Params) {
   const t = dict.privacy;
   const s = t.storage;
   // Said only where it is true: the check is off until the host has its keys.
-  const sections = SITE_KEY ? t.sections.toSpliced(3, 0, t.botCheck) : t.sections;
+  const sections = t.sections.toSpliced(3, 0, ...(SITE_KEY ? [t.botCheck] : []), ...(ASSETS_URL ? [t.pictures] : []));
 
   return (
     <LegalPage
@@ -51,7 +52,7 @@ export default async function PrivacyPage({ params }: Params) {
             <h2 className="text-display-sm text-foreground">{s.title}</h2>
             <p className="mt-4 text-muted text-pretty">{s.intro}</p>
 
-            <div className="edge-fade mt-8 overflow-x-auto">
+            <div role="region" aria-label={s.title} tabIndex={0} className="edge-fade mt-8 overflow-x-auto">
               <table className="w-full min-w-xl border-collapse text-left text-sm">
                 <caption className="sr-only">{s.title}</caption>
                 <thead>

@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from "node:fs";
 import sitemap from "../src/app/sitemap.ts";
 import { FR, FRP } from "../src/lib/school/fr.ts";
 import { FOUR, KEYS, LESSONS, STAGES } from "../src/lib/school/lessons.ts";
-import { STEPS, answered, canReturn, dueToday, empty, keeper, readSchool } from "../src/lib/school/record.ts";
+import { STEPS, answered, canReturn, dueToday, empty, keeper, readSchool, stamp } from "../src/lib/school/record.ts";
 import en from "../src/lib/i18n/dictionaries/en.ts";
 import fr from "../src/lib/i18n/dictionaries/fr.ts";
 
@@ -88,6 +88,19 @@ test("a damaged record never breaks a lesson", () => {
   assert.equal(s.four.end, undefined, "an unfinished challenge is not a finished one");
 });
 
+test("each change carries its time, and damaged times are dropped", () => {
+  const [t1, t2, t3] = ["2027-01-02T08:00:00.000Z", "2027-01-03T08:00:00.000Z", "2027-01-04T08:00:00.000Z"];
+  const first = { ...empty(), said: { need: "ten watts" }, due: [{ l: "teeth", i: 0, on: "2027-01-03", box: 0 }] };
+  const a = stamp(empty(), first, t1);
+  assert.deepEqual(a.when, { "said:need": t1, "due:teeth:0": t1 });
+  assert.deepEqual(stamp(a, structuredClone(a), t2).when, a.when, "nothing changed, no new time");
+  const learnt = stamp(a, { ...a, due: [], name: "Ada" }, t3);
+  assert.deepEqual(learnt.when, { "said:need": t1, "due:teeth:0": t3, name: t3 }, "a question learnt for good leaves its time");
+  assert.deepEqual(readSchool(JSON.parse(JSON.stringify(learnt))), learnt);
+  const bad = { "said:need": "yesterday", "said:nobody": t1, "due:teeth:99": t1, "due:teeth:0:1": t1, constructor: t1, "due:teeth:0": t1 };
+  assert.deepEqual(readSchool({ when: bad }).when, { "due:teeth:0": t1 });
+});
+
 test("a lesson left in the middle opens at the same question", () => {
   const at = { l: "teeth", i: 1, q: LESSONS.teeth.q.map((_, i) => [i, 0]), first: 1, back: ["teeth:0"] };
   assert.deepEqual(readSchool({ at }).at, at);
@@ -113,14 +126,17 @@ test("a question comes back later each time, and sooner after a miss", () => {
 test("a saved copy carries the school, and an old copy leaves it alone", () => {
   const mine = { ...empty(), name: "Ada", done: 5, days: ["2026-12-27"], notes: ["need"], said: { need: "<b>ten watts</b>" } };
   saveSchool(mine);
+  const kept = readSaved();
+  assert.deepEqual({ ...kept, when: {} }, mine);
+  assert.deepEqual(Object.keys(kept.when).sort(), ["name", "said:need"], "what changed has its time");
   const text = backupText();
   forgetSchool();
   assert.equal(readSaved().done, 0);
   assert.ok(!("4tun.school" in JSON.parse(backupText())));
   restore(parseBackup(text));
-  assert.deepEqual(readSaved(), mine);
+  assert.deepEqual(readSaved(), kept);
   restore(parseBackup(JSON.stringify({ format: "4tunhub-engineering-thinking", version: 1 })));
-  assert.deepEqual(readSaved(), mine);
+  assert.deepEqual(readSaved(), kept);
 });
 
 test("the school is public and listed in the privacy note; the books and free places are not in the Academy", () => {

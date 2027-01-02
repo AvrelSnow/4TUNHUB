@@ -15,6 +15,17 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  // Next's link downloads every page it shows; ours waits for the visitor.
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/components/ui/Link.tsx"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { paths: [{ name: "next/link", importNames: ["default"], message: 'Use { Link } from "@/components/ui/Link".' }] },
+      ],
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

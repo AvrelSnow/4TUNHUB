@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { useEffect, useId } from "react";
+import { FormClosed, useFormsClosed } from "@/components/Agreement";
 import { BotCheck } from "@/components/BotCheck";
 import { SubmitButton, Tick, useFormAnswer } from "@/components/ui/FormParts";
 import { markJoined } from "@/components/joined-store";
@@ -37,8 +38,8 @@ export function EmailCapture({
   privacyHref: string;
   /** /waitlist, for someone who wants the other tracks too. */
   moreHref?: string;
-  /** `footer` is the small type on the grey band. */
-  tone?: "band" | "footer";
+  /** `dark` is the KeepPosted card: field and button share one capsule. */
+  tone?: "band" | "dark";
   className?: string;
 }) {
   const [state, formAction, pending, form] = useFormAnswer(submitWaitlist, initialWaitlistState, waitlistLost);
@@ -49,9 +50,14 @@ export function EmailCapture({
     if (done) markJoined();
   }, [done]);
 
+  const closed = useFormsClosed();
   const f = t.inline;
   const id = useId();
-  const footer = tone === "footer";
+  const dark = tone === "dark";
+  const link = cn(
+    "underline decoration-brand-500 decoration-2 underline-offset-4 transition-colors",
+    dark ? "text-white hover:decoration-white" : "text-accent hover:decoration-foreground",
+  );
   const fieldError = state.fieldErrors?.email ? t.form.errors[state.fieldErrors.email] : undefined;
   const formError = state.formError ? t.form.errors[state.formError] : undefined;
   const lost = state.formError && state.formError !== "rateLimited";
@@ -61,8 +67,8 @@ export function EmailCapture({
       <p
         role="status"
         className={cn(
-          "flex items-center gap-2.5 font-medium text-foreground",
-          footer ? "text-sm" : "text-base",
+          "flex items-center gap-2.5 text-base font-medium",
+          dark ? "text-white" : "text-foreground",
           className,
         )}
       >
@@ -72,16 +78,29 @@ export function EmailCapture({
     );
   }
 
+  if (closed) {
+    return (
+      <div className={cn("w-full", className)}>
+        <FormClosed t={t.form.closed} dark={dark} />
+      </div>
+    );
+  }
+
   return (
     <form ref={form} action={formAction} noValidate className={cn("w-full", className)}>
       {/* The track is the consent. It is fixed here and stated in the copy
           this block renders under; it is never taken from the URL. */}
       <input type="hidden" name="tracks" value={track} />
 
-      <label htmlFor={id} className="mb-2 block text-sm font-medium text-foreground">
+      <label htmlFor={id} className={cn("mb-2 block text-sm font-medium", dark ? "text-white" : "text-foreground")}>
         {f.label}
       </label>
-      <div className={cn("flex flex-col gap-3 sm:flex-row", footer ? "sm:max-w-md" : "sm:max-w-xl")}>
+      <div className={cn(
+          "flex flex-col gap-3 sm:flex-row",
+          dark
+            ? "sm:gap-1 sm:rounded-full sm:bg-white sm:p-1.5 sm:transition-shadow sm:focus-within:ring-4 sm:focus-within:ring-brand-500/60"
+            : "sm:max-w-xl",
+        )}>
         <input
           id={id}
           name="email"
@@ -95,18 +114,18 @@ export function EmailCapture({
           aria-invalid={fieldError ? true : undefined}
           aria-describedby={fieldError || formError ? `${id}-error` : undefined}
           className={cn(
-            "w-full min-w-0 rounded-full border border-field bg-surface-2 px-5 sm:flex-1 text-foreground placeholder:text-muted",
-            "transition-[border-color,box-shadow] duration-200 hover:border-muted",
-            "focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15",
-            "aria-[invalid=true]:border-danger",
-            footer ? "h-11 text-sm" : "h-12 text-base",
+            "h-12 w-full min-w-0 rounded-full border bg-surface-2 px-5 text-base sm:flex-1 text-foreground placeholder:text-muted",
+            "transition-[border-color,box-shadow] duration-200 focus:outline-none",
+            dark
+              ? "border-transparent max-sm:focus:ring-4 max-sm:focus:ring-brand-500/60"
+              : "border-field hover:border-muted focus:border-accent focus:ring-4 focus:ring-accent/15 aria-[invalid=true]:border-danger",
           )}
         />
         <SubmitButton
           pending={pending}
           label={f.submit}
           busy={f.submitting}
-          size={footer ? "md" : "lg"}
+          size="lg"
           className="shrink-0"
         />
       </div>
@@ -122,12 +141,12 @@ export function EmailCapture({
       <BotCheck action="waitlist" answer={state} />
 
       {(fieldError || formError) && (
-        <p id={`${id}-error`} role="alert" className="mt-3 text-sm font-medium text-danger">
+        <p id={`${id}-error`} role="alert" className={cn("mt-3 text-sm font-medium", dark ? "text-brand-300" : "text-danger")}>
           {fieldError ?? formError}{" "}
           {lost && (
             <a
               href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("[Waitlist] Sign me up")}`}
-              className="font-medium text-accent underline decoration-brand-500 decoration-2 underline-offset-4"
+              className={cn("font-medium", link)}
             >
               {t.form.emailInstead}
             </a>
@@ -135,15 +154,15 @@ export function EmailCapture({
         </p>
       )}
 
-      <p className={cn("text-2xs leading-5 text-muted", footer ? "mt-3" : "mt-4")}>
+      <p className={cn("mt-4 text-2xs leading-5", dark ? "text-white/75" : "text-muted")}>
         {f.promise}{" "}
-        <Link href={privacyHref} className="text-accent underline decoration-brand-500 decoration-2 underline-offset-4 transition-colors hover:decoration-foreground">
+        <Link href={privacyHref} className={link}>
           {f.privacy}
         </Link>
         {moreHref && (
           <>
             {" · "}
-            <Link href={moreHref} className="text-accent underline decoration-brand-500 decoration-2 underline-offset-4 transition-colors hover:decoration-foreground">
+            <Link href={moreHref} className={link}>
               {f.more}
             </Link>
           </>

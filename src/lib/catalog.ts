@@ -1,8 +1,8 @@
 import type { Locale } from "@/lib/i18n/config";
 import { machines3d } from "@/lib/machines-3d";
-import { projectDetailPath } from "@/lib/projects";
 import chargerExplode from "../components/machine3d/charger-explode.json" with { type: "json" };
 import reducer from "../components/machine3d/reducer.json" with { type: "json" };
+import { asset } from "@/lib/assets";
 
 /**
  * The catalog (owner, 2026-12-16): our machines as packs of files, and our own
@@ -45,9 +45,10 @@ export type Product = {
   pictures: string[];
 };
 
-const BEANS = "/3d/beans-unwrapping-machine";
-const CHARGER = "/3d/pedal-power-charger";
-const REDUCER = "/3d/helical-gear-reducer";
+const BEANS = asset("/3d/beans-unwrapping-machine");
+const CHARGER = asset("/3d/pedal-power-charger");
+const REDUCER = asset("/3d/helical-gear-reducer");
+const BARROW = asset("/3d/motorised-wheelbarrow");
 
 /** Items with a page of their own, by slug. */
 export const products: Record<string, Product> = {
@@ -77,7 +78,7 @@ export const products: Record<string, Product> = {
       },
       view: { at: [0, 0, 0], scale: 0.62, half: [0.72, 0.61], grow: [0.42, 0.36], look: [0.44, 0.44], side: -2.1, tilt: 1.28, key: [-2.9, 4.4, -0.9] },
     },
-    film: { src: `${BEANS}/turn.mp4`, poster: `${BEANS}/turn.webp` },
+    film: { src: "/3d/beans-unwrapping-machine/turn.mp4", poster: `${BEANS}/turn.webp` },
     pictures: [`${BEANS}/cover-open.webp`, `${BEANS}/parts.webp`, `${BEANS}/drive.webp`, `${BEANS}/outlet.webp`],
   },
   "pedal-power-charger": {
@@ -92,7 +93,7 @@ export const products: Record<string, Product> = {
       explode: chargerExplode as unknown as Explode,
       view: { at: [-0.704, 0.014, -0.176], scale: 0.704, half: [1.02, 0.7], grow: [0.2, 0.2], look: [0.4, 0.1], side: -0.62, tilt: 1.28, key: [-2.6, 3.6, 2.4] },
     },
-    pictures: ["exploded", "station", "drive", "electronics"].map((n) => `/images/projects/charger-white-${n}.webp`),
+    pictures: ["exploded", "station", "drive", "electronics"].map((n) => asset(`/images/projects/charger-white-${n}.webp`)),
   },
   "helical-gear-reducer": {
     sku: "reducer-machine-pack",
@@ -107,7 +108,34 @@ export const products: Record<string, Product> = {
       motion: reducer.motion,
       view: { at: [-0.13, 0.472, 0], scale: 1.9, half: [0.7, 0.72], grow: [0.85, 0.3], look: [0.42, 0], side: -2.5, tilt: 1.15, inside: [3.3, 0.95], key: [-2.6, 3.6, -2.4], time: [8, 6], slide: [0, 0.75] },
     },
-    pictures: [12, 13, 14, 15].map((n) => `/images/projects/reducer-${n}.webp`),
+    pictures: [12, 13, 14, 15].map((n) => asset(`/images/projects/reducer-${n}.webp`)),
+  },
+  "motorised-wheelbarrow": {
+    sku: "wheelbarrow-machine-pack",
+    project: "motorised-wheelbarrow",
+    newDesign: true,
+    model: {
+      glb: `${BARROW}/model.bin`,
+      megabytes: 2.3,
+      poster: `${BARROW}/front.webp`,
+      // The machine is lifted off its engine, then opens: the moves of the exploded picture.
+      explode: {
+        tray: { path: [[0, 0.55, [0, 0.56, 0]], [0.35, 1, [0, 0.5, 0]]] },
+        frame_top: { path: [[0.1, 0.6, [0, 0.27, 0]], [0.35, 1, [0, 0.5, 0]]] },
+        guard: { path: [[0.15, 0.6, [-0.3, 0, 0]], [0.35, 1, [0, 0.5, 0]]] },
+        platform: { path: [[0.2, 0.7, [0.36, 0, 0]], [0.35, 1, [0, 0.5, 0]]] },
+        wheel_left: { path: [[0.2, 0.85, [0.36, 0, 0.16]], [0.35, 1, [0, 0.5, 0]]] },
+        wheel_right: { path: [[0.2, 0.85, [0.36, 0, -0.16]], [0.35, 1, [0, 0.5, 0]]] },
+        nut_left: { path: [[0.2, 0.85, [0.36, 0, 0.25]], [0.35, 1, [0, 0.5, 0]]] },
+        nut_right: { path: [[0.2, 0.85, [0.36, 0, -0.25]], [0.35, 1, [0, 0.5, 0]]] },
+        pins: { path: [[0.05, 0.35, [0, 0, -0.17]], [0.35, 1, [0, 0.5, 0]]] },
+        pins2: { path: [[0.05, 0.35, [0, 0, 0.06]], [0.35, 1, [0, 0.5, 0]]] },
+        frame_low: { path: [[0.35, 1, [0, 0.5, 0]]] },
+        engine: { path: [[0, 0.35, [0.055, 0, 0]]] },
+      },
+      view: { at: [0, 0, 0], scale: 0.7, half: [0.76, 0.43], grow: [0.18, 0.28], look: [0.34, 0.29], side: -0.87, tilt: 1.2, key: [-2.6, 3.6, 2.4] },
+    },
+    pictures: ["exploded", "problem", "approach", "whole"].map((n) => asset(`/images/projects/wheelbarrow-white-${n}.webp`)),
   },
 };
 
@@ -132,7 +160,7 @@ export const machines: { project: string; image: string; open?: string; square?:
   {
     project: "pedal-power-charger",
     image: `${CHARGER}/front.webp`,
-    open: "/images/projects/charger-white-exploded.webp",
+    open: asset("/images/projects/charger-white-exploded.webp"),
     square: true,
     holds: [0, 1, 2],
     product: "pedal-power-charger",
@@ -141,12 +169,20 @@ export const machines: { project: string; image: string; open?: string; square?:
   {
     project: "helical-gear-reducer",
     image: `${REDUCER}/front.webp`,
-    open: "/images/projects/reducer-12.webp",
+    open: asset("/images/projects/reducer-12.webp"),
     holds: [0, 1, 3],
     product: "helical-gear-reducer",
     href: productPath("helical-gear-reducer"),
   },
-  { project: "motorised-wheelbarrow", image: "/images/projects/wheelbarrow-5.webp", href: projectDetailPath("motorised-wheelbarrow") },
+  {
+    project: "motorised-wheelbarrow",
+    image: `${BARROW}/front.webp`,
+    open: asset("/images/projects/wheelbarrow-white-exploded.webp"),
+    square: true,
+    holds: [0, 1, 2],
+    product: "motorised-wheelbarrow",
+    href: productPath("motorised-wheelbarrow"),
+  },
 ];
 
 /** The parts a visitor can point at in the 3D model. */

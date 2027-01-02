@@ -8,6 +8,7 @@ import { projectDetailPath } from "@/lib/projects";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
+import { asset } from "@/lib/assets";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -81,7 +82,7 @@ export default async function ServicesPage({ params }: Params) {
               return (
                 <li key={key}>
                   <Media
-                    src={`/images/${photo}.webp`}
+                    src={asset(`/images/${photo}.webp`)}
                     alt=""
                     responsive
                     sizes="(min-width: 1024px) 260px, (min-width: 640px) 50vw, 100vw"

@@ -19,9 +19,13 @@ test("every picture on the list belongs to a real project, shown once, in both s
   }
 });
 
-test("a project without a picture of its own closes the page as text", () => {
+test("a project without a picture of its own closes the page as text, and has none to show", () => {
   const left = projects.filter((p) => !shown.some((s) => s.slug === p.slug)).map((p) => p.slug);
   assert.deepEqual(left, ["fsae-race-car"]);
+  for (const slug of left) {
+    const p = projects.find((x) => x.slug === slug);
+    assert.ok(!p.image && !p.gallery && !p.opening.shot && p.story.every((b) => !("shot" in b)), slug);
+  }
 });
 
 test("each project has a short name and says how far it got, in both languages", () => {

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { usePathname } from "next/navigation";
 import { locales, localeName, type Locale } from "@/lib/i18n/config";
 import { stripLocale } from "@/lib/i18n/routing";

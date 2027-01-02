@@ -14,6 +14,7 @@
 import type { Locale } from "@/lib/i18n/config";
 import { pictureSizes } from "@/lib/project-pictures";
 import machinePoints from "./machine-points.json" with { type: "json" };
+import { asset } from "@/lib/assets";
 
 export type ProjectCategory =
   | "simulation"
@@ -92,15 +93,13 @@ export type Project = {
   /** Display year. */
   year: string;
   tools: string[];
-  /** Real photo/render (public/images/projects/…). Absent → generative visual. */
+  /** Our own photo or render (public/images/projects/…). Absent: the page is words only. */
   image?: string;
   /** Extra real documentation shots; captions live in the dictionary. */
   gallery?: string[];
   opening: Opening;
   story: StoryBlock[];
   machine?: Machine;
-  /** True when `image` illustrates the subject but isn't the engineer's own output. */
-  imageIllustrative?: boolean;
   /** Self-hosted animation (public/videos/…), one file per language when it has
       text on screen, and the still shown before it plays. */
   video?: { src: string | Record<Locale, string>; poster: string };
@@ -119,7 +118,7 @@ export const projectCategories: ProjectCategory[] = [
   "user-centered",
 ];
 
-const IMG = "/images/projects";
+const IMG = asset("/images/projects");
 
 /**
  * One page per project, inside the Projects section. Until 2026-12-14 they
@@ -167,33 +166,31 @@ const wheelbarrow = studio("wheelbarrow-white");
 
 export const projects: Project[] = [
   {
+    /** In progress, and words only: no picture until there is one of our own model. */
     slug: "fsae-race-car",
-    category: "simulation",
-    year: "2025",
-    tools: ["SolidWorks", "FEA", "CFD"],
-    image: `${IMG}/fsae-hero.webp`,
-    /** The photo illustrates the vehicle class; the real work is CAD + FEA/CFD. */
-    imageIllustrative: true,
+    category: "mechanical",
+    year: "2026",
+    tools: ["SolidWorks"],
+    onPaper: true,
     opening: { layout: "cover" },
     story: [
       { kind: "chapter", part: "problem", layout: "statement" },
       { kind: "chapter", part: "approach", layout: "statement" },
       { kind: "chapter", part: "results", layout: "statement" },
     ],
-    featured: true,
   },
   {
     slug: "banana-pseudostem-shredder",
     category: "sustainability",
     year: "2025",
     tools: ["SolidWorks", "Mechanical sizing", "Lab testing"],
-    image: `${IMG}/banana-hero.webp`,
+    image: `${IMG}/shredder-photo.webp`,
     /** Sheets 1 and 7 to 14 were readable drawings: now offered on request. */
     gallery: [2, 3, 4, 5, 6].map((n) => `${IMG}/banana-${n}.webp`),
     lockedPlans: Array.from({ length: 4 }, (_, i) => `${IMG}/banana-plan-${i + 1}.webp`),
     /**
-     * Workshop photos stand in for the renders. shredder-photo is banana-hero
-     * with the names on the banner blurred.
+     * Workshop photos stand in for the renders. In shredder-photo, the names on
+     * the banner are blurred: the readable photo is never served.
      */
     video: shredder.film(),
     opening: shredder.opening({ layout: "cover", shot: "shredder-photo" }),
@@ -222,7 +219,7 @@ export const projects: Project[] = [
   },
   {
     slug: "locomotive-braking-analysis",
-    category: "simulation",
+    category: "mechanical",
     year: "2023",
     tools: ["Reverse engineering", "2D/3D drawings", "MIG-MAG welding"],
     image: `${IMG}/braking-hero.webp`,
@@ -240,12 +237,16 @@ export const projects: Project[] = [
     slug: "motorised-wheelbarrow",
     category: "mechanical",
     year: "2024",
-    tools: ["Hands-on fabrication", "Welding", "Ergonomic design"],
+    tools: ["Hands-on fabrication", "Welding", "SolidWorks", "AutoCAD", "Blender"],
     image: `${IMG}/wheelbarrow-hero.webp`,
     /** Sheets 1 to 3 were readable drawings: now offered on request. */
     gallery: [4, 5, 6, 7, 8].map((n) => `${IMG}/wheelbarrow-${n}.webp`),
     lockedPlans: Array.from({ length: 3 }, (_, i) => `${IMG}/wheelbarrow-plan-${i + 1}.webp`),
-    /** Two small renders of the 3D model and a workshop photo stand in for the studio renders. */
+    /**
+     * Two machines, never mixed. wheelbarrow-white-*: the new version, a 3D
+     * model, not built. wheelbarrow-hero: the photo of the machine built in
+     * 2024, beside the result. wheelbarrow-4 to 8: the first 3D model, made after the build.
+     */
     video: wheelbarrow.film(),
     opening: wheelbarrow.opening({ layout: "cover", shot: "wheelbarrow-5", rendered: true }),
     story: [
@@ -264,8 +265,9 @@ export const projects: Project[] = [
           { at: [90, 50], label: [106, 70] },
         ],
       }),
-      steps: ["yes", "no", "yes", "yes", "yes"],
+      steps: ["yes", "part", "yes", "part", "no"],
       docs: ["wheelbarrow-4", "wheelbarrow-8", "wheelbarrow-7"],
+      product: "motorised-wheelbarrow",
       next: "pedal-power-charger",
     },
   },

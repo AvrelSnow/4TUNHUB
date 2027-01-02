@@ -19,6 +19,7 @@
 import type { Purchasable } from "@/lib/commerce";
 import type { Locale } from "@/lib/i18n/config";
 import type { ShelfLang, ShelfSubject } from "@/lib/shelf-filters";
+import { asset } from "@/lib/assets";
 
 export const SHELF_PATH = "/academy/library";
 
@@ -33,7 +34,11 @@ export type ShelfItem = {
   hook: Record<Locale, string>;
   /** What is inside, and how hard it is. */
   about: Record<Locale, string>;
-  /** Under /public/images/covers (the CSP allows no image from elsewhere), with its size so its place is kept. */
+  /**
+   * Under /public/images/covers (the CSP allows no image from elsewhere), with its size so its place is kept.
+   * The files left the site on 2026-12-30, because this page is closed: a cover belongs to its author or
+   * publisher, so each one needs a yes, or a free licence, before the page opens again.
+   */
   cover: { src: string; width: number; height: number };
   /** Set only for something 4TUNHub sells. */
   product?: Purchasable;
@@ -47,7 +52,7 @@ export const shelfItems: ShelfItem[] = [
     subject: "mechanical",
     lang: "en",
     url: "https://engineeringstatics.org/",
-    cover: { src: "/images/covers/engineering-statics.webp", width: 420, height: 529 },
+    cover: { src: asset("/images/covers/engineering-statics.webp"), width: 420, height: 529 },
     hook: {
       en: "For you if free-body diagrams still feel like guesswork.",
       fr: "Pour vous si les schémas du corps isolé ressemblent encore à de la devinette.",
@@ -63,7 +68,7 @@ export const shelfItems: ShelfItem[] = [
     subject: "mechanical",
     lang: "en",
     url: "https://pressbooks.bccampus.ca/thermo1/",
-    cover: { src: "/images/covers/thermodynamics.webp", width: 228, height: 336 },
+    cover: { src: asset("/images/covers/thermodynamics.webp"), width: 228, height: 336 },
     hook: {
       en: "For you if you want to understand engines, turbines and refrigerators.",
       fr: "Pour vous si vous voulez comprendre les moteurs, les turbines et les réfrigérateurs.",
@@ -79,7 +84,7 @@ export const shelfItems: ShelfItem[] = [
     subject: "programming",
     lang: "en",
     url: "https://greenteapress.com/wp/think-python-3rd-edition/",
-    cover: { src: "/images/covers/think-python.webp", width: 420, height: 551 },
+    cover: { src: asset("/images/covers/think-python.webp"), width: 420, height: 551 },
     hook: {
       en: "For you if you have never written a line of code.",
       fr: "Pour vous si vous n'avez jamais écrit une ligne de code.",
@@ -95,7 +100,7 @@ export const shelfItems: ShelfItem[] = [
     subject: "programming",
     lang: "fr",
     url: "https://inforef.be/swi/python.htm",
-    cover: { src: "/images/covers/python-swinnen.webp", width: 413, height: 584 },
+    cover: { src: asset("/images/covers/python-swinnen.webp"), width: 413, height: 584 },
     hook: {
       en: "For you if you want to learn programming in French.",
       fr: "Pour vous si vous voulez apprendre à programmer, en français.",
@@ -111,7 +116,7 @@ export const shelfItems: ShelfItem[] = [
     subject: "maths",
     lang: "en",
     url: "https://openstax.org/details/books/university-physics-volume-1",
-    cover: { src: "/images/covers/physics-1.webp", width: 336, height: 336 },
+    cover: { src: asset("/images/covers/physics-1.webp"), width: 336, height: 336 },
     hook: {
       en: "For you if you want to understand why things move before you simulate them.",
       fr: "Pour vous si vous voulez comprendre le mouvement avant de le simuler.",
@@ -127,7 +132,7 @@ export const shelfItems: ShelfItem[] = [
     subject: "maths",
     lang: "en",
     url: "https://openstax.org/details/books/calculus-volume-1",
-    cover: { src: "/images/covers/calculus-1.webp", width: 336, height: 336 },
+    cover: { src: asset("/images/covers/calculus-1.webp"), width: 336, height: 336 },
     hook: {
       en: "For you if the derivatives in your engineering courses slow you down.",
       fr: "Pour vous si les dérivées vous ralentissent dans vos cours d'ingénierie.",
@@ -143,7 +148,7 @@ export const shelfItems: ShelfItem[] = [
     subject: "electronics",
     lang: "en",
     url: "https://www.ibiblio.org/kuphaldt/electricCircuits/",
-    cover: { src: "/images/covers/electric-circuits.webp", width: 420, height: 280 },
+    cover: { src: asset("/images/covers/electric-circuits.webp"), width: 420, height: 280 },
     hook: {
       en: "For you if you want to start electronics from zero.",
       fr: "Pour vous si vous voulez commencer l'électronique à zéro.",
@@ -159,7 +164,7 @@ export const shelfItems: ShelfItem[] = [
     subject: "design",
     lang: "fr",
     url: "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/techniques/3787/3787-tolerancement-gps.pdf",
-    cover: { src: "/images/covers/iso-gps.webp", width: 420, height: 594 },
+    cover: { src: asset("/images/covers/iso-gps.webp"), width: 420, height: 594 },
     hook: {
       en: "For you if a drawing's tolerance frames look like a secret code.",
       fr: "Pour vous si les cadres de tolérance d'un plan ressemblent à un code secret.",
@@ -175,7 +180,7 @@ export const shelfItems: ShelfItem[] = [
     subject: "mechanical",
     lang: "fr",
     url: "https://pro.univ-lille.fr/fileadmin/user_upload/pages_pros/michael_baudoin/Cours_compressed.pdf",
-    cover: { src: "/images/covers/mecanique-lille.webp", width: 420, height: 594 },
+    cover: { src: asset("/images/covers/mecanique-lille.webp"), width: 420, height: 594 },
     hook: {
       en: "For you if you need statics and dynamics in French, in one place.",
       fr: "Pour vous si vous cherchez la statique et la dynamique au même endroit.",
@@ -191,7 +196,7 @@ export const shelfItems: ShelfItem[] = [
     subject: "electronics",
     lang: "fr",
     url: "https://ilm-perso.univ-lyon1.fr/~cadessi/Doc/CM_Elec_Analog.pdf",
-    cover: { src: "/images/covers/electronique-lyon.webp", width: 420, height: 297 },
+    cover: { src: asset("/images/covers/electronique-lyon.webp"), width: 420, height: 297 },
     hook: {
       en: "For you if you want a short French course on analogue electronics.",
       fr: "Pour vous si vous voulez un cours d'analogique court et en français.",
@@ -207,7 +212,7 @@ export const shelfItems: ShelfItem[] = [
     subject: "mechanical",
     lang: "fr",
     url: "https://www.unilim.fr/pages_perso/damien.andre/cours/meca/poly.pdf",
-    cover: { src: "/images/covers/rdm-limoges.webp", width: 420, height: 594 },
+    cover: { src: asset("/images/covers/rdm-limoges.webp"), width: 420, height: 594 },
     hook: {
       en: "For you if you want to know how a material behaves before you load it.",
       fr: "Pour vous si vous voulez savoir comment un matériau se comporte avant de le charger.",

@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import { analyticsConfig } from "./src/lib/analytics";
+import { ASSETS_URL } from "./src/lib/assets";
 import { BOT_CHECK_ORIGIN, SITE_KEY } from "./src/lib/bot-check";
 
 const isProd = process.env.NODE_ENV === "production";
@@ -27,6 +28,13 @@ const botCheck = SITE_KEY ? ` ${BOT_CHECK_ORIGIN}` : "";
 const analyticsOrigin = analytics ? ` ${analytics.origin}` : "";
 // Where the script posts its hits; for some providers not where it loads from.
 const analyticsEndpoint = analytics ? ` ${analytics.endpoint}` : "";
+
+// Pictures and 3D models, when they are served from their own address. A
+// mistyped address would break every picture, so it stops the build instead.
+if (ASSETS_URL && (!URL.canParse(ASSETS_URL) || new URL(ASSETS_URL).origin !== ASSETS_URL)) {
+  throw new Error(`NEXT_PUBLIC_ASSETS_URL must look like https://files.example.com, not "${ASSETS_URL}"`);
+}
+const assetsOrigin = ASSETS_URL ? ` ${ASSETS_URL}` : "";
 
 /**
  * `wasm` adds 'wasm-unsafe-eval' for the 3D pages alone: the model's
@@ -57,9 +65,9 @@ const securityHeaders = (wasm = false) => [
             "default-src 'self'",
             `script-src 'self' 'unsafe-inline'${wasm ? " 'wasm-unsafe-eval'" : ""}${analyticsOrigin}${botCheck}`,
             "style-src 'self' 'unsafe-inline'",
-            "img-src 'self' data:",
+            `img-src 'self' data:${assetsOrigin}`,
             "font-src 'self'",
-            `connect-src 'self'${analyticsEndpoint}`,
+            `connect-src 'self'${analyticsEndpoint}${assetsOrigin}`,
             // The LS-DYNA library's player, loaded only when someone presses
             // play (src/components/VideoPlayer.tsx), from YouTube's
             // no-cookie domain.
@@ -89,6 +97,8 @@ const nextConfig: NextConfig = {
       { source: "/academy/ls-dyna/:path*", destination: "/academy/youtube/:path*", permanent: true },
       { source: "/:locale(en|fr)/academy/ls-dyna", destination: "/:locale/academy/youtube", permanent: true },
       { source: "/:locale(en|fr)/academy/ls-dyna/:path*", destination: "/:locale/academy/youtube/:path*", permanent: true },
+      // The CVs are down since 2026-12-30, until new ones are ready.
+      { source: "/resume/:file*", destination: "/about/founder", permanent: false },
       // Cohort 0 left the site on 2026-12-16. Temporary, so the address can be
       // used again if a new bootcamp opens.
       { source: "/academy/cohort-0/:path*", destination: "/academy", permanent: false },

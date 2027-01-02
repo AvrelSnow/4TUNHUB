@@ -1,6 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { EmailCapture } from "@/components/EmailCapture";
+import { EmailCapture } from "@/components/EmailCaptureShared";
 import { UntilJoined } from "@/components/UntilJoined";
 import type { TrackValue } from "@/lib/waitlist";
 import { cn } from "@/lib/cn";

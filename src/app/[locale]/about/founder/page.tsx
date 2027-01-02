@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { ArrowLink, Chevron } from "@/components/ui/ArrowLink";
@@ -17,6 +17,7 @@ import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
 import { SITE_URL, OG_IMAGE } from "@/lib/site";
+import { asset } from "@/lib/assets";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -114,10 +115,12 @@ export default async function FounderPage({ params }: Params) {
                 <Button as="a" href={localizeHref(locale, "/contact")} size="lg">
                   {t.contactCta}
                 </Button>
-                <ResumeMenu
-                  label={t.resumeCta}
-                  items={founder.resumes.map((r) => ({ key: r.key, label: r.label[locale], href: r.href, external: r.external }))}
-                />
+                {founder.resumes.length > 0 && (
+                  <ResumeMenu
+                    label={t.resumeCta}
+                    items={founder.resumes.map((r) => ({ key: r.key, label: r.label[locale], href: r.href, external: r.external }))}
+                  />
+                )}
               </div>
             </div>
             <Media
@@ -155,7 +158,7 @@ export default async function FounderPage({ params }: Params) {
               </span>
             </div>
             <Media
-              src="/images/camrail/portrait.webp"
+              src={asset("/images/camrail/portrait.webp")}
               alt=""
               zoom
               responsive

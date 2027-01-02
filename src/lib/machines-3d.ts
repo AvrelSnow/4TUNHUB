@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n/config";
+import { asset } from "@/lib/assets";
 
 /** Machines with an interactive 3D model, by project slug. */
 type Machine3D = {
@@ -15,9 +16,10 @@ type Machine3D = {
   names: Record<Locale, Record<string, string>>;
 };
 
-const CHARGER = "/3d/pedal-power-charger";
-const REDUCER = "/3d/helical-gear-reducer";
-const BEANS = "/3d/beans-unwrapping-machine";
+const CHARGER = asset("/3d/pedal-power-charger");
+const REDUCER = asset("/3d/helical-gear-reducer");
+const BEANS = asset("/3d/beans-unwrapping-machine");
+const BARROW = asset("/3d/motorised-wheelbarrow");
 
 /** Gives the same name to every part of one kind: brg-1, brg-2... */
 const each = (kind: string, count: number, name: string) => Object.fromEntries(Array.from({ length: count }, (_, i) => [`${kind}-${i + 1}`, name]));
@@ -86,6 +88,45 @@ export const machines3d: Record<string, Machine3D> = {
         frame: "Châssis soudé", trough: "Cuve et ses tiges fixes", grid: "Grille à graines et séparateur", outlets: "Sorties et conduit d'air", cover: "Couvercle avec la trémie", pin: "Axe de charnière",
         rotor: "Rotor : 30 lames, 3 palettes", bearing_a: "Palier à bride", bearing_b: "Palier à bride", drive: "Poulies et courroies", guard: "Carter de courroies", motor: "Moteur, 2,2 kW",
         fan: "Ventilateur et son arbre", controls: "Interrupteur du couvercle et arrêt d'urgence",
+      },
+    },
+  },
+  "motorised-wheelbarrow": {
+    glb: `${BARROW}/model.bin`,
+    megabytes: 2.3,
+    poster: `${BARROW}/front.webp`,
+    note: {
+      en: "3D model of the new version. It has not been built. The first wheelbarrow was built in 2024.",
+      fr: "Modèle 3D de la nouvelle version. Elle n'a pas été construite. La première brouette a été construite en 2024.",
+    },
+    names: {
+      en: {
+        tray: "Tray, 93 litres",
+        frame_top: "Tray frame and handles",
+        frame_low: "Welded frame, tank and electrics",
+        guard: "Engine guard",
+        engine: "Petrol scooter engine, not modified",
+        platform: "Tow bar and trolley",
+        wheel_left: "Trolley wheel",
+        wheel_right: "Trolley wheel",
+        nut_left: "Axle nut",
+        nut_right: "Axle nut",
+        pins: "Engine rod and its screws",
+        pins2: "Lock nut",
+      },
+      fr: {
+        tray: "Benne, 93 litres",
+        frame_top: "Cadre de la benne et poignées",
+        frame_low: "Châssis soudé, réservoir et électricité",
+        guard: "Protection du moteur",
+        engine: "Moteur de scooter à essence, non modifié",
+        platform: "Barre d'attelage et chariot",
+        wheel_left: "Roue du chariot",
+        wheel_right: "Roue du chariot",
+        nut_left: "Écrou d'axe",
+        nut_right: "Écrou d'axe",
+        pins: "Axe du moteur et ses vis",
+        pins2: "Écrou frein",
       },
     },
   },

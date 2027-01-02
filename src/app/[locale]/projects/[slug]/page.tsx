@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { Container } from "@/components/ui/Container";
 import { ArrowLink, Chevron } from "@/components/ui/ArrowLink";
 import { CtaPanel } from "@/components/ui/CtaPanel";
@@ -189,11 +189,7 @@ export default async function ProjectDetail({ params }: Params) {
           explodedSrc={opening.exploded && pictureSrc(opening.exploded)}
           alt={opening.shot ? (t.captions[opening.shot] ?? copy.title) : (copy.mainCaption ?? copy.title)}
           note={
-            project.imageIllustrative
-              ? t.detail.illustrativeNote
-              : opening.rendered
-                ? t.detail.renderedNote
-                : undefined
+            opening.rendered ? t.detail.renderedNote : undefined
           }
           labels={labels}
         />

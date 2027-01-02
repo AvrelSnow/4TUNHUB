@@ -13,7 +13,7 @@ export const dynamic = "force-static";
 export function GET() {
   return renderCard({
     eyebrow: "4TUNHub Academy",
-    lines: ["Learn engineering", "that ships."],
+    lines: ["Learn engineering", "on a real design."],
     sub: "Free LS-DYNA tutorials, with the files to follow along",
     foot: "4tunhub.com/academy · Hear when a course opens",
     photo: "images/projects/beans-hero.webp",

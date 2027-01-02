@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { Container } from "@/components/ui/Container";
-import { LessonPlayer, LessonRunner, ShareCard } from "@/components/LessonRunner";
+import { LessonRunner, PlayLesson, ShareCard } from "@/components/LessonRunner";
 import { GLYPH } from "@/components/trail/icons";
-import { SCREENS } from "@/lib/lesson-screens";
+import { playFigures } from "@/lib/play/figures";
+import { isPlay, playLesson } from "@/lib/play/lessons";
 import { NAME_SLOT, unitCardSvg, unitSteps } from "@/lib/share-card";
 import { WARMUP_AFTER } from "@/lib/trail";
 import { warmupPath } from "@/lib/practice/data";
-import { PATH_ROOT, findLesson, lessonIds, lessonPath } from "@/lib/engineering-thinking";
+import { PATH_ROOT, findLesson, fullLessonPath, lessonIds, lessonPath } from "@/lib/engineering-thinking";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
 import { ACADEMY_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 import "../lesson.css";
+import "../play.css";
 
 type Params = { params: Promise<{ locale: string; lesson: string }> };
 
@@ -61,8 +63,55 @@ export default async function LessonPage({ params }: Params) {
     : nextInCard || next
       ? localizeHref(locale, lessonPath((nextInCard ?? next)!))
       : undefined;
-  const ends = SCREENS[id];
+  const nextLabel = warmup ? t.player.toWarmup : t.lesson.next;
+  const pathHref = localizeHref(locale, `${PATH_ROOT}#trail`);
+  const shareCard = !nextInCard && (
+    <ShareCard
+      steps={unitSteps(card.id)}
+      svg={unitCardSvg(card.id, locale, t.share)}
+      slot={NAME_SLOT}
+      file={`4tunhub-${card.id}.png`}
+      t={t.share}
+    />
+  );
 
+  if (isPlay(id)) {
+    const fullHref = localizeHref(locale, fullLessonPath(id));
+    return (
+      <article id="play-lesson">
+        <PlayLesson
+          id={id}
+          lesson={playLesson(id, locale)}
+          figures={playFigures(id, locale)}
+          labParts={lesson.steps.length}
+          nextHref={nextHref}
+          nextLabel={nextLabel}
+          pathHref={pathHref}
+          fullHref={fullHref}
+          lang={locale}
+          glyph={GLYPH.bolt}
+          t={{
+            ...t.play,
+            close: t.player.close,
+            progress: t.player.progress,
+            xpNow: t.player.xpNow,
+            review: t.player.review,
+            part: t.lesson.part,
+            toPath: t.lesson.toPath,
+            check: t.check,
+          }}
+        />
+        <noscript>
+          <p className="play-noscript">
+            {t.play.noscript} <a href={fullHref}>{t.play.full}</a>
+          </p>
+        </noscript>
+        {shareCard && <Container className="play-share max-w-3xl pb-16">{shareCard}</Container>}
+      </article>
+    );
+  }
+
+  // A new lesson from the Lab, until it has a working part of its own.
   return (
     <article className="pt-10 sm:pt-14">
       <Container className="max-w-3xl">
@@ -85,20 +134,6 @@ export default async function LessonPage({ params }: Params) {
           </div>
         </header>
 
-        {ends ? (
-          <LessonPlayer
-            id={id}
-            steps={lesson.steps}
-            ends={ends}
-            nextHref={nextHref}
-            nextLabel={warmup ? t.player.toWarmup : t.lesson.next}
-            teaser={warmup ? undefined : t.player.teasers[nextInCard ?? next ?? ""]}
-            pathHref={localizeHref(locale, `${PATH_ROOT}#trail`)}
-            lang={locale}
-            glyph={{ bolt: GLYPH.bolt, flame: GLYPH.flame }}
-            t={{ ...t.player, check: t.check, part: t.lesson.part, toPath: t.lesson.toPath, next: t.lesson.next }}
-          />
-        ) : (
         <LessonRunner
           id={id}
           steps={lesson.steps}
@@ -110,16 +145,7 @@ export default async function LessonPage({ params }: Params) {
           lang={locale}
           t={{ ...t.lesson, check: t.check }}
         />
-        )}
-        {!nextInCard && (
-          <ShareCard
-            steps={unitSteps(card.id)}
-            svg={unitCardSvg(card.id, locale, t.share)}
-            slot={NAME_SLOT}
-            file={`4tunhub-${card.id}.png`}
-            t={t.share}
-          />
-        )}
+        {shareCard}
       </Container>
     </article>
   );

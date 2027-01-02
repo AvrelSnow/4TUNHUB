@@ -3,12 +3,17 @@
  * its picture loads. tests/project-pictures.test.mjs fails when one is wrong.
  */
 export const pictureSizes: Record<string, [width: number, height: number]> = {
+  "wheelbarrow-white-film": [1280, 720],
+  "wheelbarrow-white-approach": [1920, 1080],
+  "wheelbarrow-white-whole": [1920, 1080],
+  "wheelbarrow-white-problem": [1920, 1080],
+  "wheelbarrow-white-exploded": [1600, 1600],
+  "wheelbarrow-white-opening": [1600, 1600],
   "banana-2": [713, 273],
   "banana-3": [749, 516],
   "banana-4": [838, 370],
   "banana-5": [684, 483],
   "banana-6": [896, 643],
-  "banana-hero": [1400, 1867],
   "beans-1": [1246, 550],
   "beans-10": [1300, 601],
   "beans-11": [1600, 1600],
@@ -37,7 +42,6 @@ export const pictureSizes: Record<string, [width: number, height: number]> = {
   "charger-white-plate": [1920, 960],
   "charger-white-station": [1920, 1081],
   "charger-white-whole": [1920, 1081],
-  "fsae-hero": [736, 639],
   "pedal-1": [1200, 1066],
   "pedal-10": [566, 301],
   "pedal-11": [1400, 788],

@@ -79,7 +79,7 @@ live site.
 |---|---|---|---|
 | D1 | **Blueprint scorecard is out of date.** The Brand, Colour, Components and Motion notes still describe the dark instrument site — "dark is the only theme", eight canvas simulations, counters — all removed on 19 Sep. Phase 7 still lists B4 as open | `/blueprint` is public by URL and the internal source of truth; it contradicts the art direction | Claude |
 | D2 | **A dedicated Cohort card** for link previews (B1's leftover). Every page shares the site card | The cohort is what gets shared. Build it as the Cohort 1 card, with the January date, so it is ready when Cohort 1 is announced | Claude |
-| D3 | **Affiliation logos are raster** (`public/images/logos/*.webp`) | Soft at 2× and in dark mode. Needs SVGs from CAMRAIL, IUC, MKV, etc. | Fortune: ask for the files |
+| D3 | **Affiliations are shown by name** (2026-12-30) | A logo comes back only with its owner's written yes. | Fortune |
 | D4 | **Professional photographs of the machines** | Craft is 95/97 on the scorecard because of this one line | Fortune |
 | D5 | **Lighthouse run** on the production build | The last performance point; never run against the redesign | Claude |
 | D6 | **Blog and Careers are honest empty pages** | Fine to ship. A post per talk is the SEO lever named in the strategy | Content, later |

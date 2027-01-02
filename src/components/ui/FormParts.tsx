@@ -2,8 +2,10 @@
 
 import { useActionState, useEffect, useRef, useSyncExternalStore } from "react";
 import { addToken } from "@/components/BotCheck";
+import { readConsent } from "@/components/consent-store";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
+import { AGREED_FIELD } from "@/lib/consent";
 
 /**
  * What every form on the site shares: an answer that survives a dropped
@@ -25,7 +27,7 @@ type Answer = { status: "idle" | "success" | "error" };
  *   and each affected field shakes once (not under reduced motion).
  *
  * Until the page is in the browser the form posts to the server action
- * itself, so it still works where the script never arrives.
+ * itself. It comes back asking to agree first, with every answer kept.
  */
 export function useFormAnswer<S extends Answer>(
   action: (prev: S, data: FormData) => Promise<S>,
@@ -38,6 +40,9 @@ export function useFormAnswer<S extends Answer>(
   const [answered, send, pending] = useActionState<S, FormData>(async (prev, data) => {
     try {
       await addToken(form.current, data);
+      // The version of the message on arrival this person said yes to.
+      const said = readConsent();
+      if (said?.info) data.set(AGREED_FIELD, String(said.v));
       return await action(prev, data);
     } catch {
       return lost(data);

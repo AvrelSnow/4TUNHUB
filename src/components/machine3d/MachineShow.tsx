@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { Chevron } from "@/components/ui/ArrowLink";
 import { Media } from "@/components/ui/Media";
 import { cn } from "@/lib/cn";

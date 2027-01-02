@@ -48,7 +48,7 @@ export const pageSpecs: PageSpec[] = [
       "First-time visitors: practicing engineers, students, companies, and potential partners.",
     sections: [
       "Hero — one-sentence value proposition + primary CTA + supporting visual",
-      "Trust strip — credibility signals (CAMRAIL, ENSET/Dschang, projects delivered)",
+      "Trust strip — credibility signals (projects delivered)",
       "What we do — 4 pillar cards (Services, Academy, Research, Products)",
       "Proof — 2–3 featured engineering projects with outcomes",
       "Founder teaser — org-first, one line, links into /about (never the headline)",
@@ -155,7 +155,7 @@ export const pageSpecs: PageSpec[] = [
     audience: "Evaluators who want proof: clients, academic partners, recruiters, media.",
     sections: [
       "Biography — engineer, energy specialist, educator",
-      "Experience — CAMRAIL (Senior Engineer), ENSET Douala & U. Dschang (Lecturer), REM (Energy Analyst)",
+      "Experience — CAMRAIL (locomotive parts), ENSET Douala & U. Dschang (Lecturer), REM (Energy Analyst)",
       "Projects — one link to /projects, never a copy of it",
       "Certifications",
       "Awards",
@@ -164,7 +164,7 @@ export const pageSpecs: PageSpec[] = [
     ],
     primaryCTA: "Download résumé / Work with 4TUNHub → /contact",
     contentSource:
-      "donfackfortune.me: roles, CAMRAIL 319B FCFA rail modernization, teaching, SolidWorks facilitation.",
+      "donfackfortune.me: roles, teaching, SolidWorks facilitation.",
     dependencies: ["Résumé PDF asset", "/projects"],
     acceptance: [
       "Experience entries carry role, organization, and dates",
@@ -416,7 +416,21 @@ export const phases: Phase[] = [
       "Project texts checked against their own documents (questions with Fortune)",
       "Home page with fewer choices: five or six proposals from real websites first",
       "Later: 3D renders of the charger, a photo-to-project transition, an exploded view",
-      "2026-12-22, on the preview branch: the adult-size charger in 3D, and both machine packs priced on the catalog",
+      "The adult-size charger in 3D, and both machine packs priced on the catalog (pull request 19, live 2026-12-22)",
+      "Every section redesigned, reducer in 3D, films, beans machine of 2026 (pull request 23, live 2026-12-28)",
+    ],
+  },
+  {
+    id: "13",
+    name: "The machine school",
+    status: "active",
+    goal:
+      "Teach mechanical engineering on one real machine at a time, in short lessons on a phone, and prove that people learn from it.",
+    items: [
+      "The pedal-power charger ✓: 16 lessons, 8 proofs, a last challenge, English and French (live 2026-12-28)",
+      "Next: ten learners try it, and their mistakes change the lessons",
+      "Not tested yet: a real phone, Safari, Firefox, a screen reader",
+      "Later: a second machine; the ebook page, outside the Academy",
     ],
   },
 ];
@@ -837,7 +851,7 @@ export const decisions: Decision[] = [
     decision:
       "Refund rule (2026-12-12, replaces the 7-day one of 2026-11-11): a full refund within 15 days of paying, unless the buyer has already attended two live sessions; then half until the second session; then nothing.",
     rationale:
-      "Article 20 of Cameroon's e-commerce law (2010/021) gives a buyer 15 days from the contract to withdraw from a service, so 7 days fell short. Article 22 removes that right once a service asked for early has been provided, which is the basis of the two-session limit. A lawyer still has to confirm it before the first paid seat.",
+      "Article 20 of Cameroon's e-commerce law (2010/021) gives a buyer 15 days from the contract to withdraw from a service, so 7 days fell short. Article 22 removes that right once a service asked for early has been provided, which is the basis of the two-session limit.",
     status: "proposed",
   },
   {
@@ -971,6 +985,20 @@ export const decisions: Decision[] = [
       "The Academy teaches mechanical engineering on our own machines, one part at a time (2026-12-28). First machine: the pedal-power charger, in eight stages. A part gets its colour only after a proof without help. No account: progress stays on the device.",
     rationale:
       "Real numbers from a real design teach the decisions, not only the formulas. A proof with no help is the only honest sign that someone understood.",
+    status: "locked",
+  },
+  {
+    decision:
+      "The site asks before anything else (owner, 2026-12-30): a message on arrival says what we do with a visitor's information. Agreeing opens everything; not agreeing leaves the pages and lessons open and every form closed, on the page and on the server. This replaces the bar at the bottom, which could be ignored.",
+    rationale:
+      "Someone should know what happens to their name and email before they type them. The two answers are the same size and colour, and the visit count is a separate box that is never ticked in advance, so a yes to the forms is not a yes to being counted. The privacy page can be read before answering, and the answer can be changed there.",
+    status: "locked",
+  },
+  {
+    decision:
+      "Accounts are approved (2026-12-30, docs/accounts-plan.md): optional, 18 and over at first, a code by email and no password, progress saved in Europe. Joining two devices never removes what a learner did.",
+    rationale:
+      "An account does one job: progress follows the learner to another device. Every lesson stays open without one. Built in eight steps on invented records; the joining rules are done, and nothing is visible on the site yet.",
     status: "locked",
   },
 ];
@@ -1259,7 +1287,7 @@ export const precisionRules: Rule[] = [
 export const craftRules: Rule[] = [
   {
     t: "Real work, not stock",
-    d: "Every visual comes from actual 4TUNHub output: FSAE CAD renders, FEA stress plots, the shredder build, CAMRAIL context — or custom diagrams drawn in the brand style. Stock photos and generic 3D illustrations are banned.",
+    d: "Every visual comes from actual 4TUNHub output: CAD renders, FEA stress plots, the shredder build — or custom diagrams drawn in the brand style. Stock photos and generic 3D illustrations are banned.",
   },
   {
     t: "Specificity over superlatives",
@@ -1351,7 +1379,7 @@ export const seoRules: Rule[] = [
   },
   {
     t: "E-E-A-T is our moat",
-    d: "Google rewards demonstrated experience: real projects with real outcomes, the founder's verifiable roles (CAMRAIL, ENSET, Dschang), consistent name-address-email across the web, and outbound links to legitimate institutions.",
+    d: "Google rewards demonstrated experience: real projects with real outcomes, the founder's verifiable roles, consistent name-address-email across the web, and outbound links to legitimate institutions.",
   },
   {
     t: "Performance is ranking",
@@ -1389,7 +1417,7 @@ export const scorecard: Score[] = [
   { aspect: "Accessibility", current: 97, target: 97, note: "AT TARGET. Re-swept on the light/dark redesign 2026-10-20: 4,068 text runs across 24 routes (EN + FR), each in BOTH themes, colours resolved through a canvas so oklab tokens and alpha layers composite exactly. One failure, the struck-through $99 on the voucher (2.52:1 for large text, now 3.63:1); single h1, no heading skips, no missing alt, no unnamed control anywhere. Earlier: programmatic re-audit after the inversion and the animated backgrounds: 3,891 text runs across 26 page loads (20 EN routes + 6 FR), each measured against the REAL composited background including live canvas pixels, worst-pixel not average. Zero contrast failures; worst passing run 5.35:1. Single h1 and no heading skips on every page; zero images without alt; zero controls without an accessible name. Two genuine failures found and fixed in this pass — see Craft." },
   { aspect: "Performance", current: 92, target: 98, note: "First Lighthouse run against the redesign, 2026-10-20, production build. Desktop: performance 85-99, accessibility 100 after the inline-link fix, best practices 100, SEO 100, LCP ~1 s. Mobile (simulated slow phone on a busy PC, so pessimistic): performance 57-63, LCP 3.4-4.5 s. Found and fixed: the mobile menu was being sent the WHOLE dictionary, every page — the inline payload halved (/en 134 -> 64 KB). What remains is the framework floor (React + the server-rendered tree); the next gain is fewer client components, not a quick fix. Budget ENFORCED: 239.6 KB of 246 KB gzip across the whole site (2026-12-12, raised for the Academy path), largest chunk capped at 90 KB. Lighthouse has not been re-run since the Academy path." },
   { aspect: "SEO", current: 90, target: 97, note: "B1 closed 2026-09-30: every page carries og:image and twitter:image (an 80 KB JPEG, verified live 2026-10-20). Sitemap (hreflang-paired), robots, schema graph and canonicals verified live; placeholders stay noindex. Still missing: Search Console and Bing verification (DNS TXT, on Fortune), a dedicated cohort preview card, and posts per talk. The final points need inbound signals." },
-  { aspect: "Privacy & consent", current: 93, target: 97, note: "NEW 2026-09-20, after Fortune asked where the site told people about cookies \u2014 it did not, beyond a paragraph. Shipped: a one-time bottom bar (Accept and Decline identical in size and weight, neither amber, no X because not answering is not consent), a real gate that renders no analytics script until a yes, a permanent switch at /privacy#storage linked from every footer, a table naming all three stored items, Global Privacy Control honoured as a refusal, and a versioned record so a new category re-asks everyone. Verified end to end with a provider configured locally. Terms of use added 2026-09-20 in both languages: the conditions of a free seat, the recorded sessions, the voucher and what happens if its supply fails, whose work is whose, and the Dassault non-affiliation line a CSWA bootcamp needs before the user group reads it. Remaining: the controller line depends on the open business-entity question, and the published retention promises have to actually happen in February." },
+  { aspect: "Privacy & consent", current: 93, target: 97, note: "Since 2026-12-30 a message on arrival replaces the bar described here (see the decisions). NEW 2026-09-20, after Fortune asked where the site told people about cookies \u2014 it did not, beyond a paragraph. Shipped: a one-time bottom bar (Accept and Decline identical in size and weight, neither amber, no X because not answering is not consent), a real gate that renders no analytics script until a yes, a permanent switch at /privacy#storage linked from every footer, a table naming all three stored items, Global Privacy Control honoured as a refusal, and a versioned record so a new category re-asks everyone. Verified end to end with a provider configured locally. Terms of use added 2026-09-20 in both languages: the conditions of a free seat, the recorded sessions, the voucher and what happens if its supply fails, whose work is whose, and the Dassault non-affiliation line a CSWA bootcamp needs before the user group reads it. Remaining: the controller line depends on the open business-entity question, and the published retention promises have to actually happen in February." },
   { aspect: "Security", current: 96, target: 96, note: "AT TARGET. Headers verified live (CSP without unsafe-eval, frame-ancestors none, HSTS, nosniff), leak-free branded 404/500, no secrets in the repo, /.well-known/security.txt shipped 2026-09-20. All four forms: server-side validation, honeypot, per-IP rate limit (in-memory, so per instance on serverless: accepted), generic error codes, framework origin checks, and a loud failure instead of a silent drop." },
   { aspect: "Content depth", current: 94, target: 95, note: "Every primary pillar ships, bilingual, plus Resources, Community and Store. Three named testimonials with photographs on the home page, and twelve public talks on the founder page, each linked to its own event. Remaining: deeper per-item copy, a post per talk (the SEO lever), and Blog and Careers, which are still honest placeholders." },
   { aspect: "Documentation", current: 99, target: 99, note: "AT TARGET. v1.12 (2026-12-22): two decisions added (machine pack prices; the charger shown as the adult-size version). Before it, v1.11 (2026-12-16): phase 12 opened, three decisions added, project facts corrected, docs/NEXT-SESSION.md and docs/PROJECT-STATE.md rewritten. Previously v1.10 (2026-12-12, the Academy path): phase 11 recorded as done, three decisions added and the video tour locked; the build log is docs/academy-path-build-log.md. Previously v1.9 (2026-11-11, payment readiness): phase 9 opened and two payment decisions locked (Fapshi first through a hosted link; the terms of sale and refund rule), with the provider comparison in docs/security/09-payment-readiness.md. Previously v1.8 (2026-09-20, after the Flovet review) \u2014 three of its five points adopted and two rejected with the reasoning kept, so neither half can be quietly re-litigated. Previously v1.7 (after the consent build) \u2014 docs/launch-blueprint.md gained B5 (consent), the seven-item wider sweep (DMARC, account 2FA and domain lock, an application backup, uptime monitoring, testimonial permissions, a link check, security.txt) and a re-weighted scorecard whose change is argued in the document rather than silently applied. Previously v1.6 (after the live launch audit) — docs/launch-blueprint.md is now the permission to go public: five blockers, a frozen scorecard out of 100, the launch-day runbook, the rollback procedure and the deploy budget through mid-November. Previously v1.5 (after the review and the first real testimonials) — current with every locked decision and verified number. Phases 6 and 7 closed out; Cohort 0 opened as phase 8. The launch, the partnership, the ambassador programme and the revised window are in the decision log; the campaign itself is docs/cohort-0-campaign.md, the plan of record docs/launch-plan.md." },

@@ -1,0 +1,25 @@
+/* The "Be told when something opens" card. Outside the motion block is the
+   finished state, which is what reduced motion shows. */
+.posted::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background:
+    radial-gradient(46rem 30rem at 4% -6%, color-mix(in oklab, var(--color-brand-500) 30%, transparent), transparent 68%),
+    radial-gradient(34rem 22rem at 104% 112%, color-mix(in oklab, var(--color-brand-500) 13%, transparent), transparent 70%);
+}
+.posted-mark i {
+  --size: calc(6.5rem + var(--n) * 6rem);
+  position: absolute; z-index: -1; left: 50%; top: 50%; width: var(--size); height: var(--size); margin: calc(var(--size) / -2);
+  border: 1px solid var(--color-brand-500); border-radius: 50%; opacity: calc(0.5 / (1 + var(--n) * 1.4));
+}
+.posted-mark i:nth-child(1) { --n: 0; }
+.posted-mark i:nth-child(2) { --n: 1; }
+.posted-mark i:nth-child(3) { --n: 2; }
+.posted-mark i:nth-child(4) { --n: 3; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .posted { view-timeline: --posted; }
+    .posted-mark i { animation: posted-ring linear both; animation-timeline: --posted; animation-range: entry 20% cover 48%; }
+  }
+}
+@keyframes posted-ring { from { transform: scale(0.35); } to { transform: none; } }

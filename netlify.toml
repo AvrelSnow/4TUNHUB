@@ -35,6 +35,11 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # The switch for pictures and 3D models (src/lib/assets.ts). On since the
+  # check passed on 2026-12-29. To serve them from this site again, put a # in
+  # front of the line and deploy. The check, after new pictures are merged:
+  #   node scripts/assets-site.mjs check https://files.4tunhub.com
+  NEXT_PUBLIC_ASSETS_URL = "https://files.4tunhub.com"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"

@@ -357,6 +357,15 @@
     width: 148px;
   }
 
+  /* A name in place of a logo. */
+  .chip-name {
+    width: auto;
+    padding: 8px 18px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+
   .chip-logo img {
     max-width: 100%;
     max-height: 100%;
@@ -492,6 +501,9 @@
   inherits: false;
   initial-value: 0px;
 }
+
+/* The page behind the message on arrival does not scroll. */
+html:has([data-agreement][open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 @keyframes edge-fade {
   0% { --fade-start: 0px; --fade-end: 40px; }

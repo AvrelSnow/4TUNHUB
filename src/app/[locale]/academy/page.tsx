@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -12,7 +12,7 @@ import { AskBoard } from "@/components/practice/AskBoard";
 import { GLYPH, TOPIC } from "@/components/trail/icons";
 import { SchoolLink } from "@/components/school/SchoolLink";
 import { SessionCard } from "@/components/SessionCard";
-import { UntilJoined } from "@/components/UntilJoined";
+import { KeepPosted } from "@/components/KeepPosted";
 import { cn } from "@/lib/cn";
 import { fmt } from "@/lib/fmt";
 import { talks, TALKS_ARCHIVE_URL, type Talk } from "@/lib/talks";
@@ -25,6 +25,7 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
 import { ACADEMY_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./academy.css";
+import { asset } from "@/lib/assets";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -161,7 +162,7 @@ export default async function AcademyPage({ params }: Params) {
         <div className="mt-10 grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
           <Link href={to("/academy/learn")} aria-hidden="true" tabIndex={-1} className="block rounded-3xl bg-background p-4 shadow-e2 sm:p-8">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/school/m3.webp" alt="" width={MACHINE.w} height={MACHINE.h} loading="lazy" decoding="async" className="h-auto w-full" />
+            <img src={asset("/images/school/m3.webp")} alt="" width={MACHINE.w} height={MACHINE.h} loading="lazy" decoding="async" className="h-auto w-full" />
           </Link>
           <div>
             <ol className="grid gap-6">
@@ -242,7 +243,7 @@ export default async function AcademyPage({ params }: Params) {
                 >
                   <span className="relative block self-start">
                     <Media
-                      src={`/images/youtube/${list[Math.min(4, list.length - 1)].slug}.webp`}
+                      src={asset(`/images/youtube/${list[Math.min(4, list.length - 1)].slug}.webp`)}
                       alt=""
                       className="aspect-video rounded-xl sm:rounded-2xl"
                     />
@@ -263,19 +264,7 @@ export default async function AcademyPage({ params }: Params) {
       </Part>
 
       {/* The one place the page asks for an address; gone once it has one. */}
-      <UntilJoined>
-        <section className="border-t border-border py-10 sm:py-14">
-          <Container className="flex flex-wrap items-center justify-between gap-5">
-            <div>
-              <h2 className="text-headline text-foreground">{t.later.title}</h2>
-              <p className="mt-1 text-muted">{t.later.body}</p>
-            </div>
-            <Button as="a" href={to("/waitlist?track=academy")} variant="secondary" size="lg" className="max-sm:w-full">
-              {t.later.cta}
-            </Button>
-          </Container>
-        </section>
-      </UntilJoined>
+      <KeepPosted locale={locale} dict={dict} />
     </>
   );
 }

@@ -76,7 +76,7 @@ export function earnedKeys(
     }
     const open = state.parts[id];
     const counted = Number.isInteger(open) && open > 0 ? Math.min(open, MAX_PARTS) : 0;
-    const ends = screens[id];
+    const ends = Object.hasOwn(screens, id) ? screens[id] : undefined;
     let finished = seen ? counted : Math.max(0, counted - 1);
     if (ends) {
       const at = ends.findIndex((end) => end >= counted);

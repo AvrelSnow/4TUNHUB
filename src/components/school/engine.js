@@ -19,6 +19,7 @@ import { forgetSchool, readSaved, saveSchool } from "@/lib/school/store";
 import { backupText, parseBackup, restore } from "@/lib/backup";
 import { setSoundEnabled, soundEnabled } from "@/lib/sound";
 import { dayNumber, localDate, streak } from "@/lib/xp-streak";
+import { asset } from "@/lib/assets";
 
 /* The four parts of the photograph that can be tapped: name, x %, y %, right?, what to say. */
 const HOT = [
@@ -138,7 +139,7 @@ const snd = (k) => {
 /* ---------- the screens ---------- */
 /* The size keeps its place while it loads: the answers under it never jump. */
 const SIZE = { phones: [1200, 900], spring: [1000, 820] };
-const img = (n, a = "", c = "") => { const [w, h] = SIZE[n] ?? [985, 636]; return `<img src="/images/school/${n}.webp" width="${w}" height="${h}" alt="${a}" class="${c}">`; };
+const img = (n, a = "", c = "") => { const [w, h] = SIZE[n] ?? [985, 636]; return `<img src="${asset(`/images/school/${n}.webp`)}" width="${w}" height="${h}" alt="${a}" class="${c}">`; };
 const TABS = [["learn", "Learn", IC.gear], ["practise", "Practise", IC.redo], ["notes", "Notebook", IC.book], ["me", "Me", IC.me]];
 const inRow = (n) => `${n} ${n === 1 ? "day" : "days"} in a row`;
 const shell = (tab, body) => `<header class="top"><div class="wrap"><a href="${links.academy}" class="home" aria-label="Back to the Academy"><img class="mark" src="/4tunhub-mark.svg" alt=""><img class="logo" src="/4tunhub-logo.svg" alt=""></a><nav class="tabs" aria-label="Academy">${TABS.map(([k, t, i]) => `<button data-go="${k}" ${tab === k ? 'aria-current="page"' : ""}>${i}<span>${t}</span></button>`).join("")}</nav>

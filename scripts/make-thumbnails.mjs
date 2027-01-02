@@ -18,13 +18,13 @@ const targets = [
   ...readdirSync(join(ROOT, "projects"))
     .filter((f) => /-hero\.webp$/.test(f))
     .map((f) => join(ROOT, "projects", f)),
-  ...readdirSync(join(ROOT, "camrail"))
-    .filter((f) => /\.webp$/.test(f) && !/-sm\.webp$/.test(f))
-    .map((f) => join(ROOT, "camrail", f)),
   join(ROOT, "founder-portrait.webp"),
   // The About page: photos of machines that were built.
   ...["pedal-workshop-2023", "shredder-photo"].map((f) => join(ROOT, "projects", `${f}.webp`)),
   // The project list.
+  ...readdirSync(join(ROOT, "camrail"))
+    .filter((f) => /\.webp$/.test(f) && !/-sm\.webp$/.test(f))
+    .map((f) => join(ROOT, "camrail", f)),
   ...["charger-white-whole", "reducer-12", "beans-11", "braking-1"].map((f) => join(ROOT, "projects", `${f}.webp`)),
   // The catalog: the machines' 3D pictures.
   join(ROOT, "projects", "pedal-11.webp"),
@@ -32,6 +32,8 @@ const targets = [
   ...["front", "turn", "cover-open", "parts", "drive", "outlet"].map((f) => join(ROOT, "..", "3d", "beans-unwrapping-machine", `${f}.webp`)),
   ...["exploded", "station", "drive", "electronics"].map((f) => join(ROOT, "projects", `charger-white-${f}.webp`)),
   ...[12, 13, 14, 15].map((n) => join(ROOT, "projects", `reducer-${n}.webp`)),
+  join(ROOT, "..", "3d", "motorised-wheelbarrow", "front.webp"),
+  ...["exploded", "problem", "approach", "whole"].map((f) => join(ROOT, "projects", `wheelbarrow-white-${f}.webp`)),
 ];
 
 let before = 0;

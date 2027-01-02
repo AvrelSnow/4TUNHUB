@@ -63,9 +63,9 @@ const fr: Dictionary = {
       aboutOrg: "À propos de 4TUNHub",
       aboutOrgDesc: "Ce que nous faisons, comment, et qui est à l'origine.",
       founder: "Le fondateur",
-      founderDesc: "Donfack Fortune : ingénieur, spécialiste de l'énergie, enseignant.",
+      founderDesc: "Donfack Fortune : conception de machines, simulation et enseignement.",
       camrail: "L'histoire CAMRAIL",
-      camrailDesc: "Son travail d'ingénieur mécanique principal au chemin de fer national du Cameroun.",
+      camrailDesc: "Son travail sur les freins et les compresseurs de locomotives, au chemin de fer national.",
       contact: "Contact",
       contactDesc: "Parlez-nous du problème. Réponse sous 48 heures.",
       projectsDesc: "Sept projets d'ingénierie, du problème au résultat : la preuve.",
@@ -81,25 +81,29 @@ const fr: Dictionary = {
   },
 
 
-  /** Le bandeau de confidentialité, et sa version permanente sur /privacy. */
   consent: {
-    banner: {
-      label: "Choix de confidentialité",
-      title: "Nous comptons les visites. Rien d'autre.",
-      body:
-        "Ce site ne dépose aucun cookie et ne constitue aucun profil vous concernant. Avec votre accord, nous comptons les pages vues de manière anonyme — la page, le pays, le type d'appareil et le site d'où vous venez — afin de savoir quels canaux atteignent réellement les ingénieurs. Rien qui vous identifie, rien qui soit vendu, rien qui soit transmis à des annonceurs.",
-      short:
-        "Aucun cookie, aucun profil. Pouvons-nous compter cette visite de manière anonyme ?",
-      accept: "Accepter",
-      decline: "Refuser",
-      more: "Ce que nous conservons",
-    },
+    title: "Avant de commencer",
+    intro: "Voici ce que nous faisons de vos informations. Lisez, puis choisissez.",
+    points: [
+      "Vos leçons et votre progression restent sur votre appareil. Elles ne nous sont pas envoyées.",
+      "Quand vous envoyez un formulaire, nous recevons ce que vous écrivez, comme votre nom, votre e-mail et votre message. Nous nous en servons seulement pour vous répondre, ou pour vous envoyer les nouvelles demandées.",
+      "Des entreprises situées hors du Cameroun les transportent pour nous : Resend, Google et Netlify.",
+      "Vous pouvez à tout moment nous demander de les voir, de les corriger ou de les supprimer. C'est gratuit.",
+      "Si vous avez moins de 18 ans, un parent ou un tuteur doit aussi être d'accord.",
+    ],
+    packs: "Nos packs de machine sont des packs d'étude : des fichiers pour apprendre comment une machine est conçue, les mêmes pour tous.",
+    terms: "Lire les conditions",
+    count: "Compter aussi mes visites, sans mon nom (facultatif)",
+    refuse: "Si vous n'acceptez pas, vous pouvez toujours lire et apprendre, mais nos formulaires restent fermés.",
+    accept: "J'accepte",
+    decline: "Je n'accepte pas",
+    more: "Lire la page de confidentialité",
   },
 
   home: {
     title: "Nous concevons des machines. Apprenez à le faire.",
     subtitle:
-      "Conception mécanique, simulation par éléments finis et formation pratique en CAO, depuis Dschang au Cameroun. Chaque leçon vient d'une machine réellement construite.",
+      "Conception mécanique, simulation par éléments finis et formation pratique en CAO, depuis Dschang au Cameroun. Les leçons suivent une machine que nous avons conçue.",
 
     primaryCta: "Travailler avec nous",
     secondaryCta: "Découvrir les services",
@@ -110,7 +114,7 @@ const fr: Dictionary = {
 
     catalog: {
       eyebrow: "Catalogue",
-      title: "Nos machines, en fichiers prêts à construire.",
+      title: "Nos machines, en fichiers à étudier.",
       body: "Voyez nos machines en 3D et ce qu'un pack contiendra.",
       cta: "Voir le catalogue",
     },
@@ -140,9 +144,9 @@ const fr: Dictionary = {
 
     proof: {
       eyebrow: "Preuve",
-      title: "De l'ingénierie livrée, pas des diapositives.",
+      title: "Des machines construites.",
       intro:
-        "Quelques-uns des projets derrière 4TUNHub — conçus, simulés et construits.",
+        "Quelques projets de 4TUNHub. Chaque page dit ce qui a été construit, ce qui a été testé et ce qui ne l'a pas été.",
       viewAll: "Voir tous les projets",
     },
 
@@ -196,7 +200,7 @@ const fr: Dictionary = {
       "locomotive-braking-analysis": "Triangles de frein de locomotive",
       "banana-pseudostem-shredder": "Broyeur de troncs de bananier",
       "motorised-wheelbarrow": "Brouette motorisée",
-      "fsae-race-car": "Voiture de course Formule SAE",
+      "fsae-race-car": "Voiture de course, conception en cours",
     },
     categories: {
       simulation: "Pilotée par la simulation",
@@ -217,7 +221,6 @@ const fr: Dictionary = {
       ctaBody: "Dites-nous ce que vous construisez. Nous vous dirons comment nous l'aborderions.",
       cta: "Discuter d'un projet",
       visualNote: "Photographies du projet à venir",
-      illustrativeNote: "Illustration de référence — le travail de conception est en CAO et en analyse FEA/CFD.",
       zoom: "Voir en grand",
       close: "Fermer",
       explode: "Voir les pièces",
@@ -225,7 +228,7 @@ const fr: Dictionary = {
       plansTitle: "Les plans",
       plansHint: "Un aperçu flouté. Pour voir les plans, écrivez-moi.",
       plansBadge: "Écrire pour voir",
-      engineer: "Ingénieur",
+      engineer: "Par",
     },
     machine: {
       nav: "Sections de cette page",
@@ -244,38 +247,28 @@ const fr: Dictionary = {
     },
     items: {
       "fsae-race-car": {
-        title: "Conception d'une voiture Formule FSAE",
+        title: "Conception d'une voiture de course, en cours",
         outcome:
-          "Une voiture Formule SAE complète menée du concept à la simulation — huit sous-systèmes, en solo, en pleine conformité avec le règlement de la compétition.",
-        lead: "Une voiture Formule SAE complète, du concept à la simulation.",
-        state: ["Vérifiée en simulation.", "Pas encore construite."],
+          "Une voiture de course virtuelle, conçue étape par étape sur le règlement Formula SAE. Le châssis en acier est dessiné ; le reste est en cours.",
+        lead: "Une voiture de course sur ordinateur seulement, conçue étape par étape sur le règlement Formula SAE.",
+        state: ["Conception en cours.", "Virtuelle seulement, pas construite."],
         headlines: [
-          "Une voiture de course complète, conçue en solo.",
-          "Huit systèmes, un par un.",
-          "Chaque système majeur, vérifié en simulation.",
+          "Une voiture de course, sur ordinateur seulement.",
+          "Une pièce à la fois, en commençant par le châssis.",
+          "Le châssis est dessiné. Le reste est en cours.",
         ],
         facts: [
-          { label: "Systèmes", value: "8" },
-          { label: "Équipe", value: "Solo" },
-          { label: "Vérifié par", value: "FEA et CFD" },
-          { label: "Statut", value: "Pas encore fabriquée" },
-        ],
-        systems: [
-          "Règlement FSAE",
-          "Châssis",
-          "Analyse de crash",
-          "Aérodynamique",
-          "Suspension",
-          "Motopropulseur",
-          "Freinage",
-          "Direction",
+          { label: "Statut", value: "En cours" },
+          { label: "Déjà dessiné", value: "Châssis en tubes d'acier" },
+          { label: "Règlement suivi", value: "Formula SAE 2027" },
+          { label: "Construite", value: "Non, virtuelle seulement" },
         ],
         problem:
-          "Concevoir de A à Z une voiture Formule SAE prête à concourir, respectant l'intégralité du règlement FSAE — en projet solo indépendant, avec un financement limité excluant toute fabrication physique.",
+          "Concevoir une voiture selon le règlement Formula SAE, en modèle 3D et en calculs. C'est un exercice de conception : il n'est pas prévu de la construire.",
         approach:
-          "Traitement de huit sous-systèmes en modules indépendants — conformité au règlement FSAE, châssis, analyse de crash, aérodynamique, suspension, groupe motopropulseur, freinage et direction — chacun modélisé sous SolidWorks et validé en structure, sécurité et écoulement par FEA et CFD plutôt que par prototypes physiques.",
+          "Le travail part d'un modèle de châssis existant, pris comme référence et modifié étape par étape. Les tubes sont comparés au règlement 2027. Toutes les pièces ne sont pas de nous : le pédalier est un modèle 3D de Phil Jordan, publié sur GrabCAD, utilisé pour sa taille et sa place.",
         results:
-          "Un dossier d'ingénierie complet pour un véhicule prêt à concourir : chaque système majeur modélisé, analysé et vérifié vis-à-vis du règlement, en simulation et avec une rigueur professionnelle. La fabrication est l'étape suivante, une fois financée.",
+          "Le châssis est dessiné, et nous l'avons comparé nous-mêmes au règlement : aucun officiel ne l'a examiné. La direction, le réservoir et la cloison pare-feu, entre autres, restent à dessiner. Rien n'a été construit ni testé. Formula SAE est une marque de SAE International, qui n'a aucun lien avec ce projet.",
       },
       "banana-pseudostem-shredder": {
         title: "Broyeur de pseudo-tronc de bananier",
@@ -316,9 +309,9 @@ const fr: Dictionary = {
           "J'ai encadré le projet aux côtés du Dr Betene Achille à l'Université de Douala, guidant les étudiants de l'analyse des contraintes jusqu'au prototype. Nous avons retenu une architecture mono-disque à courroie pour sa construction simplifiée, sa transmission souple, son encombrement réduit et sa faible maintenance, puis l'avons dimensionnée rigoureusement — arbre, géométrie des lames, choix des roulements et rigidité du châssis — pour traiter du pseudo-tronc réel.",
         results:
           "La machine a été validée par des essais en laboratoire confirmant son efficacité de broyage sur du pseudo-tronc réel, et entièrement documentée — nomenclature, plans A2 et schéma cinématique — en vue d'une fabrication et d'une reproduction locales. Elle a prouvé qu'une machine agricole à fort impact n'exige ni outillage industriel ni pièces importées, seulement une ingénierie rigoureuse appliquée à des moyens accessibles.",
-        ctaTitle: "Vous voulez les plans ?",
+        ctaTitle: "Une question sur cette machine ?",
         ctaBody:
-          "Les plans 2D ne sont pas publiés ici. Si vous les voulez, écrivez-moi directement et nous conviendrons du paiement.",
+          "C'était un projet universitaire : les plans 2D ne sont donc pas publiés ici. Si vous avez une question, écrivez-moi directement.",
         cta: "M'écrire",
       },
       "locomotive-braking-analysis": {
@@ -339,54 +332,61 @@ const fr: Dictionary = {
           { label: "Essai en service", value: "Douala–Yaoundé" },
         ],
         problem:
-          "Les CC2200 et CC3300-AC sont des locomotives vétérans du parc de CAMRAIL, et leurs pièces d'origine ne sont plus sur le marché — chaque triangle de frein défaillant devenait une crise de maintenance. Une équipe de quatre devait reproduire deux unités fonctionnelles à partir de matériaux et d'outillages disponibles localement, suffisamment fidèles aux originaux pour s'intégrer directement en service, tout en passant du soudage SMAW au soudage MIG-MAG pour des exigences structurelles plus élevées.",
+          "J'ai fait ce travail à CAMRAIL, la compagnie des chemins de fer du Cameroun, en 2023, pendant mon stage de master. Pour les locomotives CC2200 et CC3300-AC, les triangles de frein d'origine n'étaient plus sur le marché. Une équipe de quatre devait reproduire deux unités fonctionnelles à partir de matériaux et d'outillages disponibles localement, suffisamment fidèles aux originaux pour s'intégrer directement en service, tout en passant du soudage SMAW au soudage MIG-MAG pour des exigences structurelles plus élevées.",
         approach:
           "Ma responsabilité : l'ensemble des plans 2D et modèles 3D détaillés — maintenir cotes et tolérances dans les limites du fabricable tout en garantissant la compatibilité avec les interfaces d'origine. Pour le CC3300, profilés UPN pliés et coupés avec embouts pour atteindre la masse et le diamètre voulus ; pour le CC3300-AC, barres de fer rectangulaires usinées en formes circulaires. Tout du long, rétro-ingénierie traditionnelle — pieds à coulisse, mètres, analyse géométrique, vérification des tolérances — en itérant étroitement avec les usineurs pour que ce qui était dessiné soit réellement réalisable avec les machines disponibles.",
         results:
-          "Les deux triangles de frein ont été fabriqués, assemblés et validés — l'unité CC3300-AC a parcouru l'intégralité de l'itinéraire Douala–Yaoundé via Eséka en conditions réelles d'exploitation. La leçon durable a porté sur les limites de la pensée du bureau d'études : des tolérances supposant des capacités d'atelier indisponibles ont coûté des reprises, et consulter le fabricant avant de figer les cotes a tout résolu rapidement. Le concepteur et le fabricant ne sont pas des adversaires dans une négociation de tolérances — ce sont des collaborateurs sur le même problème.",
+          "Les deux triangles de frein ont été fabriqués, assemblés et validés — l'unité CC3300-AC a parcouru l'intégralité de l'itinéraire Douala–Yaoundé en conditions réelles d'exploitation. La leçon durable a porté sur les limites de la pensée du bureau d'études : des tolérances supposant des capacités d'atelier indisponibles ont coûté des reprises, et consulter le fabricant avant de figer les cotes a tout résolu rapidement. Le concepteur et le fabricant ne sont pas des adversaires dans une négociation de tolérances — ce sont des collaborateurs sur le même problème.",
       },
       "motorised-wheelbarrow": {
         title: "Brouette motorisée",
-        outcome:
-          "Une brouette motorisée construite à la main en trois semaines — moteur de scooter à essence reconditionné, confortable pour des utilisateurs de 1,5 m à 1,9 m.",
-        lead: "Construite à la main, avec un moteur de scooter à essence reconditionné.",
+        outcome: "Une brouette motorisée construite à la main en trois semaines en 2024, avec un moteur de scooter à essence reconditionné. Puis vérifiée pièce par pièce et reconçue en 3D.",
+        lead: "Construite à la main en 2024 avec un moteur de scooter à essence reconditionné. Puis reconçue en 3D.",
         headlines: [
           "Une brouette manuelle fatigue vite.",
-          "Souder, couper, essayer, corriger.",
-          "Trois semaines de travail, et moins d'effort pour l'opérateur.",
+          "D'abord construite à la main. Puis vérifiée pièce par pièce.",
+          "Reconçue et dessinée. Prochaine étape : la construire.",
         ],
-        state: ["Construite en 2024.", "Essayée par ses utilisateurs."],
+        state: [
+          "Construite en 2024.",
+          "La nouvelle version est en 3D, pas encore construite.",
+        ],
         facts: [
-          { label: "Construite en", value: "3 semaines" },
-          { label: "Utilisateurs de", value: "1,5 à 1,9 m" },
-          { label: "Moteur", value: "Scooter à essence reconditionné" },
-          { label: "Fabrication", value: "Entièrement à la main" },
+          { label: "Benne", value: "93 litres" },
+          { label: "Charge limite, calculée", value: "145 kg" },
+          { label: "Masse sans le moteur", value: "111 kg" },
+          { label: "Statut", value: "Nouvelle version, pas encore construite" },
         ],
         machine: {
-          factsTitle: "La brouette construite",
+          factsTitle: "Nouvelle version, valeurs de conception",
           parts: [
-            { name: "Poignées", value: "Pour des utilisateurs de 1,5 à 1,9 m" },
-            { name: "Benne", value: "Soudée à la main" },
-            { name: "Moteur de scooter", value: "À essence, reconditionné" },
-            { name: "Roue du moteur", value: "35 à 40 cm, livrée avec le moteur" },
-            { name: "Support roulant", value: "Deux roues derrière le châssis" },
+            { name: "Poignées", value: "À 0,93 m du sol" },
+            { name: "Benne", value: "93 litres, bascule à 76°" },
+            { name: "Moteur de scooter", value: "À essence, non modifié" },
+            { name: "Roue du moteur", value: "Elle entraîne et freine la machine" },
+            { name: "Chariot", value: "L'opérateur se tient dessus. Il tourne de 30° de chaque côté" },
           ],
-          steps: ["Réalisé après la construction", "Aucun : ajustée par essais", "Réalisés après la construction", "À la main, en trois semaines", "Par des utilisateurs de 1,50 à 1,90 m"],
+          steps: [
+            "257 pièces, machine complète",
+            "Trois points à régler avant de construire",
+            "28 feuilles",
+            "La machine de 2024 seulement",
+            "Nouvelle version : pas encore",
+          ],
           files: [
-            { name: "Plans", value: "Assemblage, châssis, roues" },
-            { name: "Modèle 3D", value: "Réalisé après la construction" },
+            { name: "Plans", value: "28 feuilles, PDF et DWG" },
+            { name: "Modèle 3D", value: "STEP" },
+            { name: "Note de calcul", value: "7 pages, PDF" },
+            { name: "Liste des pièces", value: "CSV" },
           ],
         },
-        problem:
-          "Sur les chantiers et dans les exploitations agricoles au Cameroun, une brouette manuelle exige un effort lourd et soutenu — elle fatigue vite et exclut quiconque dispose de moins de force dans le haut du corps. Le cahier des charges : une brouette motorisée facile et confortable pour des tailles de 1,5 m à 1,9 m, à budget serré et sans aucun outil de modélisation 3D ni de simulation.",
-        approach:
-          "De l'ingénierie purement manuelle — soudure, découpe et assemblage du châssis à la mesure et par itérations, sans CAO ni FEA en secours ; chaque décision prise physiquement et corrigée à l'atelier. Trois semaines de recherche ont permis de trouver un moteur de scooter à essence reconditionné avec roue pré-montée de 35–40 cm, idéal pour la plage de tailles. Lorsqu'un collaborateur, Badou, a signalé que les utilisateurs plus petits étaient mal servis et qu'un mécanisme réglable dépassait le budget, la solution a été d'augmenter le diamètre de la roue — rehaussant tout le châssis juste ce qu'il fallait. Une contrainte est devenue un principe de conception.",
-        results:
-          "Achevée en trois semaines et validée comme confortable pour des hommes de 1,75–1,90 m et des femmes de 1,50–1,90 m, avec un moteur qui réduit l'effort de l'opérateur et prolonge nettement la durée de travail par rapport à une brouette manuelle. La vraie leçon a porté sur l'échelle des outils : une approche CAO-et-simulation aurait ajouté quatre à six semaines ici, sans gain proportionné. Les modèles 3D et les plans de cette page ont été réalisés après la construction, pour la documenter. Le bon outil est celui dont le travail a réellement besoin.",
-        mainCaption: "Photo : la brouette construite",
-        ctaTitle: "Vous voulez les plans ?",
-        ctaBody:
-          "Les plans 2D ne sont pas publiés ici. Si vous les voulez, écrivez-moi directement et nous conviendrons du paiement.",
+        problem: "Sur les chantiers et dans les fermes du Cameroun, une brouette manuelle demande un effort lourd et constant. Elle fatigue vite et écarte ceux qui ont moins de force dans les bras et les épaules. Le but : une brouette motorisée, facile à utiliser pour des personnes de 1,5 m à 1,9 m, avec un petit budget et, à ce moment-là, sans outil 3D ni simulation.",
+        approach: "La première machine a été faite entièrement à la main : souder, couper, essayer, corriger. Après trois semaines de recherche, j'ai trouvé un moteur de scooter à essence reconditionné, avec sa roue. Badou, qui travaillait avec moi, a vu que les personnes plus petites étaient mal servies : nous avons pris une roue plus grande. Plus tard, j'en ai fait un modèle 3D et j'ai vérifié ce modèle pièce par pièce. Dans le modèle, la benne contenait 213 litres : pleine de sable humide, presque le double de ce que le pneu doit porter. La barre qui tire le chariot était trop mince. Dans la nouvelle version, la benne contient 93 litres, la barre et son joint sont plus solides, et une butée avec deux galets porte l'effort de côté. Le moteur est tenu par ses propres points de fixation et il a une protection. Le moteur lui-même n'est pas modifié.",
+        results: "La machine de 2024 a été finie en trois semaines et essayée par des personnes de 1,50 à 1,90 m. La photo la montre. La nouvelle version est complète en 3D, avec 28 feuilles de plans, et rien ne se touche quand la benne bascule ou quand le chariot tourne. Elle n'est pas encore construite ni essayée. Trois points passent d'abord : les moyeux des roues du chariot, la tenue du moteur sur son axe et la charge sur le pneu moteur.",
+        mainCaption: "Photo : la brouette construite en 2024",
+        videoNote: "La nouvelle version, un modèle 3D. Musique : « Sauropod Spotting », Kevin MacLeod (incompetech.com), CC BY 4.0, raccourcie. Le joint et les verrous utilisent les modèles 3D de Ganter. Des pièces du commerce utilisent des modèles publiés sur GrabCAD : les roues de J. Ismael, le levier de frein de Stephane Meunier, les interrupteurs de Glen Preuss.",
+        ctaTitle: "Les fichiers complets sont dans le catalogue.",
+        ctaBody: "Les fichiers de la nouvelle version, pour l'étudier et la modifier. Elle n'a été ni construite ni essayée. Le paiement n'est pas encore ouvert.",
         cta: "M'écrire",
       },
       "pedal-power-charger": {
@@ -430,10 +430,10 @@ const fr: Dictionary = {
           "La machine de 2023. Le support a été dimensionné pour un cycliste de 100 kg sur un vélo de 10 kg : 1 079,1 N au total. La FEA a montré des concentrations de contraintes aux jonctions critiques au-delà de 800 N ; j'y ai donc ajouté des goussets.\n\nLa version adulte. J'ai ensuite repensé toute la machine autour d'un vélo d'adulte normal. D'après le modèle 3D, sa masse est de 95,3 kg.",
         results:
           "La photo montre le prototype de 2023, présenté au Festival de l'HTTTC. La version adulte n'a pas été construite : ses chiffres sont des valeurs de conception, pas des mesures.",
-        videoNote: "Modèle 3D de la version adulte, avec des valeurs calculées. Musique : « Inspired », Kevin MacLeod (incompetech.com), CC BY 4.0, raccourcie.",
+        videoNote: "Modèle 3D de la version adulte, avec des valeurs calculées. Le moteur, les maillons de chaîne, le porte-fusible et les diodes utilisent des modèles 3D de Sachin Kumar, Nikhil Chavan, Dawson Dueck et Hieu Nguyen, sur GrabCAD. Musique : « Inspired », Kevin MacLeod (incompetech.com), CC BY 4.0, raccourcie.",
         ctaTitle: "Les fichiers complets sont dans le catalogue.",
         ctaBody:
-          "Les fichiers de la version adulte : pour l'étudier, la modifier, la construire. Le paiement n'est pas encore ouvert.",
+          "Les fichiers de la version adulte, pour l'étudier et la modifier. Elle n'est ni construite ni testée. Le paiement n'est pas encore ouvert.",
         cta: "M'écrire",
       },
       "beans-unwrapping-machine": {
@@ -481,7 +481,7 @@ const fr: Dictionary = {
           "La machine reconçue, au ralenti. Musique : « Inspired », Kevin MacLeod (incompetech.com), CC BY 4.0, raccourcie.",
         ctaTitle: "Les fichiers complets sont dans le catalogue.",
         ctaBody:
-          "Les fichiers de la nouvelle version de 2026 : pour l'étudier, la modifier, la construire. Le paiement n'est pas encore ouvert.",
+          "Les fichiers de la nouvelle version de 2026, pour l'étudier et la modifier. Elle n'est ni construite ni testée. Le paiement n'est pas encore ouvert.",
         cta: "M'écrire",
       },
       "helical-gear-reducer": {
@@ -587,7 +587,6 @@ const fr: Dictionary = {
       "reducer-15": "Modèle 3D en coupe : le réducteur reconçu, avec ses arbres et ses roulements en place",
     },
     galleries: {
-      "fsae-race-car": ["Champ de pression CFD — illustratif"],
       "banana-pseudostem-shredder": [
         "Résultats des essais en laboratoire — pseudo-tronc broyé",
         "Schéma cinématique de la transmission de puissance",
@@ -600,11 +599,11 @@ const fr: Dictionary = {
         "Sabots de frein fabriqués (CC2200)",
       ],
       "motorised-wheelbarrow": [
-        "Moteur de scooter — vue éclatée",
-        "Modèle 3D — assemblage complet",
-        "Modèle 3D — le moteur sous la benne",
-        "Moteur de scooter — pièces du carburateur",
-        "Moteur de scooter — pièces de la transmission",
+        "Moteur de scooter : vue éclatée",
+        "Premier modèle 3D, fait après la construction de 2024 : la machine complète",
+        "Premier modèle 3D : le moteur sous la benne",
+        "Moteur de scooter : pièces du carburateur",
+        "Moteur de scooter : pièces de la transmission",
       ],
       "pedal-power-charger": [
         "Machine de 2023 : calculs de transmission et optimisation du rapport de démultiplication",
@@ -635,7 +634,7 @@ const fr: Dictionary = {
   },
 
   services: {
-    tile: "De l'ingénierie qui se construit, pas seulement qui se dessine.",
+    tile: "De l'idée au plan d'atelier.",
     title: "Envoyez la pièce, le plan ou l'idée.",
     lead: "Nous vous disons comment nous ferions, et ce qu'il faut.",
     reply: "Nous répondons sous 48 heures.",
@@ -661,7 +660,7 @@ const fr: Dictionary = {
       simulation: {
         kind: "Simulation",
         title: "Une conception dont vous doutez",
-        body: "Nous calculons la résistance, les contraintes ou l'écoulement d'air avant de couper le métal, et nous disons où elle peut céder.",
+        body: "Nous calculons la résistance, les contraintes ou l'écoulement d'air avant de couper le métal, et nous disons où elle semble faible. Un calcul ne remplace pas un essai.",
       },
       "energy-consulting": {
         kind: "Énergie",
@@ -671,7 +670,7 @@ const fr: Dictionary = {
     },
     getTitle: "Ce que vous recevez.",
     get: [
-      "Des plans et modèles utilisables par un atelier local",
+      "Des plans et modèles préparés pour un atelier local",
       "Une vérification écrite, quand la simulation est comprise",
       "Un avis clair : construire, modifier ou arrêter",
     ],
@@ -679,9 +678,9 @@ const fr: Dictionary = {
     how: [
       { title: "Nous discutons.", body: "Ce que la machine doit faire, le budget, et qui la réparera." },
       { title: "Nous concevons et vérifions.", body: "Plans, dimensions, matériaux et calculs, avant toute découpe." },
-      { title: "Nous livrons.", body: "Des fichiers prêts pour l'atelier, corrigés avec ceux qui fabriquent." },
+      { title: "Nous livrons.", body: "Des fichiers pour l'atelier, corrigés avec ceux qui fabriquent." },
     ],
-    ways: "Un projet, un appui sur la durée, ou la relecture de votre propre travail : les trois sont possibles.",
+    ways: "Un projet, un appui sur la durée, ou la relecture de votre propre travail : les trois sont possibles. Chaque travail payant commence par un accord écrit : ce que nous faisons, ce que nous ne faisons pas, et ce qui reste à tester.",
   },
 
   contact: {
@@ -712,6 +711,7 @@ const fr: Dictionary = {
         topicRequired: "Veuillez choisir un sujet.",
         messageTooShort: "Veuillez ajouter un peu plus de détails.",
         messageTooLong: "C'est un peu trop long ; veuillez raccourcir.",
+        consent: "Acceptez d'abord le message sur vos informations, puis renvoyez. Votre texte est conservé.",
         botCheck: "Nous n'avons pas pu confirmer que vous n'êtes pas un robot : le message n'est pas parti. Votre texte est conservé ; patientez quelques secondes et renvoyez-le, ou envoyez-le par e-mail.",
         rateLimited: "Trop de messages depuis cette connexion. Patientez un instant et réessayez.",
         offline: "La connexion a été coupée : votre message n'est peut-être pas parti. Votre texte est toujours là ; vérifiez votre connexion et renvoyez-le.",
@@ -719,6 +719,7 @@ const fr: Dictionary = {
         unavailable:
           "Notre service de messagerie n'est pas encore activé : le message n'est pas parti. Votre texte est conservé ; envoyez-le plutôt par e-mail.",
       } as Record<string, string>,
+      closed: { body: "Vous n'avez pas accepté de partager vos informations : ce formulaire est donc fermé.", button: "Changer ma réponse" },
       emailInstead: "L'envoyer par e-mail",
     },
 
@@ -739,7 +740,7 @@ const fr: Dictionary = {
   },
 
   about: {
-    title: "Une ingénierie qui se construit.",
+    title: "Des machines, de l'idée à l'atelier.",
     lead: "4TUNHub est un pôle d'ingénierie à Dschang, au Cameroun. Nous concevons des machines, nous les vérifions par le calcul, et nous enseignons la méthode.",
     primary: "Travailler avec nous",
     projectsCta: "Voir les projets",
@@ -753,7 +754,7 @@ const fr: Dictionary = {
     photos: "De vraies photos. Chaque machine a sa page.",
     doTitle: "Ce que nous faisons.",
     does: [
-      { title: "Concevoir", body: "Des machines, des pièces et des plans qu'un atelier peut fabriquer.", cta: "Services", href: "/services" },
+      { title: "Concevoir", body: "Des machines et des pièces, jusqu'aux plans pour l'atelier.", cta: "Services", href: "/services" },
       { title: "Vérifier", body: "La résistance et les écoulements, calculés avant de couper le métal.", cta: "Services", href: "/services" },
       { title: "Enseigner", body: "La CAO et la simulation, étape par étape.", cta: "Académie", href: "/academy" },
       { title: "Chercher", body: "Des questions d'énergie et d'ingénierie venues du terrain.", cta: "Recherche", href: "/research" },
@@ -767,7 +768,7 @@ const fr: Dictionary = {
       { title: "Transmettre", body: "Des tutoriels, des séances enregistrées et un groupe ouvert. Ce que nous apprenons, nous l'enseignons." },
     ],
     founderTitle: "À l'origine du projet.",
-    founderBody: "Donfack Fortune, ingénieur mécanicien et enseignant. Il a travaillé sur les freins et les compresseurs de locomotives à CAMRAIL, et il est titulaire de deux diplômes d'État d'enseignement technique.",
+    founderBody: "Donfack Fortune conçoit des machines et enseigne. Il est titulaire d'un master en génie mécanique et de deux diplômes d'État d'enseignement technique, et il a travaillé sur les freins et les compresseurs de locomotives à CAMRAIL.",
     founderCta: "Découvrir le fondateur",
     endTitle: "Une machine à concevoir ?",
     endBody: "Décrivez-nous le problème. Nous répondons par e-mail.",
@@ -775,13 +776,13 @@ const fr: Dictionary = {
 
   founderPage: {
     back: "À propos",
-    role: "Ingénieur mécanicien et enseignant, à Dschang, au Cameroun.",
+    role: "Conception de machines, simulation et enseignement, à Dschang, au Cameroun.",
     intro: "Il conçoit des machines, les vérifie par le calcul, et apprend aux autres à faire de même.",
     contactCta: "Travailler avec Donfack",
     resumeCta: "Télécharger un CV",
     whatTitle: "Ce qu'il fait",
     what: [
-      { title: "Ingénieur", body: "Sept projets, d'un frein de locomotive à un réducteur. Quatre des machines ont été construites." },
+      { title: "Concepteur", body: "Sept projets, d'un frein de locomotive à un réducteur. Quatre des machines ont été construites." },
       { title: "Enseignant", body: "Deux diplômes d'État d'enseignement technique, et des cours donnés dans les écoles d'ingénierie de Douala." },
       { title: "Organisateur", body: "Des séances publiques avec le groupe d'utilisateurs SOLIDWORKS de Douala : {hosted} organisées, {cohosted} autres coorganisées." },
     ],
@@ -892,7 +893,7 @@ const fr: Dictionary = {
       lead: "Treize leçons courtes, puis une vraie pièce à dimensionner vous-même : une console murale. Les maths du collège et une calculatrice suffisent.",
       bracket: "La console murale",
       cta: "Ouvrir les leçons",
-      note: "Environ 1 h 25 au total. Votre progression reste sur cet appareil.",
+      note: "Environ 40 minutes de leçons. Votre progression reste sur cet appareil.",
     },
 
     sessions: {
@@ -906,12 +907,6 @@ const fr: Dictionary = {
       intro: "Treize vidéos de notre chaîne YouTube, en anglais, dans l'ordre où les suivre. Chacune se regarde ici, avec ses chapitres et, quand il y en a, les fichiers du modèle.",
       count: "{n} vidéos",
       all: "Voir les {n} vidéos",
-    },
-
-    later: {
-      title: "Les cours avec un enseignant ne sont pas encore ouverts.",
-      body: "Laissez une adresse : nous écrivons une fois, à l'ouverture.",
-      cta: "Me tenir au courant",
     },
   },
 
@@ -1071,45 +1066,57 @@ const fr: Dictionary = {
     metaDescription:
       "Des leçons guidées et gratuites du 4TUNHUB Lab : transformer une charge suspendue en force et en moment, puis dimensionner une plaque d'acier en résistance et en rigidité. Chaque formule avec son dessin, son piège et un exercice.",
     title: "Raisonner en ingénieur",
-    intro: "D'une charge à une pièce, en treize leçons courtes. Chaque formule arrive avec un dessin, le piège à éviter et un exercice.",
+    intro: "D'une charge à une pièce, en treize leçons courtes. Une unité à la fois, puis une console murale à dimensionner vous-même.",
+    needs: "Il vous faut les maths du collège et une calculatrice. Gratuit, sans compte.",
     need: "Ce qu'il vous faut",
     able: "Ce que vous saurez faire",
-    bossBody: "Dimensionnez la console murale sur vos propres valeurs : huit réponses. La vérification d'un fichier de pièce envoyé n'est pas encore disponible ici.",
     start: "Commencer le parcours",
     resume: "Reprendre où vous en étiez",
     trail: {
       unit: "Unité {n}",
+      units: "Unités",
       lessons: "{n} leçons",
       oneLesson: "1 leçon",
       final: "Défi final",
-      boss: "Défi final",
       progress: "Fait : {n} sur {t}",
-      kinds: { lesson: "Leçon", warmup: "Échauffement", boss: "Défi final" },
       states: { done: "Terminé", current: "À suivre", open: "Commencé", locked: "Verrouillé" },
-      node: "{k} : {t}. {s}",
-      part: "Étape {n} sur {t}",
       minutes: "~{m} min",
       start: "Commencer",
       continue: "Continuer",
-      review: "Revoir",
-      open: "Ouvrir",
-      lockedBody: "Terminez les étapes au-dessus pour l'ouvrir.",
-      bossLocked: "S'ouvre quand toutes les unités au-dessus sont terminées.",
-      doneBody: "Terminé. Rouvrez-le quand vous voulez : les XP ne comptent que la première fois.",
-      warmupBody: "La console d'entraînement, résolue pas à pas, puis quelques exercices.",
-      xp: "+{n} XP",
-      more: "Plus de pratique",
-      moreBody: "Des défis au-delà de la console, ouverts à tout moment. Chacun vaut 30 XP la première fois que vous le réussissez.",
-      challenges: "{n} défis · 30 XP chacun",
-      window: "Le parcours, unité par unité",
-      device: "Votre progression reste uniquement sur cet appareil.",
+      lockedBody: "Terminez les étapes d'avant pour l'ouvrir.",
+      bossLocked: "S'ouvre quand les cinq unités sont terminées.",
+      practise: "S'exercer : {t}",
+      bracket: {
+        titleFirst: "Votre console commence toute blanche.",
+        title: "Votre console jusqu'ici.",
+        body: "Les leçons travaillent sur cette seule pièce. Terminez une unité, et un morceau de plus devient réel.",
+        alt: "La console d'exercice : une plaque d'acier boulonnée à un poteau, qui porte 25 kg",
+        sag: "1,2 mm",
+        facts: [
+          ["Qu'est-ce qui tire dessus ?", "245 N, qui font tourner les boulons avec 107 910 N·mm"],
+          ["Combien l'acier peut-il supporter ?", "110 MPa : acier S275, coefficient de sécurité 2,5"],
+          ["Quelle épaisseur faut-il ?", "8 mm suffisent pour la résistance"],
+          ["Fléchit-elle trop ?", "À 8 mm, oui. La plaque passe à 12 mm"],
+          ["Un atelier peut-il la fabriquer ?", "Cotes et tolérances, prêtes à envoyer"],
+        ],
+      },
+      own: "À vous de dimensionner la vôtre.",
+      ownBody:
+        "Vous recevez votre propre charge, de {m0} à {m1} kg, votre propre longueur, de {l0} à {l1} mm, et un coefficient de sécurité. Huit réponses vous mènent de la charge à la plaque à acheter.",
+      ownTest: "Ensuite, vous voyez votre console chargée : sa contrainte, et de combien elle fléchit.",
+      openBracket: "Ouvrir la console murale",
       steps: "{n} étapes",
+      xp: "+{n} XP",
+      more: "Six autres problèmes",
+      moreBody: "Ouverts à tout moment. Trois ne demandent qu'une calculatrice, trois se font mieux avec SOLIDWORKS. Chacun vaut 30 XP la première fois que vous le réussissez.",
+      moreAll: "Les voir tous",
+      machine: "Apprendre sur une machine entière",
+      machineBody: "Un chargeur qui change le pédalage en courant pour deux téléphones. Vous l'apprenez pièce par pièce, sur les vrais nombres du projet.",
+      machineCta: "Ouvrir la machine",
+      device: "Votre progression reste uniquement sur cet appareil.",
       cleared: "Réussi",
     },
     courses: {
-      othersTitle: "GD&T et SOLIDWORKS",
-      othersBody: "Ces deux cours ne sont pas encore ouverts.",
-      othersCta: "Me tenir au courant",
       streak: "Série : {n} j",
       streakBody: "Un jour compte quand vous terminez une étape de leçon ou un exercice pratique. Un jour manqué sur 7 est pardonné.",
       streakToday: "Aujourd'hui compte déjà.",
@@ -1134,39 +1141,24 @@ const fr: Dictionary = {
       close: "Fermer la leçon : votre place est gardée",
       progress: "Progression de la leçon",
       xpNow: "XP gagnés dans cette leçon aujourd'hui",
+      review: "Révision : les XP ont été gagnés la première fois",
+      toWarmup: "Suite : l'échauffement",
+    },
+    play: {
+      answer: "Votre réponse",
       checkLabel: "Vérifier",
       continue: "Continuer",
-      tryAgain: "Réessayer",
-      praise: ["Juste.", "Exactement.", "Parfait."],
-      notYet: "Pas encore",
-      notYetBody: "Regardez de nouveau, puis réessayez.",
-      workTitle: "Faisons-le ensemble",
-      workNote: "Tapez la réponse pour continuer. Cet exercice ne compte plus pour le tampon « Pratiqué ».",
-      pickNote: "La bonne réponse est marquée. Choisissez-la pour continuer. Cet exercice ne compte plus pour le tampon « Pratiqué ».",
-      review: "Révision : les XP ont été gagnés la première fois",
-      complete: "Leçon terminée",
-      xp: "XP",
-      firstTry: "1er essai",
-      time: "Temps",
-      tally: "{n} étapes × 10",
-      bonus: "Bonus de leçon",
-      total: "Cette leçon",
-      streak: "jour d'affilée !",
-      streakMany: "jours d'affilée !",
-      streakBody: "Aujourd'hui compte. Revenez demain pour passer à {n}.",
-      toWarmup: "Suite : l'échauffement",
-      teaserLabel: "Une question pour la prochaine leçon",
-      teasers: {
-        units: "Pourquoi peut-on diviser des newtons par des millimètres carrés sans jamais convertir le résultat ?",
-        "turning-force": "Pourquoi une porte s'ouvre-t-elle d'un doigt à la poignée, et bouge-t-elle à peine quand on pousse près de la charnière ?",
-        cantilever: "Un plongeoir n'est tenu que d'un côté. Que doit faire le mur pour le garder en place ?",
-        allowable: "Pliez un peu un trombone, il revient. Pliez-le beaucoup, il reste plié. Qu'est-ce qui a changé ?",
-        bending: "Quand une plaque fléchit, un bord s'étire et l'autre se comprime. Que se passe-t-il au milieu ?",
-        section: "Une règle posée à plat plie facilement. Sur la tranche, elle bouge à peine. Pourquoi ?",
-        thickness: "Votre calcul donne une épaisseur qu'aucun magasin ne vend. Quelle plaque achetez-vous ?",
-        limit: "Votre console est résistante, mais elle fléchit. Jusqu'où est-ce acceptable ?",
-        export: "Votre modèle est juste. Qu'est-ce qui peut encore mal tourner dans le fichier envoyé ?",
-      },
+      right: "Juste.",
+      notYet: "Pas encore.",
+      finished: "Leçon terminée",
+      oneDay: "1 jour de suite",
+      days: "{n} jours de suite",
+      week: "LMMJVSD",
+      full: "Lire la leçon complète",
+      fullBody: "La formule, d'où elle vient, le piège à éviter et un exemple résolu.",
+      fullTitle: "Leçon complète",
+      fullBack: "Retour à la leçon courte",
+      noscript: "Cette leçon a besoin de JavaScript. La leçon complète se lit sans lui.",
     },
     lesson: {
       back: "Le parcours",
@@ -1197,6 +1189,7 @@ const fr: Dictionary = {
   },
 
   practice: {
+    back: "Tous les problèmes",
     metaTitle: "Pratique : Raisonner en ingénieur",
     metaDescription:
       "Des exercices gratuits sur vos propres valeurs : ajustements, position au maximum de matière, vérification manuelle avant calcul, propriétés de masse en CAO et la console murale. Chaque réponse est vérifiée.",
@@ -1258,12 +1251,8 @@ const fr: Dictionary = {
     missBody: "Une masse n'est pas une force : qu'est-ce qui transforme l'une en l'autre ?",
     right: "Juste : 18 × 9,81 = 176,6 N.",
     rightBody: "C'était votre premier exercice.",
-    cardBar: "Exercices de la carte {c} faits : {n} sur {t}",
     start: "Commencer la première leçon",
     skip: "Aller directement à la première leçon",
-    welcome: "Reprendre où vous en étiez",
-    newStamp: "Nouveau tampon : {s}",
-    stampName: "Carte {c}, {level}",
     lessonNext: "Leçon {i} sur {l}.",
     lessonPart: "Leçon {i} sur {l}. Vous vous êtes arrêté à l'étape {n} sur {t}.",
     part: "Étape {n} sur {t}",
@@ -1271,25 +1260,6 @@ const fr: Dictionary = {
     allRead: "Toutes les leçons sont lues",
     allReadBody: "Exercez-vous sur vos propres valeurs.",
     continue: "Continuer",
-    nextStamp: "Prochain tampon",
-    oneLesson: "1 leçon avant « Vu » sur la carte {c}",
-    lessons: "{n} leçons avant « Vu » sur la carte {c}",
-    oneCheck: "1 exercice avant « Pratiqué » sur la carte {c}",
-    checks: "{n} exercices avant « Pratiqué » sur la carte {c}",
-    allStamps: "Toutes les cartes sont pratiquées",
-    stampsEarned: "Tampons obtenus",
-    of: "{n} sur {t}",
-    days: "Jours de travail ici",
-    details: "Votre console et vos tampons",
-    levels: { seen: "Vu", practised: "Pratiqué", proven: "Prouvé" },
-    assembly: "Votre console : {n} pièces sur {t} en place",
-    stamps: {
-      label: "Tampons",
-      seen: "Vu",
-      practised: "Pratiqué",
-      proven: "Prouvé",
-      notYet: "pas encore",
-    },
     keep: {
       title: "Gardez votre progression",
       body: "Votre travail est gardé dans ce navigateur seulement. Effacer ses données, ou changer d'appareil, repart de zéro : enregistrez un fichier pour l'emporter.",
@@ -1300,7 +1270,7 @@ const fr: Dictionary = {
       loaded: "Votre progression enregistrée est de retour.",
       notOurs: "Ce n'est pas un fichier de progression de cette page.",
       confirmLoad: "Remplacer la progression de cet appareil par celle du fichier ?",
-      confirmReset: "Effacer vos leçons, réponses et tampons sur cet appareil ? Un fichier enregistré n'est pas touché.",
+      confirmReset: "Effacer vos leçons, réponses et XP sur cet appareil ? Un fichier enregistré n'est pas touché.",
       reset: "Progression effacée. Vous repartez de zéro.",
     },
   },
@@ -1482,7 +1452,7 @@ const fr: Dictionary = {
 
   catalog: {
     title: "Catalogue",
-    intro: "Les fichiers pour étudier nos machines, les modifier et les construire.",
+    intro: "Les fichiers pour étudier nos machines et les modifier. Certaines premières versions ont été construites et testées. Les packs contiennent de nouvelles versions, ni construites ni testées pour l'instant : faites vérifier et tester une conception avant de la construire ou de l'utiliser.",
     payment: "Le paiement n'est pas encore ouvert.",
     machines: "Machines",
     soon: "Bientôt disponible",
@@ -1526,9 +1496,9 @@ const fr: Dictionary = {
       "beans-unwrapping-machine": {
         name: "Machine à décortiquer les haricots",
         lead:
-          "Le pack complet d'une machine pour petits agriculteurs : les fichiers pour l'étudier, la modifier et la construire.",
+          "Le pack complet d'une machine pour petits agriculteurs : les fichiers pour l'étudier et la modifier.",
         note:
-          "La première machine a été construite en 2023. Ce pack contient la nouvelle version de 2026 : conçue et calculée, pas encore construite ni essayée. La soudure au pied des lames de 8 mm doit être renforcée avant la construction ; la note de calcul explique comment. Pas dans le pack : fichiers SOLIDWORKS, schéma électrique, prix des pièces, plans en français.",
+          "La première machine a été construite et testée en 2023 ; sa page de projet raconte l'histoire. Ce pack contient la nouvelle version de 2026 : conçue et calculée, pas encore construite ni essayée. La soudure au pied des lames de 8 mm doit être renforcée avant la construction ; la note de calcul explique comment. Faites vérifier et tester toute la conception avant de la construire ou de l'utiliser. Pas dans le pack : fichiers SOLIDWORKS, schéma électrique, prix des pièces, plans en français.",
         pictures: [
           "Modèle 3D : le couvercle ouvert, avec le rotor à l'intérieur",
           "Modèle 3D : la machine ouverte en ses pièces",
@@ -1561,8 +1531,8 @@ const fr: Dictionary = {
       },
       "pedal-power-charger": {
         name: "Chargeur de téléphone à pédales",
-        lead: "Le pack complet d'un vélo fixe qui recharge deux téléphones : les fichiers pour l'étudier, le modifier et le construire.",
-        note: "Conçu et calculé pour un vélo d'adulte. Cette version n'est pas encore construite. Le galet et la chaîne n'ont pas de protection. Pas dans le pack : plans de protections, prix des pièces, plans en français, fichiers AR.",
+        lead: "Le pack complet d'un vélo fixe qui recharge deux téléphones : les fichiers pour l'étudier et le modifier.",
+        note: "Le premier chargeur a été construit et testé en 2023 ; ses photos sont sur la page du projet. Ce pack contient la nouvelle version, conçue et calculée pour un vélo d'adulte. Cette nouvelle version n'est pas encore construite ni testée. Le galet et la chaîne n'ont pas de protection. Faites-la vérifier et tester avant de la construire ou de l'utiliser. Quatre pièces du commerce utilisent des modèles 3D d'autres concepteurs, publiés sur GrabCAD : le moteur de Sachin Kumar, les maillons de chaîne de Nikhil Chavan, le porte-fusible de Dawson Dueck, les diodes de Hieu Nguyen. Pas dans le pack : plans de protections, prix des pièces, plans en français, fichiers AR.",
         pictures: [
           "Modèle 3D : les pièces écartées",
           "Modèle 3D : le coffret où deux téléphones se rechargent",
@@ -1594,8 +1564,8 @@ const fr: Dictionary = {
       },
       "helical-gear-reducer": {
         name: "Réducteur coaxial à engrenages hélicoïdaux",
-        lead: "Le pack complet d'un réducteur à deux étages, entrée et sortie sur le même axe : les fichiers pour l'étudier, le modifier et le construire.",
-        note: "C'est au départ un projet étudiant que j'ai encadré ; le modèle a ensuite été corrigé et tous les plans refaits. Conçu et calculé. Il n'est pas encore construit ni essayé. Les images et le film montrent la révision précédente : les anneaux de levage, les goupilles et certaines gorges de circlips n'y sont pas. Pas dans le pack : protections, moteur, accouplements, simulation du carter, prix des pièces, plans en français.",
+        lead: "Le pack complet d'un réducteur à deux étages, entrée et sortie sur le même axe : les fichiers pour l'étudier et le modifier.",
+        note: "C'est au départ un projet étudiant que j'ai encadré ; le modèle a ensuite été corrigé et tous les plans refaits. Conçu et calculé. Il n'est pas encore construit ni essayé : faites-le vérifier et tester avant de le construire ou de l'utiliser. Les images et le film montrent la révision précédente : les anneaux de levage, les goupilles et certaines gorges de circlips n'y sont pas. Pas dans le pack : protections, moteur, accouplements, simulation du carter, prix des pièces, plans en français.",
         pictures: [
           "Modèle 3D : le réducteur ouvert, avec ses deux lignes d'arbres",
           "Modèle 3D : chaque pièce, rangée le long de son arbre",
@@ -1627,6 +1597,40 @@ const fr: Dictionary = {
           { label: "Bouts d'arbre, entrée et sortie", value: "Ø50 et Ø60 mm" },
           { label: "Longueur × largeur × hauteur", value: "622 × 480 × 540 mm" },
           { label: "Masse sans huile, d'après le modèle 3D", value: "259 kg" },
+        ],
+      },
+      "motorised-wheelbarrow": {
+        name: "Brouette motorisée",
+        lead: "Le pack complet d'une brouette entraînée par un moteur de scooter : les fichiers pour l'étudier et la modifier.",
+        note: "La première brouette a été construite à la main en 2024 ; sa page de projet raconte l'histoire. Ce pack contient la nouvelle version : conçue et calculée, pas encore construite ni essayée. Trois points sont à régler avant de construire : les moyeux des roues du chariot, la tenue du moteur sur son axe et la charge sur le pneu moteur. Faites vérifier et tester toute la conception avant de la construire ou de l'utiliser. Pas dans le pack : les fichiers 3D du moteur et des pièces du commerce (une liste dit où les trouver), fichiers SOLIDWORKS, schéma électrique, prix des pièces, plans en français. Modèles 3D d'autres concepteurs dans les images : Ganter (joint, verrous) ; sur GrabCAD, J. Ismael (roues), Stephane Meunier (levier de frein), Glen Preuss (interrupteurs).",
+        pictures: [
+          "Modèle 3D : les pièces écartées",
+          "Modèle 3D : le moteur et sa roue, sous la benne",
+          "Modèle 3D : le châssis, la benne et les poignées",
+          "Modèle 3D : la brouette complète, vue de trois quarts",
+        ],
+        files: [
+          { name: "28 feuilles de plans, et un PDF qui les réunit (en anglais)", format: "PDF, DWG", free: false },
+          { name: "Le modèle 3D sans le moteur ni les pièces du commerce, et 127 fichiers de pièces", format: "STEP", free: false },
+          { name: "La note de calcul, 7 pages (en anglais)", format: "PDF", free: false },
+          { name: "La liste des pièces (en anglais)", format: "CSV", free: false },
+          { name: "Pièces du commerce et où les trouver (en anglais), fiche de sécurité, contrôle du modèle (en anglais) et licence", format: "Markdown", free: false },
+          { name: "6 images du modèle 3D", format: "PNG", free: false },
+          { name: "Le film en français et en anglais", format: "MP4", free: false },
+          { name: "Le modèle 3D interactif, dans un navigateur", format: "HTML", free: false },
+        ],
+        programs: [
+          "Le modèle STEP s'ouvre dans la plupart des logiciels de CAO, SOLIDWORKS et logiciels gratuits compris.",
+          "Les plans DWG s'ouvrent dans AutoCAD et la plupart des logiciels de CAO.",
+          "Les plans PDF s'ouvrent sur tout téléphone ou ordinateur.",
+          "Le pack est un seul fichier ZIP de 39 Mo.",
+        ],
+        figures: [
+          { label: "Benne", value: "93 litres" },
+          { label: "Charge limite, calculée", value: "145 kg" },
+          { label: "Longueur × largeur × hauteur", value: "1,97 × 0,85 × 0,99 m" },
+          { label: "Masse sans le moteur, d'après le modèle 3D", value: "111 kg" },
+          { label: "Vitesse prévue par la conception", value: "6 à 8 km/h" },
         ],
       },
     },
@@ -1813,6 +1817,7 @@ const fr: Dictionary = {
       email: { label: "E-mail", placeholder: "vous@exemple.com" },
       submit: "Tenez-moi au courant",
       submitting: "Inscription…",
+      closed: { body: "Vous n'avez pas accepté de partager vos informations : ce formulaire est donc fermé.", button: "Changer ma réponse" },
       emailInstead: "Envoyer plutôt par e-mail",
       promise: "Une adresse, rien d'autre. Répondez « stop » à un e-mail pour quitter la liste.",
       privacy: "Lire la note de confidentialité",
@@ -1820,6 +1825,7 @@ const fr: Dictionary = {
         required: "Ce champ est obligatoire.",
         emailInvalid: "Saisissez une adresse e-mail valide.",
         tracksRequired: "Choisissez au moins un sujet.",
+        consent: "Acceptez d'abord le message sur vos informations, puis renvoyez. Votre texte est conservé.",
         botCheck: "Nous n'avons pas pu confirmer que vous n'êtes pas un robot : vous n'êtes pas encore inscrit. Patientez quelques secondes et réessayez, ou écrivez-nous.",
         rateLimited: "Trop de tentatives. Réessayez dans quelques minutes.",
         offline: "La connexion a été coupée : vous n'êtes peut-être pas encore inscrit. Vérifiez votre connexion et réessayez.",
@@ -1862,7 +1868,7 @@ const fr: Dictionary = {
 
   privacy: {
     title: "Confidentialité",
-    updated: "Dernière mise à jour : 22 décembre 2026",
+    updated: "Dernière mise à jour : 30 décembre 2026",
     intro:
       "Ce site ne recueille de données personnelles que lorsque vous les transmettez par un formulaire, et n'enregistre presque rien dans votre navigateur. Cette note indique ce que nous conservons, pourquoi, combien de temps, et comment le faire effacer.",
     shortTitle: "En bref",
@@ -1898,6 +1904,10 @@ const fr: Dictionary = {
         body: "Aucun. Ni cookie publicitaire, ni cookie de mesure d'audience, ni cookie de notre fait. La liste complète de ce qui est enregistré dans votre navigateur, et qui ne quitte jamais votre appareil, figure au bas de cette page, avec le réglage qui commande la seule chose facultative que nous fassions.",
       },
       {
+        title: "Votre accord",
+        body: "À votre arrivée, un message indique ce que nous faisons de vos informations et vous demande si vous acceptez. Si vous n'acceptez pas, vous pouvez lire et apprendre comme d'habitude, mais nos formulaires restent fermés et notre serveur les refuse. Le comptage de vos visites est une question séparée. Vous pouvez changer ces deux réponses à tout moment, en bas de cette page.",
+      },
+      {
         title: "Vos droits",
         body: "Demandez-nous à tout moment de consulter, corriger, supprimer ou exporter ce que nous détenons sur vous, ou de vous y opposer. Écrivez à l'adresse ci-dessous : nous répondons sous trente jours, sans frais.",
       },
@@ -1910,6 +1920,10 @@ const fr: Dictionary = {
         body: "Une partie de ce que nous enseignons s'adresse à des élèves du secondaire. Si vous avez moins de 18 ans, demandez l'accord d'un parent ou d'un tuteur avant de nous transmettre votre nom, votre e-mail ou votre numéro WhatsApp — et si quelque chose a été envoyé sans cet accord, dites-le-nous : nous l'effacerons.",
       },
     ],
+    pictures: {
+      title: "Images et modèles 3D",
+      body: "Les images et les modèles 3D de ce site sont conservés par Cloudflare, une entreprise américaine. Pour les envoyer, elle reçoit votre adresse internet et des informations techniques sur votre navigateur, sur chaque page qui en affiche. Elle ne reçoit rien de ce que vous écrivez dans un formulaire.",
+    },
     botCheck: {
       title: "Contrôle anti-robot",
       body: "Quand vous commencez à remplir un formulaire, un outil de Cloudflare, une entreprise américaine, vérifie que vous êtes une personne et non un robot. Il lit votre adresse internet et des informations techniques sur votre navigateur, et s'en sert aussi pour mieux détecter les robots. Il ne reçoit pas ce que vous écrivez dans le formulaire. Si vous préférez l'éviter, écrivez-nous plutôt par e-mail.",
@@ -1928,8 +1942,8 @@ const fr: Dictionary = {
         {
           what: "Votre réponse à cette question",
           key: "4tun.consent",
-          why: "Retient si vous avez accepté ou refusé, pour ne pas vous reposer la question à chaque page.",
-          kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
+          why: "Retient si vous avez accepté, si nous pouvons compter vos visites, et la date, pour ne pas vous reposer la question à chaque page.",
+          kept: "Votre navigateur, sur cet appareil. Quand vous envoyez un formulaire, nous recevons avec lui la version du message que vous avez acceptée.",
           refuse: "Sans lui, il faudrait reposer la même question à chaque page. Effacer les données de votre navigateur le supprime.",
         },
         {
@@ -1942,14 +1956,14 @@ const fr: Dictionary = {
         {
           what: "Votre place dans le parcours guidé",
           key: "4tun.path",
-          why: "Retient les leçons de « Raisonner en ingénieur » terminées, les exercices réussis, la page où vous étiez, vos jours de travail, les tampons déjà montrés et les points d'expérience (XP) gagnés, avec le jour où vous les avez gagnés, pour reprendre où vous en étiez et compter votre série de jours.",
+          why: "Retient les leçons de « Raisonner en ingénieur » terminées, les exercices réussis, la page où vous étiez, vos jours de travail, les tampons montrés par une version précédente et les points d'expérience (XP) gagnés, avec le jour où vous les avez gagnés, pour reprendre où vous en étiez et compter votre série de jours.",
           kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
           refuse: "N'existe qu'une fois une leçon ou un défi ouvert, ou une question répondue. « Tout recommencer » sur cette page, ou l'effacement des données du navigateur, en vide le contenu.",
         },
         {
           what: "Votre place dans l'école de la machine",
           key: "4tun.school",
-          why: "Retient les leçons terminées, la question où vous vous êtes arrêté, les questions à revoir, vos jours de travail, votre carnet avec vos propres phrases, ainsi que le prénom et l'avatar choisis, si vous en avez choisi.",
+          why: "Retient les leçons terminées, la question où vous vous êtes arrêté, les questions à revoir, vos jours de travail, votre carnet avec vos propres phrases, le prénom et l'avatar choisis, si vous en avez choisi, et la date du dernier changement de chacun.",
           kept: "Votre navigateur, sur cet appareil. Rien n'est transmis.",
           refuse: "N'existe qu'une fois le cours commencé. « Effacer ma progression ici », sur la page Moi de l'école, ou l'effacement des données du navigateur, la supprime.",
         },
@@ -2006,6 +2020,10 @@ const fr: Dictionary = {
       control: {
         label: "Choix de confidentialité",
         categories: {
+          info: {
+            name: "Utiliser ce que vous nous envoyez",
+            desc: "Vous permet d'utiliser nos formulaires. Nous recevons ce que vous y écrivez, pour vous répondre ou vous envoyer les nouvelles demandées. Si vous refusez, les formulaires restent fermés.",
+          },
           analytics: {
             name: "Comptage anonyme des visites",
             desc: "Nous permet de voir quelles pages sont lues et quels canaux amènent des ingénieurs ici. Aucun cookie, aucun profil, rien qui vous identifie.",
@@ -2018,8 +2036,8 @@ const fr: Dictionary = {
         allow: "Autoriser",
         refuse: "Refuser",
         chosenOn: "Vous avez fait ce choix le",
-        notChosen: "Vous n'avez pas encore répondu : rien de facultatif ne fonctionne.",
-        gpc: "Votre navigateur émet un signal Global Privacy Control. Nous le traitons comme un refus : tout ce qui est facultatif est désactivé, et la question ne vous sera plus posée.",
+        notChosen: "Vous n'avez pas encore répondu : rien de facultatif ne fonctionne, et les formulaires demandent d'abord votre accord.",
+        gpc: "Votre navigateur émet un signal Global Privacy Control. Nous le traitons comme un refus : vos visites ne sont pas comptées.",
       },
     },
     contact: "Écrire à",
@@ -2027,24 +2045,29 @@ const fr: Dictionary = {
 
   terms: {
     title: "Conditions d'utilisation",
-    updated: "Dernière mise à jour : 16 décembre 2026",
+    updated: "Dernière mise à jour : 30 décembre 2026",
     intro:
       "Les r\u00e8gles de ce site et des formations que nous conduisons. \u00c9crites simplement, car des conditions que personne ne lit ne prot\u00e8gent personne.",
     shortTitle: "En bref",
     short: [
       "Lisez nos pages, citez-les avec un lien, partagez-les. Ne les revendez pas.",
-      "Les projets montrent notre propre travail. Ce ne sont pas des plans à construire sans nous.",
+      "Les projets montrent notre travail et nomment ceux qui y ont pris part. Ce ne sont pas des instructions de construction.",
+      "Les packs de machine sont des packs d'étude. Faites vérifier et tester une conception avant de la construire.",
       "Les formations gratuites sont sans garantie. Le travail payant a son propre contrat.",
       "Le droit camerounais s'applique.",
     ],
     sections: [
       {
         title: "Qui nous sommes",
-        body: "4TUNHub est une organisation d'ingénierie établie à Dschang, au Cameroun, fondée et dirigée par Donfack Fortune. Écrire à l'adresse indiquée en bas de page, c'est atteindre une personne, pas un guichet.",
+        body: "4TUNHub est tenu par Donfack Fortune, à titre personnel, depuis Dschang, au Cameroun. Ce n'est pas une société enregistrée. Écrire à l'adresse indiquée en bas de page, c'est atteindre une personne, pas un guichet.",
       },
       {
         title: "Ce qu'est ce site",
         body: "Des informations sur nos services d'ingénierie, nos formations et nos projets, ainsi que des formulaires pour nous écrire et rejoindre une liste d'attente. Rien ici ne constitue un conseil d'ingénierie sur lequel construire sans mission : les projets décrivent des travaux menés dans des conditions qui étaient les nôtres, pas les vôtres.",
+      },
+      {
+        title: "Les packs de machine sont des packs d'étude",
+        body: "Un pack de machine contient les plans, les modèles 3D et les calculs d'une machine. Il est vendu pour l'étude : comprendre comment la machine a été conçue, et continuer votre propre apprentissage. Chaque acheteur reçoit les mêmes fichiers. Un pack n'est pas une conception faite pour vous, ni une machine terminée, ni une autorisation de construire. Faites vérifier et tester la conception avant de la construire ou de l'utiliser. Le prix et les conditions seront affichés avant le paiement. Rien ici ne retire un droit que la loi vous donne.",
       },
       {
         title: "Ce que vous nous envoyez",
@@ -2056,7 +2079,7 @@ const fr: Dictionary = {
       },
       {
         title: "Aucune affiliation, et un mot sur les noms",
-        body: "SOLIDWORKS et CSWA sont des marques de Dassault Systèmes. 4TUNHub ne fait pas partie de Dassault Systèmes, n'est pas approuvé par eux et ne délivre pas leurs certifications.",
+        body: "SOLIDWORKS, CSWA et CSWP sont des marques de Dassault Systèmes ; Ansys et LS-DYNA, d'Ansys ; AutoCAD, d'Autodesk ; MATLAB, de MathWorks ; Formula SAE, de SAE International. Tout autre nom appartient à son propriétaire. 4TUNHub ne fait partie d'aucune de ces organisations, n'est pas approuvé par elles et ne délivre pas leurs certifications. Les entreprises et les écoles nommées sur ce site indiquent seulement où quelqu'un a travaillé, enseigné ou étudié.",
       },
       {
         title: "Les sites des autres",

@@ -32,10 +32,12 @@ export type School = {
   lev: number | null;
   at: At | null;
   four: Four | null;
+  /** When each part last changed (`stamp`), so two devices can be joined (lib/account/join.ts). */
+  when: Record<string, string>;
 };
 
 export const empty = (): School => ({
-  v: 1, name: "", av: {}, done: 0, days: [], notes: [], said: {}, due: [], lev: null, at: null, four: null,
+  v: 1, name: "", av: {}, done: 0, days: [], notes: [], said: {}, due: [], lev: null, at: null, four: null, when: {},
 });
 
 type Obj = Record<string, unknown>;
@@ -115,7 +117,43 @@ export function readSchool(x: unknown): School {
     lev: int(s.lev, 0, 2),
     at: readAt(s.at),
     four: readFour(s.four),
+    when: Object.fromEntries(
+      Object.entries(obj(s.when)).filter((e): e is [string, string] => isPart(e[0]) && typeof e[1] === "string" && INSTANT.test(e[1])),
+    ),
   };
+}
+
+// ---------------------------------------------------- when it changed --
+
+/** The parts that can go back as well as forward, so the newest one is right. */
+export const SINGLE = ["name", "av", "lev", "at", "four"] as const;
+const INSTANT = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/;
+
+function isPart(key: string): boolean {
+  if ((SINGLE as readonly string[]).includes(key)) return true;
+  const [kind, l, i, ...more] = key.split(":");
+  if (!isLesson(l) || more.length) return false;
+  return kind === "said" ? i === undefined : kind === "due" && /^\d+$/.test(i ?? "") && Number(i) < questions(l);
+}
+
+/** Each part of the record that can change either way, by its key in `when`. */
+export function partsOf(s: School): Map<string, unknown> {
+  return new Map<string, unknown>([
+    ...SINGLE.map((k): [string, unknown] => [k, s[k]]),
+    ...Object.entries(s.said).map(([l, words]): [string, unknown] => [`said:${l}`, words]),
+    ...s.due.map((d): [string, unknown] => [`due:${d.l}:${d.i}`, [d.on, d.box]]),
+  ]);
+}
+
+/** `next`, with the time `now` on every part that differs from `prev`. A question learnt for good leaves its time behind. */
+export function stamp(prev: School, next: School, now: string): School {
+  const before = partsOf(prev);
+  const after = partsOf(next);
+  const when = { ...prev.when };
+  for (const key of new Set([...before.keys(), ...after.keys()])) {
+    if (JSON.stringify(before.get(key)) !== JSON.stringify(after.get(key))) when[key] = now;
+  }
+  return { ...next, when };
 }
 
 // ----------------------------------------------------------- practice --

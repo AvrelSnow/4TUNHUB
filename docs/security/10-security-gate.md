@@ -15,7 +15,8 @@ its gate passes. Findings stay out of this repo: it is public.
 3. No secret in the browser files: search `.next/static` for key names.
 4. New form or endpoint: server-side validation, rate limit, size limit,
    generic errors. Test with a hand-made request, not only the page.
-5. New heavy file: under `/3d` or `/videos`, the two paths with a download limit.
+5. New heavy file: under `/3d` or `/videos`, the two paths with a download limit. Once pictures and 3D
+   come from Cloudflare, run `node scripts/assets-site.mjs check https://files.4tunhub.com` after the merge.
 6. New stored data or outside company: `/privacy` says so, EN and FR, with how
    long it is kept.
 7. New image, model, font or text: we own it or have the licence in writing.

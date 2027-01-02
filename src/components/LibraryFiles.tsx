@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { useEffect, useId, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/Button";
+import { FormClosed, useFormsClosed } from "@/components/Agreement";
 import { BotCheck } from "@/components/BotCheck";
 import { SubmitButton, useFormAnswer } from "@/components/ui/FormParts";
 import { markJoined } from "@/components/joined-store";
@@ -74,7 +75,9 @@ export function LibraryFiles({
   const [state, formAction, pending, form] = useFormAnswer(submitWaitlist, initialWaitlistState, waitlistLost);
   const id = useId();
 
-  const lost = state.formError !== undefined;
+  const closed = useFormsClosed();
+  // Our mail failed: the files open anyway. Someone who has not agreed yet is asked first.
+  const lost = state.formError !== undefined && state.formError !== "consent";
   const opened = state.status === "success" || lost;
   useTrackOnce(state.status === "success", ANALYTICS_EVENTS.waitlist, { track: "lsdyna", form: "library" });
 
@@ -87,7 +90,8 @@ export function LibraryFiles({
     if (state.status === "success") markJoined();
   }, [state.status]);
 
-  const fieldError = state.fieldErrors?.email ? waitlist.form.errors[state.fieldErrors.email] : undefined;
+  const wrong = state.fieldErrors?.email ?? (state.formError === "consent" ? "consent" : undefined);
+  const fieldError = wrong ? waitlist.form.errors[wrong] : undefined;
 
   return (
     <div className="rounded-3xl bg-surface p-6 sm:p-8">
@@ -128,7 +132,13 @@ export function LibraryFiles({
             ))}
           </ul>
 
-          {!unlocked && (
+          {!unlocked && closed && (
+            <div className="mt-6">
+              <FormClosed t={waitlist.form.closed} />
+            </div>
+          )}
+
+          {!unlocked && !closed && (
             <form ref={form} action={formAction} noValidate className="mt-6">
               <input type="hidden" name="tracks" value="lsdyna" />
               <p className="font-medium text-foreground">{t.gateTitle}</p>

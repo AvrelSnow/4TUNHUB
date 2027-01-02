@@ -26,7 +26,7 @@ export const ACADEMY_OG_IMAGE = {
   url: `${SITE_URL}/academy-card.jpg`,
   width: 1200,
   height: 630,
-  alt: "4TUNHub Academy: learn engineering that ships.",
+  alt: "4TUNHub Academy: learn engineering on a real design.",
   type: "image/jpeg",
 };
 
@@ -101,9 +101,9 @@ function organizationNode() {
     founder: {
       "@type": "Person",
       name: "Donfack Fortune",
-      jobTitle: "Mechanical Engineer · Energy Specialist · Technical Educator",
+      jobTitle: "Machine design · Simulation · Technical teaching",
       description:
-        "Former senior engineer at CAMRAIL, lecturer at Institut Universitaire de la cote, renewable-energy analyst, and founder of 4TUNHub.",
+        "Founder of 4TUNHub. Master's degree in mechanical engineering and two state teaching diplomas.",
     },
     knowsAbout: [
       "Mechanical Engineering",

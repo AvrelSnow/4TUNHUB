@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { Container } from "@/components/ui/Container";
 import { Chevron } from "@/components/ui/ArrowLink";
 import { CtaPanel } from "@/components/ui/CtaPanel";
@@ -18,8 +18,8 @@ const lead = { slug: "pedal-power-charger", shot: "charger-white-whole" };
 
 /**
  * The others, in reading order. `render`: a 3D picture on white, shown whole;
- * the rest are photos. A project of ours without a picture of its own is left
- * out here, and closes the page as a line of text.
+ * the rest are photos. A project without a picture of its own is left out here,
+ * and closes the page as a line of text.
  */
 const cards: { slug: string; shot: string; size: "small" | "large" | "full"; render?: boolean }[] = [
   { slug: "helical-gear-reducer", shot: "reducer-12", size: "large", render: true },
@@ -120,18 +120,20 @@ export default async function ProjectsPage({ params }: Params) {
             ))}
           </ul>
 
-          {rest.map((p) => (
-            <Link key={p.slug} href={href(p.slug)} className="group mt-14 flex items-center justify-between gap-6 border-y border-border py-7 sm:mt-18">
-              <div>
-                <h2 className={cn("text-headline text-foreground", title)}>{t.names[p.slug]}</h2>
-                <div className="mt-2 space-y-1.5">
-                  {state(p.slug)}
-                  <p className="max-w-lg text-muted">{t.items[p.slug].lead}</p>
+          <div className="mt-14 divide-y divide-border border-y border-border sm:mt-18">
+            {rest.map((p) => (
+              <Link key={p.slug} href={href(p.slug)} className="group flex items-center justify-between gap-6 py-7">
+                <div>
+                  <h2 className={cn("text-headline text-foreground", title)}>{t.names[p.slug]}</h2>
+                  <div className="mt-2 space-y-1.5">
+                    {state(p.slug)}
+                    <p className="max-w-lg text-muted">{t.items[p.slug].lead}</p>
+                  </div>
                 </div>
-              </div>
-              <Chevron />
-            </Link>
-          ))}
+                <Chevron />
+              </Link>
+            ))}
+          </div>
         </Container>
       </section>
 

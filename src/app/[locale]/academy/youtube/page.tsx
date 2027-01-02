@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { notFound } from "next/navigation";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Button } from "@/components/ui/Button";
@@ -14,6 +14,7 @@ import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routing";
 import { ACADEMY_OG_IMAGE, SITE_NAME, SITE_URL, YOUTUBE_URL } from "@/lib/site";
+import { asset } from "@/lib/assets";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -77,7 +78,7 @@ export default async function LibraryPage({ params }: Params) {
                   <li key={e.slug}>
                     <Link href={localizeHref(locale, episodePath(e.slug))} className="group block">
                       <span className="relative block">
-                        <Media src={`/images/youtube/${e.slug}.webp`} alt="" className="aspect-video rounded-2xl" />
+                        <Media src={asset(`/images/youtube/${e.slug}.webp`)} alt="" className="aspect-video rounded-2xl" />
                         {e.length && <Length>{e.length}</Length>}
                       </span>
                       <h3 className="mt-3.5 leading-snug font-semibold text-foreground decoration-brand-500 decoration-2 underline-offset-4 group-hover:underline">

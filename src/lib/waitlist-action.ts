@@ -6,6 +6,7 @@ import {
   type WaitlistState,
 } from "./waitlist";
 import { blockedAsBot, rateLimited, clientIp, str, csvCell, EMAIL_RE } from "./form-guard";
+import { agreed, CONSENT_VERSION } from "./consent";
 import { sendMail, MailNotConfigured } from "./mailer";
 
 /**
@@ -32,6 +33,9 @@ export async function submitWaitlist(
   // Known values only, each once.
   const tracks = TRACK_VALUES.filter((t) => formData.getAll("tracks").includes(t));
   const values = { email, name, tracks };
+
+  // No agreement to the message shown on arrival, nothing is used.
+  if (!agreed(formData)) return { status: "error", formError: "consent", values };
 
   if (await rateLimited(await clientIp())) {
     return { status: "error", formError: "rateLimited", values };
@@ -63,6 +67,7 @@ export async function submitWaitlist(
         `Email:  ${email}`,
         `Name:   ${name || "—"}`,
         `Tracks: ${list}`,
+        `Agreed to the site's message: version ${CONSENT_VERSION}`,
       ].join("\n"),
       replyTo: email,
     });

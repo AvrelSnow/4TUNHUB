@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, useSyncExternalStore } from "react";
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { addToCart, removeFromCart, useCart } from "@/lib/cart";
 import type { CartPageWords } from "@/lib/packs";
 import { CartPicture } from "./CartPicture";

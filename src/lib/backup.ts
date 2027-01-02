@@ -2,7 +2,8 @@
 
 import { EMPTY, readRecord } from "@/lib/path-record";
 import { PROGRESS_KEY, readProgress, updateProgress, type Progress } from "@/lib/path-progress";
-import { PRACTICE_KEY, readPractice, replacePractice, type Entry, type Practice, type Run } from "@/lib/practice/progress";
+import { PRACTICE_KEY, readPractice, replacePractice, type Practice } from "@/lib/practice/progress";
+import { readPracticeRecord } from "@/lib/practice/record";
 import { SCHOOL_KEY, rawSchool, writeSchool } from "@/lib/school/key";
 
 /**
@@ -39,36 +40,6 @@ export function backupText(): string {
 
 type Obj = Record<string, unknown>;
 const obj = (x: unknown): Obj => (x && typeof x === "object" && !Array.isArray(x) ? (x as Obj) : {});
-const pick = <T,>(x: unknown, ok: (v: unknown) => v is T): Record<string, T> =>
-  Object.fromEntries(Object.entries(obj(x)).filter((e): e is [string, T] => ok(e[1])));
-const isTrue = (v: unknown): v is true => v === true;
-const isNumber = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
-const isText = (v: unknown): v is string => typeof v === "string";
-const texts = (x: unknown) => (Array.isArray(x) ? x.filter(isText) : []);
-
-function run(x: unknown): Run | undefined {
-  const r = obj(x);
-  if (!isText(r.version) || !isNumber(r.seed)) return undefined;
-  const results: Run["results"] = {};
-  for (const [step, value] of Object.entries(obj(r.results))) {
-    const v = obj(value);
-    if (v.status !== "correct" && v.status !== "correct_method" && v.status !== "wrong") continue;
-    results[step] = {
-      status: v.status,
-      diagnosis: isText(v.diagnosis) ? v.diagnosis : null,
-      hint: isText(v.hint) ? v.hint : null,
-    };
-  }
-  return {
-    version: r.version,
-    seed: r.seed,
-    text: pick(r.text, isText),
-    answers: pick(r.answers, isNumber),
-    results,
-    used: pick(r.used, isNumber),
-    keys: texts(r.keys),
-  };
-}
 
 type Saved = { path: Progress; practice: Practice; school?: Obj };
 
@@ -81,15 +52,7 @@ export function parseBackup(text: string): Saved | null {
     return null;
   }
   if (file.format !== FORMAT) return null;
-  const practice: Practice = {};
-  for (const [id, value] of Object.entries(obj(file[PRACTICE_KEY]))) {
-    const e = obj(value);
-    const entry: Entry = { proved: pick(e.proved, isTrue) };
-    const r = run(e.run);
-    if (r) entry.run = r;
-    if (e.cleared === true) entry.cleared = true;
-    practice[id] = entry;
-  }
+  const practice = readPracticeRecord(file[PRACTICE_KEY]);
   const learnt = obj(file[SCHOOL_KEY]);
   return {
     path: readRecord(file[PROGRESS_KEY], practice),

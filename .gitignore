@@ -52,3 +52,6 @@ __pycache__/
 
 # raw stand-in frames (scripts/stand-ins)
 /.stand-ins/
+
+# The pictures and 3D for Cloudflare Pages (scripts/assets-site.mjs)
+/assets-site/
