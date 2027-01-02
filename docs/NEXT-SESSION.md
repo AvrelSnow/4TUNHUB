@@ -35,6 +35,10 @@ owner's yes.
   (`src/lib/consent.ts`), and everyone is asked again. A test script must set `4tun.consent` first.
 - **Accounts**: plan approved, `docs/accounts-plan.md`. Step 1 done: `src/lib/account/join.ts`. Next is step 2,
   which needs the owner's Supabase account and a test project.
+- **Motorised wheelbarrow** (2027-01-02): project page, catalog page, pack line, 3D page and films (EN, FR)
+  show the new version. It is **not built or tested**; the photo is the machine of 2024. Three open points
+  (trolley hubs, engine rod, drive tyre) stay on both pages until they are solved. The engine is petrol and
+  not modified. The credits for the music and for the 3D models of others stay under the film and in the pack note.
 - Ten learners: messages and results table ready in `docs/learner-test.md`.
 - The page code is at 266.2 KB of 268 (the course page no longer downloads the table of every lesson picture; keep that table out of `draw.tsx` and `Picture.tsx`).
 - Keyboard only: all 13 lessons play to the end without a mouse, and a wrong choice keeps the place. The axe rules were run on 51 pages at two widths. Left: heading order and empty table corners in the full lessons, the lists of `/blueprint`.
@@ -76,7 +80,7 @@ Done, English and French:
 - **Machine page** on five projects: charger, reducer, beans machine, shredder, wheelbarrow.
   The race car and the train brakes keep their page. Missing renders have fixed places, held by
   older pictures and workshop photos; `scripts/machine-pictures/import.mjs` brings the final ones in.
-- **Catalog**: two large cards for the packs with a price, one wide card for the wheelbarrow,
+- **Catalog**: large cards for the packs with a price (the wheelbarrow is one since 2027-01-02),
   then the resources to come. Payment is still closed.
 - **Home page**: same layout; photographs lead to their projects; "Our resources, coming soon"
   after the catalog band.

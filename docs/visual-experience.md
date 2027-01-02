@@ -291,8 +291,8 @@ match in both languages and that every link exists.
 Without a pack in the catalog (`machine.product`), the way to the files becomes
 "Ask about it". Without a film or a 3D model, the page says it is coming soon.
 
-**Pictures still to come.** The renders of the shredder and
-the wheelbarrow have fixed names: `<machine>-white-opening`, `-exploded`,
+**Pictures still to come.** The wheelbarrow has all of its pictures since
+2027-01-02; the shredder still waits. They have fixed names: `<machine>-white-opening`, `-exploded`,
 `-problem`, `-whole`, `-approach`, `-film`. `studio` in `projects.ts` shows each
 one as soon as it is listed in `project-pictures.ts`; until then a stand-in (an
 older render or a workshop photo) holds its place, with its own caption.

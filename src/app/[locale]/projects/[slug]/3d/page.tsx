@@ -23,6 +23,11 @@ const setups: Record<string, Setup> = {
     view: { ...products["beans-unwrapping-machine"].model.view, half: [0.86, 0.78], grow: [0.32, 0.22] },
     lit: true,
   },
+  "motorised-wheelbarrow": {
+    explode: products["motorised-wheelbarrow"].model.explode,
+    view: products["motorised-wheelbarrow"].model.view,
+    lit: true,
+  },
   "helical-gear-reducer": {
     explode: products["helical-gear-reducer"].model.explode,
     motion: products["helical-gear-reducer"].model.motion,

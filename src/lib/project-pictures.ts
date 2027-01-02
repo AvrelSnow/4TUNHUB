@@ -3,6 +3,12 @@
  * its picture loads. tests/project-pictures.test.mjs fails when one is wrong.
  */
 export const pictureSizes: Record<string, [width: number, height: number]> = {
+  "wheelbarrow-white-film": [1280, 720],
+  "wheelbarrow-white-approach": [1920, 1080],
+  "wheelbarrow-white-whole": [1920, 1080],
+  "wheelbarrow-white-problem": [1920, 1080],
+  "wheelbarrow-white-exploded": [1600, 1600],
+  "wheelbarrow-white-opening": [1600, 1600],
   "banana-2": [713, 273],
   "banana-3": [749, 516],
   "banana-4": [838, 370],

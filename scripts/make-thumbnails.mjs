@@ -32,6 +32,8 @@ const targets = [
   ...["front", "turn", "cover-open", "parts", "drive", "outlet"].map((f) => join(ROOT, "..", "3d", "beans-unwrapping-machine", `${f}.webp`)),
   ...["exploded", "station", "drive", "electronics"].map((f) => join(ROOT, "projects", `charger-white-${f}.webp`)),
   ...[12, 13, 14, 15].map((n) => join(ROOT, "projects", `reducer-${n}.webp`)),
+  join(ROOT, "..", "3d", "motorised-wheelbarrow", "front.webp"),
+  ...["exploded", "problem", "approach", "whole"].map((f) => join(ROOT, "projects", `wheelbarrow-white-${f}.webp`)),
 ];
 
 let before = 0;

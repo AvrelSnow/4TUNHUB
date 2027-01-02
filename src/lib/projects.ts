@@ -237,12 +237,16 @@ export const projects: Project[] = [
     slug: "motorised-wheelbarrow",
     category: "mechanical",
     year: "2024",
-    tools: ["Hands-on fabrication", "Welding", "Ergonomic design"],
+    tools: ["Hands-on fabrication", "Welding", "SolidWorks", "AutoCAD", "Blender"],
     image: `${IMG}/wheelbarrow-hero.webp`,
     /** Sheets 1 to 3 were readable drawings: now offered on request. */
     gallery: [4, 5, 6, 7, 8].map((n) => `${IMG}/wheelbarrow-${n}.webp`),
     lockedPlans: Array.from({ length: 3 }, (_, i) => `${IMG}/wheelbarrow-plan-${i + 1}.webp`),
-    /** Two small renders of the 3D model and a workshop photo stand in for the studio renders. */
+    /**
+     * Two machines, never mixed. wheelbarrow-white-*: the new version, a 3D
+     * model, not built. wheelbarrow-hero: the photo of the machine built in
+     * 2024, beside the result. wheelbarrow-4 to 8: the first 3D model, made after the build.
+     */
     video: wheelbarrow.film(),
     opening: wheelbarrow.opening({ layout: "cover", shot: "wheelbarrow-5", rendered: true }),
     story: [
@@ -261,8 +265,9 @@ export const projects: Project[] = [
           { at: [90, 50], label: [106, 70] },
         ],
       }),
-      steps: ["yes", "no", "yes", "yes", "yes"],
+      steps: ["yes", "part", "yes", "part", "no"],
       docs: ["wheelbarrow-4", "wheelbarrow-8", "wheelbarrow-7"],
+      product: "motorised-wheelbarrow",
       next: "pedal-power-charger",
     },
   },
