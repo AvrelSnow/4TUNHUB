@@ -376,7 +376,7 @@ const en = {
           "The new version is in 3D, not built yet.",
         ],
         facts: [
-          { label: "Tray", value: "93 litres, tips to 76°" },
+          { label: "Tray", value: "93 litres" },
           { label: "Load limit, calculated", value: "145 kg" },
           { label: "Mass without the engine", value: "111 kg" },
           { label: "Status", value: "New version, not built yet" },
@@ -385,7 +385,7 @@ const en = {
           factsTitle: "New version, design values",
           parts: [
             { name: "Handles", value: "Grips 0.93 m above the ground" },
-            { name: "Tray", value: "93 litres, held by two latches" },
+            { name: "Tray", value: "93 litres, tips to 76°" },
             { name: "Scooter engine", value: "Petrol, not modified" },
             { name: "Engine wheel", value: "It drives and brakes the machine" },
             { name: "Trolley", value: "The operator rides on it. It turns 30° to each side" },
@@ -1676,7 +1676,7 @@ const en = {
       "motorised-wheelbarrow": {
         name: "Motorised wheelbarrow",
         lead: "The full pack of a wheelbarrow driven by a scooter engine: the files to study it and change it.",
-        note: "The first wheelbarrow was built by hand in 2024; its project page tells the story. This pack holds the new version: designed and calculated, not built or tested yet. Three points must be settled before building: the trolley wheel hubs, the hold of the engine on its rod, and the load on the drive tyre. The calculation document explains each one. Have the whole design checked and tested before you build it or use it. Not in the pack: the 3D files of the engine, the joint, the wheels, the latches and the controls, which are bought parts (a list says where to find them), SOLIDWORKS files, wiring diagram, part prices, French drawings. The pictures use 3D models by others for some bought parts: Ganter for the joint and the latches; on GrabCAD, J. Ismael for the wheels, Stephane Meunier for the brake lever, Glen Preuss for the switches.",
+        note: "The first wheelbarrow was built by hand in 2024; its project page tells the story. This pack holds the new version: designed and calculated, not built or tested yet. Three points must be settled before building: the trolley wheel hubs, the hold of the engine on its rod, and the load on the drive tyre. Have the whole design checked and tested before you build it or use it. Not in the pack: the 3D files of the engine and the bought parts (a list says where to find them), SOLIDWORKS files, wiring diagram, part prices, French drawings. 3D models by others in the pictures: Ganter (joint, latches); on GrabCAD, J. Ismael (wheels), Stephane Meunier (brake lever), Glen Preuss (switches).",
         pictures: [
           "3D model: the parts moved apart",
           "3D model: the engine and its wheel, under the tray",

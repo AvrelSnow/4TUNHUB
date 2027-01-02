@@ -352,7 +352,7 @@ const fr: Dictionary = {
           "La nouvelle version est en 3D, pas encore construite.",
         ],
         facts: [
-          { label: "Benne", value: "93 litres, bascule à 76°" },
+          { label: "Benne", value: "93 litres" },
           { label: "Charge limite, calculée", value: "145 kg" },
           { label: "Masse sans le moteur", value: "111 kg" },
           { label: "Statut", value: "Nouvelle version, pas encore construite" },
@@ -361,7 +361,7 @@ const fr: Dictionary = {
           factsTitle: "Nouvelle version, valeurs de conception",
           parts: [
             { name: "Poignées", value: "À 0,93 m du sol" },
-            { name: "Benne", value: "93 litres, tenue par deux verrous" },
+            { name: "Benne", value: "93 litres, bascule à 76°" },
             { name: "Moteur de scooter", value: "À essence, non modifié" },
             { name: "Roue du moteur", value: "Elle entraîne et freine la machine" },
             { name: "Chariot", value: "L'opérateur se tient dessus. Il tourne de 30° de chaque côté" },
@@ -1602,7 +1602,7 @@ const fr: Dictionary = {
       "motorised-wheelbarrow": {
         name: "Brouette motorisée",
         lead: "Le pack complet d'une brouette entraînée par un moteur de scooter : les fichiers pour l'étudier et la modifier.",
-        note: "La première brouette a été construite à la main en 2024 ; sa page de projet raconte l'histoire. Ce pack contient la nouvelle version : conçue et calculée, pas encore construite ni essayée. Trois points sont à régler avant de construire : les moyeux des roues du chariot, la tenue du moteur sur son axe et la charge sur le pneu moteur. La note de calcul explique chacun. Faites vérifier et tester toute la conception avant de la construire ou de l'utiliser. Pas dans le pack : les fichiers 3D du moteur, du joint, des roues, des verrous et des commandes, qui sont des pièces du commerce (une liste dit où les trouver), fichiers SOLIDWORKS, schéma électrique, prix des pièces, plans en français. Les images utilisent des modèles 3D d'autres concepteurs pour des pièces du commerce : Ganter pour le joint et les verrous ; sur GrabCAD, J. Ismael pour les roues, Stephane Meunier pour le levier de frein, Glen Preuss pour les interrupteurs.",
+        note: "La première brouette a été construite à la main en 2024 ; sa page de projet raconte l'histoire. Ce pack contient la nouvelle version : conçue et calculée, pas encore construite ni essayée. Trois points sont à régler avant de construire : les moyeux des roues du chariot, la tenue du moteur sur son axe et la charge sur le pneu moteur. Faites vérifier et tester toute la conception avant de la construire ou de l'utiliser. Pas dans le pack : les fichiers 3D du moteur et des pièces du commerce (une liste dit où les trouver), fichiers SOLIDWORKS, schéma électrique, prix des pièces, plans en français. Modèles 3D d'autres concepteurs dans les images : Ganter (joint, verrous) ; sur GrabCAD, J. Ismael (roues), Stephane Meunier (levier de frein), Glen Preuss (interrupteurs).",
         pictures: [
           "Modèle 3D : les pièces écartées",
           "Modèle 3D : le moteur et sa roue, sous la benne",

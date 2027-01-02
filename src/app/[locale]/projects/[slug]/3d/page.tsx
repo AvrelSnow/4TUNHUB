@@ -25,7 +25,8 @@ const setups: Record<string, Setup> = {
   },
   "motorised-wheelbarrow": {
     explode: products["motorised-wheelbarrow"].model.explode,
-    view: products["motorised-wheelbarrow"].model.view,
+    // Farther than in the catalog: the words stand on the left here, the buttons below.
+    view: { ...products["motorised-wheelbarrow"].model.view, half: [1.18, 0.72], grow: [0.1, 0.2] },
     lit: true,
   },
   "helical-gear-reducer": {
